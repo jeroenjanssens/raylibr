@@ -4,11 +4,11 @@
 \name{raylibr-package}
 \alias{raylibr}
 \alias{raylibr-package}
-\title{raylibr: R Wrapper for 'Raylib'}
+\title{raylibr: Wrapper for 'raylib', a Simple Library for Video Game Programming}
 \description{
 \if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
 
-Wraps 'Raylib' (\url{https://www.raylib.com/}), a simple and easy-to-use C library for video game programming. Provides R functions for 2D/3D rendering, audio, input handling, and GUI via 'raygui'.
+Wraps 'raylib' (\url{https://www.raylib.com/}), a simple and easy-to-use C library for video game programming. Provides R functions for 2D/3D rendering, audio, input handling, and GUI via 'raygui'.
 }
 \section{Resource management}{
 
@@ -31,6 +31,11 @@ Useful links:
 }
 \author{
 \strong{Maintainer}: Jeroen Janssens \email{jeroen@jeroenjanssens.com} (\href{https://orcid.org/0000-0002-5878-8924}{ORCID})
+
+Authors:
+\itemize{
+  \item Jeroen Janssens \email{jeroen@jeroenjanssens.com} (\href{https://orcid.org/0000-0002-5878-8924}{ORCID})
+}
 
 Other contributors:
 \itemize{

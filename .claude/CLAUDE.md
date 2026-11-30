@@ -20,6 +20,12 @@ Generated files (do not edit by hand):
 - `R/families.R` — the "See also" lists, one per section of the reference index in `_pkgdown.yml` (shown in HTML and text help, not in the PDF manual)
 - `inst/include/raylibr_types.h`
 
+Inputs of the generator besides the API JSON files:
+- `data-raw/examples/<name>.R` — the example of each generated function that can't be generated (most of them). The first line can be `# examplesIf: <condition>` (usually `has_display()`, for examples that open a window or audio device) or `# same as: <other name>`. Generation stops if a function has no runnable example or a file matches no function. `Rscript data-raw/check_examples.R [names]` runs them one by one with `RAYLIBR_GL=true` and reports failures and leftovers (open windows, files written, changed state); R CMD check runs them all in one session.
+- `data-raw/return_values.csv` — the `@return` text (structure and meaning) of every generated function that returns a value. Functions returning `void` get a text based on their name. Generation stops if a text is missing or unused.
+
+CRAN requires runnable examples (no `if (FALSE)` or `\dontrun`), only exported functions in examples (no `:::`), `\value` on every function's help page, and no `<<-` (also not in demos and `inst/examples`). `tests/testthat/test-docs.R` checks the first three. Examples must not download anything (use `inst/extdata/beep.wav`, generated images and meshes, and `tempfile()`), and must leave no state behind.
+
 Hand-maintained files:
 - `src/types.cpp` — Vector2/3/4, RaylibMatrix, Color conversions
 - `src/rcolors.cpp` — R color name map
@@ -42,7 +48,7 @@ Tests that open a window use `skip_if_no_gl()` (`tests/testthat/helper-gl.R`): t
 
 ## Website
 
-Examples and guides only render images when `raylibr:::has_display()` is `TRUE`, which in non-interactive sessions requires `RAYLIBR_GL=true`:
+Examples and guides only render images when `has_display()` is `TRUE`, which in non-interactive sessions requires `RAYLIBR_GL=true`:
 
 ```r
 RAYLIBR_GL=true RAYLIBR_ASSETS=$PWD/assets Rscript -e 'pkgdown::build_site()'

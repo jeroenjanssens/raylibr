@@ -1,3 +1,55 @@
+# raylibr 6.0.7
+
+* New `with_window()` runs code with a hidden window, for functions that
+  need an OpenGL context but don't draw, such as those that load textures,
+  fonts, shaders and meshes.
+
+* `has_display()` is now exported. It reports whether raylibr may open a
+  window, and the examples use it to decide whether to run.
+
+* `raylibr_screenshot()` and `raylibr_screenshot_3d()` now use the open
+  window if there is one, so resources created in `with_window()` can be
+  drawn.
+
+* Every example can now be run. Examples that open a window or an audio
+  device run when `has_display()` is `TRUE`; examples that would disturb the
+  desktop (opening a browser, using the clipboard, going fullscreen, moving
+  the mouse pointer) only run in interactive sessions. The examples use
+  generated images and meshes, temporary files, and a short sound in
+  `inst/extdata/beep.wav` instead of placeholder file names.
+
+* Every help page now describes the return value: its type or class and
+  what it means. Functions that return nothing say so.
+
+* `wait_time()` now gives an error without a window. Before, it never
+  returned, because raylib's timer starts when the window opens.
+
+* `file_move()` now removes the source file and returns 0 on success, and
+  `file_copy()` returns 0 on success and -1 on failure. Before, raylib's
+  `FileCopy()` returned 1 on success, so `file_move()` copied the file but
+  kept the source and returned -1.
+
+* `get_fps()` and `get_key_name()` now give an error without a window.
+  Before, they returned meaningless values and GLFW logged an error.
+
+* Removed functions that could not be used from R:
+  `update_model_animation()`, `update_model_animation_ex()` and
+  `is_model_animation_valid()` (there is no way to load model animations),
+  `load_vr_stereo_config()`, `unload_vr_stereo_config()`,
+  `begin_vr_stereo_mode()` and `end_vr_stereo_mode()` (there is no way to
+  create a VR device description), and
+  `start_automation_event_recording()`, `stop_automation_event_recording()`
+  and `set_automation_event_base_frame()` (recording without an event list,
+  which can't be set from R, crashed R), and `rl_gl_init()` and
+  `rl_gl_close()` (`init_window()` and `close_window()` call them, and
+  calling them again breaks the window's OpenGL state).
+
+* The Tetris demo and the music example in the audio guide keep their state
+  in an environment instead of assigning with `<<-`.
+
+* The title in DESCRIPTION no longer starts with "R", and raylib is spelled
+  in lowercase, as the library spells itself.
+
 # raylibr 6.0.6
 
 * The "See also" section of each help page now lists the other topics in
