@@ -112,15 +112,14 @@ GUI controls.
 ## Test environments
 
 * GitHub Actions: macOS (R release), Windows (R release), Ubuntu (R release
-  and R-devel). Windows and Ubuntu run the window tests and examples with
-  software OpenGL (Mesa llvmpipe / Xvfb).
+  and R-devel). Windows and Ubuntu run all examples and tests, including
+  those that open a window or an audio device, with software OpenGL (Mesa
+  llvmpipe / Xvfb) and without a sound card.
 * R-hub: linux (R-devel), macos-arm64 (R-devel), windows (R-devel), gcc16,
   clang23, clang-ubsan, gcc-asan, lto, nosuggests.
-* win-builder: R-devel (2026-11-05 r90840 ucrt) and R-release (4.6.2).
-* Local: macOS (R 4.5.1), `R CMD check --as-cran`, including the PDF
-  manual.
-* Debian container (R 4.6.2, TeX Live): `R CMD Rd2pdf`, to check the PDF
-  manual that failed in the 6.0.5 pre-test.
+* win-builder: R-devel (2026-11-17 r90926 ucrt) and R-release (4.6.2).
+* Local: macOS (R 4.5.1), `R CMD check --as-cran --run-donttest` with all
+  examples enabled, including the PDF and HTML manual (HTML Tidy 5.8.0).
 
 ## R CMD check results
 
