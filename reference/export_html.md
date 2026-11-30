@@ -124,7 +124,7 @@ writeLines(c(
 out_dir <- file.path(tempdir(), "game")
 dir.create(out_dir)
 export_html(script, file.path(out_dir, "index.html"))
-#> Wrote /tmp/RtmpLqsIKR/game/index.html
+#> Wrote /tmp/Rtmp6IoZPU/game/index.html
 #> Serve with a local web server. A 'repo/' subdirectory with the raylibr webR package is required.
 list.files(out_dir)
 #> [1] "coi-serviceworker.js" "index.html"           "raylibr-audio.js"    
