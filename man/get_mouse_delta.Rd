@@ -7,7 +7,7 @@
 get_mouse_delta()
 }
 \value{
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the displacement of the mouse cursor between the previous and current frame in pixels.
 }
 \description{
 Get mouse delta between frames.

@@ -6,6 +6,9 @@
 \usage{
 end_mode_3d()
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Ends 3D mode and returns to default 2D orthographic mode.
 }
@@ -16,8 +19,14 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-end_mode_3d()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+cam <- camera_3d(c(4, 4, 4))
+raylibr_screenshot(function() {
+  begin_mode_3d(cam)
+  draw_grid(10L, 1.0)
+  draw_sphere(c(0, 1, 0), 0.5, "red")
+  end_mode_3d()
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

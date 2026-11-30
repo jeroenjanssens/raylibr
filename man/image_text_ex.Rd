@@ -18,7 +18,7 @@ image_text_ex(font, text, font_size, spacing, tint)
 \item{tint}{A color.}
 }
 \value{
-An image
+An object of class \code{image}: a new image with \code{text} rendered using \code{font} at \code{font_size} and \code{spacing}, tinted by \code{tint}. Free it with \code{\link[=unload_image]{unload_image()}} when no longer needed.
 }
 \description{
 Create an image from text (custom sprite font).
@@ -30,8 +30,15 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-image_text_ex(get_font_default(), "Hello", 1.0, 1.0, "red")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  img <- image_text_ex(get_font_default(), "Hello!", 24.0, 1.0, "darkblue")
+  tex <- load_texture_from_image(img)
+  unload_image(img)
+  out <- raylibr_screenshot(function() draw_texture(tex, 20L, 20L, "white"))
+  unload_texture(tex)
+  out
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

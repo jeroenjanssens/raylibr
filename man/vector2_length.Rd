@@ -10,7 +10,7 @@ vector2_length(v)
 \item{v}{A numeric vector of length 2.}
 }
 \value{
-A number
+A single number: the length (Euclidean norm) of \code{v}.
 }
 \description{
 Vector2 Length

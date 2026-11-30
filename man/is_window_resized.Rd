@@ -7,7 +7,7 @@
 is_window_resized()
 }
 \value{
-A logical
+\code{TRUE} if the window was resized during the previous frame, otherwise \code{FALSE}.
 }
 \description{
 Check if window has been resized last frame.

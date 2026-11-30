@@ -14,7 +14,7 @@ float_wrap(value, min, max)
 \item{max}{A number.}
 }
 \value{
-A number
+A single number: \code{value} wrapped cyclically to stay within [\code{min}, \code{max}].
 }
 \description{
 Float Wrap

@@ -12,7 +12,7 @@ vector2_reflect(v, normal)
 \item{normal}{A numeric vector of length 2.}
 }
 \value{
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): \code{v} reflected about a surface with the given unit \code{normal}.
 }
 \description{
 Vector2 Reflect

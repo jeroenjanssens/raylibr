@@ -11,6 +11,9 @@ set_mouse_offset(offset_x, offset_y)
 
 \item{offset_y}{An integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Set mouse offset.
 }
@@ -21,8 +24,11 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-set_mouse_offset(0L, 0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  set_mouse_offset(10L, 10L)
+  set_mouse_offset(0L, 0L)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

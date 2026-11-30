@@ -1,0 +1,7 @@
+# examplesIf: has_display()
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+sound <- load_sound(beep)
+is_sound_valid(sound)
+unload_sound(sound)
+close_audio_device()

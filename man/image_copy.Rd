@@ -10,7 +10,7 @@ image_copy(image)
 \item{image}{An image.}
 }
 \value{
-An image
+An object of class \code{image}: an independent copy of \code{image} stored in CPU memory. Free it with \code{\link[=unload_image]{unload_image()}} when no longer needed.
 }
 \description{
 Create an image duplicate (useful for transformations).

@@ -4,7 +4,7 @@
 #'
 #' @param x An object to test.
 #'
-#' @return A logical.
+#' @return `TRUE` if `x` is an object of class `glyph_info`, otherwise `FALSE`.
 #'
 #' @examples
 #' is_glyph_info("not a glyph_info")
@@ -27,7 +27,7 @@ is_glyph_info <- function(x) {
 #' @param advance_x An integer. Character advance position X.
 #' @param image An image. Character image data.
 #'
-#' @return A glyph_info
+#' @return An object of class `glyph_info`: an external pointer to a raylib `GlyphInfo` struct with the given values. Its fields can be read and changed with `$`, e.g. `x$value`.
 #'
 #' @note This class has been auto-generated from the following Raylib struct definition:
 #'
@@ -139,6 +139,8 @@ as.character.glyph_info <- function(x, ...) {
   fields <- .DollarNames(x)
   values <- vapply(fields, function(field) {
     val <- x[[field]]
+    # Opaque structs, such as the image of a glyph_info, have no fields to show
+    if (typeof(val) == "externalptr" && !length(.DollarNames(val))) return(paste0("<", class(val)[1], ">"))
     paste(as.character(val), collapse = ", ")
   }, character(1))
   res <- paste(fields, values, sep = " = ", collapse = ", ")

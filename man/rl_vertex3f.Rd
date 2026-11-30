@@ -13,11 +13,21 @@ rl_vertex3f(x, y, z)
 
 \item{z}{A number.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Vertex3f
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_vertex3f(0.0, 0.0, 0.0)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot_3d(function() {
+  rl_begin(4L)  # RL_TRIANGLES
+  rl_color4ub(255L, 165L, 0L, 255L)
+  rl_vertex3f(-1.0, -1.0, 0.0)
+  rl_vertex3f( 1.0, -1.0, 0.0)
+  rl_vertex3f( 0.0,  1.0, 0.0)
+  rl_end()
+})
 \dontshow{\}) # examplesIf}
 }

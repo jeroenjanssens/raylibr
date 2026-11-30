@@ -14,7 +14,7 @@ vector3_rotate_by_axis_angle(v, axis, angle)
 \item{angle}{A number.}
 }
 \value{
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): \code{v} rotated by \code{angle} radians around \code{axis} using the Rodrigues formula.
 }
 \description{
 Vector3 Rotate By Axis Angle

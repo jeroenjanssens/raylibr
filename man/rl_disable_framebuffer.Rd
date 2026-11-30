@@ -6,11 +6,19 @@
 \usage{
 rl_disable_framebuffer()
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Disable Framebuffer
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_disable_framebuffer()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  fbo <- rl_load_framebuffer()
+  rl_enable_framebuffer(fbo)
+  rl_disable_framebuffer()
+  rl_unload_framebuffer(fbo)
+})
 \dontshow{\}) # examplesIf}
 }

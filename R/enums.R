@@ -21,6 +21,9 @@
 #' | `msaa_4x_hint` | 32 |
 #' | `interlaced_hint` | 65536 |
 #'
+#' @docType data
+#' @format A named list of 16 numbers: the raylib values of the names in the table.
+#'
 #' @examples
 #' flag$vsync_hint
 #' flag$window_unfocused
@@ -48,7 +51,7 @@ flag <- list(
   interlaced_hint = 65536
 )
 
-#' log Level
+#' Log Level
 #'
 #' Enum values for `log_level`.
 #'
@@ -62,6 +65,9 @@ flag <- list(
 #' | `error` | 5 |
 #' | `fatal` | 6 |
 #' | `none` | 7 |
+#'
+#' @docType data
+#' @format A named list of 8 numbers: the raylib values of the names in the table.
 #'
 #' @examples
 #' log_level$all
@@ -198,6 +204,9 @@ log_level <- list(
 #' | `volume_up` | 24 |
 #' | `volume_down` | 25 |
 #'
+#' @docType data
+#' @format A named list of 109 numbers: the raylib values of the names in the table.
+#'
 #' @examples
 #' key$apostrophe
 #' key$right
@@ -332,6 +341,9 @@ key <- list(
 #' | `forward` | 5 |
 #' | `back` | 6 |
 #'
+#' @docType data
+#' @format A named list of 7 numbers: the raylib values of the names in the table.
+#'
 #' @examples
 #' mouse_button$left
 #' mouse_button$side
@@ -367,6 +379,9 @@ mouse_button <- list(
 #' | `resize_nesw` | 8 |
 #' | `resize_all` | 9 |
 #' | `not_allowed` | 10 |
+#'
+#' @docType data
+#' @format A named list of 11 numbers: the raylib values of the names in the table.
 #'
 #' @examples
 #' mouse_cursor$default
@@ -407,6 +422,9 @@ mouse_cursor <- list(
 #' | `irradiance` | 8 |
 #' | `prefilter` | 9 |
 #' | `brdf` | 10 |
+#'
+#' @docType data
+#' @format A named list of 11 numbers: the raylib values of the names in the table.
 #'
 #' @examples
 #' material_map_index$albedo
@@ -450,6 +468,9 @@ material_map_index <- list(
 #' | `uivec4` | 11 |
 #' | `sampler2d` | 12 |
 #'
+#' @docType data
+#' @format A named list of 13 numbers: the raylib values of the names in the table.
+#'
 #' @examples
 #' shader_uniform$float
 #' shader_uniform$ivec3
@@ -486,6 +507,9 @@ shader_uniform <- list(
 #' | `first_person` | 3 |
 #' | `third_person` | 4 |
 #'
+#' @docType data
+#' @format A named list of 5 numbers: the raylib values of the names in the table.
+#'
 #' @examples
 #' camera_mode$custom
 #' camera_mode$orbital
@@ -510,6 +534,9 @@ camera_mode <- list(
 #' | --- | ---: |
 #' | `perspective` | 0 |
 #' | `orthographic` | 1 |
+#'
+#' @docType data
+#' @format A named list of 2 numbers: the raylib values of the names in the table.
 #'
 #' @examples
 #' camera_projection$perspective

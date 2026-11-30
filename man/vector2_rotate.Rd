@@ -12,7 +12,7 @@ vector2_rotate(v, angle)
 \item{angle}{A number.}
 }
 \value{
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): \code{v} rotated counter-clockwise by \code{angle} radians.
 }
 \description{
 Vector2 Rotate

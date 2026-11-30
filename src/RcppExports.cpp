@@ -1200,46 +1200,6 @@ BEGIN_RCPP
     return R_NilValue;
 END_RCPP
 }
-// begin_vr_stereo_mode_
-void begin_vr_stereo_mode_(VrStereoConfig config);
-RcppExport SEXP _raylibr_begin_vr_stereo_mode_(SEXP configSEXP) {
-BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< VrStereoConfig >::type config(configSEXP);
-    begin_vr_stereo_mode_(config);
-    return R_NilValue;
-END_RCPP
-}
-// end_vr_stereo_mode_
-void end_vr_stereo_mode_();
-RcppExport SEXP _raylibr_end_vr_stereo_mode_() {
-BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    end_vr_stereo_mode_();
-    return R_NilValue;
-END_RCPP
-}
-// load_vr_stereo_config_
-VrStereoConfig load_vr_stereo_config_(VrDeviceInfo device);
-RcppExport SEXP _raylibr_load_vr_stereo_config_(SEXP deviceSEXP) {
-BEGIN_RCPP
-    Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< VrDeviceInfo >::type device(deviceSEXP);
-    rcpp_result_gen = Rcpp::wrap(load_vr_stereo_config_(device));
-    return rcpp_result_gen;
-END_RCPP
-}
-// unload_vr_stereo_config_
-void unload_vr_stereo_config_(VrStereoConfig config);
-RcppExport SEXP _raylibr_unload_vr_stereo_config_(SEXP configSEXP) {
-BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< VrStereoConfig >::type config(configSEXP);
-    unload_vr_stereo_config_(config);
-    return R_NilValue;
-END_RCPP
-}
 // load_shader_
 Shader load_shader_(const char * vs_file_name, const char * fs_file_name);
 RcppExport SEXP _raylibr_load_shader_(SEXP vs_file_nameSEXP, SEXP fs_file_nameSEXP) {
@@ -1863,34 +1823,6 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< bool >::type scan_subdirs(scan_subdirsSEXP);
     rcpp_result_gen = Rcpp::wrap(get_directory_file_count_ex_(base_path, filter, scan_subdirs));
     return rcpp_result_gen;
-END_RCPP
-}
-// set_automation_event_base_frame_
-void set_automation_event_base_frame_(int frame);
-RcppExport SEXP _raylibr_set_automation_event_base_frame_(SEXP frameSEXP) {
-BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< int >::type frame(frameSEXP);
-    set_automation_event_base_frame_(frame);
-    return R_NilValue;
-END_RCPP
-}
-// start_automation_event_recording_
-void start_automation_event_recording_();
-RcppExport SEXP _raylibr_start_automation_event_recording_() {
-BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    start_automation_event_recording_();
-    return R_NilValue;
-END_RCPP
-}
-// stop_automation_event_recording_
-void stop_automation_event_recording_();
-RcppExport SEXP _raylibr_stop_automation_event_recording_() {
-BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    stop_automation_event_recording_();
-    return R_NilValue;
 END_RCPP
 }
 // is_key_pressed_
@@ -2533,33 +2465,6 @@ BEGIN_RCPP
     Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< Mesh >::type mesh(meshSEXP);
     unload_mesh_(mesh);
-    return R_NilValue;
-END_RCPP
-}
-// update_model_animation_
-void update_model_animation_(Model model, ModelAnimation anim, float frame);
-RcppExport SEXP _raylibr_update_model_animation_(SEXP modelSEXP, SEXP animSEXP, SEXP frameSEXP) {
-BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< Model >::type model(modelSEXP);
-    Rcpp::traits::input_parameter< ModelAnimation >::type anim(animSEXP);
-    Rcpp::traits::input_parameter< float >::type frame(frameSEXP);
-    update_model_animation_(model, anim, frame);
-    return R_NilValue;
-END_RCPP
-}
-// update_model_animation_ex_
-void update_model_animation_ex_(Model model, ModelAnimation anim_a, float frame_a, ModelAnimation anim_b, float frame_b, float blend);
-RcppExport SEXP _raylibr_update_model_animation_ex_(SEXP modelSEXP, SEXP anim_aSEXP, SEXP frame_aSEXP, SEXP anim_bSEXP, SEXP frame_bSEXP, SEXP blendSEXP) {
-BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< Model >::type model(modelSEXP);
-    Rcpp::traits::input_parameter< ModelAnimation >::type anim_a(anim_aSEXP);
-    Rcpp::traits::input_parameter< float >::type frame_a(frame_aSEXP);
-    Rcpp::traits::input_parameter< ModelAnimation >::type anim_b(anim_bSEXP);
-    Rcpp::traits::input_parameter< float >::type frame_b(frame_bSEXP);
-    Rcpp::traits::input_parameter< float >::type blend(blendSEXP);
-    update_model_animation_ex_(model, anim_a, frame_a, anim_b, frame_b, blend);
     return R_NilValue;
 END_RCPP
 }
@@ -3761,18 +3666,6 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< Material >::type material(materialSEXP);
     unload_material_(material);
     return R_NilValue;
-END_RCPP
-}
-// is_model_animation_valid_
-bool is_model_animation_valid_(Model model, ModelAnimation anim);
-RcppExport SEXP _raylibr_is_model_animation_valid_(SEXP modelSEXP, SEXP animSEXP) {
-BEGIN_RCPP
-    Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< Model >::type model(modelSEXP);
-    Rcpp::traits::input_parameter< ModelAnimation >::type anim(animSEXP);
-    rcpp_result_gen = Rcpp::wrap(is_model_animation_valid_(model, anim));
-    return rcpp_result_gen;
 END_RCPP
 }
 // get_ray_collision_sphere_
@@ -7303,26 +7196,6 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< int >::type gl_eq_rgb(gl_eq_rgbSEXP);
     Rcpp::traits::input_parameter< int >::type gl_eq_alpha(gl_eq_alphaSEXP);
     rl_set_blend_factors_separate_(gl_src_rgb, gl_dst_rgb, gl_src_alpha, gl_dst_alpha, gl_eq_rgb, gl_eq_alpha);
-    return R_NilValue;
-END_RCPP
-}
-// rl_gl_init_
-void rl_gl_init_(int width, int height);
-RcppExport SEXP _raylibr_rl_gl_init_(SEXP widthSEXP, SEXP heightSEXP) {
-BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< int >::type width(widthSEXP);
-    Rcpp::traits::input_parameter< int >::type height(heightSEXP);
-    rl_gl_init_(width, height);
-    return R_NilValue;
-END_RCPP
-}
-// rl_gl_close_
-void rl_gl_close_();
-RcppExport SEXP _raylibr_rl_gl_close_() {
-BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    rl_gl_close_();
     return R_NilValue;
 END_RCPP
 }
@@ -12092,10 +11965,6 @@ static const R_CallMethodDef CallEntries[] = {
     {"_raylibr_end_blend_mode_", (DL_FUNC) &_raylibr_end_blend_mode_, 0},
     {"_raylibr_begin_scissor_mode_", (DL_FUNC) &_raylibr_begin_scissor_mode_, 4},
     {"_raylibr_end_scissor_mode_", (DL_FUNC) &_raylibr_end_scissor_mode_, 0},
-    {"_raylibr_begin_vr_stereo_mode_", (DL_FUNC) &_raylibr_begin_vr_stereo_mode_, 1},
-    {"_raylibr_end_vr_stereo_mode_", (DL_FUNC) &_raylibr_end_vr_stereo_mode_, 0},
-    {"_raylibr_load_vr_stereo_config_", (DL_FUNC) &_raylibr_load_vr_stereo_config_, 1},
-    {"_raylibr_unload_vr_stereo_config_", (DL_FUNC) &_raylibr_unload_vr_stereo_config_, 1},
     {"_raylibr_load_shader_", (DL_FUNC) &_raylibr_load_shader_, 2},
     {"_raylibr_load_shader_from_memory_", (DL_FUNC) &_raylibr_load_shader_from_memory_, 2},
     {"_raylibr_is_shader_valid_", (DL_FUNC) &_raylibr_is_shader_valid_, 1},
@@ -12152,9 +12021,6 @@ static const R_CallMethodDef CallEntries[] = {
     {"_raylibr_is_file_dropped_", (DL_FUNC) &_raylibr_is_file_dropped_, 0},
     {"_raylibr_get_directory_file_count_", (DL_FUNC) &_raylibr_get_directory_file_count_, 1},
     {"_raylibr_get_directory_file_count_ex_", (DL_FUNC) &_raylibr_get_directory_file_count_ex_, 3},
-    {"_raylibr_set_automation_event_base_frame_", (DL_FUNC) &_raylibr_set_automation_event_base_frame_, 1},
-    {"_raylibr_start_automation_event_recording_", (DL_FUNC) &_raylibr_start_automation_event_recording_, 0},
-    {"_raylibr_stop_automation_event_recording_", (DL_FUNC) &_raylibr_stop_automation_event_recording_, 0},
     {"_raylibr_is_key_pressed_", (DL_FUNC) &_raylibr_is_key_pressed_, 1},
     {"_raylibr_is_key_pressed_repeat_", (DL_FUNC) &_raylibr_is_key_pressed_repeat_, 1},
     {"_raylibr_is_key_down_", (DL_FUNC) &_raylibr_is_key_down_, 1},
@@ -12214,8 +12080,6 @@ static const R_CallMethodDef CallEntries[] = {
     {"_raylibr_get_text_between_", (DL_FUNC) &_raylibr_get_text_between_, 3},
     {"_raylibr_draw_bounding_box_", (DL_FUNC) &_raylibr_draw_bounding_box_, 2},
     {"_raylibr_unload_mesh_", (DL_FUNC) &_raylibr_unload_mesh_, 1},
-    {"_raylibr_update_model_animation_", (DL_FUNC) &_raylibr_update_model_animation_, 3},
-    {"_raylibr_update_model_animation_ex_", (DL_FUNC) &_raylibr_update_model_animation_ex_, 6},
     {"_raylibr_init_audio_device_", (DL_FUNC) &_raylibr_init_audio_device_, 0},
     {"_raylibr_close_audio_device_", (DL_FUNC) &_raylibr_close_audio_device_, 0},
     {"_raylibr_wave_copy_", (DL_FUNC) &_raylibr_wave_copy_, 1},
@@ -12313,7 +12177,6 @@ static const R_CallMethodDef CallEntries[] = {
     {"_raylibr_load_material_default_", (DL_FUNC) &_raylibr_load_material_default_, 0},
     {"_raylibr_is_material_valid_", (DL_FUNC) &_raylibr_is_material_valid_, 1},
     {"_raylibr_unload_material_", (DL_FUNC) &_raylibr_unload_material_, 1},
-    {"_raylibr_is_model_animation_valid_", (DL_FUNC) &_raylibr_is_model_animation_valid_, 2},
     {"_raylibr_get_ray_collision_sphere_", (DL_FUNC) &_raylibr_get_ray_collision_sphere_, 3},
     {"_raylibr_get_ray_collision_box_", (DL_FUNC) &_raylibr_get_ray_collision_box_, 2},
     {"_raylibr_get_ray_collision_mesh_", (DL_FUNC) &_raylibr_get_ray_collision_mesh_, 3},
@@ -12614,8 +12477,6 @@ static const R_CallMethodDef CallEntries[] = {
     {"_raylibr_rl_set_blend_mode_", (DL_FUNC) &_raylibr_rl_set_blend_mode_, 1},
     {"_raylibr_rl_set_blend_factors_", (DL_FUNC) &_raylibr_rl_set_blend_factors_, 3},
     {"_raylibr_rl_set_blend_factors_separate_", (DL_FUNC) &_raylibr_rl_set_blend_factors_separate_, 6},
-    {"_raylibr_rl_gl_init_", (DL_FUNC) &_raylibr_rl_gl_init_, 2},
-    {"_raylibr_rl_gl_close_", (DL_FUNC) &_raylibr_rl_gl_close_, 0},
     {"_raylibr_rl_get_version_", (DL_FUNC) &_raylibr_rl_get_version_, 0},
     {"_raylibr_rl_set_framebuffer_width_", (DL_FUNC) &_raylibr_rl_set_framebuffer_width_, 1},
     {"_raylibr_rl_get_framebuffer_width_", (DL_FUNC) &_raylibr_rl_get_framebuffer_width_, 0},

@@ -17,12 +17,19 @@ gui_draw_icon(icon_id, pos_x, pos_y, pixel_size, color)
 
 \item{color}{A color.}
 }
+\value{
+No return value, called for the side effect of drawing.
+}
 \description{
 Draw icon using pixel size at specified position.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gui_draw_icon(0L, 100L, 100L, 32L, "red")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot(function() {
+  gui_draw_icon(gui_icon$heart, 50L, 50L, 4L, "red")
+  gui_draw_icon(gui_icon$star, 150L, 50L, 4L, "yellow")
+  gui_draw_icon(gui_icon$gear, 250L, 50L, 4L, "white")
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

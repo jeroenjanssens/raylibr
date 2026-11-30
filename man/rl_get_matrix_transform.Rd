@@ -7,13 +7,15 @@
 rl_get_matrix_transform()
 }
 \value{
-A 4x4 numeric matrix
+A 4 x 4 numeric matrix: the current transform matrix from the rlgl internal state.
 }
 \description{
 Rl Get Matrix Transform
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_get_matrix_transform()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  rl_get_matrix_transform()
+})
 \dontshow{\}) # examplesIf}
 }

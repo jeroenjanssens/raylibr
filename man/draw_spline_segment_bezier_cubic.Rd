@@ -19,6 +19,9 @@ draw_spline_segment_bezier_cubic(p1, c2, c3, p4, thick, color)
 
 \item{color}{A color.}
 }
+\value{
+No return value, called for the side effect of drawing.
+}
 \description{
 Draw spline segment: Cubic Bezier, 2 points, 2 control points.
 }
@@ -29,7 +32,7 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (raylibr:::has_display()) withAutoprint(\{ # examplesIf}
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
 raylibr_screenshot(function() draw_spline_segment_bezier_cubic(
                                   c(200, 50),
                                   c(200, 150),

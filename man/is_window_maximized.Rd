@@ -7,7 +7,7 @@
 is_window_maximized()
 }
 \value{
-A logical
+\code{TRUE} if the window is currently maximized, otherwise \code{FALSE}.
 }
 \description{
 Check if window is currently maximized.

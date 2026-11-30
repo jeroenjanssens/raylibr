@@ -7,7 +7,7 @@
 get_fps()
 }
 \value{
-An integer
+A single integer: the number of frames rendered in the last second (frames per second).
 }
 \description{
 Get current FPS.
@@ -19,8 +19,17 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-get_fps()
-
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  set_target_fps(30L)
+  # The frame rate is averaged over the last frames
+  for (i in 1:30) {
+    begin_drawing()
+    end_drawing()
+  }
+  get_fps()
+})
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \ifelse{latex}{The other topics in the Drawing & timing section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other Drawing & timing:

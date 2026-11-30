@@ -14,7 +14,7 @@ get_directory_file_count_ex(base_path, filter, scan_subdirs)
 \item{scan_subdirs}{A logical.}
 }
 \value{
-An integer
+A single integer: the number of files in \code{base_path} matching \code{filter} (use 'DIR' in \code{filter} to include subdirectories), optionally recursing into subdirectories if \code{scan_subdirs} is \code{TRUE}.
 }
 \description{
 Get the file count in a directory with extension filtering and recursive directory scan. Use 'DIR' in the filter string to include directories in the result.
@@ -26,9 +26,13 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-get_directory_file_count_ex("file.png", "text", TRUE)
-\dontshow{\}) # examplesIf}
+d <- file.path(tempdir(), "count_ex_test")
+dir.create(d)
+writeLines("a", file.path(d, "file1.txt"))
+writeLines("b", file.path(d, "file2.R"))
+get_directory_file_count_ex(d, ".txt", FALSE)
+unlink(d, recursive = TRUE)
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the File system section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other File system:

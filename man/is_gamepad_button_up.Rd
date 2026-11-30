@@ -12,7 +12,7 @@ is_gamepad_button_up(gamepad, button)
 \item{button}{An integer.}
 }
 \value{
-A logical
+\code{TRUE} if \code{button} on \code{gamepad} is not being pressed, otherwise \code{FALSE}.
 }
 \description{
 Check if a gamepad button is NOT being pressed.

@@ -12,7 +12,7 @@ gui_get_style(control, property)
 \item{property}{An integer.}
 }
 \value{
-An integer
+A single integer: the value of the requested style property for \code{control}.
 }
 \description{
 Get one style property.

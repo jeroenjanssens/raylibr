@@ -9,11 +9,18 @@ rl_set_texture(id)
 \arguments{
 \item{id}{A non-negative integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Set Texture
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_set_texture(0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  id <- rl_get_texture_id_default()
+  rl_set_texture(id)
+  rl_set_texture(0L)  # reset to no texture
+})
 \dontshow{\}) # examplesIf}
 }

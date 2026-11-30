@@ -14,7 +14,7 @@ load_font_from_image(image, key, first_char)
 \item{first_char}{An integer.}
 }
 \value{
-A font
+An object of class \code{font}: a bitmap font loaded from \code{image}, using \code{key} as the transparent color and \code{first_char} as the codepoint of the first glyph. Free it with \code{\link[=unload_font]{unload_font()}} when no longer needed.
 }
 \description{
 Load font from Image (XNA style).
@@ -26,8 +26,25 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-load_font_from_image(gen_image_color(200, 200, "blue"), "red", 0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+# A sprite font image: glyphs on a key colour (magenta), with the same gap
+# between glyphs as around them. Here: the letters A to Z, so the first
+# codepoint is 65 ("A")
+with_window({
+  sheet <- raylibr_screenshot(function() {
+    clear_background("magenta")
+    for (i in 1:26) {
+      x <- 4L + (i - 1L) * 22L
+      draw_rectangle(x, 4L, 18L, 24L, "black")
+      draw_text(LETTERS[i], x + 3L, 6L, 20L, "yellow")
+    }
+  })
+  font <- load_font_from_image(sheet, "magenta", 65L)
+  img <- raylibr_screenshot(function() draw_text_ex(font, "HELLO", c(40, 40), 48, 4, "white"))
+  unload_font(font)
+  unload_image(sheet)
+  img
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

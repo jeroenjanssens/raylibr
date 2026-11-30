@@ -7,7 +7,7 @@
 is_cursor_on_screen()
 }
 \value{
-A logical
+\code{TRUE} if the cursor is currently over the window area, otherwise \code{FALSE}.
 }
 \description{
 Check if cursor is on the screen.

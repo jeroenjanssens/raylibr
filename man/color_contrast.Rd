@@ -12,7 +12,7 @@ color_contrast(color, contrast)
 \item{contrast}{A number.}
 }
 \value{
-A color
+A color (an object of class \code{color}): \code{color} with contrast adjusted by \code{contrast} (range -1.0 to 1.0).
 }
 \description{
 Get color with contrast correction, contrast values between -1.0f and 1.0f.

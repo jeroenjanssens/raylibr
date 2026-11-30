@@ -12,7 +12,7 @@ get_glyph_atlas_rec(font, codepoint)
 \item{codepoint}{An integer.}
 }
 \value{
-A rectangle
+An object of class \code{rectangle} with fields \code{x}, \code{y}, \code{width}, and \code{height}: the region in the font atlas texture where the glyph for \code{codepoint} is stored, or the region for '?' if \code{codepoint} is not in the font.
 }
 \description{
 Get glyph rectangle in font atlas for a codepoint (unicode character), fallback to '?' if not found.
@@ -24,8 +24,10 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-get_glyph_atlas_rec(get_font_default(), 0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  get_glyph_atlas_rec(get_font_default(), 65L)  # codepoint 65 = 'A'
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

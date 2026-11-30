@@ -14,7 +14,7 @@ get_pixel_data_size(width, height, format)
 \item{format}{An integer.}
 }
 \value{
-An integer
+A single integer: the number of bytes required to store a \code{width} x \code{height} pixel image in \code{format}.
 }
 \description{
 Get pixel data size in bytes for certain format.

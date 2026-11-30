@@ -10,7 +10,7 @@ get_monitor_physical_height(monitor)
 \item{monitor}{An integer.}
 }
 \value{
-An integer
+A single integer: the physical height of \code{monitor} in millimetres.
 }
 \description{
 Get specified monitor physical height in millimetres.
@@ -22,8 +22,11 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-get_monitor_physical_height(0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  m <- get_current_monitor()
+  get_monitor_physical_height(m)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

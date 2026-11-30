@@ -248,9 +248,7 @@ reference:
     - set_material_texture
     - set_model_mesh_material
     - set_model_texture
-    - starts_with("update_model")
     - is_model_valid
-    - is_model_animation_valid
     - is_material_valid
 
   - title: Audio
@@ -365,10 +363,6 @@ reference:
     - end_scissor_mode
     - begin_texture_mode
     - end_texture_mode
-    - begin_vr_stereo_mode
-    - end_vr_stereo_mode
-    - load_vr_stereo_config
-    - unload_vr_stereo_config
 
   - title: Collision detection
     contents:
@@ -400,12 +394,6 @@ reference:
     - save_file_text
     - make_directory
 
-  - title: Automation events
-    contents:
-    - set_automation_event_base_frame
-    - start_automation_event_recording
-    - stop_automation_event_recording
-
   - title: Utility
     contents:
     - raylib_version
@@ -416,6 +404,8 @@ reference:
     - take_screenshot
     - raylibr_screenshot
     - raylibr_screenshot_3d
+    - with_window
+    - has_display
     - open_url
     - set_random_seed
     - get_random_value
@@ -471,7 +461,6 @@ reference:
     - -is_texture_valid
     - -is_render_texture_valid
     - -is_model_valid
-    - -is_model_animation_valid
     - -is_material_valid
     - -is_shader_valid
     - -is_web

@@ -5,7 +5,7 @@
 \alias{gui_check_box_property}
 \title{Gui Check Box Property}
 \format{
-An object of class \code{list} of length 1.
+A named list of 1 integers: the raygui values of the names in the table.
 }
 \usage{
 gui_check_box_property
@@ -47,4 +47,3 @@ gui_check_box_property$check_padding
 \code{\link{gui_value_box_property}}
 }
 }
-\keyword{datasets}

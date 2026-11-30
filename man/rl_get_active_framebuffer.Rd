@@ -7,13 +7,15 @@
 rl_get_active_framebuffer()
 }
 \value{
-An integer
+A single integer: the OpenGL ID of the currently active framebuffer object, or 0 if the default framebuffer is active.
 }
 \description{
 Rl Get Active Framebuffer
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_get_active_framebuffer()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  rl_get_active_framebuffer()  # 0 = default framebuffer
+})
 \dontshow{\}) # examplesIf}
 }

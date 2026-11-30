@@ -10,7 +10,7 @@ is_model_valid(model)
 \item{model}{A model.}
 }
 \value{
-A logical
+\code{TRUE} if \code{model} is loaded on the GPU (VAO/VBOs initialized), otherwise \code{FALSE}.
 }
 \description{
 Check if a model is valid (loaded in GPU, VAO/VBOs).
@@ -22,8 +22,13 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-is_model_valid(load_model("model.obj"))
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  mesh <- gen_mesh_cube(1.0, 1.0, 1.0)
+  model <- load_model_from_mesh(mesh)
+  is_model_valid(model)
+  unload_model(model)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{
@@ -76,7 +81,6 @@ is_model_valid(load_model("model.obj"))
 \code{\link{get_mesh_bounding_box}()},
 \code{\link{get_model_bounding_box}()},
 \code{\link{is_material_valid}()},
-\code{\link{is_model_animation_valid}()},
 \code{\link{load_material_default}()},
 \code{\link{load_model}()},
 \code{\link{load_model_from_mesh}()},
@@ -86,8 +90,6 @@ is_model_valid(load_model("model.obj"))
 \code{\link{unload_material}()},
 \code{\link{unload_mesh}()},
 \code{\link{unload_model}()},
-\code{\link{update_model_animation}()},
-\code{\link{update_model_animation_ex}()},
 \code{\link{upload_mesh}()}
 }
 }

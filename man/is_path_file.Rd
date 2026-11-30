@@ -10,7 +10,7 @@ is_path_file(path)
 \item{path}{A string.}
 }
 \value{
-A logical
+\code{TRUE} if \code{path} refers to a file, \code{FALSE} if it refers to a directory or does not exist.
 }
 \description{
 Check if a given path is a file or a directory.
@@ -22,9 +22,12 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-is_path_file("file.png")
-\dontshow{\}) # examplesIf}
+f <- tempfile()
+writeLines("hello", f)
+is_path_file(f)
+is_path_file(tempdir())
+unlink(f)
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the File system section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other File system:

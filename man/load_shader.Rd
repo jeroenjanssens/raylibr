@@ -12,7 +12,7 @@ load_shader(vs_file_name = "", fs_file_name)
 \item{fs_file_name}{A string.}
 }
 \value{
-A shader
+An object of class \code{shader}: a shader program loaded from \code{vs_file_name} (vertex) and \code{fs_file_name} (fragment), with default locations bound; pass an empty string for either to use the built-in default. Free it with \code{\link[=unload_shader]{unload_shader()}} when no longer needed.
 }
 \description{
 Load shader from files and bind default locations.
@@ -24,8 +24,23 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-load_shader("file.png", "file.png")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  fs_code <- paste(
+    "#version 330",
+    "in vec2 fragTexCoord;",
+    "in vec4 fragColor;",
+    "out vec4 finalColor;",
+    "void main() { finalColor = fragColor; }",
+    sep = "\n"
+  )
+  tmp <- tempfile(fileext = ".fs")
+  writeLines(fs_code, tmp)
+  shader <- load_shader("", tmp)
+  is_shader_valid(shader)
+  unload_shader(shader)
+  unlink(tmp)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

@@ -9,12 +9,20 @@ gui_set_tooltip(tooltip)
 \arguments{
 \item{tooltip}{A string.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Set tooltip string.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gui_set_tooltip("text")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot(function() {
+  gui_enable_tooltip()
+  gui_set_tooltip("This button does something useful")
+  gui_button(rectangle(50, 50, 200, 40), "Hover for tip")
+  gui_disable_tooltip()
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

@@ -12,7 +12,7 @@ is_gamepad_button_down(gamepad, button)
 \item{button}{An integer.}
 }
 \value{
-A logical
+\code{TRUE} if \code{button} on \code{gamepad} is currently held down, otherwise \code{FALSE}.
 }
 \description{
 Check if a gamepad button is being pressed.

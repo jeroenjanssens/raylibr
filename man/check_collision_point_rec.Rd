@@ -12,7 +12,7 @@ check_collision_point_rec(point, rec)
 \item{rec}{A rectangle.}
 }
 \value{
-A logical
+\code{TRUE} if \code{point} is inside \code{rec}, otherwise \code{FALSE}.
 }
 \description{
 Check if point is inside rectangle.

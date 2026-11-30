@@ -7,7 +7,7 @@
 get_window_position()
 }
 \value{
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the position of the window's top-left corner on the monitor in pixels.
 }
 \description{
 Get window position XY on monitor.
@@ -19,8 +19,10 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-get_window_position()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  get_window_position()
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

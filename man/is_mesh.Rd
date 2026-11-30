@@ -10,7 +10,7 @@ is_mesh(x)
 \item{x}{An object to test.}
 }
 \value{
-A logical.
+\code{TRUE} if \code{x} is an object of class \code{mesh}, otherwise \code{FALSE}.
 }
 \description{
 Test if object is a mesh

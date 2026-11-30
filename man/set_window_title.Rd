@@ -9,6 +9,9 @@ set_window_title(title)
 \arguments{
 \item{title}{A string.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Set title for window.
 }
@@ -19,8 +22,10 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-set_window_title("My Window")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  set_window_title("My Raylib Window")
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

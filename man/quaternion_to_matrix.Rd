@@ -10,7 +10,7 @@ quaternion_to_matrix(q)
 \item{q}{A numeric vector of length 4.}
 }
 \value{
-A 4x4 numeric matrix
+A 4 x 4 numeric matrix: the rotation matrix equivalent to quaternion \code{q}.
 }
 \description{
 Quaternion To Matrix

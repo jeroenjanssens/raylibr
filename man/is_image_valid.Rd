@@ -10,7 +10,7 @@ is_image_valid(image)
 \item{image}{An image.}
 }
 \value{
-A logical
+\code{TRUE} if \code{image} has valid pixel data and parameters, otherwise \code{FALSE}.
 }
 \description{
 Check if an image is valid (data and parameters).

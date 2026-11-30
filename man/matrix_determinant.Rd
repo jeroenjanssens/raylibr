@@ -10,7 +10,7 @@ matrix_determinant(mat)
 \item{mat}{A 4x4 numeric matrix.}
 }
 \value{
-A number
+A single number: the determinant of \code{mat}.
 }
 \description{
 Matrix Determinant

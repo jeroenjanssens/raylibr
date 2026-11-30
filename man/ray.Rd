@@ -12,7 +12,7 @@ ray(position, direction)
 \item{direction}{A numeric vector of length 3. Ray direction (normalized).}
 }
 \value{
-A ray
+An object of class \code{ray}: an external pointer to a raylib \code{Ray} struct with the given values. Its fields can be read and changed with \code{$}, e.g. \code{x$position}.
 }
 \description{
 Create a new ray object.

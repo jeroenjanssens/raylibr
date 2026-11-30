@@ -9,11 +9,18 @@ rl_set_matrix_modelview(view)
 \arguments{
 \item{view}{A 4x4 numeric matrix.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Set Matrix Modelview
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_set_matrix_modelview(diag(4))
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  saved <- rl_get_matrix_modelview()
+  rl_set_matrix_modelview(matrix_identity())
+  rl_set_matrix_modelview(saved)
+})
 \dontshow{\}) # examplesIf}
 }

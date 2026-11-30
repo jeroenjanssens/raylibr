@@ -12,7 +12,7 @@ vector3_scale(v, scalar)
 \item{scalar}{A number.}
 }
 \value{
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): \code{v} with each component multiplied by \code{scalar}.
 }
 \description{
 Vector3 Scale

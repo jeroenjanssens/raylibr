@@ -12,7 +12,7 @@ vector2_transform(v, mat)
 \item{mat}{A 4x4 numeric matrix.}
 }
 \value{
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): \code{v} transformed by 4x4 matrix \code{mat} (applies the full affine transform including translation).
 }
 \description{
 Vector2 Transform

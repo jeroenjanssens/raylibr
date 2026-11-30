@@ -16,7 +16,7 @@ vector3_barycenter(p, a, b, c)
 \item{c}{A numeric vector of length 3.}
 }
 \value{
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): the barycentric coordinates of point \code{p} with respect to triangle (\code{a}, \code{b}, \code{c}).
 }
 \description{
 Vector3 Barycenter

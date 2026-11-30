@@ -6,11 +6,22 @@
 \usage{
 rl_pop_matrix()
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Pop Matrix
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_pop_matrix()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot(function() {
+  clear_background("darkgray")
+  rl_push_matrix()
+  rl_translatef(200.0, 150.0, 0.0)
+  rl_rotatef(30.0, 0.0, 0.0, 1.0)
+  draw_rectangle(-60L, -25L, 120L, 50L, "skyblue")
+  rl_pop_matrix()
+  draw_rectangle(10L, 10L, 50L, 30L, "gold")
+})
 \dontshow{\}) # examplesIf}
 }

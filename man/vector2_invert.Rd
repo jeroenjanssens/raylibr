@@ -10,7 +10,7 @@ vector2_invert(v)
 \item{v}{A numeric vector of length 2.}
 }
 \value{
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the component-wise reciprocal of \code{v} (1/x, 1/y).
 }
 \description{
 Vector2 Invert

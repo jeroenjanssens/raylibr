@@ -465,22 +465,6 @@ end_scissor_mode_ <- function() {
     invisible(.Call(`_raylibr_end_scissor_mode_`))
 }
 
-begin_vr_stereo_mode_ <- function(config) {
-    invisible(.Call(`_raylibr_begin_vr_stereo_mode_`, config))
-}
-
-end_vr_stereo_mode_ <- function() {
-    invisible(.Call(`_raylibr_end_vr_stereo_mode_`))
-}
-
-load_vr_stereo_config_ <- function(device) {
-    .Call(`_raylibr_load_vr_stereo_config_`, device)
-}
-
-unload_vr_stereo_config_ <- function(config) {
-    invisible(.Call(`_raylibr_unload_vr_stereo_config_`, config))
-}
-
 load_shader_ <- function(vs_file_name, fs_file_name) {
     .Call(`_raylibr_load_shader_`, vs_file_name, fs_file_name)
 }
@@ -703,18 +687,6 @@ get_directory_file_count_ <- function(dir_path) {
 
 get_directory_file_count_ex_ <- function(base_path, filter, scan_subdirs) {
     .Call(`_raylibr_get_directory_file_count_ex_`, base_path, filter, scan_subdirs)
-}
-
-set_automation_event_base_frame_ <- function(frame) {
-    invisible(.Call(`_raylibr_set_automation_event_base_frame_`, frame))
-}
-
-start_automation_event_recording_ <- function() {
-    invisible(.Call(`_raylibr_start_automation_event_recording_`))
-}
-
-stop_automation_event_recording_ <- function() {
-    invisible(.Call(`_raylibr_stop_automation_event_recording_`))
 }
 
 is_key_pressed_ <- function(key) {
@@ -951,14 +923,6 @@ draw_bounding_box_ <- function(box, color) {
 
 unload_mesh_ <- function(mesh) {
     invisible(.Call(`_raylibr_unload_mesh_`, mesh))
-}
-
-update_model_animation_ <- function(model, anim, frame) {
-    invisible(.Call(`_raylibr_update_model_animation_`, model, anim, frame))
-}
-
-update_model_animation_ex_ <- function(model, anim_a, frame_a, anim_b, frame_b, blend) {
-    invisible(.Call(`_raylibr_update_model_animation_ex_`, model, anim_a, frame_a, anim_b, frame_b, blend))
 }
 
 init_audio_device_ <- function() {
@@ -1347,10 +1311,6 @@ is_material_valid_ <- function(material) {
 
 unload_material_ <- function(material) {
     invisible(.Call(`_raylibr_unload_material_`, material))
-}
-
-is_model_animation_valid_ <- function(model, anim) {
-    .Call(`_raylibr_is_model_animation_valid_`, model, anim)
 }
 
 get_ray_collision_sphere_ <- function(ray, center, radius) {
@@ -2551,14 +2511,6 @@ rl_set_blend_factors_ <- function(gl_src_factor, gl_dst_factor, gl_equation) {
 
 rl_set_blend_factors_separate_ <- function(gl_src_rgb, gl_dst_rgb, gl_src_alpha, gl_dst_alpha, gl_eq_rgb, gl_eq_alpha) {
     invisible(.Call(`_raylibr_rl_set_blend_factors_separate_`, gl_src_rgb, gl_dst_rgb, gl_src_alpha, gl_dst_alpha, gl_eq_rgb, gl_eq_alpha))
-}
-
-rl_gl_init_ <- function(width, height) {
-    invisible(.Call(`_raylibr_rl_gl_init_`, width, height))
-}
-
-rl_gl_close_ <- function() {
-    invisible(.Call(`_raylibr_rl_gl_close_`))
 }
 
 rl_get_version_ <- function() {

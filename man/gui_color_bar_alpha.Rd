@@ -14,14 +14,19 @@ gui_color_bar_alpha(bounds, text, alpha)
 \item{alpha}{A number (current value).}
 }
 \value{
-A list with \code{result} (integer), \code{alpha} (number).
+A list with \code{result}, a single integer that is 2 if the alpha changed and 0 otherwise, and \code{alpha}, the new alpha value (a single number in [0.0, 1.0]).
 }
 \description{
 Color Bar Alpha control.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gui_color_bar_alpha(rectangle(10, 10, 200, 100), "Hello", 0.0)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$res <- gui_color_bar_alpha(rectangle(50, 50, 400, 30), "", 0.75)
+})
+state$res$alpha
+img
 \dontshow{\}) # examplesIf}
 }
 \seealso{

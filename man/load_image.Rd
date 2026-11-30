@@ -10,7 +10,7 @@ load_image(file_name)
 \item{file_name}{A string.}
 }
 \value{
-An image
+An object of class \code{image}: the image data from \code{file_name} loaded into CPU memory, or an image with no data if the file could not be loaded. Free it with \code{\link[=unload_image]{unload_image()}} when no longer needed.
 }
 \description{
 Load image from file into CPU memory (RAM).
@@ -22,9 +22,14 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-load_image("file.png")
-\dontshow{\}) # examplesIf}
+img <- gen_image_color(64L, 64L, "coral")
+png_file <- tempfile(fileext = ".png")
+export_image(img, png_file)
+unload_image(img)
+img2 <- load_image(png_file)
+unlink(png_file)
+unload_image(img2)
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the Textures & images section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other Textures & images:

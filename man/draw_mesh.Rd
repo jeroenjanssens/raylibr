@@ -13,6 +13,9 @@ draw_mesh(mesh, material, transform)
 
 \item{transform}{A 4x4 numeric matrix.}
 }
+\value{
+No return value, called for the side effect of drawing.
+}
 \description{
 Draw a 3d mesh with material and transform.
 }
@@ -23,8 +26,17 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-draw_mesh(gen_mesh_cube(1.0, 1.0, 1.0), load_material_default(), diag(4))
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  mesh <- gen_mesh_sphere(0.5, 8L, 8L)
+  mat <- load_material_default()
+  img <- raylibr_screenshot_3d(function() {
+    draw_mesh(mesh, mat, matrix_identity())
+  })
+  unload_material(mat)
+  unload_mesh(mesh)
+  img
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{
@@ -76,7 +88,6 @@ draw_mesh(gen_mesh_cube(1.0, 1.0, 1.0), load_material_default(), diag(4))
 \code{\link{get_mesh_bounding_box}()},
 \code{\link{get_model_bounding_box}()},
 \code{\link{is_material_valid}()},
-\code{\link{is_model_animation_valid}()},
 \code{\link{is_model_valid}()},
 \code{\link{load_material_default}()},
 \code{\link{load_model}()},
@@ -87,8 +98,6 @@ draw_mesh(gen_mesh_cube(1.0, 1.0, 1.0), load_material_default(), diag(4))
 \code{\link{unload_material}()},
 \code{\link{unload_mesh}()},
 \code{\link{unload_model}()},
-\code{\link{update_model_animation}()},
-\code{\link{update_model_animation_ex}()},
 \code{\link{upload_mesh}()}
 }
 }

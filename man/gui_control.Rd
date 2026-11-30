@@ -5,7 +5,7 @@
 \alias{gui_control}
 \title{Gui Control}
 \format{
-An object of class \code{list} of length 16.
+A named list of 16 integers: the raygui values of the names in the table.
 }
 \usage{
 gui_control
@@ -64,4 +64,3 @@ gui_control$statusbar
 \code{\link{gui_value_box_property}}
 }
 }
-\keyword{datasets}

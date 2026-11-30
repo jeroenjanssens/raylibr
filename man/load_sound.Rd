@@ -10,7 +10,7 @@ load_sound(file_name)
 \item{file_name}{A string.}
 }
 \value{
-A sound
+An object of class \code{sound}: the audio data from \code{file_name} loaded into audio memory, ready to be played with \code{\link[=play_sound]{play_sound()}}. Free it with \code{\link[=unload_sound]{unload_sound()}} when no longer needed.
 }
 \description{
 Load sound from file.
@@ -22,8 +22,13 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-load_sound("file.png")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+sound <- load_sound(beep)
+is_sound_valid(sound)
+unload_sound(sound)
+close_audio_device()
 \dontshow{\}) # examplesIf}
 }
 \seealso{

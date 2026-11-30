@@ -12,7 +12,7 @@ image_from_image(image, rec)
 \item{rec}{A rectangle.}
 }
 \value{
-An image
+An object of class \code{image}: a new image containing the rectangular region \code{rec} of \code{image}. Free it with \code{\link[=unload_image]{unload_image()}} when no longer needed.
 }
 \description{
 Create an image from another image piece.

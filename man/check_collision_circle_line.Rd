@@ -16,7 +16,7 @@ check_collision_circle_line(center, radius, p1, p2)
 \item{p2}{A numeric vector of length 2.}
 }
 \value{
-A logical
+\code{TRUE} if the circle defined by \code{center} and \code{radius} intersects the line segment from \code{p1} to \code{p2}, otherwise \code{FALSE}.
 }
 \description{
 Check if circle collides with a line created betweeen two points \[p1\] and \[p2\].

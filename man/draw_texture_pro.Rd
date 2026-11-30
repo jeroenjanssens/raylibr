@@ -19,6 +19,9 @@ draw_texture_pro(texture, source, dest, origin, rotation, tint)
 
 \item{tint}{A color.}
 }
+\value{
+No return value, called for the side effect of drawing.
+}
 \description{
 Draw a part of a texture defined by a rectangle with 'pro' parameters.
 }
@@ -29,15 +32,19 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-draw_texture_pro(
-    texture(0L, 64L, 64L, 1L, 7L),
-    rectangle(10, 10, 200, 100),
-    rectangle(10, 10, 200, 100),
-    c(100, 100),
-    0.0,
-    "red"
-  )
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  img <- gen_image_checked(64L, 64L, 8L, 8L, "white", "lightgray")
+  tex <- load_texture_from_image(img)
+  unload_image(img)
+  src <- rectangle(0, 0, 64, 64)
+  dst <- rectangle(100, 100, 128, 128)
+  out <- raylibr_screenshot(function() {
+    draw_texture_pro(tex, src, dst, c(0, 0), 15.0, "white")
+  })
+  unload_texture(tex)
+  out
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

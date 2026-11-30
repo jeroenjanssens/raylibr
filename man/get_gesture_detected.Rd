@@ -7,7 +7,7 @@
 get_gesture_detected()
 }
 \value{
-An integer
+A single integer: a bitmask of the currently active gesture flags (see the \code{gesture} enum); 0 if no gesture is active.
 }
 \description{
 Get latest detected gesture.

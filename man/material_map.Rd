@@ -14,7 +14,7 @@ material_map(texture, color, value)
 \item{value}{A number. Material map value.}
 }
 \value{
-A material_map
+An object of class \code{material_map}: an external pointer to a raylib \code{MaterialMap} struct with the given values. Its fields can be read and changed with \code{$}, e.g. \code{x$texture}.
 }
 \description{
 Create a new material_map object.

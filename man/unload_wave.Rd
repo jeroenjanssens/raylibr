@@ -9,6 +9,9 @@ unload_wave(wave)
 \arguments{
 \item{wave}{A wave.}
 }
+\value{
+No return value, called for the side effect of freeing the memory used by \code{wave}.
+}
 \description{
 Unload wave data.
 }
@@ -19,8 +22,13 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-unload_wave(load_wave("sound.wav"))
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+wave <- load_wave(beep)
+is_wave_valid(wave)
+unload_wave(wave)
+close_audio_device()
 \dontshow{\}) # examplesIf}
 }
 \seealso{

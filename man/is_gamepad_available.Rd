@@ -10,7 +10,7 @@ is_gamepad_available(gamepad)
 \item{gamepad}{An integer.}
 }
 \value{
-A logical
+\code{TRUE} if \code{gamepad} is currently connected and available, otherwise \code{FALSE}.
 }
 \description{
 Check if a gamepad is available.

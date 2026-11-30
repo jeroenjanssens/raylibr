@@ -23,6 +23,9 @@ draw_text_pro(font, text, position, origin, rotation, font_size, spacing, tint)
 
 \item{tint}{A color.}
 }
+\value{
+No return value, called for the side effect of drawing.
+}
 \description{
 Draw text using Font and pro parameters (rotation).
 }
@@ -33,8 +36,10 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-draw_text_pro(get_font_default(), "Hello", c(100, 100), c(100, 100), 0.0, 1.0, 1.0, "red")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot(function() {
+  draw_text_pro(get_font_default(), "Rotated text", c(320, 240), c(60, 12), 45.0, 24.0, 1.0, "navy")
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

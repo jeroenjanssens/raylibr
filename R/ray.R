@@ -4,7 +4,7 @@
 #'
 #' @param x An object to test.
 #'
-#' @return A logical.
+#' @return `TRUE` if `x` is an object of class `ray`, otherwise `FALSE`.
 #'
 #' @examples
 #' is_ray("not a ray")
@@ -24,7 +24,7 @@ is_ray <- function(x) {
 #' @param position A numeric vector of length 3. Ray position (origin).
 #' @param direction A numeric vector of length 3. Ray direction (normalized).
 #'
-#' @return A ray
+#' @return An object of class `ray`: an external pointer to a raylib `Ray` struct with the given values. Its fields can be read and changed with `$`, e.g. `x$position`.
 #'
 #' @note This class has been auto-generated from the following Raylib struct definition:
 #'
@@ -115,6 +115,8 @@ as.character.ray <- function(x, ...) {
   fields <- .DollarNames(x)
   values <- vapply(fields, function(field) {
     val <- x[[field]]
+    # Opaque structs, such as the image of a glyph_info, have no fields to show
+    if (typeof(val) == "externalptr" && !length(.DollarNames(val))) return(paste0("<", class(val)[1], ">"))
     paste(as.character(val), collapse = ", ")
   }, character(1))
   res <- paste(fields, values, sep = " = ", collapse = ", ")

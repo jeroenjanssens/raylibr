@@ -9,11 +9,17 @@ rl_unload_vertex_array(vao_id)
 \arguments{
 \item{vao_id}{A non-negative integer.}
 }
+\value{
+No return value, called for the side effect of freeing the memory used by \code{vao_id}.
+}
 \description{
 Rl Unload Vertex Array
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_unload_vertex_array(0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  vao <- rl_load_vertex_array()
+  rl_unload_vertex_array(vao)
+})
 \dontshow{\}) # examplesIf}
 }

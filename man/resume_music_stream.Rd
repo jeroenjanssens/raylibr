@@ -9,6 +9,9 @@ resume_music_stream(music)
 \arguments{
 \item{music}{A music.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Resume playing paused music.
 }
@@ -19,8 +22,17 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-resume_music_stream(load_music_stream("music.mp3"))
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+music <- load_music_stream(beep)
+play_music_stream(music)
+pause_music_stream(music)
+is_music_stream_playing(music)
+resume_music_stream(music)
+stop_music_stream(music)
+unload_music_stream(music)
+close_audio_device()
 \dontshow{\}) # examplesIf}
 }
 \seealso{

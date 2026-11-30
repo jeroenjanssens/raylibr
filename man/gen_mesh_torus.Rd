@@ -16,7 +16,7 @@ gen_mesh_torus(radius, size, rad_seg, sides)
 \item{sides}{An integer.}
 }
 \value{
-A mesh
+An object of class \code{mesh}: a torus mesh with the given \code{radius}, tube \code{size}, radial segments \code{rad_seg}, and tube \code{sides}. Free it with \code{\link[=unload_mesh]{unload_mesh()}} when no longer needed.
 }
 \description{
 Generate torus mesh.
@@ -28,8 +28,12 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gen_mesh_torus(50.0, 1.0, 0L, 0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  mesh <- gen_mesh_torus(0.3, 1.0, 8L, 8L)
+  get_mesh_bounding_box(mesh)
+  unload_mesh(mesh)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{
@@ -81,7 +85,6 @@ gen_mesh_torus(50.0, 1.0, 0L, 0L)
 \code{\link{get_mesh_bounding_box}()},
 \code{\link{get_model_bounding_box}()},
 \code{\link{is_material_valid}()},
-\code{\link{is_model_animation_valid}()},
 \code{\link{is_model_valid}()},
 \code{\link{load_material_default}()},
 \code{\link{load_model}()},
@@ -92,8 +95,6 @@ gen_mesh_torus(50.0, 1.0, 0L, 0L)
 \code{\link{unload_material}()},
 \code{\link{unload_mesh}()},
 \code{\link{unload_model}()},
-\code{\link{update_model_animation}()},
-\code{\link{update_model_animation_ex}()},
 \code{\link{upload_mesh}()}
 }
 }

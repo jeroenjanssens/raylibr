@@ -10,7 +10,7 @@ is_image(x)
 \item{x}{An object to test.}
 }
 \value{
-A logical.
+\code{TRUE} if \code{x} is an object of class \code{image}, otherwise \code{FALSE}.
 }
 \description{
 Test if object is a image

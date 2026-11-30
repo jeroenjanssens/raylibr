@@ -18,7 +18,7 @@ quaternion_cubic_hermite_spline(q1, out_tangent1, q2, in_tangent2, t)
 \item{t}{A number.}
 }
 \value{
-A numeric vector of length 4
+A quaternion, as a numeric vector of length 4 (x, y, z, w): the cubic Hermite spline interpolation between \code{q1} and \code{q2} at \code{t}, using \code{out_tangent1} and \code{in_tangent2} as tangent quaternions.
 }
 \description{
 Quaternion Cubic Hermite Spline

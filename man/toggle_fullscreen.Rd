@@ -6,6 +6,9 @@
 \usage{
 toggle_fullscreen()
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Toggle window state: fullscreen/windowed, resizes monitor to match window resolution.
 }
@@ -16,8 +19,11 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-toggle_fullscreen()
+\dontshow{if (interactive() && has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  toggle_fullscreen()
+  toggle_fullscreen()
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

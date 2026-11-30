@@ -14,14 +14,19 @@ gui_color_bar_hue(bounds, text, value)
 \item{value}{A number (current value).}
 }
 \value{
-A list with \code{result} (integer), \code{value} (number).
+A list with \code{result}, a single integer that is 2 if the hue changed and 0 otherwise, and \code{value}, the new hue angle in degrees (a single number in [0.0, 359.0]).
 }
 \description{
 Color Bar Hue control.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gui_color_bar_hue(rectangle(10, 10, 200, 100), "Hello", 0.0)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$res <- gui_color_bar_hue(rectangle(50, 50, 30, 300), "", 180.0)
+})
+state$res$value  # hue angle in [0, 360]
+img
 \dontshow{\}) # examplesIf}
 }
 \seealso{

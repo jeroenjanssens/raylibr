@@ -9,6 +9,9 @@ set_target_fps(fps = 60L)
 \arguments{
 \item{fps}{An integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Set target FPS (maximum).
 }
@@ -19,8 +22,10 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-set_target_fps(60L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  set_target_fps(30L)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

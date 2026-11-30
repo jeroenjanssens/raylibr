@@ -14,14 +14,19 @@ gui_toggle(bounds, text, active)
 \item{active}{A logical (current value).}
 }
 \value{
-A list with \code{result} (integer), \code{active} (logical).
+A list with \code{result}, a single integer that is 2 if the toggle state changed and 0 otherwise, and \code{active}, a logical with the new toggle state.
 }
 \description{
 Toggle Button control.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gui_toggle(rectangle(10, 10, 200, 100), "Hello", TRUE)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$res <- gui_toggle(rectangle(50, 50, 120, 35), "Active", TRUE)
+})
+state$res$active  # current toggle state
+img
 \dontshow{\}) # examplesIf}
 }
 \seealso{

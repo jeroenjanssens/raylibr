@@ -9,6 +9,9 @@ begin_mode_3d(camera)
 \arguments{
 \item{camera}{A camera_3d.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Begin 3D mode with custom camera (3D).
 }
@@ -19,8 +22,14 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-begin_mode_3d(camera_3d(c(0, 10, 10)))
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+cam <- camera_3d(c(4, 4, 4))
+raylibr_screenshot(function() {
+  begin_mode_3d(cam)
+  draw_grid(10L, 1.0)
+  draw_sphere(c(0, 1, 0), 0.5, "red")
+  end_mode_3d()
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

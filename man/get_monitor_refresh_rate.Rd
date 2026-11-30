@@ -10,7 +10,7 @@ get_monitor_refresh_rate(monitor)
 \item{monitor}{An integer.}
 }
 \value{
-An integer
+A single integer: the refresh rate of \code{monitor} in hertz.
 }
 \description{
 Get specified monitor refresh rate.
@@ -22,8 +22,11 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-get_monitor_refresh_rate(0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  m <- get_current_monitor()
+  get_monitor_refresh_rate(m)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

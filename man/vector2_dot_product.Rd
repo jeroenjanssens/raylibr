@@ -12,7 +12,7 @@ vector2_dot_product(v1, v2)
 \item{v2}{A numeric vector of length 2.}
 }
 \value{
-A number
+A single number: the dot product of \code{v1} and \code{v2}.
 }
 \description{
 Vector2 Dot Product

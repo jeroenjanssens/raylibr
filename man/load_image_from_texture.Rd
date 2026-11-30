@@ -10,7 +10,7 @@ load_image_from_texture(texture)
 \item{texture}{A texture.}
 }
 \value{
-An image
+An object of class \code{image}: the pixel data of \code{texture} downloaded from GPU memory into CPU memory. Free it with \code{\link[=unload_image]{unload_image()}} when no longer needed.
 }
 \description{
 Load image from GPU texture data.
@@ -22,8 +22,15 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-load_image_from_texture(texture(0L, 64L, 64L, 1L, 7L))
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  img <- gen_image_checked(32L, 32L, 8L, 8L, "white", "gray")
+  tex <- load_texture_from_image(img)
+  unload_image(img)
+  img2 <- load_image_from_texture(tex)
+  unload_texture(tex)
+  unload_image(img2)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

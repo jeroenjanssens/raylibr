@@ -10,7 +10,7 @@ get_prev_directory_path(dir_path)
 \item{dir_path}{A string.}
 }
 \value{
-A string
+A single string: the parent directory of \code{dir_path} (uses a static string; value is overwritten by the next call).
 }
 \description{
 Get previous directory path for a given path (uses static string).
@@ -22,9 +22,8 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-get_prev_directory_path("file.png")
-\dontshow{\}) # examplesIf}
+get_prev_directory_path("/usr/local/bin")
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the File system section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other File system:

@@ -9,6 +9,9 @@ set_master_volume(volume)
 \arguments{
 \item{volume}{A number.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Set master volume (listener).
 }
@@ -19,8 +22,12 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+init_audio_device()
 set_master_volume(0.5)
+get_master_volume()
+set_master_volume(1)
+close_audio_device()
 \dontshow{\}) # examplesIf}
 }
 \seealso{

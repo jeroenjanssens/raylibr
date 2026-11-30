@@ -10,7 +10,7 @@ get_gamepad_axis_count(gamepad)
 \item{gamepad}{An integer.}
 }
 \value{
-An integer
+A single integer: the number of axes available on \code{gamepad}, or 0 if the gamepad is not available.
 }
 \description{
 Get axis count for a gamepad.

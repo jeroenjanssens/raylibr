@@ -7,7 +7,7 @@
 rl_get_cull_distance_far()
 }
 \value{
-A number
+A single number: the far cull plane distance.
 }
 \description{
 Rl Get Cull Distance Far

@@ -5,7 +5,7 @@ title: "Camera"
 ```{r include=FALSE}
 library(raylibr)
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
-CAN_RENDER <- raylibr:::has_display()
+CAN_RENDER <- raylibr::has_display()
 source("_setup.R")
 ```
 

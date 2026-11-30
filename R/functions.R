@@ -32,6 +32,8 @@
 #' @param height An integer.
 #' @param title A string.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -40,8 +42,11 @@
 #'
 #' @eval .family_seealso("init_window")
 #'
-#' @examplesIf FALSE
-#' init_window(800L, 450L, "My Window")
+#' @examplesIf has_display()
+#' set_config_flags(flag$window_hidden)
+#' init_window(640L, 480L, "raylibr")
+#' is_window_ready()
+#' close_window()
 #'
 #' @export
 init_window <- function(width = 640L, height = 480L, title = "raylibr") {
@@ -56,6 +61,8 @@ init_window <- function(width = 640L, height = 480L, title = "raylibr") {
 #' Close window and unload OpenGL context.
 #'
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -64,7 +71,10 @@ init_window <- function(width = 640L, height = 480L, title = "raylibr") {
 #'
 #' @eval .family_seealso("close_window")
 #'
-#' @examplesIf FALSE
+#' @examplesIf has_display()
+#' set_config_flags(flag$window_hidden)
+#' init_window(640L, 480L, "raylibr")
+#' is_window_ready()
 #' close_window()
 #'
 #' @export
@@ -77,7 +87,7 @@ close_window <- function() {
 #' Check if application should close (KEY_ESCAPE pressed or windows close icon clicked).
 #'
 #'
-#' @return A logical
+#' @return `TRUE` if the application should exit (the user closed the window or pressed KEY_ESCAPE), otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -100,7 +110,7 @@ window_should_close <- function() {
 #' Check if window has been initialized successfully.
 #'
 #'
-#' @return A logical
+#' @return `TRUE` if the window has been initialized successfully, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -123,7 +133,7 @@ is_window_ready <- function() {
 #' Check if window is currently fullscreen.
 #'
 #'
-#' @return A logical
+#' @return `TRUE` if the window is in fullscreen mode, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -146,7 +156,7 @@ is_window_fullscreen <- function() {
 #' Check if window is currently hidden.
 #'
 #'
-#' @return A logical
+#' @return `TRUE` if the window is currently hidden, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -169,7 +179,7 @@ is_window_hidden <- function() {
 #' Check if window is currently minimized.
 #'
 #'
-#' @return A logical
+#' @return `TRUE` if the window is currently minimized (iconified), otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -192,7 +202,7 @@ is_window_minimized <- function() {
 #' Check if window is currently maximized.
 #'
 #'
-#' @return A logical
+#' @return `TRUE` if the window is currently maximized, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -215,7 +225,7 @@ is_window_maximized <- function() {
 #' Check if window is currently focused.
 #'
 #'
-#' @return A logical
+#' @return `TRUE` if the window currently has input focus, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -238,7 +248,7 @@ is_window_focused <- function() {
 #' Check if window has been resized last frame.
 #'
 #'
-#' @return A logical
+#' @return `TRUE` if the window was resized during the previous frame, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -262,7 +272,7 @@ is_window_resized <- function() {
 #'
 #' @param flag A non-negative integer.
 #'
-#' @return A logical
+#' @return `TRUE` if the window flag `flag` is currently enabled, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -287,6 +297,8 @@ is_window_state <- function(flag) {
 #'
 #' @param flags A non-negative integer.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -295,8 +307,11 @@ is_window_state <- function(flag) {
 #'
 #' @eval .family_seealso("set_window_state")
 #'
-#' @examplesIf FALSE
-#' set_window_state(0L)
+#' @examplesIf has_display()
+#' with_window({
+#'   set_window_state(flag$window_always_run)
+#'   is_window_state(flag$window_always_run)
+#' })
 #'
 #' @export
 set_window_state <- function(flags) {
@@ -309,6 +324,8 @@ set_window_state <- function(flags) {
 #' Clear window configuration state flags.
 #'
 #' @param flags A non-negative integer.
+#'
+#' @return No return value, called for side effects.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -332,6 +349,8 @@ clear_window_state <- function(flags) {
 #' Toggle window state: fullscreen/windowed, resizes monitor to match window resolution.
 #'
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -340,8 +359,11 @@ clear_window_state <- function(flags) {
 #'
 #' @eval .family_seealso("toggle_fullscreen")
 #'
-#' @examplesIf FALSE
-#' toggle_fullscreen()
+#' @examplesIf interactive() && has_display()
+#' with_window({
+#'   toggle_fullscreen()
+#'   toggle_fullscreen()
+#' })
 #'
 #' @export
 toggle_fullscreen <- function() {
@@ -353,6 +375,8 @@ toggle_fullscreen <- function() {
 #' Toggle window state: borderless windowed, resizes window to match monitor resolution.
 #'
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -361,8 +385,11 @@ toggle_fullscreen <- function() {
 #'
 #' @eval .family_seealso("toggle_borderless_windowed")
 #'
-#' @examplesIf FALSE
-#' toggle_borderless_windowed()
+#' @examplesIf interactive() && has_display()
+#' with_window({
+#'   toggle_borderless_windowed()
+#'   toggle_borderless_windowed()
+#' })
 #'
 #' @export
 toggle_borderless_windowed <- function() {
@@ -374,6 +401,8 @@ toggle_borderless_windowed <- function() {
 #' Set window state: maximized, if resizable.
 #'
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -382,8 +411,11 @@ toggle_borderless_windowed <- function() {
 #'
 #' @eval .family_seealso("maximize_window")
 #'
-#' @examplesIf FALSE
-#' maximize_window()
+#' @examplesIf has_display()
+#' with_window({
+#'   maximize_window()
+#'   restore_window()
+#' })
 #'
 #' @export
 maximize_window <- function() {
@@ -395,6 +427,8 @@ maximize_window <- function() {
 #' Set window state: minimized, if resizable.
 #'
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -403,8 +437,11 @@ maximize_window <- function() {
 #'
 #' @eval .family_seealso("minimize_window")
 #'
-#' @examplesIf FALSE
-#' minimize_window()
+#' @examplesIf has_display()
+#' with_window({
+#'   minimize_window()
+#'   restore_window()
+#' })
 #'
 #' @export
 minimize_window <- function() {
@@ -416,6 +453,8 @@ minimize_window <- function() {
 #' Restore window from being minimized/maximized.
 #'
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -424,8 +463,11 @@ minimize_window <- function() {
 #'
 #' @eval .family_seealso("restore_window")
 #'
-#' @examplesIf FALSE
-#' restore_window()
+#' @examplesIf has_display()
+#' with_window({
+#'   maximize_window()
+#'   restore_window()
+#' })
 #'
 #' @export
 restore_window <- function() {
@@ -438,6 +480,8 @@ restore_window <- function() {
 #'
 #' @param image An image.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -446,8 +490,12 @@ restore_window <- function() {
 #'
 #' @eval .family_seealso("set_window_icon")
 #'
-#' @examplesIf FALSE
-#' set_window_icon(gen_image_color(200, 200, "blue"))
+#' @examplesIf has_display()
+#' with_window({
+#'   img <- gen_image_color(32L, 32L, "blue")
+#'   set_window_icon(img)
+#'   unload_image(img)
+#' })
 #'
 #' @export
 set_window_icon <- function(image) {
@@ -461,6 +509,8 @@ set_window_icon <- function(image) {
 #'
 #' @param title A string.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -469,8 +519,10 @@ set_window_icon <- function(image) {
 #'
 #' @eval .family_seealso("set_window_title")
 #'
-#' @examplesIf FALSE
-#' set_window_title("My Window")
+#' @examplesIf has_display()
+#' with_window({
+#'   set_window_title("My Raylib Window")
+#' })
 #'
 #' @export
 set_window_title <- function(title) {
@@ -485,6 +537,8 @@ set_window_title <- function(title) {
 #' @param x An integer.
 #' @param y An integer.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -493,8 +547,10 @@ set_window_title <- function(title) {
 #'
 #' @eval .family_seealso("set_window_position")
 #'
-#' @examplesIf FALSE
-#' set_window_position(100L, 100L)
+#' @examplesIf has_display()
+#' with_window({
+#'   set_window_position(100L, 100L)
+#' })
 #'
 #' @export
 set_window_position <- function(x, y) {
@@ -509,6 +565,8 @@ set_window_position <- function(x, y) {
 #'
 #' @param monitor An integer.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -517,8 +575,11 @@ set_window_position <- function(x, y) {
 #'
 #' @eval .family_seealso("set_window_monitor")
 #'
-#' @examplesIf FALSE
-#' set_window_monitor(0L)
+#' @examplesIf interactive() && has_display()
+#' with_window({
+#'   m <- get_current_monitor()
+#'   set_window_monitor(m)
+#' })
 #'
 #' @export
 set_window_monitor <- function(monitor) {
@@ -533,6 +594,8 @@ set_window_monitor <- function(monitor) {
 #' @param width An integer.
 #' @param height An integer.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -541,8 +604,11 @@ set_window_monitor <- function(monitor) {
 #'
 #' @eval .family_seealso("set_window_min_size")
 #'
-#' @examplesIf FALSE
-#' set_window_min_size(800L, 450L)
+#' @examplesIf has_display()
+#' with_window({
+#'   set_window_state(flag$window_resizable)
+#'   set_window_min_size(320L, 240L)
+#' })
 #'
 #' @export
 set_window_min_size <- function(width, height) {
@@ -558,6 +624,8 @@ set_window_min_size <- function(width, height) {
 #' @param width An integer.
 #' @param height An integer.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -566,8 +634,11 @@ set_window_min_size <- function(width, height) {
 #'
 #' @eval .family_seealso("set_window_max_size")
 #'
-#' @examplesIf FALSE
-#' set_window_max_size(800L, 450L)
+#' @examplesIf has_display()
+#' with_window({
+#'   set_window_state(flag$window_resizable)
+#'   set_window_max_size(1920L, 1080L)
+#' })
 #'
 #' @export
 set_window_max_size <- function(width, height) {
@@ -583,6 +654,8 @@ set_window_max_size <- function(width, height) {
 #' @param width An integer.
 #' @param height An integer.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -591,8 +664,11 @@ set_window_max_size <- function(width, height) {
 #'
 #' @eval .family_seealso("set_window_size")
 #'
-#' @examplesIf FALSE
-#' set_window_size(800L, 450L)
+#' @examplesIf has_display()
+#' with_window({
+#'   set_window_size(800L, 600L)
+#'   c(get_screen_width(), get_screen_height())
+#' })
 #'
 #' @export
 set_window_size <- function(width, height) {
@@ -607,6 +683,8 @@ set_window_size <- function(width, height) {
 #'
 #' @param opacity A number.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -615,8 +693,10 @@ set_window_size <- function(width, height) {
 #'
 #' @eval .family_seealso("set_window_opacity")
 #'
-#' @examplesIf FALSE
-#' set_window_opacity(0.0)
+#' @examplesIf has_display()
+#' with_window({
+#'   set_window_opacity(0.8)
+#' })
 #'
 #' @export
 set_window_opacity <- function(opacity) {
@@ -629,6 +709,8 @@ set_window_opacity <- function(opacity) {
 #' Set window focused.
 #'
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -637,8 +719,10 @@ set_window_opacity <- function(opacity) {
 #'
 #' @eval .family_seealso("set_window_focused")
 #'
-#' @examplesIf FALSE
-#' set_window_focused()
+#' @examplesIf has_display()
+#' with_window({
+#'   set_window_focused()
+#' })
 #'
 #' @export
 set_window_focused <- function() {
@@ -650,7 +734,7 @@ set_window_focused <- function() {
 #' Get current screen width.
 #'
 #'
-#' @return An integer
+#' @return A single integer: the current screen (window) width in pixels.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -673,7 +757,7 @@ get_screen_width <- function() {
 #' Get current screen height.
 #'
 #'
-#' @return An integer
+#' @return A single integer: the current screen (window) height in pixels.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -696,7 +780,7 @@ get_screen_height <- function() {
 #' Get current render width (it considers HiDPI).
 #'
 #'
-#' @return An integer
+#' @return A single integer: the current render surface width in pixels, accounting for HiDPI scaling.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -719,7 +803,7 @@ get_render_width <- function() {
 #' Get current render height (it considers HiDPI).
 #'
 #'
-#' @return An integer
+#' @return A single integer: the current render surface height in pixels, accounting for HiDPI scaling.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -742,7 +826,7 @@ get_render_height <- function() {
 #' Get number of connected monitors.
 #'
 #'
-#' @return An integer
+#' @return A single integer: the number of monitors currently connected.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -752,8 +836,10 @@ get_render_height <- function() {
 #'
 #' @eval .family_seealso("get_monitor_count")
 #'
-#' @examplesIf FALSE
-#' get_monitor_count()
+#' @examplesIf has_display()
+#' with_window({
+#'   get_monitor_count()
+#' })
 #'
 #' @export
 get_monitor_count <- function() {
@@ -765,7 +851,7 @@ get_monitor_count <- function() {
 #' Get current monitor where window is placed.
 #'
 #'
-#' @return An integer
+#' @return A single integer: the index of the monitor on which the current window is placed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -775,8 +861,10 @@ get_monitor_count <- function() {
 #'
 #' @eval .family_seealso("get_current_monitor")
 #'
-#' @examplesIf FALSE
-#' get_current_monitor()
+#' @examplesIf has_display()
+#' with_window({
+#'   get_current_monitor()
+#' })
 #'
 #' @export
 get_current_monitor <- function() {
@@ -789,7 +877,7 @@ get_current_monitor <- function() {
 #'
 #' @param monitor An integer.
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): the position of `monitor`'s top-left corner on the virtual desktop in pixels.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -799,8 +887,11 @@ get_current_monitor <- function() {
 #'
 #' @eval .family_seealso("get_monitor_position")
 #'
-#' @examplesIf FALSE
-#' get_monitor_position(0L)
+#' @examplesIf has_display()
+#' with_window({
+#'   m <- get_current_monitor()
+#'   get_monitor_position(m)
+#' })
 #'
 #' @export
 get_monitor_position <- function(monitor) {
@@ -814,7 +905,7 @@ get_monitor_position <- function(monitor) {
 #'
 #' @param monitor An integer.
 #'
-#' @return An integer
+#' @return A single integer: the width of `monitor` in pixels (current video mode).
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -824,8 +915,11 @@ get_monitor_position <- function(monitor) {
 #'
 #' @eval .family_seealso("get_monitor_width")
 #'
-#' @examplesIf FALSE
-#' get_monitor_width(0L)
+#' @examplesIf has_display()
+#' with_window({
+#'   m <- get_current_monitor()
+#'   get_monitor_width(m)
+#' })
 #'
 #' @export
 get_monitor_width <- function(monitor) {
@@ -839,7 +933,7 @@ get_monitor_width <- function(monitor) {
 #'
 #' @param monitor An integer.
 #'
-#' @return An integer
+#' @return A single integer: the height of `monitor` in pixels (current video mode).
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -849,8 +943,11 @@ get_monitor_width <- function(monitor) {
 #'
 #' @eval .family_seealso("get_monitor_height")
 #'
-#' @examplesIf FALSE
-#' get_monitor_height(0L)
+#' @examplesIf has_display()
+#' with_window({
+#'   m <- get_current_monitor()
+#'   get_monitor_height(m)
+#' })
 #'
 #' @export
 get_monitor_height <- function(monitor) {
@@ -864,7 +961,7 @@ get_monitor_height <- function(monitor) {
 #'
 #' @param monitor An integer.
 #'
-#' @return An integer
+#' @return A single integer: the physical width of `monitor` in millimetres.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -874,8 +971,11 @@ get_monitor_height <- function(monitor) {
 #'
 #' @eval .family_seealso("get_monitor_physical_width")
 #'
-#' @examplesIf FALSE
-#' get_monitor_physical_width(0L)
+#' @examplesIf has_display()
+#' with_window({
+#'   m <- get_current_monitor()
+#'   get_monitor_physical_width(m)
+#' })
 #'
 #' @export
 get_monitor_physical_width <- function(monitor) {
@@ -889,7 +989,7 @@ get_monitor_physical_width <- function(monitor) {
 #'
 #' @param monitor An integer.
 #'
-#' @return An integer
+#' @return A single integer: the physical height of `monitor` in millimetres.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -899,8 +999,11 @@ get_monitor_physical_width <- function(monitor) {
 #'
 #' @eval .family_seealso("get_monitor_physical_height")
 #'
-#' @examplesIf FALSE
-#' get_monitor_physical_height(0L)
+#' @examplesIf has_display()
+#' with_window({
+#'   m <- get_current_monitor()
+#'   get_monitor_physical_height(m)
+#' })
 #'
 #' @export
 get_monitor_physical_height <- function(monitor) {
@@ -914,7 +1017,7 @@ get_monitor_physical_height <- function(monitor) {
 #'
 #' @param monitor An integer.
 #'
-#' @return An integer
+#' @return A single integer: the refresh rate of `monitor` in hertz.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -924,8 +1027,11 @@ get_monitor_physical_height <- function(monitor) {
 #'
 #' @eval .family_seealso("get_monitor_refresh_rate")
 #'
-#' @examplesIf FALSE
-#' get_monitor_refresh_rate(0L)
+#' @examplesIf has_display()
+#' with_window({
+#'   m <- get_current_monitor()
+#'   get_monitor_refresh_rate(m)
+#' })
 #'
 #' @export
 get_monitor_refresh_rate <- function(monitor) {
@@ -938,7 +1044,7 @@ get_monitor_refresh_rate <- function(monitor) {
 #' Get window position XY on monitor.
 #'
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): the position of the window's top-left corner on the monitor in pixels.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -948,8 +1054,10 @@ get_monitor_refresh_rate <- function(monitor) {
 #'
 #' @eval .family_seealso("get_window_position")
 #'
-#' @examplesIf FALSE
-#' get_window_position()
+#' @examplesIf has_display()
+#' with_window({
+#'   get_window_position()
+#' })
 #'
 #' @export
 get_window_position <- function() {
@@ -961,7 +1069,7 @@ get_window_position <- function() {
 #' Get window scale DPI factor.
 #'
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): the DPI scaling factor of the window in the X and Y directions (e.g., 2.0 on a Retina display).
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -971,8 +1079,10 @@ get_window_position <- function() {
 #'
 #' @eval .family_seealso("get_window_scale_dpi")
 #'
-#' @examplesIf FALSE
-#' get_window_scale_dpi()
+#' @examplesIf has_display()
+#' with_window({
+#'   get_window_scale_dpi()
+#' })
 #'
 #' @export
 get_window_scale_dpi <- function() {
@@ -985,7 +1095,7 @@ get_window_scale_dpi <- function() {
 #'
 #' @param monitor An integer.
 #'
-#' @return A string
+#' @return A single string: the human-readable name of `monitor` (UTF-8 encoded).
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -995,8 +1105,11 @@ get_window_scale_dpi <- function() {
 #'
 #' @eval .family_seealso("get_monitor_name")
 #'
-#' @examplesIf FALSE
-#' get_monitor_name(0L)
+#' @examplesIf has_display()
+#' with_window({
+#'   m <- get_current_monitor()
+#'   get_monitor_name(m)
+#' })
 #'
 #' @export
 get_monitor_name <- function(monitor) {
@@ -1010,6 +1123,8 @@ get_monitor_name <- function(monitor) {
 #'
 #' @param text A string.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -1018,8 +1133,10 @@ get_monitor_name <- function(monitor) {
 #'
 #' @eval .family_seealso("set_clipboard_text")
 #'
-#' @examplesIf FALSE
-#' set_clipboard_text("Hello")
+#' @examplesIf interactive() && has_display()
+#' with_window({
+#'   set_clipboard_text("hello raylib")
+#' })
 #'
 #' @export
 set_clipboard_text <- function(text) {
@@ -1032,7 +1149,7 @@ set_clipboard_text <- function(text) {
 #' Get clipboard text content.
 #'
 #'
-#' @return A string
+#' @return A single string: the current clipboard text content, or an empty string if the clipboard contains no text.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -1042,8 +1159,10 @@ set_clipboard_text <- function(text) {
 #'
 #' @eval .family_seealso("get_clipboard_text")
 #'
-#' @examplesIf FALSE
-#' get_clipboard_text()
+#' @examplesIf interactive() && has_display()
+#' with_window({
+#'   get_clipboard_text()
+#' })
 #'
 #' @export
 get_clipboard_text <- function() {
@@ -1055,7 +1174,7 @@ get_clipboard_text <- function() {
 #' Get clipboard image content.
 #'
 #'
-#' @return An image
+#' @return An object of class `image`: the current clipboard image content, or an image with no data if the clipboard does not contain an image. Free it with [unload_image()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -1065,8 +1184,17 @@ get_clipboard_text <- function() {
 #'
 #' @eval .family_seealso("get_clipboard_image")
 #'
-#' @examplesIf FALSE
-#' get_clipboard_image()
+#' @examplesIf interactive() && has_display()
+#' # Reading the clipboard requires an active user session; guarded accordingly.
+#' with_window({
+#'   img <- get_clipboard_image()
+#'   if (is_image_valid(img)) {
+#'     unload_image(img)
+#'     TRUE
+#'   } else {
+#'     FALSE
+#'   }
+#' })
 #'
 #' @export
 get_clipboard_image <- function() {
@@ -1077,6 +1205,8 @@ get_clipboard_image <- function() {
 #'
 #' Enable waiting for events on EndDrawing(), no automatic event polling.
 #'
+#'
+#' @return No return value, called for side effects.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -1099,6 +1229,8 @@ enable_event_waiting <- function() {
 #' Disable waiting for events on EndDrawing(), automatic events polling.
 #'
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -1120,6 +1252,8 @@ disable_event_waiting <- function() {
 #' Shows cursor.
 #'
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -1128,8 +1262,11 @@ disable_event_waiting <- function() {
 #'
 #' @eval .family_seealso("show_cursor")
 #'
-#' @examplesIf FALSE
-#' show_cursor()
+#' @examplesIf has_display()
+#' with_window({
+#'   hide_cursor()
+#'   show_cursor()
+#' })
 #'
 #' @export
 show_cursor <- function() {
@@ -1141,6 +1278,8 @@ show_cursor <- function() {
 #' Hides cursor.
 #'
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -1149,8 +1288,11 @@ show_cursor <- function() {
 #'
 #' @eval .family_seealso("hide_cursor")
 #'
-#' @examplesIf FALSE
-#' hide_cursor()
+#' @examplesIf has_display()
+#' with_window({
+#'   hide_cursor()
+#'   show_cursor()
+#' })
 #'
 #' @export
 hide_cursor <- function() {
@@ -1162,7 +1304,7 @@ hide_cursor <- function() {
 #' Check if cursor is not visible.
 #'
 #'
-#' @return A logical
+#' @return `TRUE` if the cursor is currently hidden, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -1185,6 +1327,8 @@ is_cursor_hidden <- function() {
 #' Enables cursor (unlock cursor).
 #'
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -1193,8 +1337,11 @@ is_cursor_hidden <- function() {
 #'
 #' @eval .family_seealso("enable_cursor")
 #'
-#' @examplesIf FALSE
-#' enable_cursor()
+#' @examplesIf has_display()
+#' with_window({
+#'   disable_cursor()
+#'   enable_cursor()
+#' })
 #'
 #' @export
 enable_cursor <- function() {
@@ -1206,6 +1353,8 @@ enable_cursor <- function() {
 #' Disables cursor (lock cursor).
 #'
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -1214,8 +1363,11 @@ enable_cursor <- function() {
 #'
 #' @eval .family_seealso("disable_cursor")
 #'
-#' @examplesIf FALSE
-#' disable_cursor()
+#' @examplesIf has_display()
+#' with_window({
+#'   disable_cursor()
+#'   enable_cursor()
+#' })
 #'
 #' @export
 disable_cursor <- function() {
@@ -1227,7 +1379,7 @@ disable_cursor <- function() {
 #' Check if cursor is on the screen.
 #'
 #'
-#' @return A logical
+#' @return `TRUE` if the cursor is currently over the window area, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -1251,6 +1403,8 @@ is_cursor_on_screen <- function() {
 #'
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -1259,8 +1413,11 @@ is_cursor_on_screen <- function() {
 #'
 #' @eval .family_seealso("clear_background")
 #'
-#' @examplesIf FALSE
-#' clear_background("red")
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() {
+#'   clear_background("skyblue")
+#'   draw_text("clear_background()", 60L, 100L, 20L, "white")
+#' })
 #'
 #' @export
 clear_background <- function(color = "white") {
@@ -1273,6 +1430,8 @@ clear_background <- function(color = "white") {
 #' Setup canvas (framebuffer) to start drawing.
 #'
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -1281,8 +1440,14 @@ clear_background <- function(color = "white") {
 #'
 #' @eval .family_seealso("begin_drawing")
 #'
-#' @examplesIf FALSE
-#' begin_drawing()
+#' @examplesIf has_display()
+#' with_window({
+#'   begin_drawing()
+#'   clear_background("navy")
+#'   draw_text("One frame rendered", 40L, 80L, 20L, "white")
+#'   end_drawing()
+#'   load_image_from_screen()
+#' })
 #'
 #' @export
 begin_drawing <- function() {
@@ -1294,6 +1459,8 @@ begin_drawing <- function() {
 #' End canvas drawing and swap buffers (double buffering).
 #'
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -1302,8 +1469,14 @@ begin_drawing <- function() {
 #'
 #' @eval .family_seealso("end_drawing")
 #'
-#' @examplesIf FALSE
-#' end_drawing()
+#' @examplesIf has_display()
+#' with_window({
+#'   begin_drawing()
+#'   clear_background("navy")
+#'   draw_text("One frame rendered", 40L, 80L, 20L, "white")
+#'   end_drawing()
+#'   load_image_from_screen()
+#' })
 #'
 #' @export
 end_drawing <- function() {
@@ -1316,6 +1489,8 @@ end_drawing <- function() {
 #'
 #' @param camera A camera_2d.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -1324,8 +1499,14 @@ end_drawing <- function() {
 #'
 #' @eval .family_seealso("begin_mode_2d")
 #'
-#' @examplesIf FALSE
-#' begin_mode_2d(camera_2d(c(400, 300), c(0, 0)))
+#' @examplesIf has_display()
+#' cam <- camera_2d(c(320, 240), c(0, 0), zoom = 2.0)
+#' raylibr_screenshot(function() {
+#'   begin_mode_2d(cam)
+#'   draw_circle(0L, 0L, 20.0, "coral")
+#'   draw_rectangle(-15L, 60L, 30L, 30L, "steelblue")
+#'   end_mode_2d()
+#' })
 #'
 #' @export
 begin_mode_2d <- function(camera) {
@@ -1338,6 +1519,8 @@ begin_mode_2d <- function(camera) {
 #' Ends 2D mode with custom camera.
 #'
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -1346,8 +1529,14 @@ begin_mode_2d <- function(camera) {
 #'
 #' @eval .family_seealso("end_mode_2d")
 #'
-#' @examplesIf FALSE
-#' end_mode_2d()
+#' @examplesIf has_display()
+#' cam <- camera_2d(c(320, 240), c(0, 0), zoom = 2.0)
+#' raylibr_screenshot(function() {
+#'   begin_mode_2d(cam)
+#'   draw_circle(0L, 0L, 20.0, "coral")
+#'   draw_rectangle(-15L, 60L, 30L, 30L, "steelblue")
+#'   end_mode_2d()
+#' })
 #'
 #' @export
 end_mode_2d <- function() {
@@ -1360,6 +1549,8 @@ end_mode_2d <- function() {
 #'
 #' @param camera A camera_3d.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -1368,8 +1559,14 @@ end_mode_2d <- function() {
 #'
 #' @eval .family_seealso("begin_mode_3d")
 #'
-#' @examplesIf FALSE
-#' begin_mode_3d(camera_3d(c(0, 10, 10)))
+#' @examplesIf has_display()
+#' cam <- camera_3d(c(4, 4, 4))
+#' raylibr_screenshot(function() {
+#'   begin_mode_3d(cam)
+#'   draw_grid(10L, 1.0)
+#'   draw_sphere(c(0, 1, 0), 0.5, "red")
+#'   end_mode_3d()
+#' })
 #'
 #' @export
 begin_mode_3d <- function(camera) {
@@ -1382,6 +1579,8 @@ begin_mode_3d <- function(camera) {
 #' Ends 3D mode and returns to default 2D orthographic mode.
 #'
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -1390,8 +1589,14 @@ begin_mode_3d <- function(camera) {
 #'
 #' @eval .family_seealso("end_mode_3d")
 #'
-#' @examplesIf FALSE
-#' end_mode_3d()
+#' @examplesIf has_display()
+#' cam <- camera_3d(c(4, 4, 4))
+#' raylibr_screenshot(function() {
+#'   begin_mode_3d(cam)
+#'   draw_grid(10L, 1.0)
+#'   draw_sphere(c(0, 1, 0), 0.5, "red")
+#'   end_mode_3d()
+#' })
 #'
 #' @export
 end_mode_3d <- function() {
@@ -1404,6 +1609,8 @@ end_mode_3d <- function() {
 #'
 #' @param target A render texture.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -1412,8 +1619,17 @@ end_mode_3d <- function() {
 #'
 #' @eval .family_seealso("begin_texture_mode")
 #'
-#' @examplesIf FALSE
-#' begin_texture_mode(load_render_texture(800, 450))
+#' @examplesIf has_display()
+#' with_window({
+#'   rt <- load_render_texture(200L, 150L)
+#'   begin_texture_mode(rt)
+#'   clear_background("navy")
+#'   draw_circle(100L, 75L, 50.0, "gold")
+#'   end_texture_mode()
+#'   out <- raylibr_screenshot(function() draw_texture(rt$texture, 0L, 0L, "white"))
+#'   unload_render_texture(rt)
+#'   out
+#' })
 #'
 #' @export
 begin_texture_mode <- function(target) {
@@ -1426,6 +1642,8 @@ begin_texture_mode <- function(target) {
 #' Ends drawing to render texture.
 #'
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -1434,8 +1652,17 @@ begin_texture_mode <- function(target) {
 #'
 #' @eval .family_seealso("end_texture_mode")
 #'
-#' @examplesIf FALSE
-#' end_texture_mode()
+#' @examplesIf has_display()
+#' with_window({
+#'   rt <- load_render_texture(200L, 150L)
+#'   begin_texture_mode(rt)
+#'   clear_background("navy")
+#'   draw_circle(100L, 75L, 50.0, "gold")
+#'   end_texture_mode()
+#'   out <- raylibr_screenshot(function() draw_texture(rt$texture, 0L, 0L, "white"))
+#'   unload_render_texture(rt)
+#'   out
+#' })
 #'
 #' @export
 end_texture_mode <- function() {
@@ -1448,6 +1675,8 @@ end_texture_mode <- function() {
 #'
 #' @param shader A shader.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -1456,8 +1685,25 @@ end_texture_mode <- function() {
 #'
 #' @eval .family_seealso("begin_shader_mode")
 #'
-#' @examplesIf FALSE
-#' begin_shader_mode(load_shader("", "shader.fs"))
+#' @examplesIf has_display()
+#' with_window({
+#'   shader <- load_shader_from_memory("", "
+#'     #version 330
+#'     in vec2 fragTexCoord;
+#'     in vec4 fragColor;
+#'     out vec4 finalColor;
+#'     void main() {
+#'       finalColor = fragColor * vec4(1.0, 0.5, 0.5, 1.0);
+#'     }
+#'   ")
+#'   img <- raylibr_screenshot(function() {
+#'     begin_shader_mode(shader)
+#'     draw_rectangle(50L, 50L, 300L, 200L, "blue")
+#'     end_shader_mode()
+#'   })
+#'   unload_shader(shader)
+#'   img
+#' })
 #'
 #' @export
 begin_shader_mode <- function(shader) {
@@ -1470,6 +1716,8 @@ begin_shader_mode <- function(shader) {
 #' End custom shader drawing (use default shader).
 #'
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -1478,8 +1726,25 @@ begin_shader_mode <- function(shader) {
 #'
 #' @eval .family_seealso("end_shader_mode")
 #'
-#' @examplesIf FALSE
-#' end_shader_mode()
+#' @examplesIf has_display()
+#' with_window({
+#'   shader <- load_shader_from_memory("", "
+#'     #version 330
+#'     in vec2 fragTexCoord;
+#'     in vec4 fragColor;
+#'     out vec4 finalColor;
+#'     void main() {
+#'       finalColor = fragColor * vec4(1.0, 0.5, 0.5, 1.0);
+#'     }
+#'   ")
+#'   img <- raylibr_screenshot(function() {
+#'     begin_shader_mode(shader)
+#'     draw_rectangle(50L, 50L, 300L, 200L, "blue")
+#'     end_shader_mode()
+#'   })
+#'   unload_shader(shader)
+#'   img
+#' })
 #'
 #' @export
 end_shader_mode <- function() {
@@ -1492,6 +1757,8 @@ end_shader_mode <- function() {
 #'
 #' @param mode An integer.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -1500,8 +1767,13 @@ end_shader_mode <- function() {
 #'
 #' @eval .family_seealso("begin_blend_mode")
 #'
-#' @examplesIf FALSE
-#' begin_blend_mode(0L)
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() {
+#'   draw_circle(140L, 200L, 100.0, "red")
+#'   begin_blend_mode(1L)   # 1 = BLEND_ADDITIVE
+#'   draw_circle(200L, 200L, 100.0, "blue")
+#'   end_blend_mode()
+#' })
 #'
 #' @export
 begin_blend_mode <- function(mode) {
@@ -1514,6 +1786,8 @@ begin_blend_mode <- function(mode) {
 #' End blending mode (reset to default: alpha blending).
 #'
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -1522,8 +1796,13 @@ begin_blend_mode <- function(mode) {
 #'
 #' @eval .family_seealso("end_blend_mode")
 #'
-#' @examplesIf FALSE
-#' end_blend_mode()
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() {
+#'   draw_circle(140L, 200L, 100.0, "red")
+#'   begin_blend_mode(1L)   # 1 = BLEND_ADDITIVE
+#'   draw_circle(200L, 200L, 100.0, "blue")
+#'   end_blend_mode()
+#' })
 #'
 #' @export
 end_blend_mode <- function() {
@@ -1539,6 +1818,8 @@ end_blend_mode <- function() {
 #' @param width An integer.
 #' @param height An integer.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -1547,8 +1828,13 @@ end_blend_mode <- function() {
 #'
 #' @eval .family_seealso("begin_scissor_mode")
 #'
-#' @examplesIf FALSE
-#' begin_scissor_mode(100L, 100L, 800L, 450L)
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() {
+#'   draw_rectangle(0L, 0L, 640L, 480L, "lightgray")
+#'   begin_scissor_mode(100L, 100L, 300L, 200L)
+#'   draw_rectangle(0L, 0L, 640L, 480L, "skyblue")
+#'   end_scissor_mode()
+#' })
 #'
 #' @export
 begin_scissor_mode <- function(x, y, width, height) {
@@ -1564,6 +1850,8 @@ begin_scissor_mode <- function(x, y, width, height) {
 #' End scissor mode.
 #'
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -1572,104 +1860,17 @@ begin_scissor_mode <- function(x, y, width, height) {
 #'
 #' @eval .family_seealso("end_scissor_mode")
 #'
-#' @examplesIf FALSE
-#' end_scissor_mode()
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() {
+#'   draw_rectangle(0L, 0L, 640L, 480L, "lightgray")
+#'   begin_scissor_mode(100L, 100L, 300L, 200L)
+#'   draw_rectangle(0L, 0L, 640L, 480L, "skyblue")
+#'   end_scissor_mode()
+#' })
 #'
 #' @export
 end_scissor_mode <- function() {
   end_scissor_mode_()
-}
-
-#' Begin Vr Stereo Mode
-#'
-#' Begin stereo rendering (requires VR simulator).
-#'
-#' @param config A vr_stereo_config.
-#'
-#' @note This function has been auto-generated from the following Raylib function definition:
-#'
-#' ```
-#' void BeginVrStereoMode(VrStereoConfig config);
-#' ```
-#'
-#' @eval .family_seealso("begin_vr_stereo_mode")
-#'
-#' @examplesIf FALSE
-#' begin_vr_stereo_mode(config)
-#'
-#' @export
-begin_vr_stereo_mode <- function(config) {
-  if (!is_vr_stereo_config(config)) abort(paste0('`config` must be a vr_stereo_config, not ', friendly_typeof(config), '.'), call = NULL)
-  begin_vr_stereo_mode_(config)
-}
-
-#' End Vr Stereo Mode
-#'
-#' End stereo rendering (requires VR simulator).
-#'
-#'
-#' @note This function has been auto-generated from the following Raylib function definition:
-#'
-#' ```
-#' void EndVrStereoMode(void);
-#' ```
-#'
-#' @eval .family_seealso("end_vr_stereo_mode")
-#'
-#' @examplesIf FALSE
-#' end_vr_stereo_mode()
-#'
-#' @export
-end_vr_stereo_mode <- function() {
-  end_vr_stereo_mode_()
-}
-
-#' Load Vr Stereo Config
-#'
-#' Load VR stereo config for VR simulator device parameters.
-#'
-#' @param device A vr_device_info.
-#'
-#' @return A vr_stereo_config
-#'
-#' @note This function has been auto-generated from the following Raylib function definition:
-#'
-#' ```
-#' VrStereoConfig LoadVrStereoConfig(VrDeviceInfo device);
-#' ```
-#'
-#' @eval .family_seealso("load_vr_stereo_config")
-#'
-#' @examplesIf FALSE
-#' load_vr_stereo_config(device)
-#'
-#' @export
-load_vr_stereo_config <- function(device) {
-  if (!is_vr_device_info(device)) abort(paste0('`device` must be a vr_device_info, not ', friendly_typeof(device), '.'), call = NULL)
-  load_vr_stereo_config_(device)
-}
-
-#' Unload Vr Stereo Config
-#'
-#' Unload VR stereo config.
-#'
-#' @param config A vr_stereo_config.
-#'
-#' @note This function has been auto-generated from the following Raylib function definition:
-#'
-#' ```
-#' void UnloadVrStereoConfig(VrStereoConfig config);
-#' ```
-#'
-#' @eval .family_seealso("unload_vr_stereo_config")
-#'
-#' @examplesIf FALSE
-#' unload_vr_stereo_config(config)
-#'
-#' @export
-unload_vr_stereo_config <- function(config) {
-  if (!is_vr_stereo_config(config)) abort(paste0('`config` must be a vr_stereo_config, not ', friendly_typeof(config), '.'), call = NULL)
-  unload_vr_stereo_config_(config)
 }
 
 #' Load Shader
@@ -1679,7 +1880,7 @@ unload_vr_stereo_config <- function(config) {
 #' @param vs_file_name A string.
 #' @param fs_file_name A string.
 #'
-#' @return A shader
+#' @return An object of class `shader`: a shader program loaded from `vs_file_name` (vertex) and `fs_file_name` (fragment), with default locations bound; pass an empty string for either to use the built-in default. Free it with [unload_shader()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -1689,8 +1890,23 @@ unload_vr_stereo_config <- function(config) {
 #'
 #' @eval .family_seealso("load_shader")
 #'
-#' @examplesIf FALSE
-#' load_shader("file.png", "file.png")
+#' @examplesIf has_display()
+#' with_window({
+#'   fs_code <- paste(
+#'     "#version 330",
+#'     "in vec2 fragTexCoord;",
+#'     "in vec4 fragColor;",
+#'     "out vec4 finalColor;",
+#'     "void main() { finalColor = fragColor; }",
+#'     sep = "\n"
+#'   )
+#'   tmp <- tempfile(fileext = ".fs")
+#'   writeLines(fs_code, tmp)
+#'   shader <- load_shader("", tmp)
+#'   is_shader_valid(shader)
+#'   unload_shader(shader)
+#'   unlink(tmp)
+#' })
 #'
 #' @export
 load_shader <- function(vs_file_name = "", fs_file_name) {
@@ -1706,7 +1922,7 @@ load_shader <- function(vs_file_name = "", fs_file_name) {
 #' @param vs_code A string.
 #' @param fs_code A string.
 #'
-#' @return A shader
+#' @return An object of class `shader`: a shader program compiled from the GLSL vertex shader source `vs_code` and fragment shader source `fs_code`, with default attribute and uniform locations bound. Free it with [unload_shader()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -1716,8 +1932,18 @@ load_shader <- function(vs_file_name = "", fs_file_name) {
 #'
 #' @eval .family_seealso("load_shader_from_memory")
 #'
-#' @examplesIf FALSE
-#' load_shader_from_memory("text", "text")
+#' @examplesIf has_display()
+#' with_window({
+#'   shader <- load_shader_from_memory("", "
+#'     #version 330
+#'     in vec2 fragTexCoord;
+#'     in vec4 fragColor;
+#'     out vec4 finalColor;
+#'     void main() { finalColor = fragColor; }
+#'   ")
+#'   is_shader_valid(shader)
+#'   unload_shader(shader)
+#' })
 #'
 #' @export
 load_shader_from_memory <- function(vs_code, fs_code) {
@@ -1732,7 +1958,7 @@ load_shader_from_memory <- function(vs_code, fs_code) {
 #'
 #' @param shader A shader.
 #'
-#' @return A logical
+#' @return `TRUE` if `shader` is loaded on the GPU, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -1742,8 +1968,18 @@ load_shader_from_memory <- function(vs_code, fs_code) {
 #'
 #' @eval .family_seealso("is_shader_valid")
 #'
-#' @examplesIf FALSE
-#' is_shader_valid(load_shader("", "shader.fs"))
+#' @examplesIf has_display()
+#' with_window({
+#'   shader <- load_shader_from_memory("", "
+#'     #version 330
+#'     in vec2 fragTexCoord;
+#'     in vec4 fragColor;
+#'     out vec4 finalColor;
+#'     void main() { finalColor = fragColor; }
+#'   ")
+#'   is_shader_valid(shader)
+#'   unload_shader(shader)
+#' })
 #'
 #' @export
 is_shader_valid <- function(shader) {
@@ -1758,7 +1994,7 @@ is_shader_valid <- function(shader) {
 #' @param shader A shader.
 #' @param uniform_name A string.
 #'
-#' @return An integer
+#' @return A single integer: the location index of the uniform `uniform_name` in `shader`, or -1 if the uniform is not found.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -1768,8 +2004,19 @@ is_shader_valid <- function(shader) {
 #'
 #' @eval .family_seealso("get_shader_location")
 #'
-#' @examplesIf FALSE
-#' get_shader_location(load_shader("", "shader.fs"), "text")
+#' @examplesIf has_display()
+#' with_window({
+#'   shader <- load_shader_from_memory("", "
+#'     #version 330
+#'     uniform float brightness;
+#'     in vec2 fragTexCoord;
+#'     in vec4 fragColor;
+#'     out vec4 finalColor;
+#'     void main() { finalColor = fragColor * brightness; }
+#'   ")
+#'   get_shader_location(shader, "brightness")
+#'   unload_shader(shader)
+#' })
 #'
 #' @export
 get_shader_location <- function(shader, uniform_name) {
@@ -1785,7 +2032,7 @@ get_shader_location <- function(shader, uniform_name) {
 #' @param shader A shader.
 #' @param attrib_name A string.
 #'
-#' @return An integer
+#' @return A single integer: the location index of the vertex attribute `attrib_name` in `shader`, or -1 if the attribute is not found.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -1795,8 +2042,18 @@ get_shader_location <- function(shader, uniform_name) {
 #'
 #' @eval .family_seealso("get_shader_location_attrib")
 #'
-#' @examplesIf FALSE
-#' get_shader_location_attrib(load_shader("", "shader.fs"), "text")
+#' @examplesIf has_display()
+#' with_window({
+#'   shader <- load_shader_from_memory("", "
+#'     #version 330
+#'     in vec2 fragTexCoord;
+#'     in vec4 fragColor;
+#'     out vec4 finalColor;
+#'     void main() { finalColor = fragColor; }
+#'   ")
+#'   get_shader_location_attrib(shader, "vertexPosition")
+#'   unload_shader(shader)
+#' })
 #'
 #' @export
 get_shader_location_attrib <- function(shader, attrib_name) {
@@ -1813,6 +2070,8 @@ get_shader_location_attrib <- function(shader, attrib_name) {
 #' @param loc_index An integer.
 #' @param mat A 4x4 numeric matrix.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -1821,8 +2080,20 @@ get_shader_location_attrib <- function(shader, attrib_name) {
 #'
 #' @eval .family_seealso("set_shader_value_matrix")
 #'
-#' @examplesIf FALSE
-#' set_shader_value_matrix(load_shader("", "shader.fs"), 0L, diag(4))
+#' @examplesIf has_display()
+#' with_window({
+#'   shader <- load_shader_from_memory("", "
+#'     #version 330
+#'     uniform mat4 myMatrix;
+#'     in vec2 fragTexCoord;
+#'     in vec4 fragColor;
+#'     out vec4 finalColor;
+#'     void main() { finalColor = fragColor; }
+#'   ")
+#'   loc <- get_shader_location(shader, "myMatrix")
+#'   set_shader_value_matrix(shader, loc, matrix_identity())
+#'   unload_shader(shader)
+#' })
 #'
 #' @export
 set_shader_value_matrix <- function(shader, loc_index, mat) {
@@ -1840,6 +2111,8 @@ set_shader_value_matrix <- function(shader, loc_index, mat) {
 #' @param loc_index An integer.
 #' @param texture A texture.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -1848,8 +2121,22 @@ set_shader_value_matrix <- function(shader, loc_index, mat) {
 #'
 #' @eval .family_seealso("set_shader_value_texture")
 #'
-#' @examplesIf FALSE
-#' set_shader_value_texture(load_shader("", "shader.fs"), 0L, texture(0L, 64L, 64L, 1L, 7L))
+#' @examplesIf has_display()
+#' with_window({
+#'   shader <- load_shader_from_memory("", "
+#'     #version 330
+#'     uniform sampler2D myTex;
+#'     in vec2 fragTexCoord;
+#'     in vec4 fragColor;
+#'     out vec4 finalColor;
+#'     void main() { finalColor = texture(myTex, fragTexCoord) * fragColor; }
+#'   ")
+#'   tex <- load_texture_from_image(gen_image_color(16L, 16L, "blue"))
+#'   loc <- get_shader_location(shader, "myTex")
+#'   set_shader_value_texture(shader, loc, tex)
+#'   unload_shader(shader)
+#'   unload_texture(tex)
+#' })
 #'
 #' @export
 set_shader_value_texture <- function(shader, loc_index, texture) {
@@ -1865,6 +2152,8 @@ set_shader_value_texture <- function(shader, loc_index, texture) {
 #'
 #' @param shader A shader.
 #'
+#' @return No return value, called for the side effect of freeing the memory used by `shader`.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -1873,8 +2162,18 @@ set_shader_value_texture <- function(shader, loc_index, texture) {
 #'
 #' @eval .family_seealso("unload_shader")
 #'
-#' @examplesIf FALSE
-#' unload_shader(load_shader("", "shader.fs"))
+#' @examplesIf has_display()
+#' with_window({
+#'   shader <- load_shader_from_memory("", "
+#'     #version 330
+#'     in vec2 fragTexCoord;
+#'     in vec4 fragColor;
+#'     out vec4 finalColor;
+#'     void main() { finalColor = fragColor; }
+#'   ")
+#'   is_shader_valid(shader)
+#'   unload_shader(shader)
+#' })
 #'
 #' @export
 unload_shader <- function(shader) {
@@ -1889,7 +2188,7 @@ unload_shader <- function(shader) {
 #' @param position A numeric vector of length 2.
 #' @param camera A camera_3d.
 #'
-#' @return A ray
+#' @return An object of class `ray` with fields `position` and `direction`: a ray from screen position `position` into the 3D scene, computed with `camera` over the current window dimensions.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -1918,7 +2217,7 @@ get_screen_to_world_ray <- function(position, camera) {
 #' @param width An integer.
 #' @param height An integer.
 #'
-#' @return A ray
+#' @return An object of class `ray` with fields `position` and `direction`: a ray from screen position `position` into the 3D scene, computed with `camera` over a viewport of `width` x `height` pixels.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -1947,7 +2246,7 @@ get_screen_to_world_ray_ex <- function(position, camera, width, height) {
 #' @param position A numeric vector of length 3.
 #' @param camera A camera_3d.
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): the screen-space position corresponding to the 3D world-space position `position`, using `camera`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -1976,7 +2275,7 @@ get_world_to_screen <- function(position, camera) {
 #' @param width An integer.
 #' @param height An integer.
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): the screen-space position corresponding to the 3D world-space position `position`, using `camera` and a viewport of `width` x `height` pixels.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -2005,7 +2304,7 @@ get_world_to_screen_ex <- function(position, camera, width, height) {
 #' @param position A numeric vector of length 2.
 #' @param camera A camera_2d.
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): the screen-space position corresponding to the 2D camera world-space position `position`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -2032,7 +2331,7 @@ get_world_to_screen_2d <- function(position, camera) {
 #' @param position A numeric vector of length 2.
 #' @param camera A camera_2d.
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): the world-space position corresponding to the 2D camera screen-space position `position`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -2058,7 +2357,7 @@ get_screen_to_world_2d <- function(position, camera) {
 #'
 #' @param camera A camera_3d.
 #'
-#' @return A 4x4 numeric matrix
+#' @return A 4 x 4 numeric matrix: the view transform for `camera`, converting world coordinates to eye/camera space.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -2083,7 +2382,7 @@ get_camera_matrix <- function(camera) {
 #'
 #' @param camera A camera_2d.
 #'
-#' @return A 4x4 numeric matrix
+#' @return A 4 x 4 numeric matrix: the view transform for `camera`, converting world coordinates to screen coordinates.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -2108,6 +2407,8 @@ get_camera_matrix_2d <- function(camera) {
 #'
 #' @param fps An integer.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -2116,8 +2417,10 @@ get_camera_matrix_2d <- function(camera) {
 #'
 #' @eval .family_seealso("set_target_fps")
 #'
-#' @examplesIf FALSE
-#' set_target_fps(60L)
+#' @examplesIf has_display()
+#' with_window({
+#'   set_target_fps(30L)
+#' })
 #'
 #' @export
 set_target_fps <- function(fps = 60L) {
@@ -2130,7 +2433,7 @@ set_target_fps <- function(fps = 60L) {
 #' Get time in seconds for last frame drawn (delta time).
 #'
 #'
-#' @return A number
+#' @return A single number: the duration of the last rendered frame in seconds (delta time); useful for frame-rate-independent movement.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -2153,7 +2456,7 @@ get_frame_time <- function() {
 #' Get elapsed time in seconds since InitWindow().
 #'
 #'
-#' @return A number
+#' @return A single number: the elapsed time in seconds since [init_window()] was called.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -2163,8 +2466,11 @@ get_frame_time <- function() {
 #'
 #' @eval .family_seealso("get_time")
 #'
-#' @examplesIf FALSE
-#' get_time()
+#' @examplesIf has_display()
+#' with_window({
+#'   t <- get_time()
+#'   t >= 0
+#' })
 #'
 #' @export
 get_time <- function() {
@@ -2176,7 +2482,7 @@ get_time <- function() {
 #' Get current FPS.
 #'
 #'
-#' @return An integer
+#' @return A single integer: the number of frames rendered in the last second (frames per second).
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -2186,8 +2492,16 @@ get_time <- function() {
 #'
 #' @eval .family_seealso("get_fps")
 #'
-#' @examples
-#' get_fps()
+#' @examplesIf has_display()
+#' with_window({
+#'   set_target_fps(30L)
+#'   # The frame rate is averaged over the last frames
+#'   for (i in 1:30) {
+#'     begin_drawing()
+#'     end_drawing()
+#'   }
+#'   get_fps()
+#' })
 #'
 #' @export
 get_fps <- function() {
@@ -2199,6 +2513,8 @@ get_fps <- function() {
 #' Swap back buffer with front buffer (screen drawing).
 #'
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -2207,8 +2523,10 @@ get_fps <- function() {
 #'
 #' @eval .family_seealso("swap_screen_buffer")
 #'
-#' @examplesIf FALSE
-#' swap_screen_buffer()
+#' @examplesIf has_display()
+#' with_window({
+#'   swap_screen_buffer()
+#' })
 #'
 #' @export
 swap_screen_buffer <- function() {
@@ -2220,6 +2538,8 @@ swap_screen_buffer <- function() {
 #' Register all input events.
 #'
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -2228,8 +2548,10 @@ swap_screen_buffer <- function() {
 #'
 #' @eval .family_seealso("poll_input_events")
 #'
-#' @examplesIf FALSE
-#' poll_input_events()
+#' @examplesIf has_display()
+#' with_window({
+#'   poll_input_events()
+#' })
 #'
 #' @export
 poll_input_events <- function() {
@@ -2242,6 +2564,8 @@ poll_input_events <- function() {
 #'
 #' @param seconds A number.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -2250,8 +2574,10 @@ poll_input_events <- function() {
 #'
 #' @eval .family_seealso("wait_time")
 #'
-#' @examplesIf FALSE
-#' wait_time(0.0)
+#' @examplesIf has_display()
+#' with_window({
+#'   wait_time(0.01)
+#' })
 #'
 #' @export
 wait_time <- function(seconds) {
@@ -2264,6 +2590,8 @@ wait_time <- function(seconds) {
 #' Set the seed for the random number generator.
 #'
 #' @param seed A non-negative integer.
+#'
+#' @return No return value, called for side effects.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -2289,7 +2617,7 @@ set_random_seed <- function(seed) {
 #' @param min An integer.
 #' @param max An integer.
 #'
-#' @return An integer
+#' @return A single integer: a pseudo-random integer in the range \[`min`, `max`\] (both inclusive).
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -2315,6 +2643,8 @@ get_random_value <- function(min, max) {
 #'
 #' @param file_name A string.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -2323,8 +2653,15 @@ get_random_value <- function(min, max) {
 #'
 #' @eval .family_seealso("take_screenshot")
 #'
-#' @examplesIf FALSE
-#' take_screenshot("file.png")
+#' @examplesIf has_display()
+#' shot_dir <- file.path(tempdir(), "rl_screenshot")
+#' dir.create(shot_dir, showWarnings = FALSE)
+#' old <- setwd(shot_dir)
+#' with_window({
+#'   take_screenshot("screen.png")
+#' })
+#' setwd(old)
+#' unlink(shot_dir, recursive = TRUE)
 #'
 #' @export
 take_screenshot <- function(file_name) {
@@ -2338,6 +2675,8 @@ take_screenshot <- function(file_name) {
 #'
 #' @param flags A non-negative integer.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -2346,8 +2685,11 @@ take_screenshot <- function(file_name) {
 #'
 #' @eval .family_seealso("set_config_flags")
 #'
-#' @examplesIf FALSE
-#' set_config_flags(0L)
+#' @examplesIf has_display()
+#' set_config_flags(flag$window_hidden)
+#' init_window(640L, 480L, "raylibr")
+#' is_window_hidden()
+#' close_window()
 #'
 #' @export
 set_config_flags <- function(flags) {
@@ -2361,6 +2703,8 @@ set_config_flags <- function(flags) {
 #'
 #' @param url A string.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -2369,8 +2713,8 @@ set_config_flags <- function(flags) {
 #'
 #' @eval .family_seealso("open_url")
 #'
-#' @examplesIf FALSE
-#' open_url("https://example.com")
+#' @examplesIf interactive() && has_display()
+#' open_url("https://www.raylib.com")
 #'
 #' @export
 open_url <- function(url) {
@@ -2384,6 +2728,8 @@ open_url <- function(url) {
 #'
 #' @param log_level An integer.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -2392,8 +2738,9 @@ open_url <- function(url) {
 #'
 #' @eval .family_seealso("set_trace_log_level")
 #'
-#' @examplesIf FALSE
-#' set_trace_log_level(0L)
+#' @examples
+#' set_trace_log_level(log_level$warning)
+#' set_trace_log_level(log_level$info)
 #'
 #' @export
 set_trace_log_level <- function(log_level) {
@@ -2407,7 +2754,7 @@ set_trace_log_level <- function(log_level) {
 #'
 #' @param file_name A string.
 #'
-#' @return A string
+#' @return A single string: the entire text content of `file_name`, or an empty string if the file could not be read.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -2417,8 +2764,11 @@ set_trace_log_level <- function(log_level) {
 #'
 #' @eval .family_seealso("load_file_text")
 #'
-#' @examplesIf FALSE
-#' load_file_text("file.png")
+#' @examples
+#' f <- tempfile()
+#' writeLines("hello raylib", f)
+#' load_file_text(f)
+#' unlink(f)
 #'
 #' @export
 load_file_text <- function(file_name) {
@@ -2433,7 +2783,7 @@ load_file_text <- function(file_name) {
 #' @param file_name A string.
 #' @param text A string.
 #'
-#' @return A logical
+#' @return `TRUE` if `text` was written successfully to `file_name`, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -2443,8 +2793,11 @@ load_file_text <- function(file_name) {
 #'
 #' @eval .family_seealso("save_file_text")
 #'
-#' @examplesIf FALSE
-#' save_file_text("file.png", "Hello")
+#' @examples
+#' f <- tempfile()
+#' save_file_text(f, "hello raylib")
+#' readLines(f)
+#' unlink(f)
 #'
 #' @export
 save_file_text <- function(file_name, text) {
@@ -2460,7 +2813,7 @@ save_file_text <- function(file_name, text) {
 #' @param file_name A string.
 #' @param file_rename A string.
 #'
-#' @return An integer
+#' @return A single integer: 0 on success, -1 if the file does not exist, or the value returned by the system rename() call on failure.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -2470,8 +2823,13 @@ save_file_text <- function(file_name, text) {
 #'
 #' @eval .family_seealso("file_rename")
 #'
-#' @examplesIf FALSE
-#' file_rename("file.png", "text")
+#' @examples
+#' old <- tempfile()
+#' new <- paste0(old, "_renamed")
+#' writeLines("hello", old)
+#' file_rename(old, new)
+#' c(file_exists(old), file_exists(new))
+#' unlink(new)
 #'
 #' @export
 file_rename <- function(file_name, file_rename) {
@@ -2486,7 +2844,7 @@ file_rename <- function(file_name, file_rename) {
 #'
 #' @param file_name A string.
 #'
-#' @return An integer
+#' @return A single integer: 0 on success, -1 if the file does not exist, or the value returned by the system remove() call on failure.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -2496,8 +2854,12 @@ file_rename <- function(file_name, file_rename) {
 #'
 #' @eval .family_seealso("file_remove")
 #'
-#' @examplesIf FALSE
-#' file_remove("file.png")
+#' @examples
+#' f <- tempfile()
+#' writeLines("hello", f)
+#' file_exists(f)
+#' file_remove(f)
+#' file_exists(f)
 #'
 #' @export
 file_remove <- function(file_name) {
@@ -2512,7 +2874,7 @@ file_remove <- function(file_name) {
 #' @param src_path A string.
 #' @param dst_path A string.
 #'
-#' @return An integer
+#' @return A single integer: 0 on success, or -1 if `src_path` could not be read or `dst_path` could not be written.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -2522,8 +2884,13 @@ file_remove <- function(file_name) {
 #'
 #' @eval .family_seealso("file_copy")
 #'
-#' @examplesIf FALSE
-#' file_copy("file.png", "file.png")
+#' @examples
+#' src <- tempfile()
+#' dst <- tempfile()
+#' writeLines("hello", src)
+#' file_copy(src, dst)
+#' file_exists(dst)
+#' unlink(c(src, dst))
 #'
 #' @export
 file_copy <- function(src_path, dst_path) {
@@ -2539,7 +2906,7 @@ file_copy <- function(src_path, dst_path) {
 #' @param src_path A string.
 #' @param dst_path A string.
 #'
-#' @return An integer
+#' @return A single integer: 0 on success, -1 if `src_path` does not exist or could not be copied to `dst_path`, or the non-zero value of the system `remove()` call if the source file could not be removed after copying.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -2549,8 +2916,13 @@ file_copy <- function(src_path, dst_path) {
 #'
 #' @eval .family_seealso("file_move")
 #'
-#' @examplesIf FALSE
-#' file_move("file.png", "file.png")
+#' @examples
+#' src <- tempfile()
+#' dst <- tempfile()
+#' writeLines("hello", src)
+#' file_move(src, dst)
+#' c(file_exists(src), file_exists(dst))
+#' unlink(dst)
 #'
 #' @export
 file_move <- function(src_path, dst_path) {
@@ -2567,7 +2939,7 @@ file_move <- function(src_path, dst_path) {
 #' @param search A string.
 #' @param replacement A string.
 #'
-#' @return An integer
+#' @return A single integer: 0 on success (text replaced and file saved), or a non-zero value on failure.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -2577,8 +2949,12 @@ file_move <- function(src_path, dst_path) {
 #'
 #' @eval .family_seealso("file_text_replace")
 #'
-#' @examplesIf FALSE
-#' file_text_replace("file.png", "text", "text")
+#' @examples
+#' f <- tempfile()
+#' writeLines("hello world", f)
+#' file_text_replace(f, "world", "raylib")
+#' readLines(f)
+#' unlink(f)
 #'
 #' @export
 file_text_replace <- function(file_name, search, replacement) {
@@ -2595,7 +2971,7 @@ file_text_replace <- function(file_name, search, replacement) {
 #' @param file_name A string.
 #' @param search A string.
 #'
-#' @return An integer
+#' @return A single integer: the byte offset of the first occurrence of `search` in the file at `file_name`, or -1 if not found or the file does not exist.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -2605,8 +2981,12 @@ file_text_replace <- function(file_name, search, replacement) {
 #'
 #' @eval .family_seealso("file_text_find_index")
 #'
-#' @examplesIf FALSE
-#' file_text_find_index("file.png", "text")
+#' @examples
+#' f <- tempfile()
+#' writeLines("hello world", f)
+#' file_text_find_index(f, "world")
+#' file_text_find_index(f, "xyz")
+#' unlink(f)
 #'
 #' @export
 file_text_find_index <- function(file_name, search) {
@@ -2621,7 +3001,7 @@ file_text_find_index <- function(file_name, search) {
 #'
 #' @param file_name A string.
 #'
-#' @return A logical
+#' @return `TRUE` if a file exists at `file_name`, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -2631,8 +3011,12 @@ file_text_find_index <- function(file_name, search) {
 #'
 #' @eval .family_seealso("file_exists")
 #'
-#' @examplesIf FALSE
-#' file_exists("file.png")
+#' @examples
+#' f <- tempfile()
+#' writeLines("test", f)
+#' file_exists(f)
+#' file_exists(paste0(f, "_no_such"))
+#' unlink(f)
 #'
 #' @export
 file_exists <- function(file_name) {
@@ -2646,7 +3030,7 @@ file_exists <- function(file_name) {
 #'
 #' @param dir_path A string.
 #'
-#' @return A logical
+#' @return `TRUE` if a directory exists at `dir_path`, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -2656,8 +3040,9 @@ file_exists <- function(file_name) {
 #'
 #' @eval .family_seealso("directory_exists")
 #'
-#' @examplesIf FALSE
-#' directory_exists("file.png")
+#' @examples
+#' directory_exists(tempdir())
+#' directory_exists(file.path(tempdir(), "no_such_dir_xyz"))
 #'
 #' @export
 directory_exists <- function(dir_path) {
@@ -2672,7 +3057,7 @@ directory_exists <- function(dir_path) {
 #' @param file_name A string.
 #' @param ext A string.
 #'
-#' @return A logical
+#' @return `TRUE` if `file_name` has the extension `ext` (case-insensitive; `ext` may include a leading dot), otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -2682,8 +3067,10 @@ directory_exists <- function(dir_path) {
 #'
 #' @eval .family_seealso("is_file_extension")
 #'
-#' @examplesIf FALSE
-#' is_file_extension("file.png", ".png")
+#' @examples
+#' is_file_extension("image.png", ".png")
+#' is_file_extension("image.png", ".jpg")
+#' is_file_extension("archive.tar.gz", ".gz")
 #'
 #' @export
 is_file_extension <- function(file_name, ext) {
@@ -2698,7 +3085,7 @@ is_file_extension <- function(file_name, ext) {
 #'
 #' @param file_name A string.
 #'
-#' @return An integer
+#' @return A single integer: the size of `file_name` in bytes.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -2708,8 +3095,11 @@ is_file_extension <- function(file_name, ext) {
 #'
 #' @eval .family_seealso("get_file_length")
 #'
-#' @examplesIf FALSE
-#' get_file_length("file.png")
+#' @examples
+#' f <- tempfile()
+#' writeLines("hello", f)
+#' get_file_length(f)
+#' unlink(f)
 #'
 #' @export
 get_file_length <- function(file_name) {
@@ -2723,7 +3113,7 @@ get_file_length <- function(file_name) {
 #'
 #' @param file_name A string.
 #'
-#' @return A number
+#' @return A single integer: the last-modification time of `file_name` as a Unix timestamp (seconds since 1970-01-01 UTC), or 0 if the file does not exist.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -2733,8 +3123,12 @@ get_file_length <- function(file_name) {
 #'
 #' @eval .family_seealso("get_file_mod_time")
 #'
-#' @examplesIf FALSE
-#' get_file_mod_time("file.png")
+#' @examples
+#' f <- tempfile()
+#' writeLines("hello", f)
+#' t <- get_file_mod_time(f)
+#' t > 0L
+#' unlink(f)
 #'
 #' @export
 get_file_mod_time <- function(file_name) {
@@ -2748,7 +3142,7 @@ get_file_mod_time <- function(file_name) {
 #'
 #' @param file_name A string.
 #'
-#' @return A string
+#' @return A single string: the extension of `file_name` including the leading dot (e.g. ".png"), or an empty string if there is no extension.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -2758,8 +3152,10 @@ get_file_mod_time <- function(file_name) {
 #'
 #' @eval .family_seealso("get_file_extension")
 #'
-#' @examplesIf FALSE
-#' get_file_extension("file.png")
+#' @examples
+#' get_file_extension("image.png")
+#' get_file_extension("archive.tar.gz")
+#' get_file_extension("no_extension")
 #'
 #' @export
 get_file_extension <- function(file_name) {
@@ -2773,7 +3169,7 @@ get_file_extension <- function(file_name) {
 #'
 #' @param file_path A string.
 #'
-#' @return A string
+#' @return A single string: the filename component of `file_path`, including the extension (uses a static string; value is overwritten by the next call).
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -2783,8 +3179,9 @@ get_file_extension <- function(file_name) {
 #'
 #' @eval .family_seealso("get_file_name")
 #'
-#' @examplesIf FALSE
-#' get_file_name("file.png")
+#' @examples
+#' get_file_name("/path/to/image.png")
+#' get_file_name("archive.tar.gz")
 #'
 #' @export
 get_file_name <- function(file_path) {
@@ -2798,7 +3195,7 @@ get_file_name <- function(file_path) {
 #'
 #' @param file_path A string.
 #'
-#' @return A string
+#' @return A single string: the filename component of `file_path` without its extension (uses a static string; value is overwritten by the next call).
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -2808,8 +3205,9 @@ get_file_name <- function(file_path) {
 #'
 #' @eval .family_seealso("get_file_name_without_ext")
 #'
-#' @examplesIf FALSE
-#' get_file_name_without_ext("file.png")
+#' @examples
+#' get_file_name_without_ext("/path/to/image.png")
+#' get_file_name_without_ext("archive.tar.gz")
 #'
 #' @export
 get_file_name_without_ext <- function(file_path) {
@@ -2823,7 +3221,7 @@ get_file_name_without_ext <- function(file_path) {
 #'
 #' @param file_path A string.
 #'
-#' @return A string
+#' @return A single string: the directory component of `file_path` (uses a static string; value is overwritten by the next call).
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -2833,8 +3231,9 @@ get_file_name_without_ext <- function(file_path) {
 #'
 #' @eval .family_seealso("get_directory_path")
 #'
-#' @examplesIf FALSE
-#' get_directory_path("file.png")
+#' @examples
+#' get_directory_path("/usr/local/bin/Rscript")
+#' get_directory_path(tempfile("test.txt"))
 #'
 #' @export
 get_directory_path <- function(file_path) {
@@ -2848,7 +3247,7 @@ get_directory_path <- function(file_path) {
 #'
 #' @param dir_path A string.
 #'
-#' @return A string
+#' @return A single string: the parent directory of `dir_path` (uses a static string; value is overwritten by the next call).
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -2858,8 +3257,8 @@ get_directory_path <- function(file_path) {
 #'
 #' @eval .family_seealso("get_prev_directory_path")
 #'
-#' @examplesIf FALSE
-#' get_prev_directory_path("file.png")
+#' @examples
+#' get_prev_directory_path("/usr/local/bin")
 #'
 #' @export
 get_prev_directory_path <- function(dir_path) {
@@ -2872,7 +3271,7 @@ get_prev_directory_path <- function(dir_path) {
 #' Get current working directory (uses static string).
 #'
 #'
-#' @return A string
+#' @return A single string: the current working directory path (uses a static string; value is overwritten by the next call).
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -2882,7 +3281,7 @@ get_prev_directory_path <- function(dir_path) {
 #'
 #' @eval .family_seealso("get_working_directory")
 #'
-#' @examplesIf FALSE
+#' @examples
 #' get_working_directory()
 #'
 #' @export
@@ -2895,7 +3294,7 @@ get_working_directory <- function() {
 #' Get the directory of the running application (uses static string).
 #'
 #'
-#' @return A string
+#' @return A single string: the directory path of the running application executable (uses a static string).
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -2905,7 +3304,7 @@ get_working_directory <- function() {
 #'
 #' @eval .family_seealso("get_application_directory")
 #'
-#' @examplesIf FALSE
+#' @examples
 #' get_application_directory()
 #'
 #' @export
@@ -2919,7 +3318,7 @@ get_application_directory <- function() {
 #'
 #' @param dir_path A string.
 #'
-#' @return An integer
+#' @return A single integer: 0 if the directory (and any needed parent directories) was created successfully, or a non-zero value on failure.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -2929,8 +3328,11 @@ get_application_directory <- function() {
 #'
 #' @eval .family_seealso("make_directory")
 #'
-#' @examplesIf FALSE
-#' make_directory("file.png")
+#' @examples
+#' d <- file.path(tempdir(), "my_new_dir")
+#' make_directory(d)
+#' directory_exists(d)
+#' unlink(d, recursive = TRUE)
 #'
 #' @export
 make_directory <- function(dir_path) {
@@ -2944,7 +3346,7 @@ make_directory <- function(dir_path) {
 #'
 #' @param dir_path A string.
 #'
-#' @return A logical
+#' @return `TRUE` if the working directory was changed to `dir_path`, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -2954,8 +3356,11 @@ make_directory <- function(dir_path) {
 #'
 #' @eval .family_seealso("change_directory")
 #'
-#' @examplesIf FALSE
-#' change_directory("file.png")
+#' @examples
+#' old <- getwd()
+#' change_directory(tempdir())
+#' getwd()
+#' change_directory(old)
 #'
 #' @export
 change_directory <- function(dir_path) {
@@ -2969,7 +3374,7 @@ change_directory <- function(dir_path) {
 #'
 #' @param path A string.
 #'
-#' @return A logical
+#' @return `TRUE` if `path` refers to a file, `FALSE` if it refers to a directory or does not exist.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -2979,8 +3384,12 @@ change_directory <- function(dir_path) {
 #'
 #' @eval .family_seealso("is_path_file")
 #'
-#' @examplesIf FALSE
-#' is_path_file("file.png")
+#' @examples
+#' f <- tempfile()
+#' writeLines("hello", f)
+#' is_path_file(f)
+#' is_path_file(tempdir())
+#' unlink(f)
 #'
 #' @export
 is_path_file <- function(path) {
@@ -2994,7 +3403,7 @@ is_path_file <- function(path) {
 #'
 #' @param file_name A string.
 #'
-#' @return A logical
+#' @return `TRUE` if `file_name` is a valid filename for the current platform/OS, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -3004,8 +3413,9 @@ is_path_file <- function(path) {
 #'
 #' @eval .family_seealso("is_file_name_valid")
 #'
-#' @examplesIf FALSE
-#' is_file_name_valid("file.png")
+#' @examples
+#' is_file_name_valid("image.png")
+#' is_file_name_valid("my file.txt")
 #'
 #' @export
 is_file_name_valid <- function(file_name) {
@@ -3018,7 +3428,7 @@ is_file_name_valid <- function(file_name) {
 #' Check if a file has been dropped into window.
 #'
 #'
-#' @return A logical
+#' @return `TRUE` if one or more files were dropped onto the window this frame, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -3028,8 +3438,10 @@ is_file_name_valid <- function(file_name) {
 #'
 #' @eval .family_seealso("is_file_dropped")
 #'
-#' @examplesIf FALSE
-#' is_file_dropped()
+#' @examplesIf has_display()
+#' with_window({
+#'   is_file_dropped()
+#' })
 #'
 #' @export
 is_file_dropped <- function() {
@@ -3042,7 +3454,7 @@ is_file_dropped <- function() {
 #'
 #' @param dir_path A string.
 #'
-#' @return An integer
+#' @return A single integer: the number of files in the directory at `dir_path`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -3052,8 +3464,13 @@ is_file_dropped <- function() {
 #'
 #' @eval .family_seealso("get_directory_file_count")
 #'
-#' @examplesIf FALSE
-#' get_directory_file_count("file.png")
+#' @examples
+#' d <- file.path(tempdir(), "count_test")
+#' dir.create(d)
+#' writeLines("a", file.path(d, "file1.txt"))
+#' writeLines("b", file.path(d, "file2.txt"))
+#' get_directory_file_count(d)
+#' unlink(d, recursive = TRUE)
 #'
 #' @export
 get_directory_file_count <- function(dir_path) {
@@ -3069,7 +3486,7 @@ get_directory_file_count <- function(dir_path) {
 #' @param filter A string.
 #' @param scan_subdirs A logical.
 #'
-#' @return An integer
+#' @return A single integer: the number of files in `base_path` matching `filter` (use 'DIR' in `filter` to include subdirectories), optionally recursing into subdirectories if `scan_subdirs` is `TRUE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -3079,8 +3496,13 @@ get_directory_file_count <- function(dir_path) {
 #'
 #' @eval .family_seealso("get_directory_file_count_ex")
 #'
-#' @examplesIf FALSE
-#' get_directory_file_count_ex("file.png", "text", TRUE)
+#' @examples
+#' d <- file.path(tempdir(), "count_ex_test")
+#' dir.create(d)
+#' writeLines("a", file.path(d, "file1.txt"))
+#' writeLines("b", file.path(d, "file2.R"))
+#' get_directory_file_count_ex(d, ".txt", FALSE)
+#' unlink(d, recursive = TRUE)
 #'
 #' @export
 get_directory_file_count_ex <- function(base_path, filter, scan_subdirs) {
@@ -3090,78 +3512,13 @@ get_directory_file_count_ex <- function(base_path, filter, scan_subdirs) {
   get_directory_file_count_ex_(base_path, filter, scan_subdirs)
 }
 
-#' Set Automation Event Base Frame
-#'
-#' Set automation event internal base frame to start recording.
-#'
-#' @param frame An integer.
-#'
-#' @note This function has been auto-generated from the following Raylib function definition:
-#'
-#' ```
-#' void SetAutomationEventBaseFrame(int frame);
-#' ```
-#'
-#' @eval .family_seealso("set_automation_event_base_frame")
-#'
-#' @examplesIf FALSE
-#' set_automation_event_base_frame(0L)
-#'
-#' @export
-set_automation_event_base_frame <- function(frame) {
-  if (!is_int(frame)) abort(paste0('`frame` must be an integer, not ', friendly_typeof(frame), '.'), call = NULL)
-  set_automation_event_base_frame_(frame)
-}
-
-#' Start Automation Event Recording
-#'
-#' Start recording automation events (AutomationEventList must be set).
-#'
-#'
-#' @note This function has been auto-generated from the following Raylib function definition:
-#'
-#' ```
-#' void StartAutomationEventRecording(void);
-#' ```
-#'
-#' @eval .family_seealso("start_automation_event_recording")
-#'
-#' @examplesIf FALSE
-#' start_automation_event_recording()
-#'
-#' @export
-start_automation_event_recording <- function() {
-  start_automation_event_recording_()
-}
-
-#' Stop Automation Event Recording
-#'
-#' Stop recording automation events.
-#'
-#'
-#' @note This function has been auto-generated from the following Raylib function definition:
-#'
-#' ```
-#' void StopAutomationEventRecording(void);
-#' ```
-#'
-#' @eval .family_seealso("stop_automation_event_recording")
-#'
-#' @examplesIf FALSE
-#' stop_automation_event_recording()
-#'
-#' @export
-stop_automation_event_recording <- function() {
-  stop_automation_event_recording_()
-}
-
 #' Is Key Pressed
 #'
 #' Check if a key has been pressed once.
 #'
 #' @param key An integer.
 #'
-#' @return A logical
+#' @return `TRUE` if `key` was pressed this frame (transition from up to down), otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -3186,7 +3543,7 @@ is_key_pressed <- function(key) {
 #'
 #' @param key An integer.
 #'
-#' @return A logical
+#' @return `TRUE` if `key` was pressed or is being held long enough to auto-repeat this frame, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -3211,7 +3568,7 @@ is_key_pressed_repeat <- function(key) {
 #'
 #' @param key An integer.
 #'
-#' @return A logical
+#' @return `TRUE` if `key` is currently held down, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -3236,7 +3593,7 @@ is_key_down <- function(key) {
 #'
 #' @param key An integer.
 #'
-#' @return A logical
+#' @return `TRUE` if `key` was released this frame (transition from down to up), otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -3261,7 +3618,7 @@ is_key_released <- function(key) {
 #'
 #' @param key An integer.
 #'
-#' @return A logical
+#' @return `TRUE` if `key` is not currently being pressed, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -3285,7 +3642,7 @@ is_key_up <- function(key) {
 #' Get key pressed (keycode), call it multiple times for keys queued, returns 0 when the queue is empty.
 #'
 #'
-#' @return An integer
+#' @return A single integer: the keycode of the next key in the pressed-key queue, or 0 if the queue is empty. Call repeatedly to drain the queue.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -3308,7 +3665,7 @@ get_key_pressed <- function() {
 #' Get char pressed (unicode), call it multiple times for chars queued, returns 0 when the queue is empty.
 #'
 #'
-#' @return An integer
+#' @return A single integer: the Unicode codepoint of the next character in the pressed-character queue, or 0 if the queue is empty. Call repeatedly to drain the queue.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -3332,7 +3689,7 @@ get_char_pressed <- function() {
 #'
 #' @param key An integer.
 #'
-#' @return A string
+#' @return A single string: the name of `key` on the current keyboard layout (e.g. "q" for `key$a` on an AZERTY keyboard), or `NULL` for keys without a printable character, such as Enter.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -3342,8 +3699,14 @@ get_char_pressed <- function() {
 #'
 #' @eval .family_seealso("get_key_name")
 #'
-#' @examples
-#' get_key_name(0L)
+#' @examplesIf has_display()
+#' with_window({
+#'   # The name depends on the keyboard layout
+#'   print(get_key_name(key$a))
+#'   print(get_key_name(key$slash))
+#'   # Keys without a printable character have no name
+#'   get_key_name(key$enter)
+#' })
 #'
 #' @export
 get_key_name <- function(key) {
@@ -3357,6 +3720,8 @@ get_key_name <- function(key) {
 #'
 #' @param key An integer.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -3365,8 +3730,11 @@ get_key_name <- function(key) {
 #'
 #' @eval .family_seealso("set_exit_key")
 #'
-#' @examplesIf FALSE
-#' set_exit_key(0L)
+#' @examplesIf has_display()
+#' with_window({
+#'   set_exit_key(key$q)
+#'   set_exit_key(key$escape)
+#' })
 #'
 #' @export
 set_exit_key <- function(key) {
@@ -3380,7 +3748,7 @@ set_exit_key <- function(key) {
 #'
 #' @param gamepad An integer.
 #'
-#' @return A logical
+#' @return `TRUE` if `gamepad` is currently connected and available, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -3405,7 +3773,7 @@ is_gamepad_available <- function(gamepad) {
 #'
 #' @param gamepad An integer.
 #'
-#' @return A string
+#' @return A single string: the internal name of `gamepad` as reported by the driver, or an empty string if the gamepad is not available.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -3431,7 +3799,7 @@ get_gamepad_name <- function(gamepad) {
 #' @param gamepad An integer.
 #' @param button An integer.
 #'
-#' @return A logical
+#' @return `TRUE` if `button` on `gamepad` was pressed this frame (transition from up to down), otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -3458,7 +3826,7 @@ is_gamepad_button_pressed <- function(gamepad, button) {
 #' @param gamepad An integer.
 #' @param button An integer.
 #'
-#' @return A logical
+#' @return `TRUE` if `button` on `gamepad` is currently held down, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -3485,7 +3853,7 @@ is_gamepad_button_down <- function(gamepad, button) {
 #' @param gamepad An integer.
 #' @param button An integer.
 #'
-#' @return A logical
+#' @return `TRUE` if `button` on `gamepad` was released this frame (transition from down to up), otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -3512,7 +3880,7 @@ is_gamepad_button_released <- function(gamepad, button) {
 #' @param gamepad An integer.
 #' @param button An integer.
 #'
-#' @return A logical
+#' @return `TRUE` if `button` on `gamepad` is not being pressed, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -3537,7 +3905,7 @@ is_gamepad_button_up <- function(gamepad, button) {
 #' Get the last gamepad button pressed.
 #'
 #'
-#' @return An integer
+#' @return A single integer: the keycode of the last gamepad button pressed this frame, or 0 (`GAMEPAD_BUTTON_UNKNOWN`) if no button was pressed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -3561,7 +3929,7 @@ get_gamepad_button_pressed <- function() {
 #'
 #' @param gamepad An integer.
 #'
-#' @return An integer
+#' @return A single integer: the number of axes available on `gamepad`, or 0 if the gamepad is not available.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -3587,7 +3955,7 @@ get_gamepad_axis_count <- function(gamepad) {
 #' @param gamepad An integer.
 #' @param axis An integer.
 #'
-#' @return A number
+#' @return A single number: the current position of `axis` on `gamepad`, in the range -1.0 (fully negative) to 1.0 (fully positive).
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -3613,7 +3981,7 @@ get_gamepad_axis_movement <- function(gamepad, axis) {
 #'
 #' @param mappings A string.
 #'
-#' @return An integer
+#' @return A single integer: 1 if the SDL gamepad mapping string was parsed and applied successfully, or 0 if parsing failed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -3623,8 +3991,10 @@ get_gamepad_axis_movement <- function(gamepad, axis) {
 #'
 #' @eval .family_seealso("set_gamepad_mappings")
 #'
-#' @examplesIf FALSE
-#' set_gamepad_mappings("text")
+#' @examplesIf has_display()
+#' with_window({
+#'   set_gamepad_mappings("")
+#' })
 #'
 #' @export
 set_gamepad_mappings <- function(mappings) {
@@ -3641,6 +4011,8 @@ set_gamepad_mappings <- function(mappings) {
 #' @param right_motor A number.
 #' @param duration A number.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -3649,8 +4021,10 @@ set_gamepad_mappings <- function(mappings) {
 #'
 #' @eval .family_seealso("set_gamepad_vibration")
 #'
-#' @examplesIf FALSE
-#' set_gamepad_vibration(0L, 0.0, 0.0, 0.0)
+#' @examplesIf has_display()
+#' with_window({
+#'   set_gamepad_vibration(0L, 0.5, 0.5, 0.1)
+#' })
 #'
 #' @export
 set_gamepad_vibration <- function(gamepad, left_motor, right_motor, duration) {
@@ -3667,7 +4041,7 @@ set_gamepad_vibration <- function(gamepad, left_motor, right_motor, duration) {
 #'
 #' @param button An integer.
 #'
-#' @return A logical
+#' @return `TRUE` if `button` was pressed this frame (transition from up to down), otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -3692,7 +4066,7 @@ is_mouse_button_pressed <- function(button) {
 #'
 #' @param button An integer.
 #'
-#' @return A logical
+#' @return `TRUE` if `button` is currently held down, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -3717,7 +4091,7 @@ is_mouse_button_down <- function(button) {
 #'
 #' @param button An integer.
 #'
-#' @return A logical
+#' @return `TRUE` if `button` was released this frame (transition from down to up), otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -3742,7 +4116,7 @@ is_mouse_button_released <- function(button) {
 #'
 #' @param button An integer.
 #'
-#' @return A logical
+#' @return `TRUE` if `button` is not currently being pressed, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -3766,7 +4140,7 @@ is_mouse_button_up <- function(button) {
 #' Get mouse position X.
 #'
 #'
-#' @return An integer
+#' @return A single integer: the current X position of the mouse cursor in pixels, relative to the left edge of the window.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -3789,7 +4163,7 @@ get_mouse_x <- function() {
 #' Get mouse position Y.
 #'
 #'
-#' @return An integer
+#' @return A single integer: the current Y position of the mouse cursor in pixels, relative to the top edge of the window.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -3812,7 +4186,7 @@ get_mouse_y <- function() {
 #' Get mouse position XY.
 #'
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): the current position of the mouse cursor in pixels, relative to the top-left of the window.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -3835,7 +4209,7 @@ get_mouse_position <- function() {
 #' Get mouse delta between frames.
 #'
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): the displacement of the mouse cursor between the previous and current frame in pixels.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -3860,6 +4234,8 @@ get_mouse_delta <- function() {
 #' @param x An integer.
 #' @param y An integer.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -3868,8 +4244,10 @@ get_mouse_delta <- function() {
 #'
 #' @eval .family_seealso("set_mouse_position")
 #'
-#' @examplesIf FALSE
-#' set_mouse_position(100L, 100L)
+#' @examplesIf interactive() && has_display()
+#' with_window({
+#'   set_mouse_position(100L, 100L)
+#' })
 #'
 #' @export
 set_mouse_position <- function(x, y) {
@@ -3885,6 +4263,8 @@ set_mouse_position <- function(x, y) {
 #' @param offset_x An integer.
 #' @param offset_y An integer.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -3893,8 +4273,11 @@ set_mouse_position <- function(x, y) {
 #'
 #' @eval .family_seealso("set_mouse_offset")
 #'
-#' @examplesIf FALSE
-#' set_mouse_offset(0L, 0L)
+#' @examplesIf has_display()
+#' with_window({
+#'   set_mouse_offset(10L, 10L)
+#'   set_mouse_offset(0L, 0L)
+#' })
 #'
 #' @export
 set_mouse_offset <- function(offset_x, offset_y) {
@@ -3910,6 +4293,8 @@ set_mouse_offset <- function(offset_x, offset_y) {
 #' @param scale_x A number.
 #' @param scale_y A number.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -3918,8 +4303,11 @@ set_mouse_offset <- function(offset_x, offset_y) {
 #'
 #' @eval .family_seealso("set_mouse_scale")
 #'
-#' @examplesIf FALSE
-#' set_mouse_scale(1.0, 1.0)
+#' @examplesIf has_display()
+#' with_window({
+#'   set_mouse_scale(2.0, 2.0)
+#'   set_mouse_scale(1.0, 1.0)
+#' })
 #'
 #' @export
 set_mouse_scale <- function(scale_x, scale_y) {
@@ -3933,7 +4321,7 @@ set_mouse_scale <- function(scale_x, scale_y) {
 #' Get mouse wheel movement for X or Y, whichever is larger.
 #'
 #'
-#' @return A number
+#' @return A single number: the mouse wheel movement since the previous frame (positive = up/forward), taking the axis with the larger absolute value.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -3956,7 +4344,7 @@ get_mouse_wheel_move <- function() {
 #' Get mouse wheel movement for both X and Y.
 #'
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): the mouse wheel movement along the X and Y axes since the previous frame.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -3980,6 +4368,8 @@ get_mouse_wheel_move_v <- function() {
 #'
 #' @param cursor An integer.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -3988,8 +4378,11 @@ get_mouse_wheel_move_v <- function() {
 #'
 #' @eval .family_seealso("set_mouse_cursor")
 #'
-#' @examplesIf FALSE
-#' set_mouse_cursor(0L)
+#' @examplesIf has_display()
+#' with_window({
+#'   set_mouse_cursor(mouse_cursor$crosshair)
+#'   set_mouse_cursor(mouse_cursor$default)
+#' })
 #'
 #' @export
 set_mouse_cursor <- function(cursor) {
@@ -4002,7 +4395,7 @@ set_mouse_cursor <- function(cursor) {
 #' Get touch position X for touch point 0 (relative to screen size).
 #'
 #'
-#' @return An integer
+#' @return A single integer: the X position of touch point 0 in pixels, relative to the left edge of the window.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -4025,7 +4418,7 @@ get_touch_x <- function() {
 #' Get touch position Y for touch point 0 (relative to screen size).
 #'
 #'
-#' @return An integer
+#' @return A single integer: the Y position of touch point 0 in pixels, relative to the top edge of the window.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -4049,7 +4442,7 @@ get_touch_y <- function() {
 #'
 #' @param index An integer.
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): the position of touch point `index` in pixels, relative to the top-left of the window.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -4074,7 +4467,7 @@ get_touch_position <- function(index) {
 #'
 #' @param index An integer.
 #'
-#' @return An integer
+#' @return A single integer: the identifier of the touch point at `index`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -4098,7 +4491,7 @@ get_touch_point_id <- function(index) {
 #' Get number of touch points.
 #'
 #'
-#' @return An integer
+#' @return A single integer: the number of active touch points.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -4122,6 +4515,8 @@ get_touch_point_count <- function() {
 #'
 #' @param flags A non-negative integer.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -4130,8 +4525,10 @@ get_touch_point_count <- function() {
 #'
 #' @eval .family_seealso("set_gestures_enabled")
 #'
-#' @examplesIf FALSE
-#' set_gestures_enabled(0L)
+#' @examplesIf has_display()
+#' with_window({
+#'   set_gestures_enabled(1L)   # tap gesture
+#' })
 #'
 #' @export
 set_gestures_enabled <- function(flags) {
@@ -4145,7 +4542,7 @@ set_gestures_enabled <- function(flags) {
 #'
 #' @param gesture A non-negative integer.
 #'
-#' @return A logical
+#' @return `TRUE` if the gesture identified by `gesture` was detected this frame, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -4169,7 +4566,7 @@ is_gesture_detected <- function(gesture) {
 #' Get latest detected gesture.
 #'
 #'
-#' @return An integer
+#' @return A single integer: a bitmask of the currently active gesture flags (see the `gesture` enum); 0 if no gesture is active.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -4192,7 +4589,7 @@ get_gesture_detected <- function() {
 #' Get gesture hold time in seconds.
 #'
 #'
-#' @return A number
+#' @return A single number: the duration of the current hold gesture in seconds.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -4215,7 +4612,7 @@ get_gesture_hold_duration <- function() {
 #' Get gesture drag vector.
 #'
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): the displacement of the last drag gesture in pixels.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -4238,7 +4635,7 @@ get_gesture_drag_vector <- function() {
 #' Get gesture drag angle.
 #'
 #'
-#' @return A number
+#' @return A single number: the angle of the last drag gesture in degrees (0 = right, counterclockwise).
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -4261,7 +4658,7 @@ get_gesture_drag_angle <- function() {
 #' Get gesture pinch delta.
 #'
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): the difference vector between the two pinch touch points in pixels.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -4284,7 +4681,7 @@ get_gesture_pinch_vector <- function() {
 #' Get gesture pinch angle.
 #'
 #'
-#' @return A number
+#' @return A single number: the angle between the two pinch touch points in degrees (0 = right, counterclockwise).
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -4309,6 +4706,8 @@ get_gesture_pinch_angle <- function() {
 #' @param texture A texture.
 #' @param source A rectangle.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -4317,8 +4716,16 @@ get_gesture_pinch_angle <- function() {
 #'
 #' @eval .family_seealso("set_shapes_texture")
 #'
-#' @examplesIf FALSE
-#' set_shapes_texture(texture(0L, 64L, 64L, 1L, 7L), rectangle(10, 10, 200, 100))
+#' @examplesIf has_display()
+#' with_window({
+#'   img <- gen_image_checked(32L, 32L, 8L, 8L, "white", "lightgray")
+#'   tex <- load_texture_from_image(img)
+#'   unload_image(img)
+#'   set_shapes_texture(tex, rectangle(0, 0, 32, 32))
+#'   out <- raylibr_screenshot(function() draw_rectangle(50L, 50L, 150L, 150L, "white"))
+#'   unload_texture(tex)
+#'   out
+#' })
 #'
 #' @export
 set_shapes_texture <- function(texture, source) {
@@ -4332,7 +4739,7 @@ set_shapes_texture <- function(texture, source) {
 #' Get texture that is used for shapes drawing.
 #'
 #'
-#' @return A texture
+#' @return An object of class `texture` with fields `id`, `width`, `height`, `mipmaps`, and `format`: the texture currently used as the source for drawing shapes.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -4355,7 +4762,7 @@ get_shapes_texture <- function() {
 #' Get texture source rectangle that is used for shapes drawing.
 #'
 #'
-#' @return A rectangle
+#' @return An object of class `rectangle` with fields `x`, `y`, `width`, and `height`: the source region within the shapes texture used for drawing shapes.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -4381,6 +4788,8 @@ get_shapes_texture_rectangle <- function() {
 #' @param pos_y An integer.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -4389,7 +4798,7 @@ get_shapes_texture_rectangle <- function() {
 #'
 #' @eval .family_seealso("draw_pixel")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_pixel(100L, 100L, "red"))
 #'
 #' @export
@@ -4415,6 +4824,8 @@ draw_pixel <- function(pos_x, pos_y, color) {
 #' @param position A numeric vector of length 2.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -4423,7 +4834,7 @@ draw_pixel <- function(pos_x, pos_y, color) {
 #'
 #' @eval .family_seealso("draw_pixel_v")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_pixel_v(c(200, 150), "red"))
 #'
 #' @export
@@ -4450,6 +4861,8 @@ draw_pixel_v <- function(position, color) {
 #' @param end_pos_y An integer.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -4458,7 +4871,7 @@ draw_pixel_v <- function(position, color) {
 #'
 #' @eval .family_seealso("draw_line")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_line(50L, 250L, 350L, 50L, "red"))
 #'
 #' @export
@@ -4489,6 +4902,8 @@ draw_line <- function(start_pos_x, start_pos_y, end_pos_x, end_pos_y, color) {
 #' @param end_pos A numeric vector of length 2.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -4497,7 +4912,7 @@ draw_line <- function(start_pos_x, start_pos_y, end_pos_x, end_pos_y, color) {
 #'
 #' @eval .family_seealso("draw_line_v")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_line_v(c(200, 150), c(200, 150), "red"))
 #'
 #' @export
@@ -4525,6 +4940,8 @@ draw_line_v <- function(start_pos, end_pos, color) {
 #' @param thick A number.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -4533,7 +4950,7 @@ draw_line_v <- function(start_pos, end_pos, color) {
 #'
 #' @eval .family_seealso("draw_line_ex")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_line_ex(c(200, 150), c(200, 150), 3.0, "red"))
 #'
 #' @export
@@ -4563,6 +4980,8 @@ draw_line_ex <- function(start_pos, end_pos, thick, color) {
 #' @param thick A number.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -4571,7 +4990,7 @@ draw_line_ex <- function(start_pos, end_pos, thick, color) {
 #'
 #' @eval .family_seealso("draw_line_bezier")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_line_bezier(c(200, 150), c(200, 150), 3.0, "red"))
 #'
 #' @export
@@ -4602,6 +5021,8 @@ draw_line_bezier <- function(start_pos, end_pos, thick, color) {
 #' @param space_size An integer.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -4610,7 +5031,7 @@ draw_line_bezier <- function(start_pos, end_pos, thick, color) {
 #'
 #' @eval .family_seealso("draw_line_dashed")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_line_dashed(c(200, 150), c(200, 150), 0L, 0L, "red"))
 #'
 #' @export
@@ -4642,6 +5063,8 @@ draw_line_dashed <- function(start_pos, end_pos, dash_size, space_size, color) {
 #' @param radius A number.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -4650,7 +5073,7 @@ draw_line_dashed <- function(start_pos, end_pos, dash_size, space_size, color) {
 #'
 #' @eval .family_seealso("draw_circle")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() {
 #'   draw_circle(200L, 150L, 80.0, "yellow")
 #'   draw_circle(210L, 160L, 80.0, color_alpha("white", 0.3))
@@ -4682,6 +5105,8 @@ draw_circle <- function(center_x, center_y, radius, color) {
 #' @param radius A number.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -4690,7 +5115,7 @@ draw_circle <- function(center_x, center_y, radius, color) {
 #'
 #' @eval .family_seealso("draw_circle_v")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_circle_v(c(200, 150), 80.0, "red"))
 #'
 #' @export
@@ -4718,6 +5143,8 @@ draw_circle_v <- function(center, radius, color) {
 #' @param inner A color.
 #' @param outer A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -4726,7 +5153,7 @@ draw_circle_v <- function(center, radius, color) {
 #'
 #' @eval .family_seealso("draw_circle_gradient")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_circle_gradient(c(200, 150), 80.0, "red", "red"))
 #'
 #' @export
@@ -4758,6 +5185,8 @@ draw_circle_gradient <- function(center, radius, inner, outer) {
 #' @param segments An integer.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -4766,7 +5195,7 @@ draw_circle_gradient <- function(center, radius, inner, outer) {
 #'
 #' @eval .family_seealso("draw_circle_sector")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_circle_sector(c(200, 150), 80.0, 0.0, 270.0, 36L, "red"))
 #'
 #' @export
@@ -4802,6 +5231,8 @@ draw_circle_sector <- function(center, radius, start_angle, end_angle, segments,
 #' @param segments An integer.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -4810,7 +5241,7 @@ draw_circle_sector <- function(center, radius, start_angle, end_angle, segments,
 #'
 #' @eval .family_seealso("draw_circle_sector_lines")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_circle_sector_lines(
 #'                                   c(200, 150),
 #'                                   80.0,
@@ -4851,6 +5282,8 @@ draw_circle_sector_lines <- function(center, radius, start_angle, end_angle, seg
 #' @param radius A number.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -4859,7 +5292,7 @@ draw_circle_sector_lines <- function(center, radius, start_angle, end_angle, seg
 #'
 #' @eval .family_seealso("draw_circle_lines")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_circle_lines(200L, 150L, 80.0, "red"))
 #'
 #' @export
@@ -4888,6 +5321,8 @@ draw_circle_lines <- function(center_x, center_y, radius, color) {
 #' @param radius A number.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -4896,7 +5331,7 @@ draw_circle_lines <- function(center_x, center_y, radius, color) {
 #'
 #' @eval .family_seealso("draw_circle_lines_v")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_circle_lines_v(c(200, 150), 80.0, "red"))
 #'
 #' @export
@@ -4925,6 +5360,8 @@ draw_circle_lines_v <- function(center, radius, color) {
 #' @param radius_v A number.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -4933,7 +5370,7 @@ draw_circle_lines_v <- function(center, radius, color) {
 #'
 #' @eval .family_seealso("draw_ellipse")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_ellipse(200L, 150L, 80.0, 80.0, "red"))
 #'
 #' @export
@@ -4965,6 +5402,8 @@ draw_ellipse <- function(center_x, center_y, radius_h, radius_v, color) {
 #' @param radius_v A number.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -4973,7 +5412,7 @@ draw_ellipse <- function(center_x, center_y, radius_h, radius_v, color) {
 #'
 #' @eval .family_seealso("draw_ellipse_v")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_ellipse_v(c(200, 150), 80.0, 80.0, "red"))
 #'
 #' @export
@@ -5004,6 +5443,8 @@ draw_ellipse_v <- function(center, radius_h, radius_v, color) {
 #' @param radius_v A number.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -5012,7 +5453,7 @@ draw_ellipse_v <- function(center, radius_h, radius_v, color) {
 #'
 #' @eval .family_seealso("draw_ellipse_lines")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_ellipse_lines(200L, 150L, 80.0, 80.0, "red"))
 #'
 #' @export
@@ -5044,6 +5485,8 @@ draw_ellipse_lines <- function(center_x, center_y, radius_h, radius_v, color) {
 #' @param radius_v A number.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -5052,7 +5495,7 @@ draw_ellipse_lines <- function(center_x, center_y, radius_h, radius_v, color) {
 #'
 #' @eval .family_seealso("draw_ellipse_lines_v")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_ellipse_lines_v(c(200, 150), 80.0, 80.0, "red"))
 #'
 #' @export
@@ -5085,6 +5528,8 @@ draw_ellipse_lines_v <- function(center, radius_h, radius_v, color) {
 #' @param segments An integer.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -5093,7 +5538,7 @@ draw_ellipse_lines_v <- function(center, radius_h, radius_v, color) {
 #'
 #' @eval .family_seealso("draw_ring")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_ring(c(200, 150), 80.0, 80.0, 0.0, 270.0, 36L, "red"))
 #'
 #' @export
@@ -5132,6 +5577,8 @@ draw_ring <- function(center, inner_radius, outer_radius, start_angle, end_angle
 #' @param segments An integer.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -5140,7 +5587,7 @@ draw_ring <- function(center, inner_radius, outer_radius, start_angle, end_angle
 #'
 #' @eval .family_seealso("draw_ring_lines")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_ring_lines(c(200, 150), 80.0, 80.0, 0.0, 270.0, 36L, "red"))
 #'
 #' @export
@@ -5177,6 +5624,8 @@ draw_ring_lines <- function(center, inner_radius, outer_radius, start_angle, end
 #' @param height An integer.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -5185,7 +5634,7 @@ draw_ring_lines <- function(center, inner_radius, outer_radius, start_angle, end
 #'
 #' @eval .family_seealso("draw_rectangle")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_rectangle(100L, 100L, 200L, 100L, "red"))
 #'
 #' @export
@@ -5216,6 +5665,8 @@ draw_rectangle <- function(pos_x, pos_y, width, height, color) {
 #' @param size A numeric vector of length 2.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -5224,7 +5675,7 @@ draw_rectangle <- function(pos_x, pos_y, width, height, color) {
 #'
 #' @eval .family_seealso("draw_rectangle_v")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_rectangle_v(c(200, 150), c(200, 150), "red"))
 #'
 #' @export
@@ -5250,6 +5701,8 @@ draw_rectangle_v <- function(position, size, color) {
 #' @param rec A rectangle.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -5258,7 +5711,7 @@ draw_rectangle_v <- function(position, size, color) {
 #'
 #' @eval .family_seealso("draw_rectangle_rec")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_rectangle_rec(rectangle(100, 75, 200, 150), "red"))
 #'
 #' @export
@@ -5284,6 +5737,8 @@ draw_rectangle_rec <- function(rec, color) {
 #' @param rotation A number.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -5292,7 +5747,7 @@ draw_rectangle_rec <- function(rec, color) {
 #'
 #' @eval .family_seealso("draw_rectangle_pro")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_rectangle_pro(
 #'                                   rectangle(100, 75, 200, 150),
 #'                                   c(0, 0),
@@ -5329,6 +5784,8 @@ draw_rectangle_pro <- function(rec, origin, rotation, color) {
 #' @param top A color.
 #' @param bottom A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -5337,7 +5794,7 @@ draw_rectangle_pro <- function(rec, origin, rotation, color) {
 #'
 #' @eval .family_seealso("draw_rectangle_gradient_v")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_rectangle_gradient_v(100L, 100L, 200L, 100L, "red", "red"))
 #'
 #' @export
@@ -5373,6 +5830,8 @@ draw_rectangle_gradient_v <- function(pos_x, pos_y, width, height, top, bottom) 
 #' @param left A color.
 #' @param right A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -5381,7 +5840,7 @@ draw_rectangle_gradient_v <- function(pos_x, pos_y, width, height, top, bottom) 
 #'
 #' @eval .family_seealso("draw_rectangle_gradient_h")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_rectangle_gradient_h(100L, 100L, 200L, 100L, "red", "red"))
 #'
 #' @export
@@ -5416,6 +5875,8 @@ draw_rectangle_gradient_h <- function(pos_x, pos_y, width, height, left, right) 
 #' @param bottom_right A color.
 #' @param top_right A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -5424,7 +5885,7 @@ draw_rectangle_gradient_h <- function(pos_x, pos_y, width, height, left, right) 
 #'
 #' @eval .family_seealso("draw_rectangle_gradient_ex")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_rectangle_gradient_ex(
 #'                                   rectangle(100, 75, 200, 150),
 #'                                   "red",
@@ -5463,6 +5924,8 @@ draw_rectangle_gradient_ex <- function(rec, top_left, bottom_left, bottom_right,
 #' @param height An integer.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -5471,7 +5934,7 @@ draw_rectangle_gradient_ex <- function(rec, top_left, bottom_left, bottom_right,
 #'
 #' @eval .family_seealso("draw_rectangle_lines")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_rectangle_lines(100L, 100L, 200L, 100L, "red"))
 #'
 #' @export
@@ -5502,6 +5965,8 @@ draw_rectangle_lines <- function(pos_x, pos_y, width, height, color) {
 #' @param line_thick A number.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -5510,7 +5975,7 @@ draw_rectangle_lines <- function(pos_x, pos_y, width, height, color) {
 #'
 #' @eval .family_seealso("draw_rectangle_lines_ex")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_rectangle_lines_ex(rectangle(100, 75, 200, 150), 3.0, "red"))
 #'
 #' @export
@@ -5538,6 +6003,8 @@ draw_rectangle_lines_ex <- function(rec, line_thick, color) {
 #' @param segments An integer.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -5546,7 +6013,7 @@ draw_rectangle_lines_ex <- function(rec, line_thick, color) {
 #'
 #' @eval .family_seealso("draw_rectangle_rounded")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_rectangle_rounded(
 #'                                   rectangle(100, 75, 200, 150),
 #'                                   0.3,
@@ -5581,6 +6048,8 @@ draw_rectangle_rounded <- function(rec, roundness, segments, color) {
 #' @param segments An integer.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -5589,7 +6058,7 @@ draw_rectangle_rounded <- function(rec, roundness, segments, color) {
 #'
 #' @eval .family_seealso("draw_rectangle_rounded_lines")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_rectangle_rounded_lines(
 #'                                   rectangle(100, 75, 200, 150),
 #'                                   0.3,
@@ -5625,6 +6094,8 @@ draw_rectangle_rounded_lines <- function(rec, roundness, segments, color) {
 #' @param line_thick A number.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -5633,7 +6104,7 @@ draw_rectangle_rounded_lines <- function(rec, roundness, segments, color) {
 #'
 #' @eval .family_seealso("draw_rectangle_rounded_lines_ex")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_rectangle_rounded_lines_ex(
 #'                                   rectangle(100, 75, 200, 150),
 #'                                   0.3,
@@ -5671,6 +6142,8 @@ draw_rectangle_rounded_lines_ex <- function(rec, roundness, segments, line_thick
 #' @param v3 A numeric vector of length 2.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -5679,7 +6152,7 @@ draw_rectangle_rounded_lines_ex <- function(rec, roundness, segments, line_thick
 #'
 #' @eval .family_seealso("draw_triangle")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_triangle(c(200, 50), c(100, 250), c(300, 250), "red"))
 #'
 #' @export
@@ -5709,6 +6182,8 @@ draw_triangle <- function(v1, v2, v3, color) {
 #' @param v3 A numeric vector of length 2.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -5717,7 +6192,7 @@ draw_triangle <- function(v1, v2, v3, color) {
 #'
 #' @eval .family_seealso("draw_triangle_lines")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_triangle_lines(c(200, 50), c(100, 250), c(300, 250), "red"))
 #'
 #' @export
@@ -5748,6 +6223,8 @@ draw_triangle_lines <- function(v1, v2, v3, color) {
 #' @param rotation A number.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -5756,7 +6233,7 @@ draw_triangle_lines <- function(v1, v2, v3, color) {
 #'
 #' @eval .family_seealso("draw_poly")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_poly(c(200, 150), 6L, 80.0, 0.0, "red"))
 #'
 #' @export
@@ -5789,6 +6266,8 @@ draw_poly <- function(center, sides, radius, rotation, color) {
 #' @param rotation A number.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -5797,7 +6276,7 @@ draw_poly <- function(center, sides, radius, rotation, color) {
 #'
 #' @eval .family_seealso("draw_poly_lines")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_poly_lines(c(200, 150), 6L, 80.0, 0.0, "red"))
 #'
 #' @export
@@ -5831,6 +6310,8 @@ draw_poly_lines <- function(center, sides, radius, rotation, color) {
 #' @param line_thick A number.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -5839,7 +6320,7 @@ draw_poly_lines <- function(center, sides, radius, rotation, color) {
 #'
 #' @eval .family_seealso("draw_poly_lines_ex")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_poly_lines_ex(c(200, 150), 6L, 80.0, 0.0, 3.0, "red"))
 #'
 #' @export
@@ -5873,6 +6354,8 @@ draw_poly_lines_ex <- function(center, sides, radius, rotation, line_thick, colo
 #' @param thick A number.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -5881,7 +6364,7 @@ draw_poly_lines_ex <- function(center, sides, radius, rotation, line_thick, colo
 #'
 #' @eval .family_seealso("draw_spline_segment_linear")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_spline_segment_linear(c(200, 50), c(100, 250), 3.0, "red"))
 #'
 #' @export
@@ -5913,6 +6396,8 @@ draw_spline_segment_linear <- function(p1, p2, thick, color) {
 #' @param thick A number.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -5921,7 +6406,7 @@ draw_spline_segment_linear <- function(p1, p2, thick, color) {
 #'
 #' @eval .family_seealso("draw_spline_segment_basis")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_spline_segment_basis(
 #'                                   c(200, 50),
 #'                                   c(100, 250),
@@ -5964,6 +6449,8 @@ draw_spline_segment_basis <- function(p1, p2, p3, p4, thick, color) {
 #' @param thick A number.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -5972,7 +6459,7 @@ draw_spline_segment_basis <- function(p1, p2, p3, p4, thick, color) {
 #'
 #' @eval .family_seealso("draw_spline_segment_catmull_rom")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_spline_segment_catmull_rom(
 #'                                   c(200, 50),
 #'                                   c(100, 250),
@@ -6014,6 +6501,8 @@ draw_spline_segment_catmull_rom <- function(p1, p2, p3, p4, thick, color) {
 #' @param thick A number.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -6022,7 +6511,7 @@ draw_spline_segment_catmull_rom <- function(p1, p2, p3, p4, thick, color) {
 #'
 #' @eval .family_seealso("draw_spline_segment_bezier_quadratic")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_spline_segment_bezier_quadratic(
 #'                                   c(200, 50),
 #'                                   c(200, 150),
@@ -6062,6 +6551,8 @@ draw_spline_segment_bezier_quadratic <- function(p1, c2, p3, thick, color) {
 #' @param thick A number.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -6070,7 +6561,7 @@ draw_spline_segment_bezier_quadratic <- function(p1, c2, p3, thick, color) {
 #'
 #' @eval .family_seealso("draw_spline_segment_bezier_cubic")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_spline_segment_bezier_cubic(
 #'                                   c(200, 50),
 #'                                   c(200, 150),
@@ -6110,7 +6601,7 @@ draw_spline_segment_bezier_cubic <- function(p1, c2, c3, p4, thick, color) {
 #' @param end_pos A numeric vector of length 2.
 #' @param t A number.
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): the linearly interpolated point between `start_pos` and `end_pos` at parameter `t` (0.0 = `start_pos`, 1.0 = `end_pos`).
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -6141,7 +6632,7 @@ get_spline_point_linear <- function(start_pos, end_pos, t) {
 #' @param p4 A numeric vector of length 2.
 #' @param t A number.
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): the point on the B-Spline at parameter `t` (0.0 to 1.0), defined by control points `p1`, `p2`, `p3`, and `p4`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -6174,7 +6665,7 @@ get_spline_point_basis <- function(p1, p2, p3, p4, t) {
 #' @param p4 A numeric vector of length 2.
 #' @param t A number.
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): the point on the Catmull-Rom spline at parameter `t` (0.0 to 1.0), defined by four control points `p1`, `p2`, `p3`, and `p4`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -6206,7 +6697,7 @@ get_spline_point_catmull_rom <- function(p1, p2, p3, p4, t) {
 #' @param p3 A numeric vector of length 2.
 #' @param t A number.
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): the point on the quadratic Bezier curve at parameter `t` (0.0 to 1.0), with endpoints `p1` and `p3` and control point `c2`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -6238,7 +6729,7 @@ get_spline_point_bezier_quad <- function(p1, c2, p3, t) {
 #' @param p4 A numeric vector of length 2.
 #' @param t A number.
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): the point on the cubic Bezier curve at parameter `t` (0.0 to 1.0), with endpoints `p1` and `p4` and control points `c2` and `c3`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -6268,7 +6759,7 @@ get_spline_point_bezier_cubic <- function(p1, c2, c3, p4, t) {
 #' @param rec1 A rectangle.
 #' @param rec2 A rectangle.
 #'
-#' @return A logical
+#' @return `TRUE` if `rec1` and `rec2` overlap, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -6297,7 +6788,7 @@ check_collision_recs <- function(rec1, rec2) {
 #' @param center2 A numeric vector of length 2.
 #' @param radius2 A number.
 #'
-#' @return A logical
+#' @return `TRUE` if the two circles (defined by `center1`/`radius1` and `center2`/`radius2`) overlap, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -6327,7 +6818,7 @@ check_collision_circles <- function(center1, radius1, center2, radius2) {
 #' @param radius A number.
 #' @param rec A rectangle.
 #'
-#' @return A logical
+#' @return `TRUE` if the circle defined by `center` and `radius` overlaps `rec`, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -6357,7 +6848,7 @@ check_collision_circle_rec <- function(center, radius, rec) {
 #' @param p1 A numeric vector of length 2.
 #' @param p2 A numeric vector of length 2.
 #'
-#' @return A logical
+#' @return `TRUE` if the circle defined by `center` and `radius` intersects the line segment from `p1` to `p2`, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -6386,7 +6877,7 @@ check_collision_circle_line <- function(center, radius, p1, p2) {
 #' @param point A numeric vector of length 2.
 #' @param rec A rectangle.
 #'
-#' @return A logical
+#' @return `TRUE` if `point` is inside `rec`, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -6414,7 +6905,7 @@ check_collision_point_rec <- function(point, rec) {
 #' @param center A numeric vector of length 2.
 #' @param radius A number.
 #'
-#' @return A logical
+#' @return `TRUE` if `point` is inside the circle defined by `center` and `radius`, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -6444,7 +6935,7 @@ check_collision_point_circle <- function(point, center, radius) {
 #' @param p2 A numeric vector of length 2.
 #' @param p3 A numeric vector of length 2.
 #'
-#' @return A logical
+#' @return `TRUE` if `point` is inside the triangle defined by `p1`, `p2`, and `p3`, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -6475,7 +6966,7 @@ check_collision_point_triangle <- function(point, p1, p2, p3) {
 #' @param p2 A numeric vector of length 2.
 #' @param threshold An integer.
 #'
-#' @return A logical
+#' @return `TRUE` if `point` lies within `threshold` pixels of the line segment from `p1` to `p2`, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -6504,7 +6995,7 @@ check_collision_point_line <- function(point, p1, p2, threshold) {
 #' @param rec1 A rectangle.
 #' @param rec2 A rectangle.
 #'
-#' @return A rectangle
+#' @return An object of class `rectangle` with fields `x`, `y`, `width`, and `height`: the intersection of `rec1` and `rec2`, or a zero-size rectangle if they do not overlap.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -6530,7 +7021,7 @@ get_collision_rec <- function(rec1, rec2) {
 #'
 #' @param file_name A string.
 #'
-#' @return An image
+#' @return An object of class `image`: the image data from `file_name` loaded into CPU memory, or an image with no data if the file could not be loaded. Free it with [unload_image()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -6540,8 +7031,14 @@ get_collision_rec <- function(rec1, rec2) {
 #'
 #' @eval .family_seealso("load_image")
 #'
-#' @examplesIf FALSE
-#' load_image("file.png")
+#' @examples
+#' img <- gen_image_color(64L, 64L, "coral")
+#' png_file <- tempfile(fileext = ".png")
+#' export_image(img, png_file)
+#' unload_image(img)
+#' img2 <- load_image(png_file)
+#' unlink(png_file)
+#' unload_image(img2)
 #'
 #' @export
 load_image <- function(file_name) {
@@ -6559,7 +7056,7 @@ load_image <- function(file_name) {
 #' @param format An integer.
 #' @param header_size An integer.
 #'
-#' @return An image
+#' @return An object of class `image`: image data loaded from the raw binary file `file_name`, interpreted as `width` x `height` pixels in `format`, skipping `header_size` bytes at the start. Free it with [unload_image()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -6569,8 +7066,12 @@ load_image <- function(file_name) {
 #'
 #' @eval .family_seealso("load_image_raw")
 #'
-#' @examplesIf FALSE
-#' load_image_raw("file.png", 800L, 450L, 0L, 32L)
+#' @examples
+#' raw_file <- tempfile(fileext = ".raw")
+#' writeBin(as.raw(rep(c(255L, 0L, 0L, 255L), 4L)), raw_file)  # 4 red RGBA pixels
+#' img <- load_image_raw(raw_file, 2L, 2L, 7L, 0L)             # 7 = R8G8B8A8
+#' unlink(raw_file)
+#' unload_image(img)
 #'
 #' @export
 load_image_raw <- function(file_name, width, height, format, header_size) {
@@ -6588,7 +7089,7 @@ load_image_raw <- function(file_name, width, height, format, header_size) {
 #'
 #' @param texture A texture.
 #'
-#' @return An image
+#' @return An object of class `image`: the pixel data of `texture` downloaded from GPU memory into CPU memory. Free it with [unload_image()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -6598,8 +7099,15 @@ load_image_raw <- function(file_name, width, height, format, header_size) {
 #'
 #' @eval .family_seealso("load_image_from_texture")
 #'
-#' @examplesIf FALSE
-#' load_image_from_texture(texture(0L, 64L, 64L, 1L, 7L))
+#' @examplesIf has_display()
+#' with_window({
+#'   img <- gen_image_checked(32L, 32L, 8L, 8L, "white", "gray")
+#'   tex <- load_texture_from_image(img)
+#'   unload_image(img)
+#'   img2 <- load_image_from_texture(tex)
+#'   unload_texture(tex)
+#'   unload_image(img2)
+#' })
 #'
 #' @export
 load_image_from_texture <- function(texture) {
@@ -6612,7 +7120,7 @@ load_image_from_texture <- function(texture) {
 #' Load image from screen buffer and (screenshot).
 #'
 #'
-#' @return An image
+#' @return An object of class `image`: a snapshot of the current render framebuffer stored in CPU memory. Free it with [unload_image()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -6622,8 +7130,14 @@ load_image_from_texture <- function(texture) {
 #'
 #' @eval .family_seealso("load_image_from_screen")
 #'
-#' @examplesIf FALSE
-#' load_image_from_screen()
+#' @examplesIf has_display()
+#' with_window({
+#'   begin_drawing()
+#'   clear_background("navy")
+#'   draw_text("Captured!", 60L, 100L, 24L, "white")
+#'   end_drawing()
+#'   load_image_from_screen()
+#' })
 #'
 #' @export
 load_image_from_screen <- function() {
@@ -6636,7 +7150,7 @@ load_image_from_screen <- function() {
 #'
 #' @param image An image.
 #'
-#' @return A logical
+#' @return `TRUE` if `image` has valid pixel data and parameters, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -6661,6 +7175,8 @@ is_image_valid <- function(image) {
 #'
 #' @param image An image.
 #'
+#' @return No return value, called for the side effect of freeing the memory used by `image`.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -6669,8 +7185,9 @@ is_image_valid <- function(image) {
 #'
 #' @eval .family_seealso("unload_image")
 #'
-#' @examplesIf FALSE
-#' unload_image(gen_image_color(200, 200, "blue"))
+#' @examples
+#' img <- gen_image_color(64L, 64L, "coral")
+#' unload_image(img)
 #'
 #' @export
 unload_image <- function(image) {
@@ -6685,7 +7202,7 @@ unload_image <- function(image) {
 #' @param image An image.
 #' @param file_name A string.
 #'
-#' @return A logical
+#' @return `TRUE` if `image` data was written successfully to `file_name`, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -6695,8 +7212,13 @@ unload_image <- function(image) {
 #'
 #' @eval .family_seealso("export_image")
 #'
-#' @examplesIf FALSE
-#' export_image(gen_image_color(200, 200, "blue"), "file.png")
+#' @examples
+#' img <- gen_image_checked(64L, 64L, 8L, 8L, "white", "lightgray")
+#' out <- tempfile(fileext = ".png")
+#' export_image(img, out)
+#' file.exists(out)
+#' unlink(out)
+#' unload_image(img)
 #'
 #' @export
 export_image <- function(image, file_name) {
@@ -6712,7 +7234,7 @@ export_image <- function(image, file_name) {
 #' @param image An image.
 #' @param file_name A string.
 #'
-#' @return A logical
+#' @return `TRUE` if `image` was exported successfully as a C code header file (byte array) to `file_name`, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -6722,8 +7244,13 @@ export_image <- function(image, file_name) {
 #'
 #' @eval .family_seealso("export_image_as_code")
 #'
-#' @examplesIf FALSE
-#' export_image_as_code(gen_image_color(200, 200, "blue"), "file.png")
+#' @examples
+#' img <- gen_image_color(16L, 16L, "navy")
+#' out <- tempfile(fileext = ".h")
+#' export_image_as_code(img, out)
+#' file.exists(out)
+#' unlink(out)
+#' unload_image(img)
 #'
 #' @export
 export_image_as_code <- function(image, file_name) {
@@ -6740,7 +7267,7 @@ export_image_as_code <- function(image, file_name) {
 #' @param height An integer.
 #' @param color A color.
 #'
-#' @return An image
+#' @return An object of class `image`: a solid-color image of `width` x `height` pixels filled with `color`. Free it with [unload_image()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -6771,7 +7298,7 @@ gen_image_color <- function(width, height, color) {
 #' @param start A color.
 #' @param end A color.
 #'
-#' @return An image
+#' @return An object of class `image`: a procedural image with a linear gradient from `start` to `end`, in the direction given by `direction` in degrees (0 = vertical). Free it with [unload_image()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -6804,7 +7331,7 @@ gen_image_gradient_linear <- function(width, height, direction, start, end) {
 #' @param inner A color.
 #' @param outer A color.
 #'
-#' @return An image
+#' @return An object of class `image`: a procedural image with a radial gradient from `inner` at the center to `outer` at the edge, controlled by `density`. Free it with [unload_image()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -6837,7 +7364,7 @@ gen_image_gradient_radial <- function(width, height, density, inner, outer) {
 #' @param inner A color.
 #' @param outer A color.
 #'
-#' @return An image
+#' @return An object of class `image`: a procedural image with a square gradient from `inner` at the center to `outer` at the edge, controlled by `density`. Free it with [unload_image()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -6871,7 +7398,7 @@ gen_image_gradient_square <- function(width, height, density, inner, outer) {
 #' @param col1 A color.
 #' @param col2 A color.
 #'
-#' @return An image
+#' @return An object of class `image`: a procedural checkerboard image with `checks_x` x `checks_y` squares alternating between `col1` and `col2`. Free it with [unload_image()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -6905,7 +7432,7 @@ gen_image_checked <- function(width, height, checks_x, checks_y, col1, col2) {
 #' @param height An integer.
 #' @param factor A number.
 #'
-#' @return An image
+#' @return An object of class `image`: a procedural white noise image of `width` x `height` pixels; `factor` (0.0 to 1.0) controls the threshold between white and black pixels. Free it with [unload_image()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -6936,7 +7463,7 @@ gen_image_white_noise <- function(width, height, factor) {
 #' @param offset_y An integer.
 #' @param scale A number.
 #'
-#' @return An image
+#' @return An object of class `image`: a procedural Perlin noise image; `offset_x` and `offset_y` scroll the noise, and `scale` controls the frequency. Free it with [unload_image()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -6967,7 +7494,7 @@ gen_image_perlin_noise <- function(width, height, offset_x, offset_y, scale) {
 #' @param height An integer.
 #' @param tile_size An integer.
 #'
-#' @return An image
+#' @return An object of class `image`: a procedural image generated using the cellular algorithm, with cells of approximately `tile_size` pixels. Free it with [unload_image()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -6996,7 +7523,7 @@ gen_image_cellular <- function(width, height, tile_size) {
 #' @param height An integer.
 #' @param text A string.
 #'
-#' @return An image
+#' @return An object of class `image`: a grayscale image of `width` x `height` pixels generated by tiling the UTF-8 `text` string. Free it with [unload_image()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -7006,8 +7533,15 @@ gen_image_cellular <- function(width, height, tile_size) {
 #'
 #' @eval .family_seealso("gen_image_text")
 #'
-#' @examplesIf FALSE
-#' gen_image_text(800L, 450L, "Hello")
+#' @examplesIf has_display()
+#' with_window({
+#'   img <- gen_image_text(200L, 50L, "Hello!")
+#'   tex <- load_texture_from_image(img)
+#'   unload_image(img)
+#'   out <- raylibr_screenshot(function() draw_texture(tex, 20L, 20L, "white"))
+#'   unload_texture(tex)
+#'   out
+#' })
 #'
 #' @export
 gen_image_text <- function(width, height, text) {
@@ -7023,7 +7557,7 @@ gen_image_text <- function(width, height, text) {
 #'
 #' @param image An image.
 #'
-#' @return An image
+#' @return An object of class `image`: an independent copy of `image` stored in CPU memory. Free it with [unload_image()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -7049,7 +7583,7 @@ image_copy <- function(image) {
 #' @param image An image.
 #' @param rec A rectangle.
 #'
-#' @return An image
+#' @return An object of class `image`: a new image containing the rectangular region `rec` of `image`. Free it with [unload_image()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -7076,7 +7610,7 @@ image_from_image <- function(image, rec) {
 #' @param image An image.
 #' @param selected_channel An integer.
 #'
-#' @return An image
+#' @return An object of class `image`: a new GRAYSCALE image containing only the channel selected by `selected_channel` from `image`. Free it with [unload_image()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -7104,7 +7638,7 @@ image_from_channel <- function(image, selected_channel) {
 #' @param font_size An integer.
 #' @param color A color.
 #'
-#' @return An image
+#' @return An object of class `image`: a new image with `text` rendered using the default font at `font_size` in `color`. Free it with [unload_image()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -7114,8 +7648,15 @@ image_from_channel <- function(image, selected_channel) {
 #'
 #' @eval .family_seealso("image_text")
 #'
-#' @examplesIf FALSE
-#' image_text("Hello", 20L, "red")
+#' @examplesIf has_display()
+#' with_window({
+#'   img <- image_text("Hello", 20L, "darkblue")
+#'   tex <- load_texture_from_image(img)
+#'   unload_image(img)
+#'   out <- raylibr_screenshot(function() draw_texture(tex, 20L, 20L, "white"))
+#'   unload_texture(tex)
+#'   out
+#' })
 #'
 #' @export
 image_text <- function(text, font_size, color) {
@@ -7135,7 +7676,7 @@ image_text <- function(text, font_size, color) {
 #' @param spacing A number.
 #' @param tint A color.
 #'
-#' @return An image
+#' @return An object of class `image`: a new image with `text` rendered using `font` at `font_size` and `spacing`, tinted by `tint`. Free it with [unload_image()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -7145,8 +7686,15 @@ image_text <- function(text, font_size, color) {
 #'
 #' @eval .family_seealso("image_text_ex")
 #'
-#' @examplesIf FALSE
-#' image_text_ex(get_font_default(), "Hello", 1.0, 1.0, "red")
+#' @examplesIf has_display()
+#' with_window({
+#'   img <- image_text_ex(get_font_default(), "Hello!", 24.0, 1.0, "darkblue")
+#'   tex <- load_texture_from_image(img)
+#'   unload_image(img)
+#'   out <- raylibr_screenshot(function() draw_texture(tex, 20L, 20L, "white"))
+#'   unload_texture(tex)
+#'   out
+#' })
 #'
 #' @export
 image_text_ex <- function(font, text, font_size, spacing, tint) {
@@ -7165,7 +7713,7 @@ image_text_ex <- function(font, text, font_size, spacing, tint) {
 #' @param image An image.
 #' @param threshold A number.
 #'
-#' @return A rectangle
+#' @return An object of class `rectangle` with fields `x`, `y`, `width`, and `height`: the smallest rectangle containing all pixels with alpha above `threshold` (range 0.0 to 1.0).
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -7193,7 +7741,7 @@ get_image_alpha_border <- function(image, threshold) {
 #' @param x An integer.
 #' @param y An integer.
 #'
-#' @return A color
+#' @return A color (an object of class `color`): the RGBA color of the pixel at column `x` and row `y` of `image`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -7220,7 +7768,7 @@ get_image_color <- function(image, x, y) {
 #'
 #' @param file_name A string.
 #'
-#' @return A texture
+#' @return An object of class `texture` with fields `id`, `width`, `height`, `mipmaps`, and `format`: the image from `file_name` loaded into GPU memory, or a texture with `id` 0 if the file could not be loaded. Free it with [unload_texture()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -7230,8 +7778,18 @@ get_image_color <- function(image, x, y) {
 #'
 #' @eval .family_seealso("load_texture")
 #'
-#' @examplesIf FALSE
-#' load_texture("file.png")
+#' @examplesIf has_display()
+#' img <- gen_image_checked(64L, 64L, 8L, 8L, "white", "lightgray")
+#' png_file <- tempfile(fileext = ".png")
+#' export_image(img, png_file)
+#' unload_image(img)
+#' with_window({
+#'   tex <- load_texture(png_file)
+#'   out <- raylibr_screenshot(function() draw_texture(tex, 50L, 50L, "white"))
+#'   unload_texture(tex)
+#'   out
+#' })
+#' unlink(png_file)
 #'
 #' @export
 load_texture <- function(file_name) {
@@ -7245,7 +7803,7 @@ load_texture <- function(file_name) {
 #'
 #' @param image An image.
 #'
-#' @return A texture
+#' @return An object of class `texture` with fields `id`, `width`, `height`, `mipmaps`, and `format`: the pixel data of `image` uploaded to GPU memory. Free it with [unload_texture()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -7255,8 +7813,15 @@ load_texture <- function(file_name) {
 #'
 #' @eval .family_seealso("load_texture_from_image")
 #'
-#' @examplesIf FALSE
-#' load_texture_from_image(gen_image_color(200, 200, "blue"))
+#' @examplesIf has_display()
+#' with_window({
+#'   img <- gen_image_checked(64L, 64L, 8L, 8L, "steelblue", "white")
+#'   tex <- load_texture_from_image(img)
+#'   unload_image(img)
+#'   out <- raylibr_screenshot(function() draw_texture(tex, 50L, 50L, "white"))
+#'   unload_texture(tex)
+#'   out
+#' })
 #'
 #' @export
 load_texture_from_image <- function(image) {
@@ -7271,7 +7836,7 @@ load_texture_from_image <- function(image) {
 #' @param width An integer.
 #' @param height An integer.
 #'
-#' @return A render texture
+#' @return An object of class `render_texture` with fields `id`, `texture`, and `depth`: an off-screen render target of `width` x `height` pixels. Free it with [unload_render_texture()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -7281,8 +7846,13 @@ load_texture_from_image <- function(image) {
 #'
 #' @eval .family_seealso("load_render_texture")
 #'
-#' @examplesIf FALSE
-#' load_render_texture(800L, 450L)
+#' @examplesIf has_display()
+#' with_window({
+#'   rt <- load_render_texture(320L, 240L)
+#'   id <- rt$id
+#'   unload_render_texture(rt)
+#'   id
+#' })
 #'
 #' @export
 load_render_texture <- function(width, height) {
@@ -7297,7 +7867,7 @@ load_render_texture <- function(width, height) {
 #'
 #' @param texture A texture.
 #'
-#' @return A logical
+#' @return `TRUE` if `texture` is loaded on the GPU, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -7322,6 +7892,8 @@ is_texture_valid <- function(texture) {
 #'
 #' @param texture A texture.
 #'
+#' @return No return value, called for the side effect of freeing the memory used by `texture`.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -7330,8 +7902,13 @@ is_texture_valid <- function(texture) {
 #'
 #' @eval .family_seealso("unload_texture")
 #'
-#' @examplesIf FALSE
-#' unload_texture(texture(0L, 64L, 64L, 1L, 7L))
+#' @examplesIf has_display()
+#' with_window({
+#'   img <- gen_image_color(32L, 32L, "navy")
+#'   tex <- load_texture_from_image(img)
+#'   unload_image(img)
+#'   unload_texture(tex)
+#' })
 #'
 #' @export
 unload_texture <- function(texture) {
@@ -7345,7 +7922,7 @@ unload_texture <- function(texture) {
 #'
 #' @param target A render texture.
 #'
-#' @return A logical
+#' @return `TRUE` if `target` is a valid render texture loaded on the GPU, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -7355,8 +7932,13 @@ unload_texture <- function(texture) {
 #'
 #' @eval .family_seealso("is_render_texture_valid")
 #'
-#' @examplesIf FALSE
-#' is_render_texture_valid(load_render_texture(800, 450))
+#' @examplesIf has_display()
+#' with_window({
+#'   rt <- load_render_texture(100L, 100L)
+#'   valid <- is_render_texture_valid(rt)
+#'   unload_render_texture(rt)
+#'   valid
+#' })
 #'
 #' @export
 is_render_texture_valid <- function(target) {
@@ -7370,6 +7952,8 @@ is_render_texture_valid <- function(target) {
 #'
 #' @param target A render texture.
 #'
+#' @return No return value, called for the side effect of freeing the memory used by `target`.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -7378,8 +7962,11 @@ is_render_texture_valid <- function(target) {
 #'
 #' @eval .family_seealso("unload_render_texture")
 #'
-#' @examplesIf FALSE
-#' unload_render_texture(load_render_texture(800, 450))
+#' @examplesIf has_display()
+#' with_window({
+#'   rt <- load_render_texture(100L, 100L)
+#'   unload_render_texture(rt)
+#' })
 #'
 #' @export
 unload_render_texture <- function(target) {
@@ -7394,6 +7981,8 @@ unload_render_texture <- function(target) {
 #' @param texture A texture.
 #' @param filter An integer.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -7402,8 +7991,16 @@ unload_render_texture <- function(target) {
 #'
 #' @eval .family_seealso("set_texture_filter")
 #'
-#' @examplesIf FALSE
-#' set_texture_filter(texture(0L, 64L, 64L, 1L, 7L), 0L)
+#' @examplesIf has_display()
+#' with_window({
+#'   img <- gen_image_checked(64L, 64L, 8L, 8L, "white", "gray")
+#'   tex <- load_texture_from_image(img)
+#'   unload_image(img)
+#'   set_texture_filter(tex, 1L)  # 1 = TEXTURE_FILTER_BILINEAR
+#'   out <- raylibr_screenshot(function() draw_texture_ex(tex, c(50, 50), 0.0, 2.0, "white"))
+#'   unload_texture(tex)
+#'   out
+#' })
 #'
 #' @export
 set_texture_filter <- function(texture, filter) {
@@ -7419,6 +8016,8 @@ set_texture_filter <- function(texture, filter) {
 #' @param texture A texture.
 #' @param wrap An integer.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -7427,8 +8026,16 @@ set_texture_filter <- function(texture, filter) {
 #'
 #' @eval .family_seealso("set_texture_wrap")
 #'
-#' @examplesIf FALSE
-#' set_texture_wrap(texture(0L, 64L, 64L, 1L, 7L), 0L)
+#' @examplesIf has_display()
+#' with_window({
+#'   img <- gen_image_checked(32L, 32L, 8L, 8L, "white", "lightgray")
+#'   tex <- load_texture_from_image(img)
+#'   unload_image(img)
+#'   set_texture_wrap(tex, 0L)  # 0 = TEXTURE_WRAP_REPEAT
+#'   out <- raylibr_screenshot(function() draw_texture_ex(tex, c(50, 50), 0.0, 3.0, "white"))
+#'   unload_texture(tex)
+#'   out
+#' })
 #'
 #' @export
 set_texture_wrap <- function(texture, wrap) {
@@ -7446,6 +8053,8 @@ set_texture_wrap <- function(texture, wrap) {
 #' @param pos_y An integer.
 #' @param tint A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -7454,8 +8063,15 @@ set_texture_wrap <- function(texture, wrap) {
 #'
 #' @eval .family_seealso("draw_texture")
 #'
-#' @examplesIf FALSE
-#' draw_texture(texture(0L, 64L, 64L, 1L, 7L), 100L, 100L, "red")
+#' @examplesIf has_display()
+#' with_window({
+#'   img <- gen_image_checked(64L, 64L, 8L, 8L, "white", "lightgray")
+#'   tex <- load_texture_from_image(img)
+#'   unload_image(img)
+#'   out <- raylibr_screenshot(function() draw_texture(tex, 50L, 50L, "white"))
+#'   unload_texture(tex)
+#'   out
+#' })
 #'
 #' @export
 draw_texture <- function(texture, pos_x, pos_y, tint) {
@@ -7483,6 +8099,8 @@ draw_texture <- function(texture, pos_x, pos_y, tint) {
 #' @param position A numeric vector of length 2.
 #' @param tint A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -7491,8 +8109,15 @@ draw_texture <- function(texture, pos_x, pos_y, tint) {
 #'
 #' @eval .family_seealso("draw_texture_v")
 #'
-#' @examplesIf FALSE
-#' draw_texture_v(texture(0L, 64L, 64L, 1L, 7L), c(100, 100), "red")
+#' @examplesIf has_display()
+#' with_window({
+#'   img <- gen_image_color(64L, 64L, "gold")
+#'   tex <- load_texture_from_image(img)
+#'   unload_image(img)
+#'   out <- raylibr_screenshot(function() draw_texture_v(tex, c(50, 50), "white"))
+#'   unload_texture(tex)
+#'   out
+#' })
 #'
 #' @export
 draw_texture_v <- function(texture, position, tint) {
@@ -7520,6 +8145,8 @@ draw_texture_v <- function(texture, position, tint) {
 #' @param scale A number.
 #' @param tint A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -7528,8 +8155,15 @@ draw_texture_v <- function(texture, position, tint) {
 #'
 #' @eval .family_seealso("draw_texture_ex")
 #'
-#' @examplesIf FALSE
-#' draw_texture_ex(texture(0L, 64L, 64L, 1L, 7L), c(100, 100), 0.0, 1.0, "red")
+#' @examplesIf has_display()
+#' with_window({
+#'   img <- gen_image_checked(64L, 64L, 8L, 8L, "coral", "white")
+#'   tex <- load_texture_from_image(img)
+#'   unload_image(img)
+#'   out <- raylibr_screenshot(function() draw_texture_ex(tex, c(100, 50), 30.0, 1.5, "white"))
+#'   unload_texture(tex)
+#'   out
+#' })
 #'
 #' @export
 draw_texture_ex <- function(texture, position, rotation, scale, tint) {
@@ -7560,6 +8194,8 @@ draw_texture_ex <- function(texture, position, rotation, scale, tint) {
 #' @param position A numeric vector of length 2.
 #' @param tint A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -7568,8 +8204,16 @@ draw_texture_ex <- function(texture, position, rotation, scale, tint) {
 #'
 #' @eval .family_seealso("draw_texture_rec")
 #'
-#' @examplesIf FALSE
-#' draw_texture_rec(texture(0L, 64L, 64L, 1L, 7L), rectangle(10, 10, 200, 100), c(100, 100), "red")
+#' @examplesIf has_display()
+#' with_window({
+#'   img <- gen_image_checked(64L, 64L, 8L, 8L, "white", "lightgray")
+#'   tex <- load_texture_from_image(img)
+#'   unload_image(img)
+#'   src <- rectangle(0, 0, 32, 32)
+#'   out <- raylibr_screenshot(function() draw_texture_rec(tex, src, c(50, 50), "white"))
+#'   unload_texture(tex)
+#'   out
+#' })
 #'
 #' @export
 draw_texture_rec <- function(texture, source, position, tint) {
@@ -7600,6 +8244,8 @@ draw_texture_rec <- function(texture, source, position, tint) {
 #' @param rotation A number.
 #' @param tint A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -7608,15 +8254,19 @@ draw_texture_rec <- function(texture, source, position, tint) {
 #'
 #' @eval .family_seealso("draw_texture_pro")
 #'
-#' @examplesIf FALSE
-#' draw_texture_pro(
-#'     texture(0L, 64L, 64L, 1L, 7L),
-#'     rectangle(10, 10, 200, 100),
-#'     rectangle(10, 10, 200, 100),
-#'     c(100, 100),
-#'     0.0,
-#'     "red"
-#'   )
+#' @examplesIf has_display()
+#' with_window({
+#'   img <- gen_image_checked(64L, 64L, 8L, 8L, "white", "lightgray")
+#'   tex <- load_texture_from_image(img)
+#'   unload_image(img)
+#'   src <- rectangle(0, 0, 64, 64)
+#'   dst <- rectangle(100, 100, 128, 128)
+#'   out <- raylibr_screenshot(function() {
+#'     draw_texture_pro(tex, src, dst, c(0, 0), 15.0, "white")
+#'   })
+#'   unload_texture(tex)
+#'   out
+#' })
 #'
 #' @export
 draw_texture_pro <- function(texture, source, dest, origin, rotation, tint) {
@@ -7651,6 +8301,8 @@ draw_texture_pro <- function(texture, source, dest, origin, rotation, tint) {
 #' @param rotation A number.
 #' @param tint A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -7659,15 +8311,19 @@ draw_texture_pro <- function(texture, source, dest, origin, rotation, tint) {
 #'
 #' @eval .family_seealso("draw_texture_n_patch")
 #'
-#' @examplesIf FALSE
-#' draw_texture_n_patch(
-#'     texture(0L, 64L, 64L, 1L, 7L),
-#'     n_patch_info(rectangle(0, 0, 64, 64), 16L, 16L, 16L, 16L, 0L),
-#'     rectangle(10, 10, 200, 100),
-#'     c(100, 100),
-#'     0.0,
-#'     "red"
-#'   )
+#' @examplesIf has_display()
+#' with_window({
+#'   img <- gen_image_checked(64L, 64L, 8L, 8L, "white", "lightgray")
+#'   tex <- load_texture_from_image(img)
+#'   unload_image(img)
+#'   npi <- n_patch_info(rectangle(0, 0, 64, 64), 8L, 8L, 8L, 8L, 0L)  # 0 = 9-patch
+#'   dst <- rectangle(50, 50, 200, 150)
+#'   out <- raylibr_screenshot(function() {
+#'     draw_texture_n_patch(tex, npi, dst, c(0, 0), 0.0, "white")
+#'   })
+#'   unload_texture(tex)
+#'   out
+#' })
 #'
 #' @export
 draw_texture_n_patch <- function(texture, n_patch_info, dest, origin, rotation, tint) {
@@ -7698,7 +8354,7 @@ draw_texture_n_patch <- function(texture, n_patch_info, dest, origin, rotation, 
 #' @param col1 A color.
 #' @param col2 A color.
 #'
-#' @return A logical
+#' @return `TRUE` if `col1` and `col2` have identical RGBA components, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -7725,7 +8381,7 @@ color_is_equal <- function(col1, col2) {
 #' @param color A color.
 #' @param alpha A number.
 #'
-#' @return A color
+#' @return A color (an object of class `color`): `color` with its alpha component set to `alpha` (0.0 = fully transparent, 1.0 = fully opaque).
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -7751,7 +8407,7 @@ fade <- function(color, alpha) {
 #'
 #' @param color A color.
 #'
-#' @return An integer
+#' @return A single integer: the packed 32-bit hexadecimal representation of `color` as 0xRRGGBBAA.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -7776,7 +8432,7 @@ color_to_int <- function(color) {
 #'
 #' @param color A color.
 #'
-#' @return A numeric vector of length 4
+#' @return A numeric vector of length 4 (x, y, z, w): the RGBA components of `color` normalized to \[0, 1\], in the order red, green, blue, alpha.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -7801,7 +8457,7 @@ color_normalize <- function(color) {
 #'
 #' @param normalized A numeric vector of length 4.
 #'
-#' @return A color
+#' @return A color (an object of class `color`): the RGBA color corresponding to the normalized float components in `normalized` (each component in \[0, 1\]).
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -7826,7 +8482,7 @@ color_from_normalized <- function(normalized) {
 #'
 #' @param color A color.
 #'
-#' @return A numeric vector of length 3
+#' @return A numeric vector of length 3 (x, y, z): the hue (0 to 360 degrees), saturation (0 to 1), and value (0 to 1) of `color`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -7853,7 +8509,7 @@ color_to_hsv <- function(color) {
 #' @param saturation A number.
 #' @param value A number.
 #'
-#' @return A color
+#' @return A color (an object of class `color`): the RGBA color for the given `hue` (0 to 360 degrees), `saturation` (0 to 1), and `value` (0 to 1).
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -7881,7 +8537,7 @@ color_from_hsv <- function(hue, saturation, value) {
 #' @param color A color.
 #' @param tint A color.
 #'
-#' @return A color
+#' @return A color (an object of class `color`): `color` multiplied component-wise by `tint`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -7908,7 +8564,7 @@ color_tint <- function(color, tint) {
 #' @param color A color.
 #' @param factor A number.
 #'
-#' @return A color
+#' @return A color (an object of class `color`): `color` with brightness adjusted by `factor` (-1.0 = fully dark, 1.0 = fully bright).
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -7935,7 +8591,7 @@ color_brightness <- function(color, factor) {
 #' @param color A color.
 #' @param contrast A number.
 #'
-#' @return A color
+#' @return A color (an object of class `color`): `color` with contrast adjusted by `contrast` (range -1.0 to 1.0).
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -7962,7 +8618,7 @@ color_contrast <- function(color, contrast) {
 #' @param color A color.
 #' @param alpha A number.
 #'
-#' @return A color
+#' @return A color (an object of class `color`): `color` with its alpha component set to `alpha` (0.0 = fully transparent, 1.0 = fully opaque).
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -7990,7 +8646,7 @@ color_alpha <- function(color, alpha) {
 #' @param src A color.
 #' @param tint A color.
 #'
-#' @return A color
+#' @return A color (an object of class `color`): `src` alpha-blended into `dst`, tinted by `tint`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -8019,7 +8675,7 @@ color_alpha_blend <- function(dst, src, tint) {
 #' @param color2 A color.
 #' @param factor A number.
 #'
-#' @return A color
+#' @return A color (an object of class `color`): the linear interpolation between `color1` and `color2`, where `factor` = 0.0 gives `color1` and `factor` = 1.0 gives `color2`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -8046,7 +8702,7 @@ color_lerp <- function(color1, color2, factor) {
 #'
 #' @param hex_value A non-negative integer.
 #'
-#' @return A color
+#' @return A color (an object of class `color`): the RGBA color corresponding to the hexadecimal value `hex_value` (format 0xRRGGBBAA).
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -8073,7 +8729,7 @@ get_color <- function(hex_value) {
 #' @param height An integer.
 #' @param format An integer.
 #'
-#' @return An integer
+#' @return A single integer: the number of bytes required to store a `width` x `height` pixel image in `format`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -8099,7 +8755,7 @@ get_pixel_data_size <- function(width, height, format) {
 #' Get the default Font.
 #'
 #'
-#' @return A font
+#' @return An object of class `font`: the built-in default raylib font (8 x 8 pixel bitmap); no need to unload it.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -8123,7 +8779,7 @@ get_font_default <- function() {
 #'
 #' @param file_name A string.
 #'
-#' @return A font
+#' @return An object of class `font`: the font loaded from `file_name` into GPU memory, or the default font if the file could not be loaded. Free it with [unload_font()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -8133,8 +8789,32 @@ get_font_default <- function() {
 #'
 #' @eval .family_seealso("load_font")
 #'
-#' @examplesIf FALSE
-#' load_font("file.png")
+#' @examplesIf has_display()
+#' # load_font() also loads image files as sprite fonts: glyphs on a magenta
+#' # background, with the same gap between glyphs as around them, starting
+#' # with the space character
+#' chars <- intToUtf8(32:126, multiple = TRUE)
+#' with_window({
+#'   sheet <- raylibr_screenshot(function() {
+#'     clear_background("magenta")
+#'     for (i in seq_along(chars)) {
+#'       x <- 4L + ((i - 1L) %% 25L) * 22L
+#'       y <- 4L + ((i - 1L) %/% 25L) * 28L
+#'       draw_rectangle(x, y, 18L, 24L, "black")
+#'       draw_text(chars[i], x + 3L, y + 2L, 20L, "yellow")
+#'     }
+#'   })
+#'   font_file <- tempfile(fileext = ".png")
+#'   export_image(sheet, font_file)
+#'   font <- load_font(font_file)
+#'   img <- raylibr_screenshot(function() {
+#'     draw_text_ex(font, "Hello, sprite font!", c(20, 200), 28, 0, "white")
+#'   })
+#'   unload_font(font)
+#'   unload_image(sheet)
+#'   unlink(font_file)
+#'   img
+#' })
 #'
 #' @export
 load_font <- function(file_name) {
@@ -8150,7 +8830,7 @@ load_font <- function(file_name) {
 #' @param key A color.
 #' @param first_char An integer.
 #'
-#' @return A font
+#' @return An object of class `font`: a bitmap font loaded from `image`, using `key` as the transparent color and `first_char` as the codepoint of the first glyph. Free it with [unload_font()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -8160,8 +8840,25 @@ load_font <- function(file_name) {
 #'
 #' @eval .family_seealso("load_font_from_image")
 #'
-#' @examplesIf FALSE
-#' load_font_from_image(gen_image_color(200, 200, "blue"), "red", 0L)
+#' @examplesIf has_display()
+#' # A sprite font image: glyphs on a key colour (magenta), with the same gap
+#' # between glyphs as around them. Here: the letters A to Z, so the first
+#' # codepoint is 65 ("A")
+#' with_window({
+#'   sheet <- raylibr_screenshot(function() {
+#'     clear_background("magenta")
+#'     for (i in 1:26) {
+#'       x <- 4L + (i - 1L) * 22L
+#'       draw_rectangle(x, 4L, 18L, 24L, "black")
+#'       draw_text(LETTERS[i], x + 3L, 6L, 20L, "yellow")
+#'     }
+#'   })
+#'   font <- load_font_from_image(sheet, "magenta", 65L)
+#'   img <- raylibr_screenshot(function() draw_text_ex(font, "HELLO", c(40, 40), 48, 4, "white"))
+#'   unload_font(font)
+#'   unload_image(sheet)
+#'   img
+#' })
 #'
 #' @export
 load_font_from_image <- function(image, key, first_char) {
@@ -8177,7 +8874,7 @@ load_font_from_image <- function(image, key, first_char) {
 #'
 #' @param font A font.
 #'
-#' @return A logical
+#' @return `TRUE` if `font` has glyph data loaded (note: the GPU texture is not checked), otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -8202,6 +8899,8 @@ is_font_valid <- function(font) {
 #'
 #' @param font A font.
 #'
+#' @return No return value, called for the side effect of freeing the memory used by `font`.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -8210,8 +8909,32 @@ is_font_valid <- function(font) {
 #'
 #' @eval .family_seealso("unload_font")
 #'
-#' @examplesIf FALSE
-#' unload_font(get_font_default())
+#' @examplesIf has_display()
+#' # load_font() also loads image files as sprite fonts: glyphs on a magenta
+#' # background, with the same gap between glyphs as around them, starting
+#' # with the space character
+#' chars <- intToUtf8(32:126, multiple = TRUE)
+#' with_window({
+#'   sheet <- raylibr_screenshot(function() {
+#'     clear_background("magenta")
+#'     for (i in seq_along(chars)) {
+#'       x <- 4L + ((i - 1L) %% 25L) * 22L
+#'       y <- 4L + ((i - 1L) %/% 25L) * 28L
+#'       draw_rectangle(x, y, 18L, 24L, "black")
+#'       draw_text(chars[i], x + 3L, y + 2L, 20L, "yellow")
+#'     }
+#'   })
+#'   font_file <- tempfile(fileext = ".png")
+#'   export_image(sheet, font_file)
+#'   font <- load_font(font_file)
+#'   img <- raylibr_screenshot(function() {
+#'     draw_text_ex(font, "Hello, sprite font!", c(20, 200), 28, 0, "white")
+#'   })
+#'   unload_font(font)
+#'   unload_image(sheet)
+#'   unlink(font_file)
+#'   img
+#' })
 #'
 #' @export
 unload_font <- function(font) {
@@ -8226,7 +8949,7 @@ unload_font <- function(font) {
 #' @param font A font.
 #' @param file_name A string.
 #'
-#' @return A logical
+#' @return `TRUE` if `font` was exported successfully as a C code header file to `file_name`, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -8236,8 +8959,27 @@ unload_font <- function(font) {
 #'
 #' @eval .family_seealso("export_font_as_code")
 #'
-#' @examplesIf FALSE
-#' export_font_as_code(get_font_default(), "file.png")
+#' @examplesIf has_display()
+#' with_window({
+#'   # A sprite font with the letters A to Z (see load_font_from_image())
+#'   sheet <- raylibr_screenshot(function() {
+#'     clear_background("magenta")
+#'     for (i in 1:26) {
+#'       x <- 4L + (i - 1L) * 22L
+#'       draw_rectangle(x, 4L, 18L, 24L, "black")
+#'       draw_text(LETTERS[i], x + 3L, 6L, 20L, "yellow")
+#'     }
+#'   })
+#'   font <- load_font_from_image(sheet, "magenta", 65L)
+#'   # Write the font as C code, to embed it in a C program
+#'   header <- tempfile(fileext = ".h")
+#'   export_font_as_code(font, header)
+#'   code <- readLines(header)
+#'   unload_font(font)
+#'   unload_image(sheet)
+#'   unlink(header)
+#'   head(code, 12)
+#' })
 #'
 #' @export
 export_font_as_code <- function(font, file_name) {
@@ -8253,6 +8995,8 @@ export_font_as_code <- function(font, file_name) {
 #' @param pos_x An integer.
 #' @param pos_y An integer.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -8261,7 +9005,7 @@ export_font_as_code <- function(font, file_name) {
 #'
 #' @eval .family_seealso("draw_fps")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_fps(100L, 100L))
 #'
 #' @export
@@ -8288,6 +9032,8 @@ draw_fps <- function(pos_x = 10L, pos_y = 10L) {
 #' @param font_size An integer.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -8296,7 +9042,7 @@ draw_fps <- function(pos_x = 10L, pos_y = 10L) {
 #'
 #' @eval .family_seealso("draw_text")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() draw_text("Hello", 100L, 100L, 30L, "red"))
 #'
 #' @export
@@ -8330,6 +9076,8 @@ draw_text <- function(text, pos_x, pos_y, font_size, color = "black") {
 #' @param spacing A number.
 #' @param tint A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -8338,8 +9086,10 @@ draw_text <- function(text, pos_x, pos_y, font_size, color = "black") {
 #'
 #' @eval .family_seealso("draw_text_ex")
 #'
-#' @examplesIf FALSE
-#' draw_text_ex(get_font_default(), "Hello", c(100, 100), 1.0, 1.0, "red")
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() {
+#'   draw_text_ex(get_font_default(), "Hello, raylibr!", c(60, 100), 32.0, 2.0, "darkblue")
+#' })
 #'
 #' @export
 draw_text_ex <- function(font, text, position, font_size, spacing, tint) {
@@ -8376,6 +9126,8 @@ draw_text_ex <- function(font, text, position, font_size, spacing, tint) {
 #' @param spacing A number.
 #' @param tint A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -8384,8 +9136,10 @@ draw_text_ex <- function(font, text, position, font_size, spacing, tint) {
 #'
 #' @eval .family_seealso("draw_text_pro")
 #'
-#' @examplesIf FALSE
-#' draw_text_pro(get_font_default(), "Hello", c(100, 100), c(100, 100), 0.0, 1.0, 1.0, "red")
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() {
+#'   draw_text_pro(get_font_default(), "Rotated text", c(320, 240), c(60, 12), 45.0, 24.0, 1.0, "navy")
+#' })
 #'
 #' @export
 draw_text_pro <- function(font, text, position, origin, rotation, font_size, spacing, tint) {
@@ -8423,6 +9177,8 @@ draw_text_pro <- function(font, text, position, origin, rotation, font_size, spa
 #' @param font_size A number.
 #' @param tint A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -8431,8 +9187,11 @@ draw_text_pro <- function(font, text, position, origin, rotation, font_size, spa
 #'
 #' @eval .family_seealso("draw_text_codepoint")
 #'
-#' @examplesIf FALSE
-#' draw_text_codepoint(get_font_default(), 0L, c(100, 100), 1.0, "red")
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() {
+#'   draw_text_codepoint(get_font_default(), 65L, c(100, 100), 64.0, "darkblue")  # 65 = 'A'
+#'   draw_text_codepoint(get_font_default(), 66L, c(180, 100), 64.0, "coral")     # 66 = 'B'
+#' })
 #'
 #' @export
 draw_text_codepoint <- function(font, codepoint, position, font_size, tint) {
@@ -8460,6 +9219,8 @@ draw_text_codepoint <- function(font, codepoint, position, font_size, tint) {
 #'
 #' @param spacing An integer.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -8484,7 +9245,7 @@ set_text_line_spacing <- function(spacing) {
 #' @param text A string.
 #' @param font_size An integer.
 #'
-#' @return An integer
+#' @return A single integer: the width in pixels of `text` when rendered with the default font at `font_size`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -8494,8 +9255,10 @@ set_text_line_spacing <- function(spacing) {
 #'
 #' @eval .family_seealso("measure_text")
 #'
-#' @examplesIf FALSE
-#' measure_text("Hello", 20L)
+#' @examplesIf has_display()
+#' with_window({
+#'   measure_text("Hello, raylibr!", 20L)
+#' })
 #'
 #' @export
 measure_text <- function(text, font_size) {
@@ -8513,7 +9276,7 @@ measure_text <- function(text, font_size) {
 #' @param font_size A number.
 #' @param spacing A number.
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): the width and height in pixels of the bounding box of `text` rendered with `font` at `font_size` and character `spacing`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -8523,8 +9286,10 @@ measure_text <- function(text, font_size) {
 #'
 #' @eval .family_seealso("measure_text_ex")
 #'
-#' @examplesIf FALSE
-#' measure_text_ex(get_font_default(), "Hello", 1.0, 1.0)
+#' @examplesIf has_display()
+#' with_window({
+#'   measure_text_ex(get_font_default(), "Hello, raylibr!", 20.0, 1.0)
+#' })
 #'
 #' @export
 measure_text_ex <- function(font, text, font_size, spacing) {
@@ -8542,7 +9307,7 @@ measure_text_ex <- function(font, text, font_size, spacing) {
 #' @param font A font.
 #' @param codepoint An integer.
 #'
-#' @return An integer
+#' @return A single integer: the index of `codepoint` in `font`'s glyph array, or the index of the fallback '?' glyph if `codepoint` is not in the font.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -8552,8 +9317,10 @@ measure_text_ex <- function(font, text, font_size, spacing) {
 #'
 #' @eval .family_seealso("get_glyph_index")
 #'
-#' @examplesIf FALSE
-#' get_glyph_index(get_font_default(), 0L)
+#' @examplesIf has_display()
+#' with_window({
+#'   get_glyph_index(get_font_default(), 65L)  # codepoint 65 = 'A'
+#' })
 #'
 #' @export
 get_glyph_index <- function(font, codepoint) {
@@ -8569,7 +9336,7 @@ get_glyph_index <- function(font, codepoint) {
 #' @param font A font.
 #' @param codepoint An integer.
 #'
-#' @return A glyph_info
+#' @return An object of class `glyph_info` with fields `value`, `offset_x`, `offset_y`, `advance_x`, and `image`: metrics and bitmap for the glyph corresponding to `codepoint` in `font`, or the fallback '?' glyph if not found.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -8579,8 +9346,11 @@ get_glyph_index <- function(font, codepoint) {
 #'
 #' @eval .family_seealso("get_glyph_info")
 #'
-#' @examplesIf FALSE
-#' get_glyph_info(get_font_default(), 0L)
+#' @examplesIf has_display()
+#' with_window({
+#'   gi <- get_glyph_info(get_font_default(), 65L)  # codepoint 65 = 'A'
+#'   c(value = gi$value, advance_x = gi$advance_x)
+#' })
 #'
 #' @export
 get_glyph_info <- function(font, codepoint) {
@@ -8596,7 +9366,7 @@ get_glyph_info <- function(font, codepoint) {
 #' @param font A font.
 #' @param codepoint An integer.
 #'
-#' @return A rectangle
+#' @return An object of class `rectangle` with fields `x`, `y`, `width`, and `height`: the region in the font atlas texture where the glyph for `codepoint` is stored, or the region for '?' if `codepoint` is not in the font.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -8606,8 +9376,10 @@ get_glyph_info <- function(font, codepoint) {
 #'
 #' @eval .family_seealso("get_glyph_atlas_rec")
 #'
-#' @examplesIf FALSE
-#' get_glyph_atlas_rec(get_font_default(), 0L)
+#' @examplesIf has_display()
+#' with_window({
+#'   get_glyph_atlas_rec(get_font_default(), 65L)  # codepoint 65 = 'A'
+#' })
 #'
 #' @export
 get_glyph_atlas_rec <- function(font, codepoint) {
@@ -8622,7 +9394,7 @@ get_glyph_atlas_rec <- function(font, codepoint) {
 #'
 #' @param text A string.
 #'
-#' @return An integer
+#' @return A single integer: the number of Unicode codepoints (characters) in the UTF-8 encoded string `text`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -8632,8 +9404,9 @@ get_glyph_atlas_rec <- function(font, codepoint) {
 #'
 #' @eval .family_seealso("get_codepoint_count")
 #'
-#' @examplesIf FALSE
-#' get_codepoint_count("Hello")
+#' @examples
+#' get_codepoint_count("hello")
+#' get_codepoint_count("café")
 #'
 #' @export
 get_codepoint_count <- function(text) {
@@ -8648,7 +9421,7 @@ get_codepoint_count <- function(text) {
 #' @param text1 A string.
 #' @param text2 A string.
 #'
-#' @return A logical
+#' @return `TRUE` if `text1` and `text2` are identical (case-sensitive), otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -8658,8 +9431,9 @@ get_codepoint_count <- function(text) {
 #'
 #' @eval .family_seealso("text_is_equal")
 #'
-#' @examplesIf FALSE
-#' text_is_equal("Hello", "Hello")
+#' @examples
+#' text_is_equal("raylib", "raylib")
+#' text_is_equal("raylib", "Raylib")
 #'
 #' @export
 text_is_equal <- function(text1, text2) {
@@ -8674,7 +9448,7 @@ text_is_equal <- function(text1, text2) {
 #'
 #' @param text A string.
 #'
-#' @return An integer
+#' @return A single integer: the number of bytes in `text` up to (but not including) the null terminator.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -8684,8 +9458,9 @@ text_is_equal <- function(text1, text2) {
 #'
 #' @eval .family_seealso("text_length")
 #'
-#' @examplesIf FALSE
-#' text_length("Hello")
+#' @examples
+#' text_length("hello")
+#' text_length("")
 #'
 #' @export
 text_length <- function(text) {
@@ -8701,7 +9476,7 @@ text_length <- function(text) {
 #' @param position An integer.
 #' @param length An integer.
 #'
-#' @return A string
+#' @return A single string: the substring of `text` starting at byte `position` with `length` bytes.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -8711,8 +9486,8 @@ text_length <- function(text) {
 #'
 #' @eval .family_seealso("text_subtext")
 #'
-#' @examplesIf FALSE
-#' text_subtext("Hello", 0L, 0L)
+#' @examples
+#' text_subtext("hello world", 6L, 5L)
 #'
 #' @export
 text_subtext <- function(text, position, length) {
@@ -8728,7 +9503,7 @@ text_subtext <- function(text, position, length) {
 #'
 #' @param text A string.
 #'
-#' @return A string
+#' @return A single string: `text` with all space characters removed and the remaining words concatenated.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -8738,8 +9513,8 @@ text_subtext <- function(text, position, length) {
 #'
 #' @eval .family_seealso("text_remove_spaces")
 #'
-#' @examplesIf FALSE
-#' text_remove_spaces("Hello")
+#' @examples
+#' text_remove_spaces("hello world foo")
 #'
 #' @export
 text_remove_spaces <- function(text) {
@@ -8755,7 +9530,7 @@ text_remove_spaces <- function(text) {
 #' @param begin A string.
 #' @param end A string.
 #'
-#' @return A string
+#' @return A single string: the substring of `text` found between the first occurrence of `begin` and the next occurrence of `end`, or an empty string if the delimiters are not found.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -8765,8 +9540,8 @@ text_remove_spaces <- function(text) {
 #'
 #' @eval .family_seealso("get_text_between")
 #'
-#' @examplesIf FALSE
-#' get_text_between("Hello", "text", "text")
+#' @examples
+#' get_text_between("say [hello] world", "[", "]")
 #'
 #' @export
 get_text_between <- function(text, begin, end) {
@@ -8784,7 +9559,7 @@ get_text_between <- function(text, begin, end) {
 #' @param search A string.
 #' @param replacement A string.
 #'
-#' @return A string
+#' @return A single string: `text` with the first occurrence of `search` replaced by `replacement`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -8794,8 +9569,8 @@ get_text_between <- function(text, begin, end) {
 #'
 #' @eval .family_seealso("text_replace")
 #'
-#' @examplesIf FALSE
-#' text_replace("Hello", "text", "text")
+#' @examples
+#' text_replace("hello world", "world", "raylib")
 #'
 #' @export
 text_replace <- function(text, search, replacement) {
@@ -8813,7 +9588,7 @@ text_replace <- function(text, search, replacement) {
 #' @param search A string.
 #' @param replacement A string.
 #'
-#' @return A string
+#' @return A single string: a new string with every occurrence of `search` in `text` replaced by `replacement`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -8823,8 +9598,9 @@ text_replace <- function(text, search, replacement) {
 #'
 #' @eval .family_seealso("text_replace_alloc")
 #'
-#' @examplesIf FALSE
-#' text_replace_alloc("Hello", "text", "text")
+#' @examples
+#' # Same result as text_replace(); in C, the result is newly allocated memory
+#' text_replace_alloc("one fish, two fish", "fish", "cat")
 #'
 #' @export
 text_replace_alloc <- function(text, search, replacement) {
@@ -8843,7 +9619,7 @@ text_replace_alloc <- function(text, search, replacement) {
 #' @param end A string.
 #' @param replacement A string.
 #'
-#' @return A string
+#' @return A single string: `text` with the content between the first occurrence of `begin` and the following occurrence of `end` replaced by `replacement`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -8853,8 +9629,8 @@ text_replace_alloc <- function(text, search, replacement) {
 #'
 #' @eval .family_seealso("text_replace_between")
 #'
-#' @examplesIf FALSE
-#' text_replace_between("Hello", "text", "text", "text")
+#' @examples
+#' text_replace_between("say [HELLO] world", "[", "]", "HI")
 #'
 #' @export
 text_replace_between <- function(text, begin, end, replacement) {
@@ -8874,7 +9650,7 @@ text_replace_between <- function(text, begin, end, replacement) {
 #' @param end A string.
 #' @param replacement A string.
 #'
-#' @return A string
+#' @return A single string: a new string with the content of `text` between the first occurrence of `begin` and the following occurrence of `end` replaced by `replacement`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -8884,8 +9660,9 @@ text_replace_between <- function(text, begin, end, replacement) {
 #'
 #' @eval .family_seealso("text_replace_between_alloc")
 #'
-#' @examplesIf FALSE
-#' text_replace_between_alloc("Hello", "text", "text", "text")
+#' @examples
+#' # Same result as text_replace_between(); in C, the result is newly allocated memory
+#' text_replace_between_alloc("say [HELLO] world", "[", "]", "HI")
 #'
 #' @export
 text_replace_between_alloc <- function(text, begin, end, replacement) {
@@ -8904,7 +9681,7 @@ text_replace_between_alloc <- function(text, begin, end, replacement) {
 #' @param insert A string.
 #' @param position An integer.
 #'
-#' @return A string
+#' @return A single string: a new string with `insert` spliced into `text` at byte position `position` (uses an internal static buffer; overwritten by subsequent calls).
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -8914,8 +9691,8 @@ text_replace_between_alloc <- function(text, begin, end, replacement) {
 #'
 #' @eval .family_seealso("text_insert")
 #'
-#' @examplesIf FALSE
-#' text_insert("Hello", "text", 0L)
+#' @examples
+#' text_insert("hello world", ", dear", 5L)
 #'
 #' @export
 text_insert <- function(text, insert, position) {
@@ -8933,7 +9710,7 @@ text_insert <- function(text, insert, position) {
 #' @param insert A string.
 #' @param position An integer.
 #'
-#' @return A string
+#' @return A single string: a new string with `insert` spliced into `text` at byte position `position`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -8943,8 +9720,9 @@ text_insert <- function(text, insert, position) {
 #'
 #' @eval .family_seealso("text_insert_alloc")
 #'
-#' @examplesIf FALSE
-#' text_insert_alloc("Hello", "text", 0L)
+#' @examples
+#' # Same result as text_insert(); in C, the result is newly allocated memory
+#' text_insert_alloc("hello world", ", dear", 5L)
 #'
 #' @export
 text_insert_alloc <- function(text, insert, position) {
@@ -8961,7 +9739,7 @@ text_insert_alloc <- function(text, insert, position) {
 #' @param text A string.
 #' @param search A string.
 #'
-#' @return An integer
+#' @return A single integer: the byte offset of the first occurrence of `search` in `text`, or -1 if not found.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -8971,8 +9749,9 @@ text_insert_alloc <- function(text, insert, position) {
 #'
 #' @eval .family_seealso("text_find_index")
 #'
-#' @examplesIf FALSE
-#' text_find_index("Hello", "text")
+#' @examples
+#' text_find_index("hello world", "world")
+#' text_find_index("hello world", "xyz")
 #'
 #' @export
 text_find_index <- function(text, search) {
@@ -8987,7 +9766,7 @@ text_find_index <- function(text, search) {
 #'
 #' @param text A string.
 #'
-#' @return A string
+#' @return A single string: `text` converted to upper-case.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -8997,8 +9776,8 @@ text_find_index <- function(text, search) {
 #'
 #' @eval .family_seealso("text_to_upper")
 #'
-#' @examplesIf FALSE
-#' text_to_upper("Hello")
+#' @examples
+#' text_to_upper("hello world")
 #'
 #' @export
 text_to_upper <- function(text) {
@@ -9012,7 +9791,7 @@ text_to_upper <- function(text) {
 #'
 #' @param text A string.
 #'
-#' @return A string
+#' @return A single string: `text` converted to lower-case.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -9022,8 +9801,8 @@ text_to_upper <- function(text) {
 #'
 #' @eval .family_seealso("text_to_lower")
 #'
-#' @examplesIf FALSE
-#' text_to_lower("Hello")
+#' @examples
+#' text_to_lower("Hello World")
 #'
 #' @export
 text_to_lower <- function(text) {
@@ -9037,7 +9816,7 @@ text_to_lower <- function(text) {
 #'
 #' @param text A string.
 #'
-#' @return A string
+#' @return A single string: `text` converted to PascalCase (each word capitalized).
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -9047,8 +9826,8 @@ text_to_lower <- function(text) {
 #'
 #' @eval .family_seealso("text_to_pascal")
 #'
-#' @examplesIf FALSE
-#' text_to_pascal("Hello")
+#' @examples
+#' text_to_pascal("hello world")
 #'
 #' @export
 text_to_pascal <- function(text) {
@@ -9062,7 +9841,7 @@ text_to_pascal <- function(text) {
 #'
 #' @param text A string.
 #'
-#' @return A string
+#' @return A single string: `text` converted to snake_case (words separated by underscores).
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -9072,8 +9851,8 @@ text_to_pascal <- function(text) {
 #'
 #' @eval .family_seealso("text_to_snake")
 #'
-#' @examplesIf FALSE
-#' text_to_snake("Hello")
+#' @examples
+#' text_to_snake("hello world")
 #'
 #' @export
 text_to_snake <- function(text) {
@@ -9087,7 +9866,7 @@ text_to_snake <- function(text) {
 #'
 #' @param text A string.
 #'
-#' @return A string
+#' @return A single string: `text` converted to camelCase (first word lower-case, subsequent words capitalized).
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -9097,8 +9876,8 @@ text_to_snake <- function(text) {
 #'
 #' @eval .family_seealso("text_to_camel")
 #'
-#' @examplesIf FALSE
-#' text_to_camel("Hello")
+#' @examples
+#' text_to_camel("hello world")
 #'
 #' @export
 text_to_camel <- function(text) {
@@ -9112,7 +9891,7 @@ text_to_camel <- function(text) {
 #'
 #' @param text A string.
 #'
-#' @return An integer
+#' @return A single integer: the integer value parsed from `text`, or 0 if `text` does not contain a valid integer.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -9122,8 +9901,9 @@ text_to_camel <- function(text) {
 #'
 #' @eval .family_seealso("text_to_integer")
 #'
-#' @examplesIf FALSE
-#' text_to_integer("Hello")
+#' @examples
+#' text_to_integer("42")
+#' text_to_integer("-7")
 #'
 #' @export
 text_to_integer <- function(text) {
@@ -9137,7 +9917,7 @@ text_to_integer <- function(text) {
 #'
 #' @param text A string.
 #'
-#' @return A number
+#' @return A single number: the floating-point value parsed from `text`, or 0.0 if `text` does not contain a valid number.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -9147,8 +9927,9 @@ text_to_integer <- function(text) {
 #'
 #' @eval .family_seealso("text_to_float")
 #'
-#' @examplesIf FALSE
-#' text_to_float("Hello")
+#' @examples
+#' text_to_float("3.14")
+#' text_to_float("-1.5")
 #'
 #' @export
 text_to_float <- function(text) {
@@ -9164,6 +9945,8 @@ text_to_float <- function(text) {
 #' @param end_pos A numeric vector of length 3.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -9172,7 +9955,7 @@ text_to_float <- function(text) {
 #'
 #' @eval .family_seealso("draw_line_3d")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot_3d(function() draw_line_3d(c(-1, 0, 0), c(1, 0, 0), "red"))
 #'
 #' @export
@@ -9198,6 +9981,8 @@ draw_line_3d <- function(start_pos, end_pos, color) {
 #' @param position A numeric vector of length 3.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -9206,7 +9991,7 @@ draw_line_3d <- function(start_pos, end_pos, color) {
 #'
 #' @eval .family_seealso("draw_point_3d")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot_3d(function() draw_point_3d(c(0, 0, 0), "red"))
 #'
 #' @export
@@ -9233,6 +10018,8 @@ draw_point_3d <- function(position, color) {
 #' @param rotation_angle A number.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -9241,7 +10028,7 @@ draw_point_3d <- function(position, color) {
 #'
 #' @eval .family_seealso("draw_circle_3d")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot_3d(function() draw_circle_3d(c(0, 0, 0), 1.0, c(0, 1, 0), 0.0, "red"))
 #'
 #' @export
@@ -9273,6 +10060,8 @@ draw_circle_3d <- function(center, radius, rotation_axis, rotation_angle, color)
 #' @param v3 A numeric vector of length 3.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -9281,7 +10070,7 @@ draw_circle_3d <- function(center, radius, rotation_axis, rotation_angle, color)
 #'
 #' @eval .family_seealso("draw_triangle_3d")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot_3d(function() draw_triangle_3d(c(-1, 0, 0), c(1, 0, 0), c(0, 1, 0), "red"))
 #'
 #' @export
@@ -9312,6 +10101,8 @@ draw_triangle_3d <- function(v1, v2, v3, color) {
 #' @param length A number.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -9320,7 +10111,7 @@ draw_triangle_3d <- function(v1, v2, v3, color) {
 #'
 #' @eval .family_seealso("draw_cube")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot_3d(function() draw_cube(c(0, 0, 0), 2.0, 2.0, 2.0, "red"))
 #'
 #' @export
@@ -9351,6 +10142,8 @@ draw_cube <- function(position, width, height, length, color) {
 #' @param size A numeric vector of length 3.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -9359,7 +10152,7 @@ draw_cube <- function(position, width, height, length, color) {
 #'
 #' @eval .family_seealso("draw_cube_v")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot_3d(function() draw_cube_v(c(0, 0, 0), c(2, 2, 2), "red"))
 #'
 #' @export
@@ -9388,6 +10181,8 @@ draw_cube_v <- function(position, size, color) {
 #' @param length A number.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -9396,7 +10191,7 @@ draw_cube_v <- function(position, size, color) {
 #'
 #' @eval .family_seealso("draw_cube_wires")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot_3d(function() draw_cube_wires(c(0, 0, 0), 2.0, 2.0, 2.0, "red"))
 #'
 #' @export
@@ -9427,6 +10222,8 @@ draw_cube_wires <- function(position, width, height, length, color) {
 #' @param size A numeric vector of length 3.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -9435,7 +10232,7 @@ draw_cube_wires <- function(position, width, height, length, color) {
 #'
 #' @eval .family_seealso("draw_cube_wires_v")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot_3d(function() draw_cube_wires_v(c(0, 0, 0), c(2, 2, 2), "red"))
 #'
 #' @export
@@ -9462,6 +10259,8 @@ draw_cube_wires_v <- function(position, size, color) {
 #' @param radius A number.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -9470,7 +10269,7 @@ draw_cube_wires_v <- function(position, size, color) {
 #'
 #' @eval .family_seealso("draw_sphere")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot_3d(function() draw_sphere(c(0, 0, 0), 1.0, "red"))
 #'
 #' @export
@@ -9499,6 +10298,8 @@ draw_sphere <- function(center_pos, radius, color) {
 #' @param slices An integer.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -9507,7 +10308,7 @@ draw_sphere <- function(center_pos, radius, color) {
 #'
 #' @eval .family_seealso("draw_sphere_ex")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot_3d(function() draw_sphere_ex(c(0, 0, 0), 1.0, 16L, 16L, "red"))
 #'
 #' @export
@@ -9540,6 +10341,8 @@ draw_sphere_ex <- function(center_pos, radius, rings, slices, color) {
 #' @param slices An integer.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -9548,7 +10351,7 @@ draw_sphere_ex <- function(center_pos, radius, rings, slices, color) {
 #'
 #' @eval .family_seealso("draw_sphere_wires")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot_3d(function() draw_sphere_wires(c(0, 0, 0), 1.0, 16L, 16L, "red"))
 #'
 #' @export
@@ -9582,6 +10385,8 @@ draw_sphere_wires <- function(center_pos, radius, rings, slices, color) {
 #' @param slices An integer.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -9590,7 +10395,7 @@ draw_sphere_wires <- function(center_pos, radius, rings, slices, color) {
 #'
 #' @eval .family_seealso("draw_cylinder")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot_3d(function() draw_cylinder(c(0, 0, 0), 1.0, 1.0, 2.0, 16L, "red"))
 #'
 #' @export
@@ -9626,6 +10431,8 @@ draw_cylinder <- function(position, radius_top, radius_bottom, height, slices, c
 #' @param sides An integer.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -9634,7 +10441,7 @@ draw_cylinder <- function(position, radius_top, radius_bottom, height, slices, c
 #'
 #' @eval .family_seealso("draw_cylinder_ex")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot_3d(function() draw_cylinder_ex(c(-1, 0, 0), c(1, 0, 0), 1.0, 1.0, 16L, "red"))
 #'
 #' @export
@@ -9670,6 +10477,8 @@ draw_cylinder_ex <- function(start_pos, end_pos, start_radius, end_radius, sides
 #' @param slices An integer.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -9678,7 +10487,7 @@ draw_cylinder_ex <- function(start_pos, end_pos, start_radius, end_radius, sides
 #'
 #' @eval .family_seealso("draw_cylinder_wires")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot_3d(function() draw_cylinder_wires(c(0, 0, 0), 1.0, 1.0, 2.0, 16L, "red"))
 #'
 #' @export
@@ -9714,6 +10523,8 @@ draw_cylinder_wires <- function(position, radius_top, radius_bottom, height, sli
 #' @param sides An integer.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -9722,7 +10533,7 @@ draw_cylinder_wires <- function(position, radius_top, radius_bottom, height, sli
 #'
 #' @eval .family_seealso("draw_cylinder_wires_ex")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot_3d(function() draw_cylinder_wires_ex(
 #'                                      c(-1, 0, 0),
 #'                                      c(1, 0, 0),
@@ -9765,6 +10576,8 @@ draw_cylinder_wires_ex <- function(start_pos, end_pos, start_radius, end_radius,
 #' @param rings An integer.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -9773,7 +10586,7 @@ draw_cylinder_wires_ex <- function(start_pos, end_pos, start_radius, end_radius,
 #'
 #' @eval .family_seealso("draw_capsule")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot_3d(function() draw_capsule(c(-1, 0, 0), c(1, 0, 0), 1.0, 16L, 16L, "red"))
 #'
 #' @export
@@ -9809,6 +10622,8 @@ draw_capsule <- function(start_pos, end_pos, radius, slices, rings, color) {
 #' @param rings An integer.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -9817,7 +10632,7 @@ draw_capsule <- function(start_pos, end_pos, radius, slices, rings, color) {
 #'
 #' @eval .family_seealso("draw_capsule_wires")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot_3d(function() draw_capsule_wires(
 #'                                      c(-1, 0, 0),
 #'                                      c(1, 0, 0),
@@ -9857,6 +10672,8 @@ draw_capsule_wires <- function(start_pos, end_pos, radius, slices, rings, color)
 #' @param size A numeric vector of length 2.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -9865,7 +10682,7 @@ draw_capsule_wires <- function(start_pos, end_pos, radius, slices, rings, color)
 #'
 #' @eval .family_seealso("draw_plane")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot_3d(function() draw_plane(c(0, 0, 0), c(4, 4), "red"))
 #'
 #' @export
@@ -9891,6 +10708,8 @@ draw_plane <- function(center_pos, size, color) {
 #' @param ray A ray.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -9899,8 +10718,11 @@ draw_plane <- function(center_pos, size, color) {
 #'
 #' @eval .family_seealso("draw_ray")
 #'
-#' @examplesIf FALSE
-#' draw_ray(ray(c(0, 0, 0), c(0, 0, 1)), "red")
+#' @examplesIf has_display()
+#' raylibr_screenshot_3d(function() {
+#'   r <- ray(c(-2, 1, 0), c(1, 0, 0))
+#'   draw_ray(r, "blue")
+#' })
 #'
 #' @export
 draw_ray <- function(ray, color) {
@@ -9923,6 +10745,8 @@ draw_ray <- function(ray, color) {
 #' @param slices An integer.
 #' @param spacing A number.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -9931,7 +10755,7 @@ draw_ray <- function(ray, color) {
 #'
 #' @eval .family_seealso("draw_grid")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' raylibr_screenshot_3d(function() draw_grid(16L, 1.0))
 #'
 #' @export
@@ -9954,7 +10778,7 @@ draw_grid <- function(slices = 10L, spacing = 1) {
 #'
 #' @param file_name A string.
 #'
-#' @return A model
+#' @return An object of class `model`: the model loaded from `file_name` including all meshes and materials, or a model with no meshes if the file could not be loaded. Free it with [unload_model()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -9964,8 +10788,17 @@ draw_grid <- function(slices = 10L, spacing = 1) {
 #'
 #' @eval .family_seealso("load_model")
 #'
-#' @examplesIf FALSE
-#' load_model("file.png")
+#' @examplesIf has_display()
+#' with_window({
+#'   mesh <- gen_mesh_cube(1.0, 1.0, 1.0)
+#'   tmp <- tempfile(fileext = ".obj")
+#'   export_mesh(mesh, tmp)
+#'   unload_mesh(mesh)
+#'   model <- load_model(tmp)
+#'   is_model_valid(model)
+#'   unload_model(model)
+#'   unlink(tmp)
+#' })
 #'
 #' @export
 load_model <- function(file_name) {
@@ -9979,7 +10812,7 @@ load_model <- function(file_name) {
 #'
 #' @param mesh A mesh.
 #'
-#' @return A model
+#' @return An object of class `model`: a model built from `mesh` with the default material applied. Free it with [unload_model()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -9989,8 +10822,15 @@ load_model <- function(file_name) {
 #'
 #' @eval .family_seealso("load_model_from_mesh")
 #'
-#' @examplesIf FALSE
-#' load_model_from_mesh(gen_mesh_cube(1.0, 1.0, 1.0))
+#' @examplesIf has_display()
+#' with_window({
+#'   mesh <- gen_mesh_sphere(0.5, 8L, 8L)
+#'   # load_model_from_mesh transfers mesh ownership to the model;
+#'   # call unload_model() only — not unload_mesh() — to avoid a double-free.
+#'   model <- load_model_from_mesh(mesh)
+#'   is_model_valid(model)
+#'   unload_model(model)
+#' })
 #'
 #' @export
 load_model_from_mesh <- function(mesh) {
@@ -10004,7 +10844,7 @@ load_model_from_mesh <- function(mesh) {
 #'
 #' @param model A model.
 #'
-#' @return A logical
+#' @return `TRUE` if `model` is loaded on the GPU (VAO/VBOs initialized), otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -10014,8 +10854,13 @@ load_model_from_mesh <- function(mesh) {
 #'
 #' @eval .family_seealso("is_model_valid")
 #'
-#' @examplesIf FALSE
-#' is_model_valid(load_model("model.obj"))
+#' @examplesIf has_display()
+#' with_window({
+#'   mesh <- gen_mesh_cube(1.0, 1.0, 1.0)
+#'   model <- load_model_from_mesh(mesh)
+#'   is_model_valid(model)
+#'   unload_model(model)
+#' })
 #'
 #' @export
 is_model_valid <- function(model) {
@@ -10029,6 +10874,8 @@ is_model_valid <- function(model) {
 #'
 #' @param model A model.
 #'
+#' @return No return value, called for the side effect of freeing the memory used by `model`.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -10037,8 +10884,15 @@ is_model_valid <- function(model) {
 #'
 #' @eval .family_seealso("unload_model")
 #'
-#' @examplesIf FALSE
-#' unload_model(load_model("model.obj"))
+#' @examplesIf has_display()
+#' with_window({
+#'   mesh <- gen_mesh_sphere(0.5, 8L, 8L)
+#'   # load_model_from_mesh transfers mesh ownership to the model;
+#'   # call unload_model() only — not unload_mesh() — to avoid a double-free.
+#'   model <- load_model_from_mesh(mesh)
+#'   is_model_valid(model)
+#'   unload_model(model)
+#' })
 #'
 #' @export
 unload_model <- function(model) {
@@ -10052,7 +10906,7 @@ unload_model <- function(model) {
 #'
 #' @param model A model.
 #'
-#' @return A bounding_box
+#' @return An object of class `bounding_box` with fields `min` and `max`: the axis-aligned bounding box covering all meshes in `model`, in model space.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -10062,8 +10916,14 @@ unload_model <- function(model) {
 #'
 #' @eval .family_seealso("get_model_bounding_box")
 #'
-#' @examplesIf FALSE
-#' get_model_bounding_box(load_model("model.obj"))
+#' @examplesIf has_display()
+#' with_window({
+#'   mesh <- gen_mesh_sphere(0.5, 8L, 8L)
+#'   model <- load_model_from_mesh(mesh)
+#'   bb <- get_model_bounding_box(model)
+#'   unload_model(model)
+#'   bb
+#' })
 #'
 #' @export
 get_model_bounding_box <- function(model) {
@@ -10080,6 +10940,8 @@ get_model_bounding_box <- function(model) {
 #' @param scale A number.
 #' @param tint A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -10088,8 +10950,16 @@ get_model_bounding_box <- function(model) {
 #'
 #' @eval .family_seealso("draw_model")
 #'
-#' @examplesIf FALSE
-#' draw_model(load_model("model.obj"), c(0, 5, 0), 1.0, "red")
+#' @examplesIf has_display()
+#' with_window({
+#'   mesh <- gen_mesh_cube(1.0, 1.0, 1.0)
+#'   model <- load_model_from_mesh(mesh)
+#'   img <- raylibr_screenshot_3d(function() {
+#'     draw_model(model, c(0, 0, 0), 1.0, "white")
+#'   })
+#'   unload_model(model)
+#'   img
+#' })
 #'
 #' @export
 draw_model <- function(model, position, scale, tint) {
@@ -10120,6 +10990,8 @@ draw_model <- function(model, position, scale, tint) {
 #' @param scale A numeric vector of length 3.
 #' @param tint A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -10128,8 +11000,18 @@ draw_model <- function(model, position, scale, tint) {
 #'
 #' @eval .family_seealso("draw_model_ex")
 #'
-#' @examplesIf FALSE
-#' draw_model_ex(load_model("model.obj"), c(0, 5, 0), c(0, 0, 0), 0.0, c(1, 1, 1), "red")
+#' @examplesIf has_display()
+#' with_window({
+#'   mesh <- gen_mesh_cube(1.0, 1.0, 1.0)
+#'   model <- load_model_from_mesh(mesh)
+#'   img <- raylibr_screenshot_3d(function() {
+#'     draw_model_ex(model, c(0, 0, 0),
+#'       rotation_axis = c(0, 1, 0), rotation_angle = 45.0,
+#'       scale = c(1, 1, 1), tint = "white")
+#'   })
+#'   unload_model(model)
+#'   img
+#' })
 #'
 #' @export
 draw_model_ex <- function(model, position, rotation_axis, rotation_angle, scale, tint) {
@@ -10162,6 +11044,8 @@ draw_model_ex <- function(model, position, rotation_axis, rotation_angle, scale,
 #' @param scale A number.
 #' @param tint A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -10170,8 +11054,16 @@ draw_model_ex <- function(model, position, rotation_axis, rotation_angle, scale,
 #'
 #' @eval .family_seealso("draw_model_wires")
 #'
-#' @examplesIf FALSE
-#' draw_model_wires(load_model("model.obj"), c(0, 5, 0), 1.0, "red")
+#' @examplesIf has_display()
+#' with_window({
+#'   mesh <- gen_mesh_sphere(0.5, 8L, 8L)
+#'   model <- load_model_from_mesh(mesh)
+#'   img <- raylibr_screenshot_3d(function() {
+#'     draw_model_wires(model, c(0, 0, 0), 1.0, "green")
+#'   })
+#'   unload_model(model)
+#'   img
+#' })
 #'
 #' @export
 draw_model_wires <- function(model, position, scale, tint) {
@@ -10202,6 +11094,8 @@ draw_model_wires <- function(model, position, scale, tint) {
 #' @param scale A numeric vector of length 3.
 #' @param tint A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -10210,8 +11104,18 @@ draw_model_wires <- function(model, position, scale, tint) {
 #'
 #' @eval .family_seealso("draw_model_wires_ex")
 #'
-#' @examplesIf FALSE
-#' draw_model_wires_ex(load_model("model.obj"), c(0, 5, 0), c(0, 0, 0), 0.0, c(1, 1, 1), "red")
+#' @examplesIf has_display()
+#' with_window({
+#'   mesh <- gen_mesh_torus(0.3, 0.8, 8L, 8L)
+#'   model <- load_model_from_mesh(mesh)
+#'   img <- raylibr_screenshot_3d(function() {
+#'     draw_model_wires_ex(model, c(0, 0, 0),
+#'       rotation_axis = c(1, 0, 0), rotation_angle = 30.0,
+#'       scale = c(1, 1, 1), tint = "gold")
+#'   })
+#'   unload_model(model)
+#'   img
+#' })
 #'
 #' @export
 draw_model_wires_ex <- function(model, position, rotation_axis, rotation_angle, scale, tint) {
@@ -10242,6 +11146,8 @@ draw_model_wires_ex <- function(model, position, rotation_axis, rotation_angle, 
 #' @param box A bounding_box.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -10250,8 +11156,11 @@ draw_model_wires_ex <- function(model, position, rotation_axis, rotation_angle, 
 #'
 #' @eval .family_seealso("draw_bounding_box")
 #'
-#' @examplesIf FALSE
-#' draw_bounding_box(bounding_box(c(-1, -1, -1), c(1, 1, 1)), "red")
+#' @examplesIf has_display()
+#' raylibr_screenshot_3d(function() {
+#'   bb <- bounding_box(c(-0.5, 0, -0.5), c(0.5, 1, 0.5))
+#'   draw_bounding_box(bb, "red")
+#' })
 #'
 #' @export
 draw_bounding_box <- function(box, color) {
@@ -10277,6 +11186,8 @@ draw_bounding_box <- function(box, color) {
 #' @param scale A number.
 #' @param tint A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -10285,8 +11196,16 @@ draw_bounding_box <- function(box, color) {
 #'
 #' @eval .family_seealso("draw_billboard")
 #'
-#' @examplesIf FALSE
-#' draw_billboard(camera_3d(c(0, 10, 10)), texture(0L, 64L, 64L, 1L, 7L), c(0, 5, 0), 1.0, "red")
+#' @examplesIf has_display()
+#' cam <- camera_3d(c(4, 4, 4))
+#' with_window({
+#'   tex <- load_texture_from_image(gen_image_checked(32L, 32L, 4L, 4L, "orange", "white"))
+#'   img <- raylibr_screenshot_3d(function() {
+#'     draw_billboard(cam, tex, c(0, 1, 0), 1.0, "white")
+#'   })
+#'   unload_texture(tex)
+#'   img
+#' })
 #'
 #' @export
 draw_billboard <- function(camera, texture, position, scale, tint) {
@@ -10319,6 +11238,8 @@ draw_billboard <- function(camera, texture, position, scale, tint) {
 #' @param size A numeric vector of length 2.
 #' @param tint A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -10327,15 +11248,17 @@ draw_billboard <- function(camera, texture, position, scale, tint) {
 #'
 #' @eval .family_seealso("draw_billboard_rec")
 #'
-#' @examplesIf FALSE
-#' draw_billboard_rec(
-#'     camera_3d(c(0, 10, 10)),
-#'     texture(0L, 64L, 64L, 1L, 7L),
-#'     rectangle(10, 10, 200, 100),
-#'     c(0, 5, 0),
-#'     c(100, 100),
-#'     "red"
-#'   )
+#' @examplesIf has_display()
+#' cam <- camera_3d(c(4, 4, 4))
+#' with_window({
+#'   tex <- load_texture_from_image(gen_image_checked(32L, 32L, 4L, 4L, "blue", "white"))
+#'   src <- rectangle(0, 0, 32, 32)
+#'   img <- raylibr_screenshot_3d(function() {
+#'     draw_billboard_rec(cam, tex, src, c(0, 1, 0), c(1.0, 1.0), "white")
+#'   })
+#'   unload_texture(tex)
+#'   img
+#' })
 #'
 #' @export
 draw_billboard_rec <- function(camera, texture, source, position, size, tint) {
@@ -10373,6 +11296,8 @@ draw_billboard_rec <- function(camera, texture, source, position, size, tint) {
 #' @param rotation A number.
 #' @param tint A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -10381,18 +11306,20 @@ draw_billboard_rec <- function(camera, texture, source, position, size, tint) {
 #'
 #' @eval .family_seealso("draw_billboard_pro")
 #'
-#' @examplesIf FALSE
-#' draw_billboard_pro(
-#'     camera_3d(c(0, 10, 10)),
-#'     texture(0L, 64L, 64L, 1L, 7L),
-#'     rectangle(10, 10, 200, 100),
-#'     c(0, 5, 0),
-#'     c(0, 1, 0),
-#'     c(100, 100),
-#'     c(100, 100),
-#'     0.0,
-#'     "red"
-#'   )
+#' @examplesIf has_display()
+#' cam <- camera_3d(c(4, 4, 4))
+#' with_window({
+#'   tex <- load_texture_from_image(gen_image_checked(32L, 32L, 4L, 4L, "green", "white"))
+#'   src <- rectangle(0, 0, 32, 32)
+#'   img <- raylibr_screenshot_3d(function() {
+#'     draw_billboard_pro(cam, tex, src,
+#'       position = c(0, 1, 0), up = c(0, 1, 0),
+#'       size = c(1.0, 1.0), origin = c(0.0, 0.0),
+#'       rotation = 0.0, tint = "white")
+#'   })
+#'   unload_texture(tex)
+#'   img
+#' })
 #'
 #' @export
 draw_billboard_pro <- function(camera, texture, source, position, up, size, origin, rotation, tint) {
@@ -10428,6 +11355,8 @@ draw_billboard_pro <- function(camera, texture, source, position, up, size, orig
 #'
 #' @param mesh A mesh.
 #'
+#' @return No return value, called for the side effect of freeing the memory used by `mesh`.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -10436,8 +11365,12 @@ draw_billboard_pro <- function(camera, texture, source, position, up, size, orig
 #'
 #' @eval .family_seealso("unload_mesh")
 #'
-#' @examplesIf FALSE
-#' unload_mesh(gen_mesh_cube(1.0, 1.0, 1.0))
+#' @examplesIf has_display()
+#' with_window({
+#'   mesh <- gen_mesh_cube(1.0, 1.0, 1.0)
+#'   get_mesh_bounding_box(mesh)
+#'   unload_mesh(mesh)
+#' })
 #'
 #' @export
 unload_mesh <- function(mesh) {
@@ -10453,6 +11386,8 @@ unload_mesh <- function(mesh) {
 #' @param material A material.
 #' @param transform A 4x4 numeric matrix.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -10461,8 +11396,17 @@ unload_mesh <- function(mesh) {
 #'
 #' @eval .family_seealso("draw_mesh")
 #'
-#' @examplesIf FALSE
-#' draw_mesh(gen_mesh_cube(1.0, 1.0, 1.0), load_material_default(), diag(4))
+#' @examplesIf has_display()
+#' with_window({
+#'   mesh <- gen_mesh_sphere(0.5, 8L, 8L)
+#'   mat <- load_material_default()
+#'   img <- raylibr_screenshot_3d(function() {
+#'     draw_mesh(mesh, mat, matrix_identity())
+#'   })
+#'   unload_material(mat)
+#'   unload_mesh(mesh)
+#'   img
+#' })
 #'
 #' @export
 draw_mesh <- function(mesh, material, transform) {
@@ -10486,7 +11430,7 @@ draw_mesh <- function(mesh, material, transform) {
 #'
 #' @param mesh A mesh.
 #'
-#' @return A bounding_box
+#' @return An object of class `bounding_box` with fields `min` and `max`: the axis-aligned bounding box of `mesh` in model space.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -10496,8 +11440,13 @@ draw_mesh <- function(mesh, material, transform) {
 #'
 #' @eval .family_seealso("get_mesh_bounding_box")
 #'
-#' @examplesIf FALSE
-#' get_mesh_bounding_box(gen_mesh_cube(1.0, 1.0, 1.0))
+#' @examplesIf has_display()
+#' with_window({
+#'   mesh <- gen_mesh_cube(2.0, 1.0, 0.5)
+#'   bb <- get_mesh_bounding_box(mesh)
+#'   unload_mesh(mesh)
+#'   bb
+#' })
 #'
 #' @export
 get_mesh_bounding_box <- function(mesh) {
@@ -10512,7 +11461,7 @@ get_mesh_bounding_box <- function(mesh) {
 #' @param mesh A mesh.
 #' @param file_name A string.
 #'
-#' @return A logical
+#' @return `TRUE` if `mesh` data was written successfully to `file_name`, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -10522,8 +11471,15 @@ get_mesh_bounding_box <- function(mesh) {
 #'
 #' @eval .family_seealso("export_mesh")
 #'
-#' @examplesIf FALSE
-#' export_mesh(gen_mesh_cube(1.0, 1.0, 1.0), "file.png")
+#' @examplesIf has_display()
+#' with_window({
+#'   mesh <- gen_mesh_cube(1.0, 1.0, 1.0)
+#'   tmp <- tempfile(fileext = ".obj")
+#'   export_mesh(mesh, tmp)
+#'   file.exists(tmp)
+#'   unlink(tmp)
+#'   unload_mesh(mesh)
+#' })
 #'
 #' @export
 export_mesh <- function(mesh, file_name) {
@@ -10539,7 +11495,7 @@ export_mesh <- function(mesh, file_name) {
 #' @param mesh A mesh.
 #' @param file_name A string.
 #'
-#' @return A logical
+#' @return `TRUE` if `mesh` was exported successfully as a C code header file to `file_name`, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -10549,8 +11505,15 @@ export_mesh <- function(mesh, file_name) {
 #'
 #' @eval .family_seealso("export_mesh_as_code")
 #'
-#' @examplesIf FALSE
-#' export_mesh_as_code(gen_mesh_cube(1.0, 1.0, 1.0), "file.png")
+#' @examplesIf has_display()
+#' with_window({
+#'   mesh <- gen_mesh_plane(2.0, 2.0, 2L, 2L)
+#'   tmp <- tempfile(fileext = ".h")
+#'   export_mesh_as_code(mesh, tmp)
+#'   file.exists(tmp)
+#'   unlink(tmp)
+#'   unload_mesh(mesh)
+#' })
 #'
 #' @export
 export_mesh_as_code <- function(mesh, file_name) {
@@ -10566,7 +11529,7 @@ export_mesh_as_code <- function(mesh, file_name) {
 #' @param sides An integer.
 #' @param radius A number.
 #'
-#' @return A mesh
+#' @return An object of class `mesh`: a regular polygon mesh with `sides` sides and the given `radius`. Free it with [unload_mesh()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -10576,8 +11539,12 @@ export_mesh_as_code <- function(mesh, file_name) {
 #'
 #' @eval .family_seealso("gen_mesh_poly")
 #'
-#' @examplesIf FALSE
-#' gen_mesh_poly(0L, 50.0)
+#' @examplesIf has_display()
+#' with_window({
+#'   mesh <- gen_mesh_poly(6L, 1.0)
+#'   get_mesh_bounding_box(mesh)
+#'   unload_mesh(mesh)
+#' })
 #'
 #' @export
 gen_mesh_poly <- function(sides, radius) {
@@ -10595,7 +11562,7 @@ gen_mesh_poly <- function(sides, radius) {
 #' @param res_x An integer.
 #' @param res_z An integer.
 #'
-#' @return A mesh
+#' @return An object of class `mesh`: a flat plane mesh with the given `width` and `length`, subdivided into `res_x` x `res_z` quads. Free it with [unload_mesh()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -10605,8 +11572,12 @@ gen_mesh_poly <- function(sides, radius) {
 #'
 #' @eval .family_seealso("gen_mesh_plane")
 #'
-#' @examplesIf FALSE
-#' gen_mesh_plane(200.0, 100.0, 0L, 0L)
+#' @examplesIf has_display()
+#' with_window({
+#'   mesh <- gen_mesh_plane(4.0, 4.0, 4L, 4L)
+#'   get_mesh_bounding_box(mesh)
+#'   unload_mesh(mesh)
+#' })
 #'
 #' @export
 gen_mesh_plane <- function(width, length, res_x, res_z) {
@@ -10625,7 +11596,7 @@ gen_mesh_plane <- function(width, length, res_x, res_z) {
 #' @param height A number.
 #' @param length A number.
 #'
-#' @return A mesh
+#' @return An object of class `mesh`: a cuboid mesh with the given `width`, `height`, and `length`. Free it with [unload_mesh()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -10635,8 +11606,12 @@ gen_mesh_plane <- function(width, length, res_x, res_z) {
 #'
 #' @eval .family_seealso("gen_mesh_cube")
 #'
-#' @examplesIf FALSE
-#' gen_mesh_cube(200.0, 100.0, 100.0)
+#' @examplesIf has_display()
+#' with_window({
+#'   mesh <- gen_mesh_cube(1.0, 1.0, 1.0)
+#'   get_mesh_bounding_box(mesh)
+#'   unload_mesh(mesh)
+#' })
 #'
 #' @export
 gen_mesh_cube <- function(width, height, length) {
@@ -10654,7 +11629,7 @@ gen_mesh_cube <- function(width, height, length) {
 #' @param rings An integer.
 #' @param slices An integer.
 #'
-#' @return A mesh
+#' @return An object of class `mesh`: a sphere mesh with the given `radius`, `rings`, and `slices`. Free it with [unload_mesh()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -10664,8 +11639,12 @@ gen_mesh_cube <- function(width, height, length) {
 #'
 #' @eval .family_seealso("gen_mesh_sphere")
 #'
-#' @examplesIf FALSE
-#' gen_mesh_sphere(50.0, 8L, 16L)
+#' @examplesIf has_display()
+#' with_window({
+#'   mesh <- gen_mesh_sphere(0.5, 16L, 16L)
+#'   get_mesh_bounding_box(mesh)
+#'   unload_mesh(mesh)
+#' })
 #'
 #' @export
 gen_mesh_sphere <- function(radius, rings, slices) {
@@ -10683,7 +11662,7 @@ gen_mesh_sphere <- function(radius, rings, slices) {
 #' @param rings An integer.
 #' @param slices An integer.
 #'
-#' @return A mesh
+#' @return An object of class `mesh`: a hemisphere mesh (no bottom cap) with the given `radius`, `rings`, and `slices`. Free it with [unload_mesh()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -10693,8 +11672,12 @@ gen_mesh_sphere <- function(radius, rings, slices) {
 #'
 #' @eval .family_seealso("gen_mesh_hemi_sphere")
 #'
-#' @examplesIf FALSE
-#' gen_mesh_hemi_sphere(50.0, 8L, 16L)
+#' @examplesIf has_display()
+#' with_window({
+#'   mesh <- gen_mesh_hemi_sphere(0.5, 8L, 8L)
+#'   get_mesh_bounding_box(mesh)
+#'   unload_mesh(mesh)
+#' })
 #'
 #' @export
 gen_mesh_hemi_sphere <- function(radius, rings, slices) {
@@ -10712,7 +11695,7 @@ gen_mesh_hemi_sphere <- function(radius, rings, slices) {
 #' @param height A number.
 #' @param slices An integer.
 #'
-#' @return A mesh
+#' @return An object of class `mesh`: a cylinder mesh with the given `radius`, `height`, and number of `slices`. Free it with [unload_mesh()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -10722,8 +11705,12 @@ gen_mesh_hemi_sphere <- function(radius, rings, slices) {
 #'
 #' @eval .family_seealso("gen_mesh_cylinder")
 #'
-#' @examplesIf FALSE
-#' gen_mesh_cylinder(50.0, 100.0, 16L)
+#' @examplesIf has_display()
+#' with_window({
+#'   mesh <- gen_mesh_cylinder(0.5, 2.0, 12L)
+#'   get_mesh_bounding_box(mesh)
+#'   unload_mesh(mesh)
+#' })
 #'
 #' @export
 gen_mesh_cylinder <- function(radius, height, slices) {
@@ -10741,7 +11728,7 @@ gen_mesh_cylinder <- function(radius, height, slices) {
 #' @param height A number.
 #' @param slices An integer.
 #'
-#' @return A mesh
+#' @return An object of class `mesh`: a cone/pyramid mesh with the given `radius`, `height`, and number of `slices`. Free it with [unload_mesh()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -10751,8 +11738,12 @@ gen_mesh_cylinder <- function(radius, height, slices) {
 #'
 #' @eval .family_seealso("gen_mesh_cone")
 #'
-#' @examplesIf FALSE
-#' gen_mesh_cone(50.0, 100.0, 16L)
+#' @examplesIf has_display()
+#' with_window({
+#'   mesh <- gen_mesh_cone(0.5, 2.0, 12L)
+#'   get_mesh_bounding_box(mesh)
+#'   unload_mesh(mesh)
+#' })
 #'
 #' @export
 gen_mesh_cone <- function(radius, height, slices) {
@@ -10771,7 +11762,7 @@ gen_mesh_cone <- function(radius, height, slices) {
 #' @param rad_seg An integer.
 #' @param sides An integer.
 #'
-#' @return A mesh
+#' @return An object of class `mesh`: a torus mesh with the given `radius`, tube `size`, radial segments `rad_seg`, and tube `sides`. Free it with [unload_mesh()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -10781,8 +11772,12 @@ gen_mesh_cone <- function(radius, height, slices) {
 #'
 #' @eval .family_seealso("gen_mesh_torus")
 #'
-#' @examplesIf FALSE
-#' gen_mesh_torus(50.0, 1.0, 0L, 0L)
+#' @examplesIf has_display()
+#' with_window({
+#'   mesh <- gen_mesh_torus(0.3, 1.0, 8L, 8L)
+#'   get_mesh_bounding_box(mesh)
+#'   unload_mesh(mesh)
+#' })
 #'
 #' @export
 gen_mesh_torus <- function(radius, size, rad_seg, sides) {
@@ -10802,7 +11797,7 @@ gen_mesh_torus <- function(radius, size, rad_seg, sides) {
 #' @param rad_seg An integer.
 #' @param sides An integer.
 #'
-#' @return A mesh
+#' @return An object of class `mesh`: a trefoil knot mesh with the given `radius`, tube `size`, radial segments `rad_seg`, and tube `sides`. Free it with [unload_mesh()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -10812,8 +11807,12 @@ gen_mesh_torus <- function(radius, size, rad_seg, sides) {
 #'
 #' @eval .family_seealso("gen_mesh_knot")
 #'
-#' @examplesIf FALSE
-#' gen_mesh_knot(50.0, 1.0, 0L, 0L)
+#' @examplesIf has_display()
+#' with_window({
+#'   mesh <- gen_mesh_knot(0.3, 1.0, 8L, 8L)
+#'   get_mesh_bounding_box(mesh)
+#'   unload_mesh(mesh)
+#' })
 #'
 #' @export
 gen_mesh_knot <- function(radius, size, rad_seg, sides) {
@@ -10831,7 +11830,7 @@ gen_mesh_knot <- function(radius, size, rad_seg, sides) {
 #' @param heightmap An image.
 #' @param size A numeric vector of length 3.
 #'
-#' @return A mesh
+#' @return An object of class `mesh`: a terrain mesh built from `heightmap`, where pixel brightness determines vertex height; `size` sets the world-space dimensions. Free it with [unload_mesh()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -10841,8 +11840,15 @@ gen_mesh_knot <- function(radius, size, rad_seg, sides) {
 #'
 #' @eval .family_seealso("gen_mesh_heightmap")
 #'
-#' @examplesIf FALSE
-#' gen_mesh_heightmap(gen_image_color(200, 200, "blue"), c(1, 1, 1))
+#' @examplesIf has_display()
+#' with_window({
+#'   heightmap <- gen_image_perlin_noise(64L, 64L, 0L, 0L, 4.0)
+#'   mesh <- gen_mesh_heightmap(heightmap, c(16, 4, 16))
+#'   unload_image(heightmap)
+#'   bb <- get_mesh_bounding_box(mesh)
+#'   unload_mesh(mesh)
+#'   bb
+#' })
 #'
 #' @export
 gen_mesh_heightmap <- function(heightmap, size) {
@@ -10858,7 +11864,7 @@ gen_mesh_heightmap <- function(heightmap, size) {
 #' @param cubicmap An image.
 #' @param cube_size A numeric vector of length 3.
 #'
-#' @return A mesh
+#' @return An object of class `mesh`: a voxel-style mesh built from `cubicmap`, where each non-black pixel generates a cube of size `cube_size`. Free it with [unload_mesh()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -10868,8 +11874,15 @@ gen_mesh_heightmap <- function(heightmap, size) {
 #'
 #' @eval .family_seealso("gen_mesh_cubicmap")
 #'
-#' @examplesIf FALSE
-#' gen_mesh_cubicmap(gen_image_color(200, 200, "blue"), c(1, 1, 1))
+#' @examplesIf has_display()
+#' with_window({
+#'   map <- gen_image_checked(8L, 8L, 1L, 1L, "white", "black")
+#'   mesh <- gen_mesh_cubicmap(map, c(1, 1, 1))
+#'   unload_image(map)
+#'   bb <- get_mesh_bounding_box(mesh)
+#'   unload_mesh(mesh)
+#'   bb
+#' })
 #'
 #' @export
 gen_mesh_cubicmap <- function(cubicmap, cube_size) {
@@ -10883,7 +11896,7 @@ gen_mesh_cubicmap <- function(cubicmap, cube_size) {
 #' Load default material (Supports: DIFFUSE, SPECULAR, NORMAL maps).
 #'
 #'
-#' @return A material
+#' @return An object of class `material`: the default raylib material with diffuse, specular, and normal maps pre-loaded. Free it with [unload_material()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -10893,8 +11906,12 @@ gen_mesh_cubicmap <- function(cubicmap, cube_size) {
 #'
 #' @eval .family_seealso("load_material_default")
 #'
-#' @examplesIf FALSE
-#' load_material_default()
+#' @examplesIf has_display()
+#' with_window({
+#'   mat <- load_material_default()
+#'   is_material_valid(mat)
+#'   unload_material(mat)
+#' })
 #'
 #' @export
 load_material_default <- function() {
@@ -10907,7 +11924,7 @@ load_material_default <- function() {
 #'
 #' @param material A material.
 #'
-#' @return A logical
+#' @return `TRUE` if `material` has a shader assigned and its map textures are loaded on the GPU, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -10917,8 +11934,12 @@ load_material_default <- function() {
 #'
 #' @eval .family_seealso("is_material_valid")
 #'
-#' @examplesIf FALSE
-#' is_material_valid(load_material_default())
+#' @examplesIf has_display()
+#' with_window({
+#'   mat <- load_material_default()
+#'   is_material_valid(mat)
+#'   unload_material(mat)
+#' })
 #'
 #' @export
 is_material_valid <- function(material) {
@@ -10932,6 +11953,8 @@ is_material_valid <- function(material) {
 #'
 #' @param material A material.
 #'
+#' @return No return value, called for the side effect of freeing the memory used by `material`.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -10940,100 +11963,17 @@ is_material_valid <- function(material) {
 #'
 #' @eval .family_seealso("unload_material")
 #'
-#' @examplesIf FALSE
-#' unload_material(load_material_default())
+#' @examplesIf has_display()
+#' with_window({
+#'   mat <- load_material_default()
+#'   is_material_valid(mat)
+#'   unload_material(mat)
+#' })
 #'
 #' @export
 unload_material <- function(material) {
   if (!is_material(material)) abort(paste0('`material` must be a material, not ', friendly_typeof(material), '.'), call = NULL)
   unload_material_(material)
-}
-
-#' Update Model Animation
-#'
-#' Update model animation pose (vertex buffers and bone matrices).
-#'
-#' @param model A model.
-#' @param anim A model_animation.
-#' @param frame A number.
-#'
-#' @note This function has been auto-generated from the following Raylib function definition:
-#'
-#' ```
-#' void UpdateModelAnimation(Model model, ModelAnimation anim, float frame);
-#' ```
-#'
-#' @eval .family_seealso("update_model_animation")
-#'
-#' @examplesIf FALSE
-#' update_model_animation(load_model("model.obj"), anim, 0.0)
-#'
-#' @export
-update_model_animation <- function(model, anim, frame) {
-  if (!is_model(model)) abort(paste0('`model` must be a model, not ', friendly_typeof(model), '.'), call = NULL)
-  if (!is_model_animation(anim)) abort(paste0('`anim` must be a model_animation, not ', friendly_typeof(anim), '.'), call = NULL)
-  if (!is_float(frame)) abort(paste0('`frame` must be a number, not ', friendly_typeof(frame), '.'), call = NULL)
-  update_model_animation_(model, anim, frame)
-}
-
-#' Update Model Animation Ex
-#'
-#' Update model animation pose, blending two animations.
-#'
-#' @param model A model.
-#' @param anim_a A model_animation.
-#' @param frame_a A number.
-#' @param anim_b A model_animation.
-#' @param frame_b A number.
-#' @param blend A number.
-#'
-#' @note This function has been auto-generated from the following Raylib function definition:
-#'
-#' ```
-#' void UpdateModelAnimationEx(Model model, ModelAnimation animA, float frameA, ModelAnimation animB, float frameB, float blend);
-#' ```
-#'
-#' @eval .family_seealso("update_model_animation_ex")
-#'
-#' @examplesIf FALSE
-#' update_model_animation_ex(load_model("model.obj"), anim, 0.0, anim, 0.0, 0.0)
-#'
-#' @export
-update_model_animation_ex <- function(model, anim_a, frame_a, anim_b, frame_b, blend) {
-  if (!is_model(model)) abort(paste0('`model` must be a model, not ', friendly_typeof(model), '.'), call = NULL)
-  if (!is_model_animation(anim_a)) abort(paste0('`anim_a` must be a model_animation, not ', friendly_typeof(anim_a), '.'), call = NULL)
-  if (!is_float(frame_a)) abort(paste0('`frame_a` must be a number, not ', friendly_typeof(frame_a), '.'), call = NULL)
-  if (!is_model_animation(anim_b)) abort(paste0('`anim_b` must be a model_animation, not ', friendly_typeof(anim_b), '.'), call = NULL)
-  if (!is_float(frame_b)) abort(paste0('`frame_b` must be a number, not ', friendly_typeof(frame_b), '.'), call = NULL)
-  if (!is_float(blend)) abort(paste0('`blend` must be a number, not ', friendly_typeof(blend), '.'), call = NULL)
-  update_model_animation_ex_(model, anim_a, frame_a, anim_b, frame_b, blend)
-}
-
-#' Is Model Animation Valid
-#'
-#' Check model animation skeleton match.
-#'
-#' @param model A model.
-#' @param anim A model_animation.
-#'
-#' @return A logical
-#'
-#' @note This function has been auto-generated from the following Raylib function definition:
-#'
-#' ```
-#' bool IsModelAnimationValid(Model model, ModelAnimation anim);
-#' ```
-#'
-#' @eval .family_seealso("is_model_animation_valid")
-#'
-#' @examplesIf FALSE
-#' is_model_animation_valid(load_model("model.obj"), anim)
-#'
-#' @export
-is_model_animation_valid <- function(model, anim) {
-  if (!is_model(model)) abort(paste0('`model` must be a model, not ', friendly_typeof(model), '.'), call = NULL)
-  if (!is_model_animation(anim)) abort(paste0('`anim` must be a model_animation, not ', friendly_typeof(anim), '.'), call = NULL)
-  is_model_animation_valid_(model, anim)
 }
 
 #' Check Collision Spheres
@@ -11045,7 +11985,7 @@ is_model_animation_valid <- function(model, anim) {
 #' @param center2 A numeric vector of length 3.
 #' @param radius2 A number.
 #'
-#' @return A logical
+#' @return `TRUE` if the two spheres (defined by `center1`/`radius1` and `center2`/`radius2`) overlap, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -11074,7 +12014,7 @@ check_collision_spheres <- function(center1, radius1, center2, radius2) {
 #' @param box1 A bounding_box.
 #' @param box2 A bounding_box.
 #'
-#' @return A logical
+#' @return `TRUE` if `box1` and `box2` overlap, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -11105,7 +12045,7 @@ check_collision_boxes <- function(box1, box2) {
 #' @param center A numeric vector of length 3.
 #' @param radius A number.
 #'
-#' @return A logical
+#' @return `TRUE` if `box` and the sphere defined by `center` and `radius` overlap, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -11134,7 +12074,7 @@ check_collision_box_sphere <- function(box, center, radius) {
 #' @param center A numeric vector of length 3.
 #' @param radius A number.
 #'
-#' @return A ray_collision
+#' @return An object of class `ray_collision` with fields `hit`, `distance`, `point`, and `normal`: intersection data between `ray` and the sphere defined by `center` and `radius`; `hit` is `TRUE` if they intersect.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -11162,7 +12102,7 @@ get_ray_collision_sphere <- function(ray, center, radius) {
 #' @param ray A ray.
 #' @param box A bounding_box.
 #'
-#' @return A ray_collision
+#' @return An object of class `ray_collision` with fields `hit`, `distance`, `point`, and `normal`: intersection data between `ray` and `box`; `hit` is `TRUE` if they intersect.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -11190,7 +12130,7 @@ get_ray_collision_box <- function(ray, box) {
 #' @param mesh A mesh.
 #' @param transform A 4x4 numeric matrix.
 #'
-#' @return A ray_collision
+#' @return An object of class `ray_collision` with fields `hit`, `distance`, `point`, and `normal`: intersection data between `ray` and `mesh` transformed by `transform`; `hit` is `TRUE` if they intersect.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -11200,8 +12140,14 @@ get_ray_collision_box <- function(ray, box) {
 #'
 #' @eval .family_seealso("get_ray_collision_mesh")
 #'
-#' @examplesIf FALSE
-#' get_ray_collision_mesh(ray(c(0, 0, 0), c(0, 0, 1)), gen_mesh_cube(1.0, 1.0, 1.0), diag(4))
+#' @examplesIf has_display()
+#' with_window({
+#'   mesh <- gen_mesh_sphere(0.5, 8L, 8L)
+#'   r <- ray(c(0, 0, -5), c(0, 0, 1))
+#'   col <- get_ray_collision_mesh(r, mesh, matrix_identity())
+#'   col$hit
+#'   unload_mesh(mesh)
+#' })
 #'
 #' @export
 get_ray_collision_mesh <- function(ray, mesh, transform) {
@@ -11220,7 +12166,7 @@ get_ray_collision_mesh <- function(ray, mesh, transform) {
 #' @param p2 A numeric vector of length 3.
 #' @param p3 A numeric vector of length 3.
 #'
-#' @return A ray_collision
+#' @return An object of class `ray_collision` with fields `hit`, `distance`, `point`, and `normal`: intersection data between `ray` and the triangle defined by `p1`, `p2`, `p3`; `hit` is `TRUE` if they intersect.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -11252,7 +12198,7 @@ get_ray_collision_triangle <- function(ray, p1, p2, p3) {
 #' @param p3 A numeric vector of length 3.
 #' @param p4 A numeric vector of length 3.
 #'
-#' @return A ray_collision
+#' @return An object of class `ray_collision` with fields `hit`, `distance`, `point`, and `normal`: intersection data between `ray` and the quad defined by `p1`, `p2`, `p3`, `p4`; `hit` is `TRUE` if they intersect.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -11286,6 +12232,8 @@ get_ray_collision_quad <- function(ray, p1, p2, p3, p4) {
 #' Initialize audio device and context.
 #'
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -11294,8 +12242,10 @@ get_ray_collision_quad <- function(ray, p1, p2, p3, p4) {
 #'
 #' @eval .family_seealso("init_audio_device")
 #'
-#' @examplesIf FALSE
+#' @examplesIf has_display()
 #' init_audio_device()
+#' is_audio_device_ready()
+#' close_audio_device()
 #'
 #' @export
 init_audio_device <- function() {
@@ -11307,6 +12257,8 @@ init_audio_device <- function() {
 #' Close the audio device and context.
 #'
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -11315,7 +12267,9 @@ init_audio_device <- function() {
 #'
 #' @eval .family_seealso("close_audio_device")
 #'
-#' @examplesIf FALSE
+#' @examplesIf has_display()
+#' init_audio_device()
+#' is_audio_device_ready()
 #' close_audio_device()
 #'
 #' @export
@@ -11328,7 +12282,7 @@ close_audio_device <- function() {
 #' Check if audio device has been initialized successfully.
 #'
 #'
-#' @return A logical
+#' @return `TRUE` if the audio device has been initialized successfully, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -11338,8 +12292,10 @@ close_audio_device <- function() {
 #'
 #' @eval .family_seealso("is_audio_device_ready")
 #'
-#' @examplesIf FALSE
+#' @examplesIf has_display()
+#' init_audio_device()
 #' is_audio_device_ready()
+#' close_audio_device()
 #'
 #' @export
 is_audio_device_ready <- function() {
@@ -11352,6 +12308,8 @@ is_audio_device_ready <- function() {
 #'
 #' @param volume A number.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -11360,8 +12318,12 @@ is_audio_device_ready <- function() {
 #'
 #' @eval .family_seealso("set_master_volume")
 #'
-#' @examplesIf FALSE
+#' @examplesIf has_display()
+#' init_audio_device()
 #' set_master_volume(0.5)
+#' get_master_volume()
+#' set_master_volume(1)
+#' close_audio_device()
 #'
 #' @export
 set_master_volume <- function(volume) {
@@ -11374,7 +12336,7 @@ set_master_volume <- function(volume) {
 #' Get master volume (listener).
 #'
 #'
-#' @return A number
+#' @return A single number: the current master volume level in the range 0.0 (silent) to 1.0 (full volume).
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -11384,8 +12346,12 @@ set_master_volume <- function(volume) {
 #'
 #' @eval .family_seealso("get_master_volume")
 #'
-#' @examplesIf FALSE
+#' @examplesIf has_display()
+#' init_audio_device()
+#' set_master_volume(0.5)
 #' get_master_volume()
+#' set_master_volume(1)
+#' close_audio_device()
 #'
 #' @export
 get_master_volume <- function() {
@@ -11398,7 +12364,7 @@ get_master_volume <- function() {
 #'
 #' @param file_name A string.
 #'
-#' @return A wave
+#' @return An object of class `wave`: the audio data from `file_name` loaded into CPU memory. Free it with [unload_wave()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -11408,8 +12374,13 @@ get_master_volume <- function() {
 #'
 #' @eval .family_seealso("load_wave")
 #'
-#' @examplesIf FALSE
-#' load_wave("file.png")
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' wave <- load_wave(beep)
+#' is_wave_valid(wave)
+#' unload_wave(wave)
+#' close_audio_device()
 #'
 #' @export
 load_wave <- function(file_name) {
@@ -11423,7 +12394,7 @@ load_wave <- function(file_name) {
 #'
 #' @param wave A wave.
 #'
-#' @return A logical
+#' @return `TRUE` if `wave` has data loaded and valid parameters, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -11433,8 +12404,13 @@ load_wave <- function(file_name) {
 #'
 #' @eval .family_seealso("is_wave_valid")
 #'
-#' @examplesIf FALSE
-#' is_wave_valid(load_wave("sound.wav"))
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' wave <- load_wave(beep)
+#' is_wave_valid(wave)
+#' unload_wave(wave)
+#' close_audio_device()
 #'
 #' @export
 is_wave_valid <- function(wave) {
@@ -11448,7 +12424,7 @@ is_wave_valid <- function(wave) {
 #'
 #' @param file_name A string.
 #'
-#' @return A sound
+#' @return An object of class `sound`: the audio data from `file_name` loaded into audio memory, ready to be played with [play_sound()]. Free it with [unload_sound()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -11458,8 +12434,13 @@ is_wave_valid <- function(wave) {
 #'
 #' @eval .family_seealso("load_sound")
 #'
-#' @examplesIf FALSE
-#' load_sound("file.png")
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' sound <- load_sound(beep)
+#' is_sound_valid(sound)
+#' unload_sound(sound)
+#' close_audio_device()
 #'
 #' @export
 load_sound <- function(file_name) {
@@ -11473,7 +12454,7 @@ load_sound <- function(file_name) {
 #'
 #' @param wave A wave.
 #'
-#' @return A sound
+#' @return An object of class `sound`: the sample data from `wave` loaded into audio memory, ready to be played with [play_sound()]. Free it with [unload_sound()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -11483,8 +12464,15 @@ load_sound <- function(file_name) {
 #'
 #' @eval .family_seealso("load_sound_from_wave")
 #'
-#' @examplesIf FALSE
-#' load_sound_from_wave(load_wave("sound.wav"))
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' wave <- load_wave(beep)
+#' sound <- load_sound_from_wave(wave)
+#' is_sound_valid(sound)
+#' unload_sound(sound)
+#' unload_wave(wave)
+#' close_audio_device()
 #'
 #' @export
 load_sound_from_wave <- function(wave) {
@@ -11498,7 +12486,7 @@ load_sound_from_wave <- function(wave) {
 #'
 #' @param source A sound.
 #'
-#' @return A sound
+#' @return An object of class `sound`: a new sound that shares the sample data of `source` without copying it; use [unload_sound_alias()] to free the alias without releasing the underlying data.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -11508,8 +12496,15 @@ load_sound_from_wave <- function(wave) {
 #'
 #' @eval .family_seealso("load_sound_alias")
 #'
-#' @examplesIf FALSE
-#' load_sound_alias(load_sound("sound.wav"))
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' sound <- load_sound(beep)
+#' alias <- load_sound_alias(sound)
+#' is_sound_valid(alias)
+#' unload_sound_alias(alias)
+#' unload_sound(sound)
+#' close_audio_device()
 #'
 #' @export
 load_sound_alias <- function(source) {
@@ -11523,7 +12518,7 @@ load_sound_alias <- function(source) {
 #'
 #' @param sound A sound.
 #'
-#' @return A logical
+#' @return `TRUE` if `sound` has data loaded and buffers initialized, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -11533,8 +12528,13 @@ load_sound_alias <- function(source) {
 #'
 #' @eval .family_seealso("is_sound_valid")
 #'
-#' @examplesIf FALSE
-#' is_sound_valid(load_sound("sound.wav"))
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' sound <- load_sound(beep)
+#' is_sound_valid(sound)
+#' unload_sound(sound)
+#' close_audio_device()
 #'
 #' @export
 is_sound_valid <- function(sound) {
@@ -11548,6 +12548,8 @@ is_sound_valid <- function(sound) {
 #'
 #' @param wave A wave.
 #'
+#' @return No return value, called for the side effect of freeing the memory used by `wave`.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -11556,8 +12558,13 @@ is_sound_valid <- function(sound) {
 #'
 #' @eval .family_seealso("unload_wave")
 #'
-#' @examplesIf FALSE
-#' unload_wave(load_wave("sound.wav"))
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' wave <- load_wave(beep)
+#' is_wave_valid(wave)
+#' unload_wave(wave)
+#' close_audio_device()
 #'
 #' @export
 unload_wave <- function(wave) {
@@ -11571,6 +12578,8 @@ unload_wave <- function(wave) {
 #'
 #' @param sound A sound.
 #'
+#' @return No return value, called for the side effect of freeing the memory used by `sound`.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -11579,8 +12588,13 @@ unload_wave <- function(wave) {
 #'
 #' @eval .family_seealso("unload_sound")
 #'
-#' @examplesIf FALSE
-#' unload_sound(load_sound("sound.wav"))
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' sound <- load_sound(beep)
+#' is_sound_valid(sound)
+#' unload_sound(sound)
+#' close_audio_device()
 #'
 #' @export
 unload_sound <- function(sound) {
@@ -11594,6 +12608,8 @@ unload_sound <- function(sound) {
 #'
 #' @param alias A sound.
 #'
+#' @return No return value, called for the side effect of freeing the memory used by `alias`.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -11602,8 +12618,15 @@ unload_sound <- function(sound) {
 #'
 #' @eval .family_seealso("unload_sound_alias")
 #'
-#' @examplesIf FALSE
-#' unload_sound_alias(load_sound("sound.wav"))
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' sound <- load_sound(beep)
+#' alias <- load_sound_alias(sound)
+#' is_sound_valid(alias)
+#' unload_sound_alias(alias)
+#' unload_sound(sound)
+#' close_audio_device()
 #'
 #' @export
 unload_sound_alias <- function(alias) {
@@ -11618,7 +12641,7 @@ unload_sound_alias <- function(alias) {
 #' @param wave A wave.
 #' @param file_name A string.
 #'
-#' @return A logical
+#' @return `TRUE` if `wave` data was written successfully to `file_name`, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -11628,8 +12651,16 @@ unload_sound_alias <- function(alias) {
 #'
 #' @eval .family_seealso("export_wave")
 #'
-#' @examplesIf FALSE
-#' export_wave(load_wave("sound.wav"), "file.png")
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' wave <- load_wave(beep)
+#' tmp <- tempfile(fileext = ".wav")
+#' export_wave(wave, tmp)
+#' file.exists(tmp)
+#' unlink(tmp)
+#' unload_wave(wave)
+#' close_audio_device()
 #'
 #' @export
 export_wave <- function(wave, file_name) {
@@ -11645,7 +12676,7 @@ export_wave <- function(wave, file_name) {
 #' @param wave A wave.
 #' @param file_name A string.
 #'
-#' @return A logical
+#' @return `TRUE` if `wave` sample data was exported successfully as a C code header file to `file_name`, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -11655,8 +12686,16 @@ export_wave <- function(wave, file_name) {
 #'
 #' @eval .family_seealso("export_wave_as_code")
 #'
-#' @examplesIf FALSE
-#' export_wave_as_code(load_wave("sound.wav"), "file.png")
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' wave <- load_wave(beep)
+#' tmp <- tempfile(fileext = ".h")
+#' export_wave_as_code(wave, tmp)
+#' file.exists(tmp)
+#' unlink(tmp)
+#' unload_wave(wave)
+#' close_audio_device()
 #'
 #' @export
 export_wave_as_code <- function(wave, file_name) {
@@ -11671,6 +12710,8 @@ export_wave_as_code <- function(wave, file_name) {
 #'
 #' @param sound A sound.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -11679,8 +12720,15 @@ export_wave_as_code <- function(wave, file_name) {
 #'
 #' @eval .family_seealso("play_sound")
 #'
-#' @examplesIf FALSE
-#' play_sound(load_sound("sound.wav"))
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' sound <- load_sound(beep)
+#' play_sound(sound)
+#' is_sound_playing(sound)
+#' stop_sound(sound)
+#' unload_sound(sound)
+#' close_audio_device()
 #'
 #' @export
 play_sound <- function(sound) {
@@ -11694,6 +12742,8 @@ play_sound <- function(sound) {
 #'
 #' @param sound A sound.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -11702,8 +12752,15 @@ play_sound <- function(sound) {
 #'
 #' @eval .family_seealso("stop_sound")
 #'
-#' @examplesIf FALSE
-#' stop_sound(load_sound("sound.wav"))
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' sound <- load_sound(beep)
+#' play_sound(sound)
+#' is_sound_playing(sound)
+#' stop_sound(sound)
+#' unload_sound(sound)
+#' close_audio_device()
 #'
 #' @export
 stop_sound <- function(sound) {
@@ -11717,6 +12774,8 @@ stop_sound <- function(sound) {
 #'
 #' @param sound A sound.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -11725,8 +12784,16 @@ stop_sound <- function(sound) {
 #'
 #' @eval .family_seealso("pause_sound")
 #'
-#' @examplesIf FALSE
-#' pause_sound(load_sound("sound.wav"))
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' sound <- load_sound(beep)
+#' play_sound(sound)
+#' pause_sound(sound)
+#' resume_sound(sound)
+#' stop_sound(sound)
+#' unload_sound(sound)
+#' close_audio_device()
 #'
 #' @export
 pause_sound <- function(sound) {
@@ -11740,6 +12807,8 @@ pause_sound <- function(sound) {
 #'
 #' @param sound A sound.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -11748,8 +12817,16 @@ pause_sound <- function(sound) {
 #'
 #' @eval .family_seealso("resume_sound")
 #'
-#' @examplesIf FALSE
-#' resume_sound(load_sound("sound.wav"))
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' sound <- load_sound(beep)
+#' play_sound(sound)
+#' pause_sound(sound)
+#' resume_sound(sound)
+#' stop_sound(sound)
+#' unload_sound(sound)
+#' close_audio_device()
 #'
 #' @export
 resume_sound <- function(sound) {
@@ -11763,7 +12840,7 @@ resume_sound <- function(sound) {
 #'
 #' @param sound A sound.
 #'
-#' @return A logical
+#' @return `TRUE` if `sound` is currently playing, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -11773,8 +12850,15 @@ resume_sound <- function(sound) {
 #'
 #' @eval .family_seealso("is_sound_playing")
 #'
-#' @examplesIf FALSE
-#' is_sound_playing(load_sound("sound.wav"))
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' sound <- load_sound(beep)
+#' play_sound(sound)
+#' is_sound_playing(sound)
+#' stop_sound(sound)
+#' unload_sound(sound)
+#' close_audio_device()
 #'
 #' @export
 is_sound_playing <- function(sound) {
@@ -11789,6 +12873,8 @@ is_sound_playing <- function(sound) {
 #' @param sound A sound.
 #' @param volume A number.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -11797,8 +12883,17 @@ is_sound_playing <- function(sound) {
 #'
 #' @eval .family_seealso("set_sound_volume")
 #'
-#' @examplesIf FALSE
-#' set_sound_volume(load_sound("sound.wav"), 0.5)
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' sound <- load_sound(beep)
+#' set_sound_volume(sound, 0.5)
+#' set_sound_pitch(sound, 1.2)
+#' set_sound_pan(sound, 0.5)
+#' play_sound(sound)
+#' stop_sound(sound)
+#' unload_sound(sound)
+#' close_audio_device()
 #'
 #' @export
 set_sound_volume <- function(sound, volume) {
@@ -11814,6 +12909,8 @@ set_sound_volume <- function(sound, volume) {
 #' @param sound A sound.
 #' @param pitch A number.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -11822,8 +12919,17 @@ set_sound_volume <- function(sound, volume) {
 #'
 #' @eval .family_seealso("set_sound_pitch")
 #'
-#' @examplesIf FALSE
-#' set_sound_pitch(load_sound("sound.wav"), 1.0)
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' sound <- load_sound(beep)
+#' set_sound_volume(sound, 0.5)
+#' set_sound_pitch(sound, 1.2)
+#' set_sound_pan(sound, 0.5)
+#' play_sound(sound)
+#' stop_sound(sound)
+#' unload_sound(sound)
+#' close_audio_device()
 #'
 #' @export
 set_sound_pitch <- function(sound, pitch) {
@@ -11839,6 +12945,8 @@ set_sound_pitch <- function(sound, pitch) {
 #' @param sound A sound.
 #' @param pan A number.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -11847,8 +12955,17 @@ set_sound_pitch <- function(sound, pitch) {
 #'
 #' @eval .family_seealso("set_sound_pan")
 #'
-#' @examplesIf FALSE
-#' set_sound_pan(load_sound("sound.wav"), 0.5)
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' sound <- load_sound(beep)
+#' set_sound_volume(sound, 0.5)
+#' set_sound_pitch(sound, 1.2)
+#' set_sound_pan(sound, 0.5)
+#' play_sound(sound)
+#' stop_sound(sound)
+#' unload_sound(sound)
+#' close_audio_device()
 #'
 #' @export
 set_sound_pan <- function(sound, pan) {
@@ -11863,7 +12980,7 @@ set_sound_pan <- function(sound, pan) {
 #'
 #' @param wave A wave.
 #'
-#' @return A wave
+#' @return An object of class `wave`: an independent copy of `wave` stored in CPU memory. Free it with [unload_wave()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -11873,8 +12990,15 @@ set_sound_pan <- function(sound, pan) {
 #'
 #' @eval .family_seealso("wave_copy")
 #'
-#' @examplesIf FALSE
-#' wave_copy(load_wave("sound.wav"))
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' wave <- load_wave(beep)
+#' wave2 <- wave_copy(wave)
+#' is_wave_valid(wave2)
+#' unload_wave(wave)
+#' unload_wave(wave2)
+#' close_audio_device()
 #'
 #' @export
 wave_copy <- function(wave) {
@@ -11888,7 +13012,7 @@ wave_copy <- function(wave) {
 #'
 #' @param file_name A string.
 #'
-#' @return A music
+#' @return An object of class `music`: the music stream opened from `file_name`, ready to be played with [play_music_stream()]. Free it with [unload_music_stream()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -11898,8 +13022,13 @@ wave_copy <- function(wave) {
 #'
 #' @eval .family_seealso("load_music_stream")
 #'
-#' @examplesIf FALSE
-#' load_music_stream("file.png")
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' music <- load_music_stream(beep)
+#' is_music_valid(music)
+#' unload_music_stream(music)
+#' close_audio_device()
 #'
 #' @export
 load_music_stream <- function(file_name) {
@@ -11913,7 +13042,7 @@ load_music_stream <- function(file_name) {
 #'
 #' @param music A music.
 #'
-#' @return A logical
+#' @return `TRUE` if `music` has an initialized context and buffers, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -11923,8 +13052,13 @@ load_music_stream <- function(file_name) {
 #'
 #' @eval .family_seealso("is_music_valid")
 #'
-#' @examplesIf FALSE
-#' is_music_valid(load_music_stream("music.mp3"))
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' music <- load_music_stream(beep)
+#' is_music_valid(music)
+#' unload_music_stream(music)
+#' close_audio_device()
 #'
 #' @export
 is_music_valid <- function(music) {
@@ -11938,6 +13072,8 @@ is_music_valid <- function(music) {
 #'
 #' @param music A music.
 #'
+#' @return No return value, called for the side effect of freeing the memory used by `music`.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -11946,8 +13082,13 @@ is_music_valid <- function(music) {
 #'
 #' @eval .family_seealso("unload_music_stream")
 #'
-#' @examplesIf FALSE
-#' unload_music_stream(load_music_stream("music.mp3"))
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' music <- load_music_stream(beep)
+#' is_music_valid(music)
+#' unload_music_stream(music)
+#' close_audio_device()
 #'
 #' @export
 unload_music_stream <- function(music) {
@@ -11961,6 +13102,8 @@ unload_music_stream <- function(music) {
 #'
 #' @param music A music.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -11969,8 +13112,16 @@ unload_music_stream <- function(music) {
 #'
 #' @eval .family_seealso("play_music_stream")
 #'
-#' @examplesIf FALSE
-#' play_music_stream(load_music_stream("music.mp3"))
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' music <- load_music_stream(beep)
+#' play_music_stream(music)
+#' is_music_stream_playing(music)
+#' for (i in seq_len(3)) update_music_stream(music)
+#' stop_music_stream(music)
+#' unload_music_stream(music)
+#' close_audio_device()
 #'
 #' @export
 play_music_stream <- function(music) {
@@ -11984,7 +13135,7 @@ play_music_stream <- function(music) {
 #'
 #' @param music A music.
 #'
-#' @return A logical
+#' @return `TRUE` if `music` is currently playing, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -11994,8 +13145,16 @@ play_music_stream <- function(music) {
 #'
 #' @eval .family_seealso("is_music_stream_playing")
 #'
-#' @examplesIf FALSE
-#' is_music_stream_playing(load_music_stream("music.mp3"))
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' music <- load_music_stream(beep)
+#' play_music_stream(music)
+#' is_music_stream_playing(music)
+#' for (i in seq_len(3)) update_music_stream(music)
+#' stop_music_stream(music)
+#' unload_music_stream(music)
+#' close_audio_device()
 #'
 #' @export
 is_music_stream_playing <- function(music) {
@@ -12009,6 +13168,8 @@ is_music_stream_playing <- function(music) {
 #'
 #' @param music A music.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -12017,8 +13178,16 @@ is_music_stream_playing <- function(music) {
 #'
 #' @eval .family_seealso("update_music_stream")
 #'
-#' @examplesIf FALSE
-#' update_music_stream(load_music_stream("music.mp3"))
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' music <- load_music_stream(beep)
+#' play_music_stream(music)
+#' is_music_stream_playing(music)
+#' for (i in seq_len(3)) update_music_stream(music)
+#' stop_music_stream(music)
+#' unload_music_stream(music)
+#' close_audio_device()
 #'
 #' @export
 update_music_stream <- function(music) {
@@ -12032,6 +13201,8 @@ update_music_stream <- function(music) {
 #'
 #' @param music A music.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -12040,8 +13211,16 @@ update_music_stream <- function(music) {
 #'
 #' @eval .family_seealso("stop_music_stream")
 #'
-#' @examplesIf FALSE
-#' stop_music_stream(load_music_stream("music.mp3"))
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' music <- load_music_stream(beep)
+#' play_music_stream(music)
+#' is_music_stream_playing(music)
+#' for (i in seq_len(3)) update_music_stream(music)
+#' stop_music_stream(music)
+#' unload_music_stream(music)
+#' close_audio_device()
 #'
 #' @export
 stop_music_stream <- function(music) {
@@ -12055,6 +13234,8 @@ stop_music_stream <- function(music) {
 #'
 #' @param music A music.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -12063,8 +13244,17 @@ stop_music_stream <- function(music) {
 #'
 #' @eval .family_seealso("pause_music_stream")
 #'
-#' @examplesIf FALSE
-#' pause_music_stream(load_music_stream("music.mp3"))
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' music <- load_music_stream(beep)
+#' play_music_stream(music)
+#' pause_music_stream(music)
+#' is_music_stream_playing(music)
+#' resume_music_stream(music)
+#' stop_music_stream(music)
+#' unload_music_stream(music)
+#' close_audio_device()
 #'
 #' @export
 pause_music_stream <- function(music) {
@@ -12078,6 +13268,8 @@ pause_music_stream <- function(music) {
 #'
 #' @param music A music.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -12086,8 +13278,17 @@ pause_music_stream <- function(music) {
 #'
 #' @eval .family_seealso("resume_music_stream")
 #'
-#' @examplesIf FALSE
-#' resume_music_stream(load_music_stream("music.mp3"))
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' music <- load_music_stream(beep)
+#' play_music_stream(music)
+#' pause_music_stream(music)
+#' is_music_stream_playing(music)
+#' resume_music_stream(music)
+#' stop_music_stream(music)
+#' unload_music_stream(music)
+#' close_audio_device()
 #'
 #' @export
 resume_music_stream <- function(music) {
@@ -12102,6 +13303,8 @@ resume_music_stream <- function(music) {
 #' @param music A music.
 #' @param position A number.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -12110,8 +13313,15 @@ resume_music_stream <- function(music) {
 #'
 #' @eval .family_seealso("seek_music_stream")
 #'
-#' @examplesIf FALSE
-#' seek_music_stream(load_music_stream("music.mp3"), 0.0)
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' music <- load_music_stream(beep)
+#' play_music_stream(music)
+#' seek_music_stream(music, 0)
+#' get_music_time_played(music)
+#' unload_music_stream(music)
+#' close_audio_device()
 #'
 #' @export
 seek_music_stream <- function(music, position) {
@@ -12127,6 +13337,8 @@ seek_music_stream <- function(music, position) {
 #' @param music A music.
 #' @param volume A number.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -12135,8 +13347,18 @@ seek_music_stream <- function(music, position) {
 #'
 #' @eval .family_seealso("set_music_volume")
 #'
-#' @examplesIf FALSE
-#' set_music_volume(load_music_stream("music.mp3"), 0.5)
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' music <- load_music_stream(beep)
+#' set_music_volume(music, 0.5)
+#' set_music_pitch(music, 1.0)
+#' set_music_pan(music, 0.5)
+#' play_music_stream(music)
+#' for (i in seq_len(3)) update_music_stream(music)
+#' stop_music_stream(music)
+#' unload_music_stream(music)
+#' close_audio_device()
 #'
 #' @export
 set_music_volume <- function(music, volume) {
@@ -12152,6 +13374,8 @@ set_music_volume <- function(music, volume) {
 #' @param music A music.
 #' @param pitch A number.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -12160,8 +13384,18 @@ set_music_volume <- function(music, volume) {
 #'
 #' @eval .family_seealso("set_music_pitch")
 #'
-#' @examplesIf FALSE
-#' set_music_pitch(load_music_stream("music.mp3"), 1.0)
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' music <- load_music_stream(beep)
+#' set_music_volume(music, 0.5)
+#' set_music_pitch(music, 1.0)
+#' set_music_pan(music, 0.5)
+#' play_music_stream(music)
+#' for (i in seq_len(3)) update_music_stream(music)
+#' stop_music_stream(music)
+#' unload_music_stream(music)
+#' close_audio_device()
 #'
 #' @export
 set_music_pitch <- function(music, pitch) {
@@ -12177,6 +13411,8 @@ set_music_pitch <- function(music, pitch) {
 #' @param music A music.
 #' @param pan A number.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -12185,8 +13421,18 @@ set_music_pitch <- function(music, pitch) {
 #'
 #' @eval .family_seealso("set_music_pan")
 #'
-#' @examplesIf FALSE
-#' set_music_pan(load_music_stream("music.mp3"), 0.5)
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' music <- load_music_stream(beep)
+#' set_music_volume(music, 0.5)
+#' set_music_pitch(music, 1.0)
+#' set_music_pan(music, 0.5)
+#' play_music_stream(music)
+#' for (i in seq_len(3)) update_music_stream(music)
+#' stop_music_stream(music)
+#' unload_music_stream(music)
+#' close_audio_device()
 #'
 #' @export
 set_music_pan <- function(music, pan) {
@@ -12201,7 +13447,7 @@ set_music_pan <- function(music, pan) {
 #'
 #' @param music A music.
 #'
-#' @return A number
+#' @return A single number: the total duration of `music` in seconds.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -12211,8 +13457,13 @@ set_music_pan <- function(music, pan) {
 #'
 #' @eval .family_seealso("get_music_time_length")
 #'
-#' @examplesIf FALSE
-#' get_music_time_length(load_music_stream("music.mp3"))
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' music <- load_music_stream(beep)
+#' get_music_time_length(music)
+#' unload_music_stream(music)
+#' close_audio_device()
 #'
 #' @export
 get_music_time_length <- function(music) {
@@ -12226,7 +13477,7 @@ get_music_time_length <- function(music) {
 #'
 #' @param music A music.
 #'
-#' @return A number
+#' @return A single number: the number of seconds of `music` that have been played so far.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -12236,8 +13487,15 @@ get_music_time_length <- function(music) {
 #'
 #' @eval .family_seealso("get_music_time_played")
 #'
-#' @examplesIf FALSE
-#' get_music_time_played(load_music_stream("music.mp3"))
+#' @examplesIf has_display()
+#' init_audio_device()
+#' beep <- system.file("extdata", "beep.wav", package = "raylibr")
+#' music <- load_music_stream(beep)
+#' play_music_stream(music)
+#' seek_music_stream(music, 0)
+#' get_music_time_played(music)
+#' unload_music_stream(music)
+#' close_audio_device()
 #'
 #' @export
 get_music_time_played <- function(music) {
@@ -12253,7 +13511,7 @@ get_music_time_played <- function(music) {
 #' @param sample_size A non-negative integer.
 #' @param channels A non-negative integer.
 #'
-#' @return An audio_stream
+#' @return An object of class `audio_stream`: an empty audio stream configured for `sample_rate` Hz, `sample_size`-bit samples, and `channels` channels, ready to receive raw PCM data. Free it with [unload_audio_stream()] when no longer needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -12263,8 +13521,12 @@ get_music_time_played <- function(music) {
 #'
 #' @eval .family_seealso("load_audio_stream")
 #'
-#' @examplesIf FALSE
-#' load_audio_stream(0L, 32L, 0L)
+#' @examplesIf has_display()
+#' init_audio_device()
+#' stream <- load_audio_stream(22050L, 16L, 1L)
+#' is_audio_stream_valid(stream)
+#' unload_audio_stream(stream)
+#' close_audio_device()
 #'
 #' @export
 load_audio_stream <- function(sample_rate, sample_size, channels) {
@@ -12280,7 +13542,7 @@ load_audio_stream <- function(sample_rate, sample_size, channels) {
 #'
 #' @param stream An audio_stream.
 #'
-#' @return A logical
+#' @return `TRUE` if `stream` is valid (buffers initialized), otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -12290,8 +13552,12 @@ load_audio_stream <- function(sample_rate, sample_size, channels) {
 #'
 #' @eval .family_seealso("is_audio_stream_valid")
 #'
-#' @examplesIf FALSE
-#' is_audio_stream_valid(load_audio_stream(44100L, 16L, 1L))
+#' @examplesIf has_display()
+#' init_audio_device()
+#' stream <- load_audio_stream(22050L, 16L, 1L)
+#' is_audio_stream_valid(stream)
+#' unload_audio_stream(stream)
+#' close_audio_device()
 #'
 #' @export
 is_audio_stream_valid <- function(stream) {
@@ -12305,6 +13571,8 @@ is_audio_stream_valid <- function(stream) {
 #'
 #' @param stream An audio_stream.
 #'
+#' @return No return value, called for the side effect of freeing the memory used by `stream`.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -12313,8 +13581,12 @@ is_audio_stream_valid <- function(stream) {
 #'
 #' @eval .family_seealso("unload_audio_stream")
 #'
-#' @examplesIf FALSE
-#' unload_audio_stream(load_audio_stream(44100L, 16L, 1L))
+#' @examplesIf has_display()
+#' init_audio_device()
+#' stream <- load_audio_stream(22050L, 16L, 1L)
+#' is_audio_stream_valid(stream)
+#' unload_audio_stream(stream)
+#' close_audio_device()
 #'
 #' @export
 unload_audio_stream <- function(stream) {
@@ -12328,7 +13600,7 @@ unload_audio_stream <- function(stream) {
 #'
 #' @param stream An audio_stream.
 #'
-#' @return A logical
+#' @return `TRUE` if one or more audio stream buffers need to be refilled, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -12338,8 +13610,15 @@ unload_audio_stream <- function(stream) {
 #'
 #' @eval .family_seealso("is_audio_stream_processed")
 #'
-#' @examplesIf FALSE
-#' is_audio_stream_processed(load_audio_stream(44100L, 16L, 1L))
+#' @examplesIf has_display()
+#' init_audio_device()
+#' stream <- load_audio_stream(22050L, 16L, 1L)
+#' play_audio_stream(stream)
+#' is_audio_stream_playing(stream)
+#' is_audio_stream_processed(stream)
+#' stop_audio_stream(stream)
+#' unload_audio_stream(stream)
+#' close_audio_device()
 #'
 #' @export
 is_audio_stream_processed <- function(stream) {
@@ -12353,6 +13632,8 @@ is_audio_stream_processed <- function(stream) {
 #'
 #' @param stream An audio_stream.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -12361,8 +13642,15 @@ is_audio_stream_processed <- function(stream) {
 #'
 #' @eval .family_seealso("play_audio_stream")
 #'
-#' @examplesIf FALSE
-#' play_audio_stream(load_audio_stream(44100L, 16L, 1L))
+#' @examplesIf has_display()
+#' init_audio_device()
+#' stream <- load_audio_stream(22050L, 16L, 1L)
+#' play_audio_stream(stream)
+#' is_audio_stream_playing(stream)
+#' is_audio_stream_processed(stream)
+#' stop_audio_stream(stream)
+#' unload_audio_stream(stream)
+#' close_audio_device()
 #'
 #' @export
 play_audio_stream <- function(stream) {
@@ -12376,6 +13664,8 @@ play_audio_stream <- function(stream) {
 #'
 #' @param stream An audio_stream.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -12384,8 +13674,16 @@ play_audio_stream <- function(stream) {
 #'
 #' @eval .family_seealso("pause_audio_stream")
 #'
-#' @examplesIf FALSE
-#' pause_audio_stream(load_audio_stream(44100L, 16L, 1L))
+#' @examplesIf has_display()
+#' init_audio_device()
+#' stream <- load_audio_stream(22050L, 16L, 1L)
+#' play_audio_stream(stream)
+#' pause_audio_stream(stream)
+#' is_audio_stream_playing(stream)
+#' resume_audio_stream(stream)
+#' stop_audio_stream(stream)
+#' unload_audio_stream(stream)
+#' close_audio_device()
 #'
 #' @export
 pause_audio_stream <- function(stream) {
@@ -12399,6 +13697,8 @@ pause_audio_stream <- function(stream) {
 #'
 #' @param stream An audio_stream.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -12407,8 +13707,16 @@ pause_audio_stream <- function(stream) {
 #'
 #' @eval .family_seealso("resume_audio_stream")
 #'
-#' @examplesIf FALSE
-#' resume_audio_stream(load_audio_stream(44100L, 16L, 1L))
+#' @examplesIf has_display()
+#' init_audio_device()
+#' stream <- load_audio_stream(22050L, 16L, 1L)
+#' play_audio_stream(stream)
+#' pause_audio_stream(stream)
+#' is_audio_stream_playing(stream)
+#' resume_audio_stream(stream)
+#' stop_audio_stream(stream)
+#' unload_audio_stream(stream)
+#' close_audio_device()
 #'
 #' @export
 resume_audio_stream <- function(stream) {
@@ -12422,7 +13730,7 @@ resume_audio_stream <- function(stream) {
 #'
 #' @param stream An audio_stream.
 #'
-#' @return A logical
+#' @return `TRUE` if `stream` is currently playing, otherwise `FALSE`.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -12432,8 +13740,15 @@ resume_audio_stream <- function(stream) {
 #'
 #' @eval .family_seealso("is_audio_stream_playing")
 #'
-#' @examplesIf FALSE
-#' is_audio_stream_playing(load_audio_stream(44100L, 16L, 1L))
+#' @examplesIf has_display()
+#' init_audio_device()
+#' stream <- load_audio_stream(22050L, 16L, 1L)
+#' play_audio_stream(stream)
+#' is_audio_stream_playing(stream)
+#' is_audio_stream_processed(stream)
+#' stop_audio_stream(stream)
+#' unload_audio_stream(stream)
+#' close_audio_device()
 #'
 #' @export
 is_audio_stream_playing <- function(stream) {
@@ -12447,6 +13762,8 @@ is_audio_stream_playing <- function(stream) {
 #'
 #' @param stream An audio_stream.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -12455,8 +13772,15 @@ is_audio_stream_playing <- function(stream) {
 #'
 #' @eval .family_seealso("stop_audio_stream")
 #'
-#' @examplesIf FALSE
-#' stop_audio_stream(load_audio_stream(44100L, 16L, 1L))
+#' @examplesIf has_display()
+#' init_audio_device()
+#' stream <- load_audio_stream(22050L, 16L, 1L)
+#' play_audio_stream(stream)
+#' is_audio_stream_playing(stream)
+#' is_audio_stream_processed(stream)
+#' stop_audio_stream(stream)
+#' unload_audio_stream(stream)
+#' close_audio_device()
 #'
 #' @export
 stop_audio_stream <- function(stream) {
@@ -12471,6 +13795,8 @@ stop_audio_stream <- function(stream) {
 #' @param stream An audio_stream.
 #' @param volume A number.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -12479,8 +13805,14 @@ stop_audio_stream <- function(stream) {
 #'
 #' @eval .family_seealso("set_audio_stream_volume")
 #'
-#' @examplesIf FALSE
-#' set_audio_stream_volume(load_audio_stream(44100L, 16L, 1L), 0.5)
+#' @examplesIf has_display()
+#' init_audio_device()
+#' stream <- load_audio_stream(22050L, 16L, 1L)
+#' set_audio_stream_volume(stream, 0.5)
+#' set_audio_stream_pitch(stream, 1.0)
+#' set_audio_stream_pan(stream, 0.5)
+#' unload_audio_stream(stream)
+#' close_audio_device()
 #'
 #' @export
 set_audio_stream_volume <- function(stream, volume) {
@@ -12496,6 +13828,8 @@ set_audio_stream_volume <- function(stream, volume) {
 #' @param stream An audio_stream.
 #' @param pitch A number.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -12504,8 +13838,14 @@ set_audio_stream_volume <- function(stream, volume) {
 #'
 #' @eval .family_seealso("set_audio_stream_pitch")
 #'
-#' @examplesIf FALSE
-#' set_audio_stream_pitch(load_audio_stream(44100L, 16L, 1L), 1.0)
+#' @examplesIf has_display()
+#' init_audio_device()
+#' stream <- load_audio_stream(22050L, 16L, 1L)
+#' set_audio_stream_volume(stream, 0.5)
+#' set_audio_stream_pitch(stream, 1.0)
+#' set_audio_stream_pan(stream, 0.5)
+#' unload_audio_stream(stream)
+#' close_audio_device()
 #'
 #' @export
 set_audio_stream_pitch <- function(stream, pitch) {
@@ -12521,6 +13861,8 @@ set_audio_stream_pitch <- function(stream, pitch) {
 #' @param stream An audio_stream.
 #' @param pan A number.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -12529,8 +13871,14 @@ set_audio_stream_pitch <- function(stream, pitch) {
 #'
 #' @eval .family_seealso("set_audio_stream_pan")
 #'
-#' @examplesIf FALSE
-#' set_audio_stream_pan(load_audio_stream(44100L, 16L, 1L), 0.5)
+#' @examplesIf has_display()
+#' init_audio_device()
+#' stream <- load_audio_stream(22050L, 16L, 1L)
+#' set_audio_stream_volume(stream, 0.5)
+#' set_audio_stream_pitch(stream, 1.0)
+#' set_audio_stream_pan(stream, 0.5)
+#' unload_audio_stream(stream)
+#' close_audio_device()
 #'
 #' @export
 set_audio_stream_pan <- function(stream, pan) {
@@ -12545,6 +13893,8 @@ set_audio_stream_pan <- function(stream, pan) {
 #'
 #' @param size An integer.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
@@ -12553,8 +13903,13 @@ set_audio_stream_pan <- function(stream, pan) {
 #'
 #' @eval .family_seealso("set_audio_stream_buffer_size_default")
 #'
-#' @examplesIf FALSE
-#' set_audio_stream_buffer_size_default(32L)
+#' @examplesIf has_display()
+#' init_audio_device()
+#' set_audio_stream_buffer_size_default(4096L)
+#' stream <- load_audio_stream(22050L, 16L, 1L)
+#' is_audio_stream_valid(stream)
+#' unload_audio_stream(stream)
+#' close_audio_device()
 #'
 #' @export
 set_audio_stream_buffer_size_default <- function(size) {

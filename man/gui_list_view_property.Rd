@@ -5,7 +5,7 @@
 \alias{gui_list_view_property}
 \title{Gui List View Property}
 \format{
-An object of class \code{list} of length 6.
+A named list of 6 integers: the raygui values of the names in the table.
 }
 \usage{
 gui_list_view_property
@@ -54,4 +54,3 @@ gui_list_view_property$list_items_border_width
 \code{\link{gui_value_box_property}}
 }
 }
-\keyword{datasets}

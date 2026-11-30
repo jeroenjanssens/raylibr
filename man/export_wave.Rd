@@ -12,7 +12,7 @@ export_wave(wave, file_name)
 \item{file_name}{A string.}
 }
 \value{
-A logical
+\code{TRUE} if \code{wave} data was written successfully to \code{file_name}, otherwise \code{FALSE}.
 }
 \description{
 Export wave data to file, returns true on success.
@@ -24,8 +24,16 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-export_wave(load_wave("sound.wav"), "file.png")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+wave <- load_wave(beep)
+tmp <- tempfile(fileext = ".wav")
+export_wave(wave, tmp)
+file.exists(tmp)
+unlink(tmp)
+unload_wave(wave)
+close_audio_device()
 \dontshow{\}) # examplesIf}
 }
 \seealso{

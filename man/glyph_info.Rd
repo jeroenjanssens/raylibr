@@ -18,7 +18,7 @@ glyph_info(value, offset_x, offset_y, advance_x, image)
 \item{image}{An image. Character image data.}
 }
 \value{
-A glyph_info
+An object of class \code{glyph_info}: an external pointer to a raylib \code{GlyphInfo} struct with the given values. Its fields can be read and changed with \code{$}, e.g. \code{x$value}.
 }
 \description{
 Create a new glyph_info object.

@@ -9,11 +9,18 @@ rl_unload_shader_buffer(ssbo_id)
 \arguments{
 \item{ssbo_id}{A non-negative integer.}
 }
+\value{
+No return value, called for the side effect of freeing the memory used by \code{ssbo_id}.
+}
 \description{
 Rl Unload Shader Buffer
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_unload_shader_buffer(0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  # SSBOs require OpenGL 4.3 (not available on macOS).
+  # Unloading buffer ID 0 is a no-op in OpenGL.
+  rl_unload_shader_buffer(0L)
+})
 \dontshow{\}) # examplesIf}
 }

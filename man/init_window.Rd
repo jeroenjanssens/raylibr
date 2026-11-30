@@ -13,6 +13,9 @@ init_window(width = 640L, height = 480L, title = "raylibr")
 
 \item{title}{A string.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Initialize window and OpenGL context.
 }
@@ -23,8 +26,11 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-init_window(800L, 450L, "My Window")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+set_config_flags(flag$window_hidden)
+init_window(640L, 480L, "raylibr")
+is_window_ready()
+close_window()
 \dontshow{\}) # examplesIf}
 }
 \seealso{

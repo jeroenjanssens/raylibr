@@ -4,7 +4,7 @@
 #'
 #' @param x An object to test.
 #'
-#' @return A logical.
+#' @return `TRUE` if `x` is an object of class `bounding_box`, otherwise `FALSE`.
 #'
 #' @examples
 #' is_bounding_box("not a bounding_box")
@@ -24,7 +24,7 @@ is_bounding_box <- function(x) {
 #' @param min A numeric vector of length 3. Minimum vertex box-corner.
 #' @param max A numeric vector of length 3. Maximum vertex box-corner.
 #'
-#' @return A bounding_box
+#' @return An object of class `bounding_box`: an external pointer to a raylib `BoundingBox` struct with the given values. Its fields can be read and changed with `$`, e.g. `x$min`.
 #'
 #' @note This class has been auto-generated from the following Raylib struct definition:
 #'
@@ -115,6 +115,8 @@ as.character.bounding_box <- function(x, ...) {
   fields <- .DollarNames(x)
   values <- vapply(fields, function(field) {
     val <- x[[field]]
+    # Opaque structs, such as the image of a glyph_info, have no fields to show
+    if (typeof(val) == "externalptr" && !length(.DollarNames(val))) return(paste0("<", class(val)[1], ">"))
     paste(as.character(val), collapse = ", ")
   }, character(1))
   res <- paste(fields, values, sep = " = ", collapse = ", ")

@@ -10,7 +10,9 @@ as_color(x)
 \item{x}{A color name (string), hex integer, list, or color object.}
 }
 \value{
-A color object.
+A color: an object of class \code{color} with the red, green, blue and
+alpha components (integers from 0 to 255) as fields \code{r}, \code{g}, \code{b} and
+\code{a}.
 }
 \description{
 Convert a value to a color object. Accepts R color names (strings),

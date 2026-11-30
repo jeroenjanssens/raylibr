@@ -10,7 +10,7 @@ vector3_normalize(v)
 \item{v}{A numeric vector of length 3.}
 }
 \value{
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): \code{v} scaled to unit length.
 }
 \description{
 Vector3 Normalize

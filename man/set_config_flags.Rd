@@ -9,6 +9,9 @@ set_config_flags(flags)
 \arguments{
 \item{flags}{A non-negative integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Setup init configuration flags (view FLAGS).
 }
@@ -19,8 +22,11 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-set_config_flags(0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+set_config_flags(flag$window_hidden)
+init_window(640L, 480L, "raylibr")
+is_window_hidden()
+close_window()
 \dontshow{\}) # examplesIf}
 }
 \seealso{
@@ -28,6 +34,7 @@ set_config_flags(0L)
 \code{\link{get_clipboard_image}()},
 \code{\link{get_clipboard_text}()},
 \code{\link{get_random_value}()},
+\code{\link{has_display}()},
 \code{\link{open_url}()},
 \code{\link{raylib_version}()},
 \code{\link{raylibr_resource}()},
@@ -38,6 +45,7 @@ set_config_flags(0L)
 \code{\link{set_random_seed}()},
 \code{\link{set_trace_log_level}()},
 \code{\link{take_screenshot}()},
-\code{\link{wait_time}()}
+\code{\link{wait_time}()},
+\code{\link{with_window}()}
 }
 }

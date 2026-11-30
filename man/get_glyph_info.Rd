@@ -12,7 +12,7 @@ get_glyph_info(font, codepoint)
 \item{codepoint}{An integer.}
 }
 \value{
-A glyph_info
+An object of class \code{glyph_info} with fields \code{value}, \code{offset_x}, \code{offset_y}, \code{advance_x}, and \code{image}: metrics and bitmap for the glyph corresponding to \code{codepoint} in \code{font}, or the fallback '?' glyph if not found.
 }
 \description{
 Get glyph font info data for a codepoint (unicode character), fallback to '?' if not found.
@@ -24,8 +24,11 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-get_glyph_info(get_font_default(), 0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  gi <- get_glyph_info(get_font_default(), 65L)  # codepoint 65 = 'A'
+  c(value = gi$value, advance_x = gi$advance_x)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

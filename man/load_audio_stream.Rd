@@ -14,7 +14,7 @@ load_audio_stream(sample_rate, sample_size, channels)
 \item{channels}{A non-negative integer.}
 }
 \value{
-An audio_stream
+An object of class \code{audio_stream}: an empty audio stream configured for \code{sample_rate} Hz, \code{sample_size}-bit samples, and \code{channels} channels, ready to receive raw PCM data. Free it with \code{\link[=unload_audio_stream]{unload_audio_stream()}} when no longer needed.
 }
 \description{
 Load audio stream (to stream raw audio pcm data).
@@ -26,8 +26,12 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-load_audio_stream(0L, 32L, 0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+init_audio_device()
+stream <- load_audio_stream(22050L, 16L, 1L)
+is_audio_stream_valid(stream)
+unload_audio_stream(stream)
+close_audio_device()
 \dontshow{\}) # examplesIf}
 }
 \seealso{

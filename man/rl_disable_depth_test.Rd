@@ -6,11 +6,19 @@
 \usage{
 rl_disable_depth_test()
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Disable Depth Test
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_disable_depth_test()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot_3d(function() {
+  rl_enable_depth_test()
+  draw_cube(c(0, 0, 0), 1.5, 1.5, 1.5, "red")
+  draw_cube(c(0.5, 0.5, 0.5), 1.5, 1.5, 1.5, "blue")
+  rl_disable_depth_test()
+})
 \dontshow{\}) # examplesIf}
 }

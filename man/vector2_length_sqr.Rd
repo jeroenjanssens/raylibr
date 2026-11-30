@@ -10,7 +10,7 @@ vector2_length_sqr(v)
 \item{v}{A numeric vector of length 2.}
 }
 \value{
-A number
+A single number: the squared length (squared Euclidean norm) of \code{v}.
 }
 \description{
 Vector2 Length Sqr

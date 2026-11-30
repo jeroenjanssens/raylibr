@@ -12,7 +12,7 @@ vector2_subtract_value(v, sub)
 \item{sub}{A number.}
 }
 \value{
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): \code{v} with \code{sub} subtracted from each component.
 }
 \description{
 Vector2 Subtract Value

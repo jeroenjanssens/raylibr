@@ -12,7 +12,7 @@ vector4_scale(v, scale)
 \item{scale}{A number.}
 }
 \value{
-A numeric vector of length 4
+A numeric vector of length 4 (x, y, z, w): \code{v} with each component multiplied by \code{scale}.
 }
 \description{
 Vector4 Scale

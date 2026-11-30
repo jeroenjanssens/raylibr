@@ -10,7 +10,7 @@ is_texture_valid(texture)
 \item{texture}{A texture.}
 }
 \value{
-A logical
+\code{TRUE} if \code{texture} is loaded on the GPU, otherwise \code{FALSE}.
 }
 \description{
 Check if a texture is valid (loaded in GPU).

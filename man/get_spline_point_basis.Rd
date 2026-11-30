@@ -18,7 +18,7 @@ get_spline_point_basis(p1, p2, p3, p4, t)
 \item{t}{A number.}
 }
 \value{
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the point on the B-Spline at parameter \code{t} (0.0 to 1.0), defined by control points \code{p1}, \code{p2}, \code{p3}, and \code{p4}.
 }
 \description{
 Get (evaluate) spline point: B-Spline.

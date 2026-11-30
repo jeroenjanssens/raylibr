@@ -18,7 +18,7 @@ get_ray_collision_quad(ray, p1, p2, p3, p4)
 \item{p4}{A numeric vector of length 3.}
 }
 \value{
-A ray_collision
+An object of class \code{ray_collision} with fields \code{hit}, \code{distance}, \code{point}, and \code{normal}: intersection data between \code{ray} and the quad defined by \code{p1}, \code{p2}, \code{p3}, \code{p4}; \code{hit} is \code{TRUE} if they intersect.
 }
 \description{
 Get collision info between ray and quad.

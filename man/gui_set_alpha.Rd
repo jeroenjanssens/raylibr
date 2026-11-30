@@ -9,12 +9,20 @@ gui_set_alpha(alpha)
 \arguments{
 \item{alpha}{A number.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Set gui controls alpha (global state), alpha goes from 0.0f to 1.0f.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gui_set_alpha(0.0)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot(function() {
+  gui_set_alpha(0.4)
+  gui_button(rectangle(50, 50, 200, 40), "Faded out")
+  gui_set_alpha(1)
+  gui_button(rectangle(50, 120, 200, 40), "Full opacity")
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

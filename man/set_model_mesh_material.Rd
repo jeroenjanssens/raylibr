@@ -13,13 +13,23 @@ set_model_mesh_material(model, mesh_id, material_id)
 
 \item{material_id}{An integer. Material index.}
 }
+\value{
+\code{model}, invisibly. The model is modified in place, so the result
+does not need to be assigned.
+}
 \description{
 Set material for a mesh in a model. Modifies the model in place.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-model <- load_model("model.obj")
-set_model_mesh_material(model, 0L, 0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  # A model made from one mesh has one mesh and one material, both with index 0
+  model <- load_model_from_mesh(gen_mesh_cube(2, 2, 2))
+  set_model_mesh_material(model, 0L, 0L)
+  img <- raylibr_screenshot_3d(function() draw_model(model, c(0, 1, 0), 1, "skyblue"))
+  unload_model(model)
+  img
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{
@@ -72,7 +82,6 @@ set_model_mesh_material(model, 0L, 0L)
 \code{\link{get_mesh_bounding_box}()},
 \code{\link{get_model_bounding_box}()},
 \code{\link{is_material_valid}()},
-\code{\link{is_model_animation_valid}()},
 \code{\link{is_model_valid}()},
 \code{\link{load_material_default}()},
 \code{\link{load_model}()},
@@ -82,8 +91,6 @@ set_model_mesh_material(model, 0L, 0L)
 \code{\link{unload_material}()},
 \code{\link{unload_mesh}()},
 \code{\link{unload_model}()},
-\code{\link{update_model_animation}()},
-\code{\link{update_model_animation_ex}()},
 \code{\link{upload_mesh}()}
 }
 }

@@ -13,6 +13,10 @@ camera_move_forward(camera, distance, move_in_world_plane)
 
 \item{move_in_world_plane}{A logical.}
 }
+\value{
+\code{camera}, invisibly. The camera is modified in place, so the
+result does not need to be assigned.
+}
 \description{
 Move camera forward
 }

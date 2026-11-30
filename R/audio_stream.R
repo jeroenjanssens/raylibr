@@ -2,7 +2,7 @@
 #'
 #' @param x An object to test.
 #'
-#' @return A logical.
+#' @return `TRUE` if `x` is an object of class `audio_stream`, otherwise `FALSE`.
 #'
 #' @examples
 #' is_audio_stream("not a audio_stream")

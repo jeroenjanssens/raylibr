@@ -10,7 +10,7 @@ get_music_time_length(music)
 \item{music}{A music.}
 }
 \value{
-A number
+A single number: the total duration of \code{music} in seconds.
 }
 \description{
 Get music time length (in seconds).
@@ -22,8 +22,13 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-get_music_time_length(load_music_stream("music.mp3"))
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+music <- load_music_stream(beep)
+get_music_time_length(music)
+unload_music_stream(music)
+close_audio_device()
 \dontshow{\}) # examplesIf}
 }
 \seealso{

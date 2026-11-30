@@ -12,7 +12,7 @@ vector2_angle(v1, v2)
 \item{v2}{A numeric vector of length 2.}
 }
 \value{
-A number
+A single number: the signed angle in radians from \code{v1} to \code{v2}, in the range (-pi, pi].
 }
 \description{
 Vector2 Angle

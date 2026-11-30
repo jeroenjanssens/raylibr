@@ -10,7 +10,7 @@ is_glyph_info(x)
 \item{x}{An object to test.}
 }
 \value{
-A logical.
+\code{TRUE} if \code{x} is an object of class \code{glyph_info}, otherwise \code{FALSE}.
 }
 \description{
 Test if object is a glyph_info

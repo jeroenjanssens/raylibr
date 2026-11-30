@@ -7,7 +7,7 @@
 get_application_directory()
 }
 \value{
-A string
+A single string: the directory path of the running application executable (uses a static string).
 }
 \description{
 Get the directory of the running application (uses static string).
@@ -19,9 +19,8 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
 get_application_directory()
-\dontshow{\}) # examplesIf}
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the File system section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other File system:

@@ -19,6 +19,9 @@ draw_text_ex(font, text, position, font_size, spacing, tint)
 
 \item{tint}{A color.}
 }
+\value{
+No return value, called for the side effect of drawing.
+}
 \description{
 Draw text using font and additional parameters.
 }
@@ -29,8 +32,10 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-draw_text_ex(get_font_default(), "Hello", c(100, 100), 1.0, 1.0, "red")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot(function() {
+  draw_text_ex(get_font_default(), "Hello, raylibr!", c(60, 100), 32.0, 2.0, "darkblue")
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

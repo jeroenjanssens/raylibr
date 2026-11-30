@@ -1,0 +1,6 @@
+src <- tempfile()
+dst <- tempfile()
+writeLines("hello", src)
+file_move(src, dst)
+c(file_exists(src), file_exists(dst))
+unlink(dst)

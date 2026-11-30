@@ -10,7 +10,7 @@ load_texture_from_image(image)
 \item{image}{An image.}
 }
 \value{
-A texture
+An object of class \code{texture} with fields \code{id}, \code{width}, \code{height}, \code{mipmaps}, and \code{format}: the pixel data of \code{image} uploaded to GPU memory. Free it with \code{\link[=unload_texture]{unload_texture()}} when no longer needed.
 }
 \description{
 Load texture from image data.
@@ -22,8 +22,15 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-load_texture_from_image(gen_image_color(200, 200, "blue"))
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  img <- gen_image_checked(64L, 64L, 8L, 8L, "steelblue", "white")
+  tex <- load_texture_from_image(img)
+  unload_image(img)
+  out <- raylibr_screenshot(function() draw_texture(tex, 50L, 50L, "white"))
+  unload_texture(tex)
+  out
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

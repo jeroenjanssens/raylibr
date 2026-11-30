@@ -10,8 +10,10 @@ matrix_decompose(mat)
 \item{mat}{A 4x4 numeric matrix.}
 }
 \value{
-A list with elements \code{translation} (numeric vector of length 3),
-\code{rotation} (numeric vector of length 4, quaternion), and \code{scale} (numeric vector of length 3).
+A list with elements \code{translation}, a numeric vector of length 3
+(x, y, z); \code{rotation}, a quaternion as a numeric vector of length 4 (x,
+y, z, w); and \code{scale}, a numeric vector of length 3 with the scale factor
+along each axis.
 }
 \description{
 Decompose a transformation matrix into its translation, rotation, and scale components.

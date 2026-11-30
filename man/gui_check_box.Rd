@@ -14,14 +14,19 @@ gui_check_box(bounds, text, checked)
 \item{checked}{A logical (current value).}
 }
 \value{
-A list with \code{result} (integer), \code{checked} (logical).
+A list with \code{result}, a single integer that is 2 if the checkbox state changed and 0 otherwise, and \code{checked}, a logical with the new checked state.
 }
 \description{
 Check Box control, returns true when active.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gui_check_box(rectangle(10, 10, 200, 100), "Hello", TRUE)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$res <- gui_check_box(rectangle(50, 50, 20, 20), "Enable feature", TRUE)
+})
+state$res$checked  # current checked state
+img
 \dontshow{\}) # examplesIf}
 }
 \seealso{

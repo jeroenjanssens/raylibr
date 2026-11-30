@@ -10,7 +10,7 @@ is_mouse_button_down(button)
 \item{button}{An integer.}
 }
 \value{
-A logical
+\code{TRUE} if \code{button} is currently held down, otherwise \code{FALSE}.
 }
 \description{
 Check if a mouse button is being pressed.

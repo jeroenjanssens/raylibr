@@ -10,7 +10,7 @@ load_sound_alias(source)
 \item{source}{A sound.}
 }
 \value{
-A sound
+An object of class \code{sound}: a new sound that shares the sample data of \code{source} without copying it; use \code{\link[=unload_sound_alias]{unload_sound_alias()}} to free the alias without releasing the underlying data.
 }
 \description{
 Create a new sound that shares the same sample data as the source sound, does not own the sound data.
@@ -22,8 +22,15 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-load_sound_alias(load_sound("sound.wav"))
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+sound <- load_sound(beep)
+alias <- load_sound_alias(sound)
+is_sound_valid(alias)
+unload_sound_alias(alias)
+unload_sound(sound)
+close_audio_device()
 \dontshow{\}) # examplesIf}
 }
 \seealso{

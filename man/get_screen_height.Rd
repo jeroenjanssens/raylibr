@@ -7,7 +7,7 @@
 get_screen_height()
 }
 \value{
-An integer
+A single integer: the current screen (window) height in pixels.
 }
 \description{
 Get current screen height.

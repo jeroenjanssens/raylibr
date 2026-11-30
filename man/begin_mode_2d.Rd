@@ -9,6 +9,9 @@ begin_mode_2d(camera)
 \arguments{
 \item{camera}{A camera_2d.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Begin 2D mode with custom camera (2D).
 }
@@ -19,8 +22,14 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-begin_mode_2d(camera_2d(c(400, 300), c(0, 0)))
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+cam <- camera_2d(c(320, 240), c(0, 0), zoom = 2.0)
+raylibr_screenshot(function() {
+  begin_mode_2d(cam)
+  draw_circle(0L, 0L, 20.0, "coral")
+  draw_rectangle(-15L, 60L, 30L, 30L, "steelblue")
+  end_mode_2d()
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

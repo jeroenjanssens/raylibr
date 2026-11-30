@@ -5,7 +5,7 @@
 \alias{gui_combo_box_property}
 \title{Gui Combo Box Property}
 \format{
-An object of class \code{list} of length 2.
+A named list of 2 integers: the raygui values of the names in the table.
 }
 \usage{
 gui_combo_box_property
@@ -49,4 +49,3 @@ gui_combo_box_property$combo_button_spacing
 \code{\link{gui_value_box_property}}
 }
 }
-\keyword{datasets}

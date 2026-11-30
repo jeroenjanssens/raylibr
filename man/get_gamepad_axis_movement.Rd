@@ -12,7 +12,7 @@ get_gamepad_axis_movement(gamepad, axis)
 \item{axis}{An integer.}
 }
 \value{
-A number
+A single number: the current position of \code{axis} on \code{gamepad}, in the range -1.0 (fully negative) to 1.0 (fully positive).
 }
 \description{
 Get movement value for a gamepad axis.

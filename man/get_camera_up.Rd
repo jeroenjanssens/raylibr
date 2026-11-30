@@ -10,7 +10,7 @@ get_camera_up(camera)
 \item{camera}{A camera_3d.}
 }
 \value{
-A numeric vector of length 3.
+A numeric vector of length 3 (x, y, z): the normalized up direction of the camera.
 }
 \description{
 Get camera up vector

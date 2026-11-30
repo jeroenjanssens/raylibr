@@ -18,15 +18,22 @@ gui_value_box_float(bounds, text, text_value, value, edit_mode)
 \item{edit_mode}{A logical.}
 }
 \value{
-A list with \code{result} (integer), \code{text_value} (string),
-and \code{value} (number).
+A list with \code{result}, a single integer that is 1 when the user
+clicked the box or pressed Enter (to toggle \code{edit_mode}) and 0
+otherwise; \code{text_value}, the text shown in the box as a single string;
+and \code{value}, the number parsed from it.
 }
 \description{
 Value box control for float values.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gui_value_box_float(rectangle(10, 10, 100, 30), "Value:", "0.0", 0.0, FALSE)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$box <- gui_value_box_float(rectangle(120, 20, 120, 30), "Speed ", "2.5", 2.5, FALSE)
+})
+state$box$value
+img
 \dontshow{\}) # examplesIf}
 }
 \seealso{

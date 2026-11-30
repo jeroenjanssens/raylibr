@@ -16,7 +16,7 @@ camera_2d(offset, target, rotation = 0, zoom = 1)
 \item{zoom}{A number. Camera zoom (scaling around target), must not be set to 0, set to 1.0f for no scale.}
 }
 \value{
-A camera_2d
+An object of class \code{camera_2d}: an external pointer to a raylib \code{Camera2D} struct with the given values. Its fields can be read and changed with \code{$}, e.g. \code{x$offset}.
 }
 \description{
 Create a new camera_2d object.

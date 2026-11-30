@@ -13,6 +13,9 @@ draw_line_v(start_pos, end_pos, color)
 
 \item{color}{A color.}
 }
+\value{
+No return value, called for the side effect of drawing.
+}
 \description{
 Draw a line (using gl lines).
 }
@@ -23,7 +26,7 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (raylibr:::has_display()) withAutoprint(\{ # examplesIf}
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
 raylibr_screenshot(function() draw_line_v(c(200, 150), c(200, 150), "red"))
 \dontshow{\}) # examplesIf}
 }

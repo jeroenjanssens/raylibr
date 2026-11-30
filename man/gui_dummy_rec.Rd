@@ -12,14 +12,16 @@ gui_dummy_rec(bounds, text)
 \item{text}{A string.}
 }
 \value{
-An integer
+A single integer, always 0 (the control is a placeholder with no interaction).
 }
 \description{
 Dummy control for placeholders.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gui_dummy_rec(rectangle(10, 10, 200, 100), "Hello")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot(function() {
+  gui_dummy_rec(rectangle(50, 50, 300, 150), "Placeholder")
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

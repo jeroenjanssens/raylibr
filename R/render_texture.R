@@ -4,7 +4,7 @@
 #'
 #' @param x An object to test.
 #'
-#' @return A logical.
+#' @return `TRUE` if `x` is an object of class `render_texture`, otherwise `FALSE`.
 #'
 #' @examples
 #' is_render_texture("not a render_texture")
@@ -25,7 +25,7 @@ is_render_texture <- function(x) {
 #' @param texture A texture. Color buffer attachment texture.
 #' @param depth A texture. Depth buffer attachment texture.
 #'
-#' @return A render_texture
+#' @return An object of class `render_texture`: an external pointer to a raylib `RenderTexture` struct with the given values. Its fields can be read and changed with `$`, e.g. `x$id`.
 #'
 #' @note This class has been auto-generated from the following Raylib struct definition:
 #'
@@ -123,6 +123,8 @@ as.character.render_texture <- function(x, ...) {
   fields <- .DollarNames(x)
   values <- vapply(fields, function(field) {
     val <- x[[field]]
+    # Opaque structs, such as the image of a glyph_info, have no fields to show
+    if (typeof(val) == "externalptr" && !length(.DollarNames(val))) return(paste0("<", class(val)[1], ">"))
     paste(as.character(val), collapse = ", ")
   }, character(1))
   res <- paste(fields, values, sep = " = ", collapse = ", ")

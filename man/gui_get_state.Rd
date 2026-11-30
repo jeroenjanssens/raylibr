@@ -7,7 +7,7 @@
 gui_get_state()
 }
 \value{
-An integer
+A single integer: the current raygui interaction state (0 = normal, 1 = focused, 2 = pressed, 3 = disabled).
 }
 \description{
 Get gui state (global state).

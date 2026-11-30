@@ -10,7 +10,7 @@ quaternion_normalize(q)
 \item{q}{A numeric vector of length 4.}
 }
 \value{
-A numeric vector of length 4
+A quaternion, as a numeric vector of length 4 (x, y, z, w): \code{q} scaled to unit length.
 }
 \description{
 Quaternion Normalize

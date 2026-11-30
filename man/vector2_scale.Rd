@@ -12,7 +12,7 @@ vector2_scale(v, scale)
 \item{scale}{A number.}
 }
 \value{
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): \code{v} with each component multiplied by \code{scale}.
 }
 \description{
 Vector2 Scale

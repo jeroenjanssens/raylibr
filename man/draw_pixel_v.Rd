@@ -11,6 +11,9 @@ draw_pixel_v(position, color)
 
 \item{color}{A color.}
 }
+\value{
+No return value, called for the side effect of drawing.
+}
 \description{
 Draw a pixel using geometry (Vector version) \[Can be slow, use with care\].
 }
@@ -21,7 +24,7 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (raylibr:::has_display()) withAutoprint(\{ # examplesIf}
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
 raylibr_screenshot(function() draw_pixel_v(c(200, 150), "red"))
 \dontshow{\}) # examplesIf}
 }

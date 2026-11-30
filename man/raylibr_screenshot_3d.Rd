@@ -15,17 +15,24 @@ raylibr_screenshot_3d(draw, width = 640L, height = 480L)
 \item{height}{An integer. Window height in pixels.}
 }
 \value{
-An image object. On HiDPI displays the framebuffer is captured at
-full pixel density (e.g., 1280x960 for a 640x480 window at 2x scale);
-knitr still displays it at \code{width} x \code{height}.
+An object of class \code{image} holding the drawn frame. On HiDPI
+displays the framebuffer is captured at full pixel density (e.g.,
+1280x960 for a 640x480 window at 2x scale); knitr still displays it at
+\code{width} x \code{height}. Free it with \code{\link[=unload_image]{unload_image()}} when it is
+no longer needed.
 }
 \description{
 Creates a hidden window with a default camera, calls the supplied
 drawing function inside a 3D mode block, and returns the captured
-framebuffer as an \code{image} object.
+framebuffer as an \code{image} object. The camera is at (4, 4, 4) and
+looks at the origin, where a 10 x 10 grid is drawn.
+}
+\details{
+If a window is already open, for example inside \code{\link[=with_window]{with_window()}}, that
+window is used and left open, and \code{width} and \code{height} are ignored.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
 raylibr_screenshot_3d(function() {
   draw_cube(c(0, 0, 0), 2.0, 2.0, 2.0, "red")
 })
@@ -36,6 +43,7 @@ raylibr_screenshot_3d(function() {
 \code{\link{get_clipboard_image}()},
 \code{\link{get_clipboard_text}()},
 \code{\link{get_random_value}()},
+\code{\link{has_display}()},
 \code{\link{open_url}()},
 \code{\link{raylib_version}()},
 \code{\link{raylibr_resource}()},
@@ -46,6 +54,7 @@ raylibr_screenshot_3d(function() {
 \code{\link{set_random_seed}()},
 \code{\link{set_trace_log_level}()},
 \code{\link{take_screenshot}()},
-\code{\link{wait_time}()}
+\code{\link{wait_time}()},
+\code{\link{with_window}()}
 }
 }

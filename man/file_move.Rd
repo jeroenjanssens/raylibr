@@ -12,7 +12,7 @@ file_move(src_path, dst_path)
 \item{dst_path}{A string.}
 }
 \value{
-An integer
+A single integer: 0 on success, -1 if \code{src_path} does not exist or could not be copied to \code{dst_path}, or the non-zero value of the system \code{remove()} call if the source file could not be removed after copying.
 }
 \description{
 Move file from one directory to another, dstPath created if it doesn't exist.
@@ -24,9 +24,13 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-file_move("file.png", "file.png")
-\dontshow{\}) # examplesIf}
+src <- tempfile()
+dst <- tempfile()
+writeLines("hello", src)
+file_move(src, dst)
+c(file_exists(src), file_exists(dst))
+unlink(dst)
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the File system section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other File system:

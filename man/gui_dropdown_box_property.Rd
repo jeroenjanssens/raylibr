@@ -5,7 +5,7 @@
 \alias{gui_dropdown_box_property}
 \title{Gui Dropdown Box Property}
 \format{
-An object of class \code{list} of length 4.
+A named list of 4 integers: the raygui values of the names in the table.
 }
 \usage{
 gui_dropdown_box_property
@@ -52,4 +52,3 @@ gui_dropdown_box_property$dropdown_roll_up
 \code{\link{gui_value_box_property}}
 }
 }
-\keyword{datasets}

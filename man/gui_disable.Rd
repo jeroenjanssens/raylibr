@@ -6,12 +6,20 @@
 \usage{
 gui_disable()
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Disable gui controls (global state).
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gui_disable()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot(function() {
+  gui_disable()
+  gui_button(rectangle(50, 50, 200, 40), "Disabled button")
+  gui_enable()
+  gui_button(rectangle(50, 120, 200, 40), "Enabled button")
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

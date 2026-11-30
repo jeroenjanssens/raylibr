@@ -20,14 +20,19 @@ gui_value_box(bounds, text, value, min_value, max_value, edit_mode)
 \item{edit_mode}{A logical.}
 }
 \value{
-A list with \code{result} (integer), \code{value} (integer).
+A list with \code{result}, a single integer that is 1 when editing is confirmed and 0 otherwise, and \code{value}, the current integer value (a single integer between \code{min_value} and \code{max_value}).
 }
 \description{
 Value Box control, updates input text with numbers.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gui_value_box(rectangle(10, 10, 200, 100), "Hello", 0L, 0L, 0L, TRUE)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$res <- gui_value_box(rectangle(50, 50, 180, 35), "Score:", 42L, 0L, 999L, FALSE)
+})
+state$res$value
+img
 \dontshow{\}) # examplesIf}
 }
 \seealso{

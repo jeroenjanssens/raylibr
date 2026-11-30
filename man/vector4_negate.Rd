@@ -10,7 +10,7 @@ vector4_negate(v)
 \item{v}{A numeric vector of length 4.}
 }
 \value{
-A numeric vector of length 4
+A numeric vector of length 4 (x, y, z, w): \code{v} with each component negated.
 }
 \description{
 Vector4 Negate

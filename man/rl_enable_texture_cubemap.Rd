@@ -9,11 +9,18 @@ rl_enable_texture_cubemap(id)
 \arguments{
 \item{id}{A non-negative integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Enable Texture Cubemap
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_enable_texture_cubemap(0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  id <- rl_get_texture_id_default()
+  rl_enable_texture_cubemap(id)
+  rl_disable_texture_cubemap()
+})
 \dontshow{\}) # examplesIf}
 }

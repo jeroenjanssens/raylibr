@@ -10,7 +10,7 @@ is_sound_playing(sound)
 \item{sound}{A sound.}
 }
 \value{
-A logical
+\code{TRUE} if \code{sound} is currently playing, otherwise \code{FALSE}.
 }
 \description{
 Check if a sound is currently playing.
@@ -22,8 +22,15 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-is_sound_playing(load_sound("sound.wav"))
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+sound <- load_sound(beep)
+play_sound(sound)
+is_sound_playing(sound)
+stop_sound(sound)
+unload_sound(sound)
+close_audio_device()
 \dontshow{\}) # examplesIf}
 }
 \seealso{

@@ -6,11 +6,16 @@
 \usage{
 rl_check_errors()
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Check Errors
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_check_errors()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  rl_check_errors()  # logs any pending GL errors; none expected here
+})
 \dontshow{\}) # examplesIf}
 }

@@ -18,7 +18,7 @@ gen_image_perlin_noise(width, height, offset_x, offset_y, scale)
 \item{scale}{A number.}
 }
 \value{
-An image
+An object of class \code{image}: a procedural Perlin noise image; \code{offset_x} and \code{offset_y} scroll the noise, and \code{scale} controls the frequency. Free it with \code{\link[=unload_image]{unload_image()}} when no longer needed.
 }
 \description{
 Generate image: perlin noise.

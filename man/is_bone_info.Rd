@@ -10,7 +10,7 @@ is_bone_info(x)
 \item{x}{An object to test.}
 }
 \value{
-A logical.
+\code{TRUE} if \code{x} is an object of class \code{bone_info}, otherwise \code{FALSE}.
 }
 \description{
 Test if object is a bone_info

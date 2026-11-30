@@ -11,6 +11,9 @@ set_audio_stream_pan(stream, pan)
 
 \item{pan}{A number.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Set pan for audio stream (-1.0 to 1.0 range, 0.0 is centered).
 }
@@ -21,8 +24,14 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-set_audio_stream_pan(load_audio_stream(44100L, 16L, 1L), 0.5)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+init_audio_device()
+stream <- load_audio_stream(22050L, 16L, 1L)
+set_audio_stream_volume(stream, 0.5)
+set_audio_stream_pitch(stream, 1.0)
+set_audio_stream_pan(stream, 0.5)
+unload_audio_stream(stream)
+close_audio_device()
 \dontshow{\}) # examplesIf}
 }
 \seealso{

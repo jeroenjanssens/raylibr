@@ -10,7 +10,7 @@ is_camera_3d(x)
 \item{x}{An object to test.}
 }
 \value{
-A logical.
+\code{TRUE} if \code{x} is an object of class \code{camera_3d}, otherwise \code{FALSE}.
 }
 \description{
 Test if object is a camera_3d

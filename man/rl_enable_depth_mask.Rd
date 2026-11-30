@@ -6,11 +6,17 @@
 \usage{
 rl_enable_depth_mask()
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Enable Depth Mask
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_enable_depth_mask()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  rl_enable_depth_mask()
+  rl_disable_depth_mask()
+})
 \dontshow{\}) # examplesIf}
 }

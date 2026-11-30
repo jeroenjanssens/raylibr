@@ -10,7 +10,7 @@ load_texture(file_name)
 \item{file_name}{A string.}
 }
 \value{
-A texture
+An object of class \code{texture} with fields \code{id}, \code{width}, \code{height}, \code{mipmaps}, and \code{format}: the image from \code{file_name} loaded into GPU memory, or a texture with \code{id} 0 if the file could not be loaded. Free it with \code{\link[=unload_texture]{unload_texture()}} when no longer needed.
 }
 \description{
 Load texture from file into GPU memory (VRAM).
@@ -22,8 +22,18 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-load_texture("file.png")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+img <- gen_image_checked(64L, 64L, 8L, 8L, "white", "lightgray")
+png_file <- tempfile(fileext = ".png")
+export_image(img, png_file)
+unload_image(img)
+with_window({
+  tex <- load_texture(png_file)
+  out <- raylibr_screenshot(function() draw_texture(tex, 50L, 50L, "white"))
+  unload_texture(tex)
+  out
+})
+unlink(png_file)
 \dontshow{\}) # examplesIf}
 }
 \seealso{

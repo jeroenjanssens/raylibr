@@ -10,7 +10,7 @@ is_key_pressed_repeat(key)
 \item{key}{An integer.}
 }
 \value{
-A logical
+\code{TRUE} if \code{key} was pressed or is being held long enough to auto-repeat this frame, otherwise \code{FALSE}.
 }
 \description{
 Check if a key has been pressed again.

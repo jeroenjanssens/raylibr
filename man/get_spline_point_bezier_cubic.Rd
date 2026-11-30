@@ -18,7 +18,7 @@ get_spline_point_bezier_cubic(p1, c2, c3, p4, t)
 \item{t}{A number.}
 }
 \value{
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the point on the cubic Bezier curve at parameter \code{t} (0.0 to 1.0), with endpoints \code{p1} and \code{p4} and control points \code{c2} and \code{c3}.
 }
 \description{
 Get (evaluate) spline point: Cubic Bezier.

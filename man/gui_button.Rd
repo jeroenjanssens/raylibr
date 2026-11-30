@@ -12,14 +12,19 @@ gui_button(bounds, text)
 \item{text}{A string.}
 }
 \value{
-An integer
+A single integer: 1 if the button was clicked in this frame, 0 otherwise.
 }
 \description{
 Button control, returns true when clicked.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gui_button(rectangle(10, 10, 200, 100), "Hello")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$res <- gui_button(rectangle(50, 50, 200, 40), "Click Me")
+})
+state$res  # 0 normally; 1 when clicked
+img
 \dontshow{\}) # examplesIf}
 }
 \seealso{

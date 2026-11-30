@@ -12,7 +12,7 @@ vector3_project(v1, v2)
 \item{v2}{A numeric vector of length 3.}
 }
 \value{
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): the projection of \code{v1} onto \code{v2}.
 }
 \description{
 Vector3 Project

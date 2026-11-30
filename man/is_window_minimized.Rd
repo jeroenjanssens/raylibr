@@ -7,7 +7,7 @@
 is_window_minimized()
 }
 \value{
-A logical
+\code{TRUE} if the window is currently minimized (iconified), otherwise \code{FALSE}.
 }
 \description{
 Check if window is currently minimized.

@@ -16,7 +16,7 @@ get_world_to_screen_ex(position, camera, width, height)
 \item{height}{An integer.}
 }
 \value{
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the screen-space position corresponding to the 3D world-space position \code{position}, using \code{camera} and a viewport of \code{width} x \code{height} pixels.
 }
 \description{
 Get size position for a 3d world space position.

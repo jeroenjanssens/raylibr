@@ -11,11 +11,19 @@ rl_bind_framebuffer(target, framebuffer)
 
 \item{framebuffer}{A non-negative integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Bind Framebuffer
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_bind_framebuffer(0L, 0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  fbo <- rl_load_framebuffer()
+  rl_bind_framebuffer(36160L, fbo)  # GL_FRAMEBUFFER = 36160
+  rl_bind_framebuffer(36160L, 0L)   # restore default framebuffer
+  rl_unload_framebuffer(fbo)
+})
 \dontshow{\}) # examplesIf}
 }

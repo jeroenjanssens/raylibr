@@ -9,11 +9,21 @@ rl_enable_texture(id)
 \arguments{
 \item{id}{A non-negative integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Enable Texture
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_enable_texture(0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  img <- gen_image_color(32L, 32L, "blue")
+  tex <- load_texture_from_image(img)
+  unload_image(img)
+  rl_enable_texture(tex$id)
+  rl_disable_texture()
+  unload_texture(tex)
+})
 \dontshow{\}) # examplesIf}
 }

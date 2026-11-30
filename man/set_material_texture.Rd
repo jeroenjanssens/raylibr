@@ -13,14 +13,25 @@ set_material_texture(material, map_type, texture)
 
 \item{texture}{A texture.}
 }
+\value{
+\code{material}, invisibly. The material is modified in place, so the
+result does not need to be assigned.
+}
 \description{
 Set texture for a material map type. Modifies the material in place.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-mat <- load_material_default()
-tex <- load_texture("texture.png")
-set_material_texture(mat, material_map_index$albedo, tex)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  mesh <- gen_mesh_sphere(1.5, 16L, 16L)
+  material <- load_material_default()
+  texture <- load_texture_from_image(gen_image_checked(64L, 64L, 8L, 8L, "purple", "white"))
+  set_material_texture(material, material_map_index$albedo, texture)
+  img <- raylibr_screenshot_3d(function() draw_mesh(mesh, material, matrix_translate(0, 1.5, 0)))
+  unload_mesh(mesh)
+  unload_texture(texture)
+  img
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{
@@ -73,7 +84,6 @@ set_material_texture(mat, material_map_index$albedo, tex)
 \code{\link{get_mesh_bounding_box}()},
 \code{\link{get_model_bounding_box}()},
 \code{\link{is_material_valid}()},
-\code{\link{is_model_animation_valid}()},
 \code{\link{is_model_valid}()},
 \code{\link{load_material_default}()},
 \code{\link{load_model}()},
@@ -83,8 +93,6 @@ set_material_texture(mat, material_map_index$albedo, tex)
 \code{\link{unload_material}()},
 \code{\link{unload_mesh}()},
 \code{\link{unload_model}()},
-\code{\link{update_model_animation}()},
-\code{\link{update_model_animation_ex}()},
 \code{\link{upload_mesh}()}
 }
 }

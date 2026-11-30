@@ -10,7 +10,7 @@ vector4_normalize(v)
 \item{v}{A numeric vector of length 4.}
 }
 \value{
-A numeric vector of length 4
+A numeric vector of length 4 (x, y, z, w): \code{v} scaled to unit length.
 }
 \description{
 Vector4 Normalize

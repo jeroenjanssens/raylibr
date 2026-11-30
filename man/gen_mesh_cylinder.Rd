@@ -14,7 +14,7 @@ gen_mesh_cylinder(radius, height, slices)
 \item{slices}{An integer.}
 }
 \value{
-A mesh
+An object of class \code{mesh}: a cylinder mesh with the given \code{radius}, \code{height}, and number of \code{slices}. Free it with \code{\link[=unload_mesh]{unload_mesh()}} when no longer needed.
 }
 \description{
 Generate cylinder mesh.
@@ -26,8 +26,12 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gen_mesh_cylinder(50.0, 100.0, 16L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  mesh <- gen_mesh_cylinder(0.5, 2.0, 12L)
+  get_mesh_bounding_box(mesh)
+  unload_mesh(mesh)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{
@@ -79,7 +83,6 @@ gen_mesh_cylinder(50.0, 100.0, 16L)
 \code{\link{get_mesh_bounding_box}()},
 \code{\link{get_model_bounding_box}()},
 \code{\link{is_material_valid}()},
-\code{\link{is_model_animation_valid}()},
 \code{\link{is_model_valid}()},
 \code{\link{load_material_default}()},
 \code{\link{load_model}()},
@@ -90,8 +93,6 @@ gen_mesh_cylinder(50.0, 100.0, 16L)
 \code{\link{unload_material}()},
 \code{\link{unload_mesh}()},
 \code{\link{unload_model}()},
-\code{\link{update_model_animation}()},
-\code{\link{update_model_animation_ex}()},
 \code{\link{upload_mesh}()}
 }
 }

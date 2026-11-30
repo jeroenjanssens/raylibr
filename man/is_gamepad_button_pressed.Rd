@@ -12,7 +12,7 @@ is_gamepad_button_pressed(gamepad, button)
 \item{button}{An integer.}
 }
 \value{
-A logical
+\code{TRUE} if \code{button} on \code{gamepad} was pressed this frame (transition from up to down), otherwise \code{FALSE}.
 }
 \description{
 Check if a gamepad button has been pressed once.

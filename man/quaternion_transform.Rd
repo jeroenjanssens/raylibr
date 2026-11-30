@@ -12,7 +12,7 @@ quaternion_transform(q, mat)
 \item{mat}{A 4x4 numeric matrix.}
 }
 \value{
-A numeric vector of length 4
+A quaternion, as a numeric vector of length 4 (x, y, z, w): \code{q} transformed by matrix \code{mat}.
 }
 \description{
 Quaternion Transform

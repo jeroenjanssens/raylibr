@@ -10,7 +10,7 @@ is_sound_valid(sound)
 \item{sound}{A sound.}
 }
 \value{
-A logical
+\code{TRUE} if \code{sound} has data loaded and buffers initialized, otherwise \code{FALSE}.
 }
 \description{
 Checks if a sound is valid (data loaded and buffers initialized).
@@ -22,8 +22,13 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-is_sound_valid(load_sound("sound.wav"))
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+sound <- load_sound(beep)
+is_sound_valid(sound)
+unload_sound(sound)
+close_audio_device()
 \dontshow{\}) # examplesIf}
 }
 \seealso{

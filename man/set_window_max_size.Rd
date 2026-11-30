@@ -11,6 +11,9 @@ set_window_max_size(width, height)
 
 \item{height}{An integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Set window maximum dimensions (for FLAG_WINDOW_RESIZABLE).
 }
@@ -21,8 +24,11 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-set_window_max_size(800L, 450L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  set_window_state(flag$window_resizable)
+  set_window_max_size(1920L, 1080L)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

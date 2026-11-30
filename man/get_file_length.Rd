@@ -10,7 +10,7 @@ get_file_length(file_name)
 \item{file_name}{A string.}
 }
 \value{
-An integer
+A single integer: the size of \code{file_name} in bytes.
 }
 \description{
 Get file length in bytes (NOTE: GetFileSize() conflicts with windows.h).
@@ -22,9 +22,11 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-get_file_length("file.png")
-\dontshow{\}) # examplesIf}
+f <- tempfile()
+writeLines("hello", f)
+get_file_length(f)
+unlink(f)
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the File system section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other File system:

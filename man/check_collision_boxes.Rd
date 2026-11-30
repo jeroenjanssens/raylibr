@@ -12,7 +12,7 @@ check_collision_boxes(box1, box2)
 \item{box2}{A bounding_box.}
 }
 \value{
-A logical
+\code{TRUE} if \code{box1} and \code{box2} overlap, otherwise \code{FALSE}.
 }
 \description{
 Check collision between two bounding boxes.

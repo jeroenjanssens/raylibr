@@ -15,6 +15,9 @@ set_gamepad_vibration(gamepad, left_motor, right_motor, duration)
 
 \item{duration}{A number.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Set gamepad vibration for both motors (duration in seconds).
 }
@@ -25,8 +28,10 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-set_gamepad_vibration(0L, 0.0, 0.0, 0.0)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  set_gamepad_vibration(0L, 0.5, 0.5, 0.1)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

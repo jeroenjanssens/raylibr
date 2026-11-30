@@ -9,11 +9,16 @@ rl_active_draw_buffers(count)
 \arguments{
 \item{count}{An integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Active Draw Buffers
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_active_draw_buffers(10L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  rl_active_draw_buffers(1L)  # 1 draw buffer active (default)
+})
 \dontshow{\}) # examplesIf}
 }

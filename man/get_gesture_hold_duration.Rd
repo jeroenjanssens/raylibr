@@ -7,7 +7,7 @@
 get_gesture_hold_duration()
 }
 \value{
-A number
+A single number: the duration of the current hold gesture in seconds.
 }
 \description{
 Get gesture hold time in seconds.

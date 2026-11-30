@@ -6,11 +6,20 @@
 \usage{
 rl_disable_point_mode()
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Disable Point Mode
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_disable_point_mode()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot(function() {
+  clear_background("darkgray")
+  rl_enable_point_mode()
+  draw_circle(200L, 150L, 50.0, "limegreen")
+  rl_disable_point_mode()
+  draw_circle(100L, 100L, 20.0, "gold")
+})
 \dontshow{\}) # examplesIf}
 }

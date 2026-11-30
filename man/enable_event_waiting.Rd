@@ -6,6 +6,9 @@
 \usage{
 enable_event_waiting()
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Enable waiting for events on EndDrawing(), no automatic event polling.
 }

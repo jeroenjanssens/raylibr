@@ -7,7 +7,7 @@
 get_touch_y()
 }
 \value{
-An integer
+A single integer: the Y position of touch point 0 in pixels, relative to the top edge of the window.
 }
 \description{
 Get touch position Y for touch point 0 (relative to screen size).

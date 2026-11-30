@@ -14,7 +14,7 @@ vector2_clamp_value(v, min, max)
 \item{max}{A number.}
 }
 \value{
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): \code{v} with its length clamped to [\code{min}, \code{max}], preserving direction.
 }
 \description{
 Vector2 Clamp Value

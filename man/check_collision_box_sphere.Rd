@@ -14,7 +14,7 @@ check_collision_box_sphere(box, center, radius)
 \item{radius}{A number.}
 }
 \value{
-A logical
+\code{TRUE} if \code{box} and the sphere defined by \code{center} and \code{radius} overlap, otherwise \code{FALSE}.
 }
 \description{
 Check collision between box and sphere.

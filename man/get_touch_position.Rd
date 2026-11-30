@@ -10,7 +10,7 @@ get_touch_position(index)
 \item{index}{An integer.}
 }
 \value{
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the position of touch point \code{index} in pixels, relative to the top-left of the window.
 }
 \description{
 Get touch position XY for a touch point index (relative to screen size).

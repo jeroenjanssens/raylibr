@@ -12,7 +12,8 @@ get_camera_projection_matrix(camera, aspect)
 \item{aspect}{A number. Screen aspect ratio (width/height).}
 }
 \value{
-A 4x4 numeric matrix.
+A 4 x 4 numeric matrix: the perspective or orthographic projection
+matrix of the camera for the given aspect ratio.
 }
 \description{
 Get camera projection matrix

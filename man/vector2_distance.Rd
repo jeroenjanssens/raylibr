@@ -12,7 +12,7 @@ vector2_distance(v1, v2)
 \item{v2}{A numeric vector of length 2.}
 }
 \value{
-A number
+A single number: the Euclidean distance between \code{v1} and \code{v2}.
 }
 \description{
 Vector2 Distance

@@ -7,7 +7,7 @@
 get_gamepad_button_pressed()
 }
 \value{
-An integer
+A single integer: the keycode of the last gamepad button pressed this frame, or 0 (\code{GAMEPAD_BUTTON_UNKNOWN}) if no button was pressed.
 }
 \description{
 Get the last gamepad button pressed.

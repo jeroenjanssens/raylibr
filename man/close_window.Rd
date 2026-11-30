@@ -6,6 +6,9 @@
 \usage{
 close_window()
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Close window and unload OpenGL context.
 }
@@ -16,7 +19,10 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+set_config_flags(flag$window_hidden)
+init_window(640L, 480L, "raylibr")
+is_window_ready()
 close_window()
 \dontshow{\}) # examplesIf}
 }

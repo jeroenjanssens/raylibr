@@ -2,7 +2,7 @@
 #'
 #' @param x An object to test.
 #'
-#' @return A logical.
+#' @return `TRUE` if `x` is an object of class `sound`, otherwise `FALSE`.
 #'
 #' @examples
 #' is_sound("not a sound")

@@ -7,7 +7,7 @@
 get_render_height()
 }
 \value{
-An integer
+A single integer: the current render surface height in pixels, accounting for HiDPI scaling.
 }
 \description{
 Get current render height (it considers HiDPI).

@@ -7,13 +7,15 @@
 rl_get_framebuffer_height()
 }
 \value{
-An integer
+A single integer: the height of the default framebuffer in pixels.
 }
 \description{
 Rl Get Framebuffer Height
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_get_framebuffer_height()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  rl_get_framebuffer_height()
+})
 \dontshow{\}) # examplesIf}
 }

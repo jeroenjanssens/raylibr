@@ -10,7 +10,7 @@ vector4_invert(v)
 \item{v}{A numeric vector of length 4.}
 }
 \value{
-A numeric vector of length 4
+A numeric vector of length 4 (x, y, z, w): the component-wise reciprocal of \code{v} (1/x, 1/y, 1/z, 1/w).
 }
 \description{
 Vector4 Invert

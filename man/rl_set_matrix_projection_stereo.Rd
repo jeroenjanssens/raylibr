@@ -11,11 +11,20 @@ rl_set_matrix_projection_stereo(right, left)
 
 \item{left}{A 4x4 numeric matrix.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Set Matrix Projection Stereo
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_set_matrix_projection_stereo(diag(4), diag(4))
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  rl_enable_stereo_render()
+  right_proj <- matrix_identity()
+  left_proj  <- matrix_identity()
+  rl_set_matrix_projection_stereo(right_proj, left_proj)
+  rl_disable_stereo_render()
+})
 \dontshow{\}) # examplesIf}
 }

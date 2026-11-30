@@ -16,7 +16,7 @@ check_collision_point_line(point, p1, p2, threshold)
 \item{threshold}{An integer.}
 }
 \value{
-A logical
+\code{TRUE} if \code{point} lies within \code{threshold} pixels of the line segment from \code{p1} to \code{p2}, otherwise \code{FALSE}.
 }
 \description{
 Check if point belongs to line created between two points \[p1\] and \[p2\] with defined margin in pixels \[threshold\].

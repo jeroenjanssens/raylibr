@@ -11,11 +11,14 @@ draw_triangle_fan(points, color)
 
 \item{color}{A color.}
 }
+\value{
+No return value, called for the side effect of drawing.
+}
 \description{
 Draw a triangle fan defined by points (first vertex is the center).
 }
 \examples{
-\dontshow{if (raylibr:::has_display()) withAutoprint(\{ # examplesIf}
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
 pts <- matrix(c(200, 300, 100, 300, 100, 50, 250, 250), ncol = 2)
 raylibr_screenshot(function() draw_triangle_fan(pts, "blue"))
 \dontshow{\}) # examplesIf}

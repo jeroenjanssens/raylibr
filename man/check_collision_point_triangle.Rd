@@ -16,7 +16,7 @@ check_collision_point_triangle(point, p1, p2, p3)
 \item{p3}{A numeric vector of length 2.}
 }
 \value{
-A logical
+\code{TRUE} if \code{point} is inside the triangle defined by \code{p1}, \code{p2}, and \code{p3}, otherwise \code{FALSE}.
 }
 \description{
 Check if point is inside a triangle.

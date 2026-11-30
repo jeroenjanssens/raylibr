@@ -10,7 +10,7 @@ get_directory_path(file_path)
 \item{file_path}{A string.}
 }
 \value{
-A string
+A single string: the directory component of \code{file_path} (uses a static string; value is overwritten by the next call).
 }
 \description{
 Get full path for a given fileName with path (uses static string).
@@ -22,9 +22,9 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-get_directory_path("file.png")
-\dontshow{\}) # examplesIf}
+get_directory_path("/usr/local/bin/Rscript")
+get_directory_path(tempfile("test.txt"))
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the File system section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other File system:

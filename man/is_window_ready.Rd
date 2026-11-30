@@ -7,7 +7,7 @@
 is_window_ready()
 }
 \value{
-A logical
+\code{TRUE} if the window has been initialized successfully, otherwise \code{FALSE}.
 }
 \description{
 Check if window has been initialized successfully.

@@ -14,7 +14,7 @@ float_lerp(start, end, amount)
 \item{amount}{A number.}
 }
 \value{
-A number
+A single number: the linear interpolation between \code{start} and \code{end} at \code{amount} (0.0 gives \code{start}, 1.0 gives \code{end}).
 }
 \description{
 Float Lerp

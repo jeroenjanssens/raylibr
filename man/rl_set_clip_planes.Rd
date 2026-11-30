@@ -11,11 +11,17 @@ rl_set_clip_planes(near_plane, far_plane)
 
 \item{far_plane}{A number.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Set Clip Planes
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_set_clip_planes(0.0, 0.0)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  rl_set_clip_planes(0.01, 1000.0)
+  c(rl_get_cull_distance_near(), rl_get_cull_distance_far())
+})
 \dontshow{\}) # examplesIf}
 }

@@ -14,14 +14,19 @@ gui_color_panel(bounds, text, color)
 \item{color}{A color (current value).}
 }
 \value{
-A list with \code{result} (integer), \code{color} (color).
+A list with \code{result}, a single integer that is 2 if the color changed and 0 otherwise, and \code{color}, the new selected color (an object of class \code{color}).
 }
 \description{
 Color Panel control.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gui_color_panel(rectangle(10, 10, 200, 100), "Hello", "red")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$res <- gui_color_panel(rectangle(50, 20, 300, 250), "", "royalblue")
+})
+state$res$color
+img
 \dontshow{\}) # examplesIf}
 }
 \seealso{

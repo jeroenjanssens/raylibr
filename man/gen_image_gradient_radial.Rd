@@ -18,7 +18,7 @@ gen_image_gradient_radial(width, height, density, inner, outer)
 \item{outer}{A color.}
 }
 \value{
-An image
+An object of class \code{image}: a procedural image with a radial gradient from \code{inner} at the center to \code{outer} at the edge, controlled by \code{density}. Free it with \code{\link[=unload_image]{unload_image()}} when no longer needed.
 }
 \description{
 Generate image: radial gradient.

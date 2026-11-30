@@ -12,7 +12,7 @@ vector4_divide(v1, v2)
 \item{v2}{A numeric vector of length 4.}
 }
 \value{
-A numeric vector of length 4
+A numeric vector of length 4 (x, y, z, w): the component-wise quotient of \code{v1} by \code{v2}.
 }
 \description{
 Vector4 Divide

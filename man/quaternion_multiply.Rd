@@ -12,7 +12,7 @@ quaternion_multiply(q1, q2)
 \item{q2}{A numeric vector of length 4.}
 }
 \value{
-A numeric vector of length 4
+A quaternion, as a numeric vector of length 4 (x, y, z, w): the Hamilton product of \code{q1} and \code{q2}.
 }
 \description{
 Quaternion Multiply

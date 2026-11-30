@@ -15,11 +15,19 @@ rl_bind_image_texture(id, index, format, readonly)
 
 \item{readonly}{A logical.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Bind Image Texture
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_bind_image_texture(0L, 0L, 0L, TRUE)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  # Image textures require OpenGL 4.3 (not available on macOS).
+  # This call is a no-op on unsupported platforms.
+  id <- rl_get_texture_id_default()
+  rl_bind_image_texture(id, 0L, 7L, TRUE)  # format 7 = PIXELFORMAT_UNCOMPRESSED_R8G8B8A8
+})
 \dontshow{\}) # examplesIf}
 }

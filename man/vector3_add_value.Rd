@@ -12,7 +12,7 @@ vector3_add_value(v, add)
 \item{add}{A number.}
 }
 \value{
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): \code{v} with \code{add} added to each component.
 }
 \description{
 Vector3 Add Value

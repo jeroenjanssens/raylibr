@@ -10,7 +10,7 @@ is_key_down(key)
 \item{key}{An integer.}
 }
 \value{
-A logical
+\code{TRUE} if \code{key} is currently held down, otherwise \code{FALSE}.
 }
 \description{
 Check if a key is being pressed.

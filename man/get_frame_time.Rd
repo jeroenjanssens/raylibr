@@ -7,7 +7,7 @@
 get_frame_time()
 }
 \value{
-A number
+A single number: the duration of the last rendered frame in seconds (delta time); useful for frame-rate-independent movement.
 }
 \description{
 Get time in seconds for last frame drawn (delta time).

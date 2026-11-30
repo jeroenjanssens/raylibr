@@ -12,7 +12,7 @@ quaternion_from_vector3_to_vector3(from, to)
 \item{to}{A numeric vector of length 3.}
 }
 \value{
-A numeric vector of length 4
+A quaternion, as a numeric vector of length 4 (x, y, z, w): the shortest-arc rotation from \code{from} to \code{to}.
 }
 \description{
 Quaternion From Vector3 To Vector3

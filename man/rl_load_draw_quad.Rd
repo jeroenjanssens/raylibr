@@ -6,11 +6,17 @@
 \usage{
 rl_load_draw_quad()
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Load Draw Quad
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_load_draw_quad()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot(function() {
+  clear_background("darkgray")
+  rl_load_draw_quad()
+})
 \dontshow{\}) # examplesIf}
 }

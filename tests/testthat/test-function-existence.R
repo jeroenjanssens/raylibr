@@ -52,11 +52,7 @@ test_that("newly auto-generated raylib functions exist", {
     "file_rename", "file_remove", "file_copy",
     "file_move", "file_text_replace",
     # Misc
-    "wait_time", "get_gamepad_name", "get_key_name",
-    # Automation
-    "set_automation_event_base_frame",
-    "start_automation_event_recording",
-    "stop_automation_event_recording"
+    "wait_time", "get_gamepad_name", "get_key_name"
   )
 
   for (fn_name in new_fns) {

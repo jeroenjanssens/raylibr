@@ -1,0 +1,6 @@
+old <- tempfile()
+new <- paste0(old, "_renamed")
+writeLines("hello", old)
+file_rename(old, new)
+c(file_exists(old), file_exists(new))
+unlink(new)

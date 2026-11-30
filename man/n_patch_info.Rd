@@ -2,7 +2,7 @@
 % Please edit documentation in R/n_patch_info.R
 \name{n_patch_info}
 \alias{n_patch_info}
-\title{n Patch Info}
+\title{N Patch Info}
 \usage{
 n_patch_info(source, left, top, right, bottom, layout)
 }
@@ -20,7 +20,7 @@ n_patch_info(source, left, top, right, bottom, layout)
 \item{layout}{An integer. Layout of the n-patch: 3x3, 1x3 or 3x1.}
 }
 \value{
-A n_patch_info
+An object of class \code{n_patch_info}: an external pointer to a raylib \code{NPatchInfo} struct with the given values. Its fields can be read and changed with \code{$}, e.g. \code{x$source}.
 }
 \description{
 Create a new n_patch_info object.

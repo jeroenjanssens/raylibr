@@ -10,7 +10,7 @@ get_camera_matrix(camera)
 \item{camera}{A camera_3d.}
 }
 \value{
-A 4x4 numeric matrix
+A 4 x 4 numeric matrix: the view transform for \code{camera}, converting world coordinates to eye/camera space.
 }
 \description{
 Get camera transform matrix (view matrix).

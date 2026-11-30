@@ -10,7 +10,7 @@ is_audio_stream(x)
 \item{x}{An object to test.}
 }
 \value{
-A logical.
+\code{TRUE} if \code{x} is an object of class \code{audio_stream}, otherwise \code{FALSE}.
 }
 \description{
 Test if object is a audio_stream

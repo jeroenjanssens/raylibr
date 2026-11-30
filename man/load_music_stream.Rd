@@ -10,7 +10,7 @@ load_music_stream(file_name)
 \item{file_name}{A string.}
 }
 \value{
-A music
+An object of class \code{music}: the music stream opened from \code{file_name}, ready to be played with \code{\link[=play_music_stream]{play_music_stream()}}. Free it with \code{\link[=unload_music_stream]{unload_music_stream()}} when no longer needed.
 }
 \description{
 Load music stream from file.
@@ -22,8 +22,13 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-load_music_stream("file.png")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+music <- load_music_stream(beep)
+is_music_valid(music)
+unload_music_stream(music)
+close_audio_device()
 \dontshow{\}) # examplesIf}
 }
 \seealso{

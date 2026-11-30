@@ -10,7 +10,7 @@ matrix_transpose(mat)
 \item{mat}{A 4x4 numeric matrix.}
 }
 \value{
-A 4x4 numeric matrix
+A 4 x 4 numeric matrix: the transpose of \code{mat}.
 }
 \description{
 Matrix Transpose

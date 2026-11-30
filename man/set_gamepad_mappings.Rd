@@ -10,7 +10,7 @@ set_gamepad_mappings(mappings)
 \item{mappings}{A string.}
 }
 \value{
-An integer
+A single integer: 1 if the SDL gamepad mapping string was parsed and applied successfully, or 0 if parsing failed.
 }
 \description{
 Set internal gamepad mappings (SDL_GameControllerDB).
@@ -22,8 +22,10 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-set_gamepad_mappings("text")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  set_gamepad_mappings("")
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

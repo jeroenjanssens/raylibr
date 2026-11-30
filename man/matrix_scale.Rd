@@ -14,7 +14,7 @@ matrix_scale(x, y, z)
 \item{z}{A number.}
 }
 \value{
-A 4x4 numeric matrix
+A 4 x 4 numeric matrix: the scaling matrix that scales by (\code{x}, \code{y}, \code{z}) along each axis.
 }
 \description{
 Matrix Scale

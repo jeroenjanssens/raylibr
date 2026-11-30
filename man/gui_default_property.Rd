@@ -5,7 +5,7 @@
 \alias{gui_default_property}
 \title{Gui Default Property}
 \format{
-An object of class \code{list} of length 8.
+A named list of 8 integers: the raygui values of the names in the table.
 }
 \usage{
 gui_default_property
@@ -56,4 +56,3 @@ gui_default_property$extprop08
 \code{\link{gui_value_box_property}}
 }
 }
-\keyword{datasets}

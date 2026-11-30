@@ -16,7 +16,7 @@ measure_text_ex(font, text, font_size, spacing)
 \item{spacing}{A number.}
 }
 \value{
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the width and height in pixels of the bounding box of \code{text} rendered with \code{font} at \code{font_size} and character \code{spacing}.
 }
 \description{
 Measure string size for Font.
@@ -28,8 +28,10 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-measure_text_ex(get_font_default(), "Hello", 1.0, 1.0)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  measure_text_ex(get_font_default(), "Hello, raylibr!", 20.0, 1.0)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

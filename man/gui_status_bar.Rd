@@ -12,14 +12,16 @@ gui_status_bar(bounds, text)
 \item{text}{A string.}
 }
 \value{
-An integer
+A single integer, always 0 (the control is display-only and has no interaction).
 }
 \description{
 Status Bar control, shows info text.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gui_status_bar(rectangle(10, 10, 200, 100), "Hello")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot(function() {
+  gui_status_bar(rectangle(0, 450, 640, 30), "Ready  |  FPS: 60")
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

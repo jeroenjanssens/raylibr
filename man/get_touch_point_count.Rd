@@ -7,7 +7,7 @@
 get_touch_point_count()
 }
 \value{
-An integer
+A single integer: the number of active touch points.
 }
 \description{
 Get number of touch points.

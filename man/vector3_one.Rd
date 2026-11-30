@@ -7,7 +7,7 @@
 vector3_one()
 }
 \value{
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): the vector (1.0, 1.0, 1.0).
 }
 \description{
 Vector3 One

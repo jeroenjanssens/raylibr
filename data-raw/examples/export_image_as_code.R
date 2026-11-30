@@ -1,0 +1,6 @@
+img <- gen_image_color(16L, 16L, "navy")
+out <- tempfile(fileext = ".h")
+export_image_as_code(img, out)
+file.exists(out)
+unlink(out)
+unload_image(img)

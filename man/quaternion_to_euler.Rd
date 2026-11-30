@@ -10,7 +10,7 @@ quaternion_to_euler(q)
 \item{q}{A numeric vector of length 4.}
 }
 \value{
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): the Euler angles equivalent to \code{q} in radians, as roll (x-axis), pitch (y-axis), and yaw (z-axis).
 }
 \description{
 Quaternion To Euler

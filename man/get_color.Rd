@@ -10,7 +10,7 @@ get_color(hex_value)
 \item{hex_value}{A non-negative integer.}
 }
 \value{
-A color
+A color (an object of class \code{color}): the RGBA color corresponding to the hexadecimal value \code{hex_value} (format 0xRRGGBBAA).
 }
 \description{
 Get Color structure from hexadecimal value.

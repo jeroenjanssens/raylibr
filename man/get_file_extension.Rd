@@ -10,7 +10,7 @@ get_file_extension(file_name)
 \item{file_name}{A string.}
 }
 \value{
-A string
+A single string: the extension of \code{file_name} including the leading dot (e.g. ".png"), or an empty string if there is no extension.
 }
 \description{
 Get pointer to extension for a filename string (includes dot: '.png').
@@ -22,9 +22,10 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-get_file_extension("file.png")
-\dontshow{\}) # examplesIf}
+get_file_extension("image.png")
+get_file_extension("archive.tar.gz")
+get_file_extension("no_extension")
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the File system section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other File system:

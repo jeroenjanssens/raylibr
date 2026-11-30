@@ -13,11 +13,17 @@ rl_cubemap_parameters(id, param, value)
 
 \item{value}{An integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Cubemap Parameters
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_cubemap_parameters(0L, 0L, 0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  id <- rl_get_texture_id_default()
+  rl_cubemap_parameters(id, 0x2800L, 0x2601L)  # GL_TEXTURE_MAG_FILTER = LINEAR
+})
 \dontshow{\}) # examplesIf}
 }

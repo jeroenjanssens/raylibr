@@ -10,7 +10,7 @@ get_monitor_height(monitor)
 \item{monitor}{An integer.}
 }
 \value{
-An integer
+A single integer: the height of \code{monitor} in pixels (current video mode).
 }
 \description{
 Get specified monitor height (current video mode used by monitor).
@@ -22,8 +22,11 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-get_monitor_height(0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  m <- get_current_monitor()
+  get_monitor_height(m)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

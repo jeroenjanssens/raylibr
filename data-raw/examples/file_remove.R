@@ -1,0 +1,5 @@
+f <- tempfile()
+writeLines("hello", f)
+file_exists(f)
+file_remove(f)
+file_exists(f)

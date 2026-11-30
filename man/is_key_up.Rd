@@ -10,7 +10,7 @@ is_key_up(key)
 \item{key}{An integer.}
 }
 \value{
-A logical
+\code{TRUE} if \code{key} is not currently being pressed, otherwise \code{FALSE}.
 }
 \description{
 Check if a key is NOT being pressed.

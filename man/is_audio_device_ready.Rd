@@ -7,7 +7,7 @@
 is_audio_device_ready()
 }
 \value{
-A logical
+\code{TRUE} if the audio device has been initialized successfully, otherwise \code{FALSE}.
 }
 \description{
 Check if audio device has been initialized successfully.
@@ -19,8 +19,10 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+init_audio_device()
 is_audio_device_ready()
+close_audio_device()
 \dontshow{\}) # examplesIf}
 }
 \seealso{

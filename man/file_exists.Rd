@@ -10,7 +10,7 @@ file_exists(file_name)
 \item{file_name}{A string.}
 }
 \value{
-A logical
+\code{TRUE} if a file exists at \code{file_name}, otherwise \code{FALSE}.
 }
 \description{
 Check if file exists.
@@ -22,9 +22,12 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-file_exists("file.png")
-\dontshow{\}) # examplesIf}
+f <- tempfile()
+writeLines("test", f)
+file_exists(f)
+file_exists(paste0(f, "_no_such"))
+unlink(f)
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the File system section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other File system:

@@ -5,7 +5,7 @@
 \alias{shader_uniform}
 \title{Shader Uniform}
 \format{
-An object of class \code{list} of length 13.
+A named list of 13 numbers: the raylib values of the names in the table.
 }
 \usage{
 shader_uniform
@@ -49,4 +49,3 @@ shader_uniform$sampler2d
 \code{\link{mouse_cursor}}
 }
 }
-\keyword{datasets}

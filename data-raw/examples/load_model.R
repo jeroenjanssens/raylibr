@@ -1,0 +1,11 @@
+# examplesIf: has_display()
+with_window({
+  mesh <- gen_mesh_cube(1.0, 1.0, 1.0)
+  tmp <- tempfile(fileext = ".obj")
+  export_mesh(mesh, tmp)
+  unload_mesh(mesh)
+  model <- load_model(tmp)
+  is_model_valid(model)
+  unload_model(model)
+  unlink(tmp)
+})

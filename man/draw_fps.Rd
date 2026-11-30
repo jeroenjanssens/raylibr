@@ -11,6 +11,9 @@ draw_fps(pos_x = 10L, pos_y = 10L)
 
 \item{pos_y}{An integer.}
 }
+\value{
+No return value, called for the side effect of drawing.
+}
 \description{
 Draw current FPS.
 }
@@ -21,7 +24,7 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (raylibr:::has_display()) withAutoprint(\{ # examplesIf}
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
 raylibr_screenshot(function() draw_fps(100L, 100L))
 \dontshow{\}) # examplesIf}
 }

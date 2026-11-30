@@ -12,7 +12,7 @@ measure_text(text, font_size)
 \item{font_size}{An integer.}
 }
 \value{
-An integer
+A single integer: the width in pixels of \code{text} when rendered with the default font at \code{font_size}.
 }
 \description{
 Measure string width for default font.
@@ -24,8 +24,10 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-measure_text("Hello", 20L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  measure_text("Hello, raylibr!", 20L)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

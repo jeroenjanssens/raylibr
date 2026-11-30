@@ -4,7 +4,7 @@
 #'
 #' @param x An object to test.
 #'
-#' @return A logical.
+#' @return `TRUE` if `x` is an object of class `ray_collision`, otherwise `FALSE`.
 #'
 #' @examples
 #' is_ray_collision("not a ray_collision")
@@ -26,7 +26,7 @@ is_ray_collision <- function(x) {
 #' @param point A numeric vector of length 3. Point of the nearest hit.
 #' @param normal A numeric vector of length 3. Surface normal of hit.
 #'
-#' @return A ray_collision
+#' @return An object of class `ray_collision`: an external pointer to a raylib `RayCollision` struct with the given values. Its fields can be read and changed with `$`, e.g. `x$hit`.
 #'
 #' @note This class has been auto-generated from the following Raylib struct definition:
 #'
@@ -131,6 +131,8 @@ as.character.ray_collision <- function(x, ...) {
   fields <- .DollarNames(x)
   values <- vapply(fields, function(field) {
     val <- x[[field]]
+    # Opaque structs, such as the image of a glyph_info, have no fields to show
+    if (typeof(val) == "externalptr" && !length(.DollarNames(val))) return(paste0("<", class(val)[1], ">"))
     paste(as.character(val), collapse = ", ")
   }, character(1))
   res <- paste(fields, values, sep = " = ", collapse = ", ")

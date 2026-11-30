@@ -10,7 +10,7 @@ vector3_negate(v)
 \item{v}{A numeric vector of length 3.}
 }
 \value{
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): \code{v} with each component negated.
 }
 \description{
 Vector3 Negate

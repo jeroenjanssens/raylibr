@@ -12,7 +12,7 @@ load_render_texture(width, height)
 \item{height}{An integer.}
 }
 \value{
-A render texture
+An object of class \code{render_texture} with fields \code{id}, \code{texture}, and \code{depth}: an off-screen render target of \code{width} x \code{height} pixels. Free it with \code{\link[=unload_render_texture]{unload_render_texture()}} when no longer needed.
 }
 \description{
 Load texture for rendering (framebuffer).
@@ -24,8 +24,13 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-load_render_texture(800L, 450L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  rt <- load_render_texture(320L, 240L)
+  id <- rt$id
+  unload_render_texture(rt)
+  id
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

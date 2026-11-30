@@ -10,7 +10,7 @@ rl_get_pixel_format_name(format)
 \item{format}{A non-negative integer.}
 }
 \value{
-A string
+A single string: the human-readable name of the pixel \code{format} (e.g., "PIXELFORMAT_UNCOMPRESSED_R8G8B8A8").
 }
 \description{
 Rl Get Pixel Format Name

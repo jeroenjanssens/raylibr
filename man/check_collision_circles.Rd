@@ -16,7 +16,7 @@ check_collision_circles(center1, radius1, center2, radius2)
 \item{radius2}{A number.}
 }
 \value{
-A logical
+\code{TRUE} if the two circles (defined by \code{center1}/\code{radius1} and \code{center2}/\code{radius2}) overlap, otherwise \code{FALSE}.
 }
 \description{
 Check collision between two circles.

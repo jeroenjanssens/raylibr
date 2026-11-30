@@ -13,11 +13,20 @@ rl_scalef(x, y, z)
 
 \item{z}{A number.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Scalef
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_scalef(0.0, 0.0, 0.0)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot(function() {
+  clear_background("darkgray")
+  rl_push_matrix()
+  rl_scalef(1.5, 1.5, 1.0)
+  draw_circle(130L, 100L, 50.0, "orange")
+  rl_pop_matrix()
+})
 \dontshow{\}) # examplesIf}
 }

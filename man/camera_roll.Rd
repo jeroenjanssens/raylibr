@@ -11,6 +11,10 @@ camera_roll(camera, angle)
 
 \item{angle}{A number. Rotation angle in radians.}
 }
+\value{
+\code{camera}, invisibly. The camera is modified in place, so the
+result does not need to be assigned.
+}
 \description{
 Rotate camera around forward axis (roll)
 }

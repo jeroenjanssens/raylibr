@@ -10,7 +10,7 @@ is_key_released(key)
 \item{key}{An integer.}
 }
 \value{
-A logical
+\code{TRUE} if \code{key} was released this frame (transition from down to up), otherwise \code{FALSE}.
 }
 \description{
 Check if a key has been released once.

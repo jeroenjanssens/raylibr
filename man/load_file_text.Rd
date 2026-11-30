@@ -10,7 +10,7 @@ load_file_text(file_name)
 \item{file_name}{A string.}
 }
 \value{
-A string
+A single string: the entire text content of \code{file_name}, or an empty string if the file could not be read.
 }
 \description{
 Load text data from file (read), returns a '\0' terminated string.
@@ -22,9 +22,11 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-load_file_text("file.png")
-\dontshow{\}) # examplesIf}
+f <- tempfile()
+writeLines("hello raylib", f)
+load_file_text(f)
+unlink(f)
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the File system section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other File system:

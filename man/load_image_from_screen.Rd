@@ -7,7 +7,7 @@
 load_image_from_screen()
 }
 \value{
-An image
+An object of class \code{image}: a snapshot of the current render framebuffer stored in CPU memory. Free it with \code{\link[=unload_image]{unload_image()}} when no longer needed.
 }
 \description{
 Load image from screen buffer and (screenshot).
@@ -19,8 +19,14 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-load_image_from_screen()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  begin_drawing()
+  clear_background("navy")
+  draw_text("Captured!", 60L, 100L, 24L, "white")
+  end_drawing()
+  load_image_from_screen()
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

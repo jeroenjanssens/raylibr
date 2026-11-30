@@ -12,7 +12,7 @@ vector3_reject(v1, v2)
 \item{v2}{A numeric vector of length 3.}
 }
 \value{
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): the rejection of \code{v1} from \code{v2} (the component of \code{v1} perpendicular to \code{v2}).
 }
 \description{
 Vector3 Reject

@@ -11,6 +11,9 @@ set_audio_stream_pitch(stream, pitch)
 
 \item{pitch}{A number.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Set pitch for audio stream (1.0 is base level).
 }
@@ -21,8 +24,14 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-set_audio_stream_pitch(load_audio_stream(44100L, 16L, 1L), 1.0)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+init_audio_device()
+stream <- load_audio_stream(22050L, 16L, 1L)
+set_audio_stream_volume(stream, 0.5)
+set_audio_stream_pitch(stream, 1.0)
+set_audio_stream_pan(stream, 0.5)
+unload_audio_stream(stream)
+close_audio_device()
 \dontshow{\}) # examplesIf}
 }
 \seealso{

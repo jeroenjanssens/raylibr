@@ -10,7 +10,7 @@ text_remove_spaces(text)
 \item{text}{A string.}
 }
 \value{
-A string
+A single string: \code{text} with all space characters removed and the remaining words concatenated.
 }
 \description{
 Remove text spaces, concat words.
@@ -22,9 +22,8 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-text_remove_spaces("Hello")
-\dontshow{\}) # examplesIf}
+text_remove_spaces("hello world foo")
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the Text & fonts section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other Text & fonts:

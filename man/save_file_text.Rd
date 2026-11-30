@@ -12,7 +12,7 @@ save_file_text(file_name, text)
 \item{text}{A string.}
 }
 \value{
-A logical
+\code{TRUE} if \code{text} was written successfully to \code{file_name}, otherwise \code{FALSE}.
 }
 \description{
 Save text data to file (write), string must be '\0' terminated, returns true on success.
@@ -24,9 +24,11 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-save_file_text("file.png", "Hello")
-\dontshow{\}) # examplesIf}
+f <- tempfile()
+save_file_text(f, "hello raylib")
+readLines(f)
+unlink(f)
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the File system section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other File system:

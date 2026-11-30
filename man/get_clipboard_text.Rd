@@ -7,7 +7,7 @@
 get_clipboard_text()
 }
 \value{
-A string
+A single string: the current clipboard text content, or an empty string if the clipboard contains no text.
 }
 \description{
 Get clipboard text content.
@@ -19,14 +19,17 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-get_clipboard_text()
+\dontshow{if (interactive() && has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  get_clipboard_text()
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{
 \ifelse{latex}{The other topics in the Utility section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other Utility:
 \code{\link{get_clipboard_image}()},
 \code{\link{get_random_value}()},
+\code{\link{has_display}()},
 \code{\link{open_url}()},
 \code{\link{raylib_version}()},
 \code{\link{raylibr_resource}()},
@@ -38,6 +41,7 @@ get_clipboard_text()
 \code{\link{set_random_seed}()},
 \code{\link{set_trace_log_level}()},
 \code{\link{take_screenshot}()},
-\code{\link{wait_time}()}
+\code{\link{wait_time}()},
+\code{\link{with_window}()}
 }
 }

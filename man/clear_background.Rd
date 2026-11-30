@@ -9,6 +9,9 @@ clear_background(color = "white")
 \arguments{
 \item{color}{A color.}
 }
+\value{
+No return value, called for the side effect of drawing.
+}
 \description{
 Set background color (framebuffer clear color).
 }
@@ -19,8 +22,11 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-clear_background("red")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot(function() {
+  clear_background("skyblue")
+  draw_text("clear_background()", 60L, 100L, 20L, "white")
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

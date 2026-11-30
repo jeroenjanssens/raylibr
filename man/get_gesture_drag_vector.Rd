@@ -7,7 +7,7 @@
 get_gesture_drag_vector()
 }
 \value{
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the displacement of the last drag gesture in pixels.
 }
 \description{
 Get gesture drag vector.

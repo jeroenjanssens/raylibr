@@ -1,0 +1,7 @@
+img <- gen_image_color(64L, 64L, "coral")
+png_file <- tempfile(fileext = ".png")
+export_image(img, png_file)
+unload_image(img)
+img2 <- load_image(png_file)
+unlink(png_file)
+unload_image(img2)

@@ -1,0 +1,6 @@
+d <- file.path(tempdir(), "count_ex_test")
+dir.create(d)
+writeLines("a", file.path(d, "file1.txt"))
+writeLines("b", file.path(d, "file2.R"))
+get_directory_file_count_ex(d, ".txt", FALSE)
+unlink(d, recursive = TRUE)

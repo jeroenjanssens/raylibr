@@ -12,7 +12,7 @@ color_alpha(color, alpha)
 \item{alpha}{A number.}
 }
 \value{
-A color
+A color (an object of class \code{color}): \code{color} with its alpha component set to \code{alpha} (0.0 = fully transparent, 1.0 = fully opaque).
 }
 \description{
 Get color with alpha applied, alpha goes from 0.0f to 1.0f.

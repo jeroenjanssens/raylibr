@@ -14,7 +14,7 @@ vector3_clamp(v, min, max)
 \item{max}{A numeric vector of length 3.}
 }
 \value{
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): \code{v} clamped component-wise to the box [\code{min}, \code{max}].
 }
 \description{
 Vector3 Clamp

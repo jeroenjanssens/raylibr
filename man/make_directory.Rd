@@ -10,7 +10,7 @@ make_directory(dir_path)
 \item{dir_path}{A string.}
 }
 \value{
-An integer
+A single integer: 0 if the directory (and any needed parent directories) was created successfully, or a non-zero value on failure.
 }
 \description{
 Create directories (including full path requested), returns 0 on success.
@@ -22,9 +22,11 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-make_directory("file.png")
-\dontshow{\}) # examplesIf}
+d <- file.path(tempdir(), "my_new_dir")
+make_directory(d)
+directory_exists(d)
+unlink(d, recursive = TRUE)
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the File system section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other File system:

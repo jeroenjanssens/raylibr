@@ -14,7 +14,7 @@ vector2_refract(v, n, r)
 \item{r}{A number.}
 }
 \value{
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the refracted direction of \code{v} through a surface with unit normal \code{n} and index-of-refraction ratio \code{r}.
 }
 \description{
 Vector2 Refract

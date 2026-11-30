@@ -12,7 +12,7 @@ color_tint(color, tint)
 \item{tint}{A color.}
 }
 \value{
-A color
+A color (an object of class \code{color}): \code{color} multiplied component-wise by \code{tint}.
 }
 \description{
 Get color multiplied with another color.

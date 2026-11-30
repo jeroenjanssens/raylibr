@@ -9,6 +9,9 @@ set_window_opacity(opacity)
 \arguments{
 \item{opacity}{A number.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Set window opacity \[0.0f..1.0f\].
 }
@@ -19,8 +22,10 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-set_window_opacity(0.0)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  set_window_opacity(0.8)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

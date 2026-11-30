@@ -7,7 +7,7 @@
 quaternion_identity()
 }
 \value{
-A numeric vector of length 4
+A quaternion, as a numeric vector of length 4 (x, y, z, w): the identity quaternion (0, 0, 0, 1), representing no rotation.
 }
 \description{
 Quaternion Identity

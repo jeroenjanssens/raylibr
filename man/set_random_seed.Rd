@@ -9,6 +9,9 @@ set_random_seed(seed)
 \arguments{
 \item{seed}{A non-negative integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Set the seed for the random number generator.
 }
@@ -27,6 +30,7 @@ set_random_seed(42L)
 \code{\link{get_clipboard_image}()},
 \code{\link{get_clipboard_text}()},
 \code{\link{get_random_value}()},
+\code{\link{has_display}()},
 \code{\link{open_url}()},
 \code{\link{raylib_version}()},
 \code{\link{raylibr_resource}()},
@@ -37,6 +41,7 @@ set_random_seed(42L)
 \code{\link{set_exit_key}()},
 \code{\link{set_trace_log_level}()},
 \code{\link{take_screenshot}()},
-\code{\link{wait_time}()}
+\code{\link{wait_time}()},
+\code{\link{with_window}()}
 }
 }

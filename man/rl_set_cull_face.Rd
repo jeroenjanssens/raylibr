@@ -9,11 +9,20 @@ rl_set_cull_face(mode)
 \arguments{
 \item{mode}{An integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Set Cull Face
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_set_cull_face(0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot_3d(function() {
+  rl_enable_backface_culling()
+  rl_set_cull_face(1L)  # RL_CULL_FACE_BACK
+  draw_cube(c(0, 0, 0), 2.0, 2.0, 2.0, "skyblue")
+  rl_disable_backface_culling()
+  rl_set_cull_face(1L)  # restore to default back-face culling
+})
 \dontshow{\}) # examplesIf}
 }

@@ -14,7 +14,7 @@ get_ray_collision_sphere(ray, center, radius)
 \item{radius}{A number.}
 }
 \value{
-A ray_collision
+An object of class \code{ray_collision} with fields \code{hit}, \code{distance}, \code{point}, and \code{normal}: intersection data between \code{ray} and the sphere defined by \code{center} and \code{radius}; \code{hit} is \code{TRUE} if they intersect.
 }
 \description{
 Get collision info between ray and sphere.

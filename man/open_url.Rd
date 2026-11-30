@@ -9,6 +9,9 @@ open_url(url)
 \arguments{
 \item{url}{A string.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Open URL with default system browser (if available).
 }
@@ -19,8 +22,8 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-open_url("https://example.com")
+\dontshow{if (interactive() && has_display()) withAutoprint(\{ # examplesIf}
+open_url("https://www.raylib.com")
 \dontshow{\}) # examplesIf}
 }
 \seealso{
@@ -28,6 +31,7 @@ open_url("https://example.com")
 \code{\link{get_clipboard_image}()},
 \code{\link{get_clipboard_text}()},
 \code{\link{get_random_value}()},
+\code{\link{has_display}()},
 \code{\link{raylib_version}()},
 \code{\link{raylibr_resource}()},
 \code{\link{raylibr_screenshot}()},
@@ -38,6 +42,7 @@ open_url("https://example.com")
 \code{\link{set_random_seed}()},
 \code{\link{set_trace_log_level}()},
 \code{\link{take_screenshot}()},
-\code{\link{wait_time}()}
+\code{\link{wait_time}()},
+\code{\link{with_window}()}
 }
 }

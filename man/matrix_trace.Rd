@@ -10,7 +10,7 @@ matrix_trace(mat)
 \item{mat}{A 4x4 numeric matrix.}
 }
 \value{
-A number
+A single number: the trace of \code{mat} (the sum of its main diagonal elements).
 }
 \description{
 Matrix Trace

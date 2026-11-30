@@ -19,6 +19,9 @@ draw_texture_n_patch(texture, n_patch_info, dest, origin, rotation, tint)
 
 \item{tint}{A color.}
 }
+\value{
+No return value, called for the side effect of drawing.
+}
 \description{
 Draws a texture (or part of it) that stretches or shrinks nicely.
 }
@@ -29,15 +32,19 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-draw_texture_n_patch(
-    texture(0L, 64L, 64L, 1L, 7L),
-    n_patch_info(rectangle(0, 0, 64, 64), 16L, 16L, 16L, 16L, 0L),
-    rectangle(10, 10, 200, 100),
-    c(100, 100),
-    0.0,
-    "red"
-  )
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  img <- gen_image_checked(64L, 64L, 8L, 8L, "white", "lightgray")
+  tex <- load_texture_from_image(img)
+  unload_image(img)
+  npi <- n_patch_info(rectangle(0, 0, 64, 64), 8L, 8L, 8L, 8L, 0L)  # 0 = 9-patch
+  dst <- rectangle(50, 50, 200, 150)
+  out <- raylibr_screenshot(function() {
+    draw_texture_n_patch(tex, npi, dst, c(0, 0), 0.0, "white")
+  })
+  unload_texture(tex)
+  out
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

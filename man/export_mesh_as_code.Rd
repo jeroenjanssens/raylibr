@@ -12,7 +12,7 @@ export_mesh_as_code(mesh, file_name)
 \item{file_name}{A string.}
 }
 \value{
-A logical
+\code{TRUE} if \code{mesh} was exported successfully as a C code header file to \code{file_name}, otherwise \code{FALSE}.
 }
 \description{
 Export mesh as code file (.h) defining multiple arrays of vertex attributes.
@@ -24,8 +24,15 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-export_mesh_as_code(gen_mesh_cube(1.0, 1.0, 1.0), "file.png")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  mesh <- gen_mesh_plane(2.0, 2.0, 2L, 2L)
+  tmp <- tempfile(fileext = ".h")
+  export_mesh_as_code(mesh, tmp)
+  file.exists(tmp)
+  unlink(tmp)
+  unload_mesh(mesh)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{
@@ -77,7 +84,6 @@ export_mesh_as_code(gen_mesh_cube(1.0, 1.0, 1.0), "file.png")
 \code{\link{get_mesh_bounding_box}()},
 \code{\link{get_model_bounding_box}()},
 \code{\link{is_material_valid}()},
-\code{\link{is_model_animation_valid}()},
 \code{\link{is_model_valid}()},
 \code{\link{load_material_default}()},
 \code{\link{load_model}()},
@@ -88,8 +94,6 @@ export_mesh_as_code(gen_mesh_cube(1.0, 1.0, 1.0), "file.png")
 \code{\link{unload_material}()},
 \code{\link{unload_mesh}()},
 \code{\link{unload_model}()},
-\code{\link{update_model_animation}()},
-\code{\link{update_model_animation_ex}()},
 \code{\link{upload_mesh}()}
 }
 }

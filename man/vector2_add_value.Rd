@@ -12,7 +12,7 @@ vector2_add_value(v, add)
 \item{add}{A number.}
 }
 \value{
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): \code{v} with \code{add} added to each component.
 }
 \description{
 Vector2 Add Value

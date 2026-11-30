@@ -53,7 +53,6 @@
     "get_mesh_bounding_box" = "\\code{\\link{get_mesh_bounding_box}()}",
     "get_model_bounding_box" = "\\code{\\link{get_model_bounding_box}()}",
     "is_material_valid" = "\\code{\\link{is_material_valid}()}",
-    "is_model_animation_valid" = "\\code{\\link{is_model_animation_valid}()}",
     "is_model_valid" = "\\code{\\link{is_model_valid}()}",
     "load_material_default" = "\\code{\\link{load_material_default}()}",
     "load_model" = "\\code{\\link{load_model}()}",
@@ -64,8 +63,6 @@
     "unload_material" = "\\code{\\link{unload_material}()}",
     "unload_mesh" = "\\code{\\link{unload_mesh}()}",
     "unload_model" = "\\code{\\link{unload_model}()}",
-    "update_model_animation" = "\\code{\\link{update_model_animation}()}",
-    "update_model_animation_ex" = "\\code{\\link{update_model_animation_ex}()}",
     "upload_mesh" = "\\code{\\link{upload_mesh}()}"
   ),
   "Audio" = c(
@@ -124,11 +121,6 @@
     "wave_copy" = "\\code{\\link{wave_copy}()}",
     "wave_crop" = "\\code{\\link{wave_crop}()}",
     "wave_format" = "\\code{\\link{wave_format}()}"
-  ),
-  "Automation events" = c(
-    "set_automation_event_base_frame" = "\\code{\\link{set_automation_event_base_frame}()}",
-    "start_automation_event_recording" = "\\code{\\link{start_automation_event_recording}()}",
-    "stop_automation_event_recording" = "\\code{\\link{stop_automation_event_recording}()}"
   ),
   "Camera" = c(
     "begin_mode_2d" = "\\code{\\link{begin_mode_2d}()}",
@@ -313,13 +305,9 @@
     "begin_blend_mode" = "\\code{\\link{begin_blend_mode}()}",
     "begin_scissor_mode" = "\\code{\\link{begin_scissor_mode}()}",
     "begin_texture_mode" = "\\code{\\link{begin_texture_mode}()}",
-    "begin_vr_stereo_mode" = "\\code{\\link{begin_vr_stereo_mode}()}",
     "end_blend_mode" = "\\code{\\link{end_blend_mode}()}",
     "end_scissor_mode" = "\\code{\\link{end_scissor_mode}()}",
-    "end_texture_mode" = "\\code{\\link{end_texture_mode}()}",
-    "end_vr_stereo_mode" = "\\code{\\link{end_vr_stereo_mode}()}",
-    "load_vr_stereo_config" = "\\code{\\link{load_vr_stereo_config}()}",
-    "unload_vr_stereo_config" = "\\code{\\link{unload_vr_stereo_config}()}"
+    "end_texture_mode" = "\\code{\\link{end_texture_mode}()}"
   ),
   "Shaders" = c(
     "begin_shader_mode" = "\\code{\\link{begin_shader_mode}()}",
@@ -528,6 +516,7 @@
     "get_clipboard_image" = "\\code{\\link{get_clipboard_image}()}",
     "get_clipboard_text" = "\\code{\\link{get_clipboard_text}()}",
     "get_random_value" = "\\code{\\link{get_random_value}()}",
+    "has_display" = "\\code{\\link{has_display}()}",
     "open_url" = "\\code{\\link{open_url}()}",
     "raylib_version" = "\\code{\\link{raylib_version}()}",
     "raylibr_resource" = "\\code{\\link{raylibr_resource}()}",
@@ -539,7 +528,8 @@
     "set_random_seed" = "\\code{\\link{set_random_seed}()}",
     "set_trace_log_level" = "\\code{\\link{set_trace_log_level}()}",
     "take_screenshot" = "\\code{\\link{take_screenshot}()}",
-    "wait_time" = "\\code{\\link{wait_time}()}"
+    "wait_time" = "\\code{\\link{wait_time}()}",
+    "with_window" = "\\code{\\link{with_window}()}"
   ),
   "Window management" = c(
     "clear_window_state" = "\\code{\\link{clear_window_state}()}",

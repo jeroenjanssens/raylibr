@@ -9,11 +9,17 @@ rl_disable_vertex_attribute(index)
 \arguments{
 \item{index}{A non-negative integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Disable Vertex Attribute
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_disable_vertex_attribute(0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  rl_enable_vertex_attribute(0L)   # position attribute
+  rl_disable_vertex_attribute(0L)
+})
 \dontshow{\}) # examplesIf}
 }

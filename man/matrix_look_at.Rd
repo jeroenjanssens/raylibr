@@ -14,7 +14,7 @@ matrix_look_at(eye, target, up)
 \item{up}{A numeric vector of length 3.}
 }
 \value{
-A 4x4 numeric matrix
+A 4 x 4 numeric matrix: the view matrix placing the camera at \code{eye}, looking toward \code{target}, with \code{up} as the up direction.
 }
 \description{
 Matrix Look At

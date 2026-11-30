@@ -9,6 +9,9 @@ gui_set_icon_scale(scale)
 \arguments{
 \item{scale}{An integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Set default icon drawing size.
 }

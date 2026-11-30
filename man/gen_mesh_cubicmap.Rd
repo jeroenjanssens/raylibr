@@ -12,7 +12,7 @@ gen_mesh_cubicmap(cubicmap, cube_size)
 \item{cube_size}{A numeric vector of length 3.}
 }
 \value{
-A mesh
+An object of class \code{mesh}: a voxel-style mesh built from \code{cubicmap}, where each non-black pixel generates a cube of size \code{cube_size}. Free it with \code{\link[=unload_mesh]{unload_mesh()}} when no longer needed.
 }
 \description{
 Generate cubes-based map mesh from image data.
@@ -24,8 +24,15 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gen_mesh_cubicmap(gen_image_color(200, 200, "blue"), c(1, 1, 1))
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  map <- gen_image_checked(8L, 8L, 1L, 1L, "white", "black")
+  mesh <- gen_mesh_cubicmap(map, c(1, 1, 1))
+  unload_image(map)
+  bb <- get_mesh_bounding_box(mesh)
+  unload_mesh(mesh)
+  bb
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{
@@ -77,7 +84,6 @@ gen_mesh_cubicmap(gen_image_color(200, 200, "blue"), c(1, 1, 1))
 \code{\link{get_mesh_bounding_box}()},
 \code{\link{get_model_bounding_box}()},
 \code{\link{is_material_valid}()},
-\code{\link{is_model_animation_valid}()},
 \code{\link{is_model_valid}()},
 \code{\link{load_material_default}()},
 \code{\link{load_model}()},
@@ -88,8 +94,6 @@ gen_mesh_cubicmap(gen_image_color(200, 200, "blue"), c(1, 1, 1))
 \code{\link{unload_material}()},
 \code{\link{unload_mesh}()},
 \code{\link{unload_model}()},
-\code{\link{update_model_animation}()},
-\code{\link{update_model_animation_ex}()},
 \code{\link{upload_mesh}()}
 }
 }

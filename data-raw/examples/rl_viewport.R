@@ -1,0 +1,7 @@
+# examplesIf: has_display()
+raylibr_screenshot(function() {
+  clear_background("darkblue")
+  rl_viewport(50L, 50L, 300L, 200L)
+  draw_circle(150L, 100L, 60.0, "gold")
+  rl_viewport(0L, 0L, 400L, 300L)
+})

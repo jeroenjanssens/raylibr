@@ -6,6 +6,9 @@
 \usage{
 end_shader_mode()
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 End custom shader drawing (use default shader).
 }
@@ -16,8 +19,25 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-end_shader_mode()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  shader <- load_shader_from_memory("", "
+    #version 330
+    in vec2 fragTexCoord;
+    in vec4 fragColor;
+    out vec4 finalColor;
+    void main() {
+      finalColor = fragColor * vec4(1.0, 0.5, 0.5, 1.0);
+    }
+  ")
+  img <- raylibr_screenshot(function() {
+    begin_shader_mode(shader)
+    draw_rectangle(50L, 50L, 300L, 200L, "blue")
+    end_shader_mode()
+  })
+  unload_shader(shader)
+  img
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

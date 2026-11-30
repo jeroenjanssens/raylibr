@@ -10,7 +10,7 @@ get_touch_point_id(index)
 \item{index}{An integer.}
 }
 \value{
-An integer
+A single integer: the identifier of the touch point at \code{index}.
 }
 \description{
 Get touch point identifier for given index.

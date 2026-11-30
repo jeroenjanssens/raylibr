@@ -12,7 +12,7 @@ get_ray_collision_box(ray, box)
 \item{box}{A bounding_box.}
 }
 \value{
-A ray_collision
+An object of class \code{ray_collision} with fields \code{hit}, \code{distance}, \code{point}, and \code{normal}: intersection data between \code{ray} and \code{box}; \code{hit} is \code{TRUE} if they intersect.
 }
 \description{
 Get collision info between ray and box.

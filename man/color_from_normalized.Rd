@@ -10,7 +10,7 @@ color_from_normalized(normalized)
 \item{normalized}{A numeric vector of length 4.}
 }
 \value{
-A color
+A color (an object of class \code{color}): the RGBA color corresponding to the normalized float components in \code{normalized} (each component in [0, 1]).
 }
 \description{
 Get Color from normalized values \[0..1\].

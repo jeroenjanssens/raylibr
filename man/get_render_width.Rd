@@ -7,7 +7,7 @@
 get_render_width()
 }
 \value{
-An integer
+A single integer: the current render surface width in pixels, accounting for HiDPI scaling.
 }
 \description{
 Get current render width (it considers HiDPI).

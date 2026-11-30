@@ -1,0 +1,5 @@
+f <- tempfile()
+writeLines("hello world", f)
+file_text_replace(f, "world", "raylib")
+readLines(f)
+unlink(f)

@@ -9,6 +9,9 @@ set_gestures_enabled(flags)
 \arguments{
 \item{flags}{A non-negative integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Enable a set of gestures using flags.
 }
@@ -19,8 +22,10 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-set_gestures_enabled(0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  set_gestures_enabled(1L)   # tap gesture
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

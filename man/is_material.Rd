@@ -10,7 +10,7 @@ is_material(x)
 \item{x}{An object to test.}
 }
 \value{
-A logical.
+\code{TRUE} if \code{x} is an object of class \code{material}, otherwise \code{FALSE}.
 }
 \description{
 Test if object is a material

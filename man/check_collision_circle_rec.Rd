@@ -14,7 +14,7 @@ check_collision_circle_rec(center, radius, rec)
 \item{rec}{A rectangle.}
 }
 \value{
-A logical
+\code{TRUE} if the circle defined by \code{center} and \code{radius} overlaps \code{rec}, otherwise \code{FALSE}.
 }
 \description{
 Check collision between circle and rectangle.

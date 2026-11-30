@@ -1,0 +1,6 @@
+# examplesIf: has_display()
+init_audio_device()
+set_master_volume(0.5)
+get_master_volume()
+set_master_volume(1)
+close_audio_device()

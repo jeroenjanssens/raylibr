@@ -281,11 +281,6 @@ void unload_material_(Material material) {
 }
 
 // [[Rcpp::export]]
-bool is_model_animation_valid_(Model model, ModelAnimation anim) {
-  return IsModelAnimationValid(model, anim);
-}
-
-// [[Rcpp::export]]
 RayCollision get_ray_collision_sphere_(Ray ray, Vector3 center, float radius) {
   return GetRayCollisionSphere(ray, center, radius);
 }

@@ -17,6 +17,10 @@ camera_pitch(camera, angle, lock_view, rotate_around_target, rotate_up)
 
 \item{rotate_up}{A logical.}
 }
+\value{
+\code{camera}, invisibly. The camera is modified in place, so the
+result does not need to be assigned.
+}
 \description{
 Rotate camera around right axis (pitch)
 }

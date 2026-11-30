@@ -11,6 +11,9 @@ set_mouse_position(x, y)
 
 \item{y}{An integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Set mouse position XY.
 }
@@ -21,8 +24,10 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-set_mouse_position(100L, 100L)
+\dontshow{if (interactive() && has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  set_mouse_position(100L, 100L)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

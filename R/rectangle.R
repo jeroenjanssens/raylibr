@@ -4,7 +4,7 @@
 #'
 #' @param x An object to test.
 #'
-#' @return A logical.
+#' @return `TRUE` if `x` is an object of class `rectangle`, otherwise `FALSE`.
 #'
 #' @examples
 #' is_rectangle("not a rectangle")
@@ -26,7 +26,7 @@ is_rectangle <- function(x) {
 #' @param width A number. Rectangle width.
 #' @param height A number. Rectangle height.
 #'
-#' @return A rectangle
+#' @return An object of class `rectangle`: an external pointer to a raylib `Rectangle` struct with the given values. Its fields can be read and changed with `$`, e.g. `x$x`.
 #'
 #' @note This class has been auto-generated from the following Raylib struct definition:
 #'
@@ -131,6 +131,8 @@ as.character.rectangle <- function(x, ...) {
   fields <- .DollarNames(x)
   values <- vapply(fields, function(field) {
     val <- x[[field]]
+    # Opaque structs, such as the image of a glyph_info, have no fields to show
+    if (typeof(val) == "externalptr" && !length(.DollarNames(val))) return(paste0("<", class(val)[1], ">"))
     paste(as.character(val), collapse = ", ")
   }, character(1))
   res <- paste(fields, values, sep = " = ", collapse = ", ")

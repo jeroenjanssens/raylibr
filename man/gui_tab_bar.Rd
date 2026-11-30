@@ -16,14 +16,19 @@ gui_tab_bar(bounds, text, hscroll, active)
 \item{active}{An integer (current value).}
 }
 \value{
-A list with \code{result} (integer), \code{hscroll} (integer), \code{active} (integer).
+A list with \code{result}, a single integer that is 2 if the active tab changed, 4 if a tab-close was requested, and 0 otherwise, \code{hscroll}, the horizontal scroll offset (a single integer), and \code{active}, the 0-based index of the active tab (a single integer).
 }
 \description{
 Tab Bar control.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gui_tab_bar(rectangle(10, 10, 200, 100), "Hello", 0L, 0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$res <- gui_tab_bar(rectangle(20, 20, 500, 35), "Overview;Details;Settings", 0L, 0L)
+})
+state$res$active  # index of active tab
+img
 \dontshow{\}) # examplesIf}
 }
 \seealso{

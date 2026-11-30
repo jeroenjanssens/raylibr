@@ -12,7 +12,7 @@ quaternion_add_value(q, add)
 \item{add}{A number.}
 }
 \value{
-A numeric vector of length 4
+A quaternion, as a numeric vector of length 4 (x, y, z, w): \code{q} with \code{add} added to each component.
 }
 \description{
 Quaternion Add Value

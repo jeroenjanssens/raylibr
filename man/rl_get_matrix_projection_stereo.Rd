@@ -10,13 +10,18 @@ rl_get_matrix_projection_stereo(eye)
 \item{eye}{An integer.}
 }
 \value{
-A 4x4 numeric matrix
+A 4 x 4 numeric matrix: the projection matrix for stereo eye \code{eye} (0 = left, 1 = right).
 }
 \description{
 Rl Get Matrix Projection Stereo
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_get_matrix_projection_stereo(0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  rl_enable_stereo_render()
+  proj <- rl_get_matrix_projection_stereo(0L)  # left eye
+  rl_disable_stereo_render()
+  proj
+})
 \dontshow{\}) # examplesIf}
 }

@@ -16,14 +16,21 @@ gui_text_box(bounds, text, text_size, edit_mode)
 \item{edit_mode}{A logical.}
 }
 \value{
-A list with \code{result} (integer) and \code{text} (string).
+A list with \code{result}, a single integer that is 1 when the user
+clicked the box or pressed Enter (to toggle \code{edit_mode}) and 0
+otherwise, and \code{text}, the (edited) text as a single string.
 }
 \description{
 Text box control, updates text string.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gui_text_box(rectangle(10, 10, 200, 30), "Hello", 64L, FALSE)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$box <- gui_text_box(rectangle(20, 20, 250, 40), "Hello, raygui!", 64L, FALSE)
+})
+state$box
+img
 \dontshow{\}) # examplesIf}
 }
 \seealso{

@@ -12,7 +12,10 @@ load_font_ex(file_name, font_size)
 \item{font_size}{An integer.}
 }
 \value{
-A font
+An object of class \code{font} with the glyphs of the default character
+set rendered at \code{font_size} pixels, or the default font if the file
+could not be loaded. Free it with \code{\link[=unload_font]{unload_font()}} when it is no longer
+needed.
 }
 \description{
 Load font from file with extended parameters.
@@ -24,8 +27,19 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-font <- load_font_ex("myfont.ttf", 32L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+\donttest{
+# Downloads a font file from the raylibr repository the first time
+font_file <- raylibr_resource("ShareTechMono-Regular.ttf")
+with_window({
+  font <- load_font_ex(font_file, 48L)
+  img <- raylibr_screenshot(function() {
+    draw_text_ex(font, "Share Tech Mono", c(40, 200), 48, 1, "white")
+  })
+  unload_font(font)
+  img
+})
+}
 \dontshow{\}) # examplesIf}
 }
 \seealso{

@@ -12,7 +12,7 @@ is_file_extension(file_name, ext)
 \item{ext}{A string.}
 }
 \value{
-A logical
+\code{TRUE} if \code{file_name} has the extension \code{ext} (case-insensitive; \code{ext} may include a leading dot), otherwise \code{FALSE}.
 }
 \description{
 Check file extension (recommended include point: .png, .wav).
@@ -24,9 +24,10 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-is_file_extension("file.png", ".png")
-\dontshow{\}) # examplesIf}
+is_file_extension("image.png", ".png")
+is_file_extension("image.png", ".jpg")
+is_file_extension("archive.tar.gz", ".gz")
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the File system section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other File system:

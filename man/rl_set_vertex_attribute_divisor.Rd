@@ -11,11 +11,21 @@ rl_set_vertex_attribute_divisor(index, divisor)
 
 \item{divisor}{An integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Set Vertex Attribute Divisor
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_set_vertex_attribute_divisor(0L, 0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  vao <- rl_load_vertex_array()
+  rl_enable_vertex_array(vao)
+  rl_set_vertex_attribute_divisor(1L, 1L)  # attribute 1 advances per instance
+  rl_set_vertex_attribute_divisor(1L, 0L)  # restore to per-vertex
+  rl_disable_vertex_array()
+  rl_unload_vertex_array(vao)
+})
 \dontshow{\}) # examplesIf}
 }

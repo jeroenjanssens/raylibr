@@ -5,7 +5,7 @@
 \alias{gui_icon}
 \title{Gui Icon}
 \format{
-An object of class \code{list} of length 257.
+A named list of 257 integers: the raygui values of the names in the table.
 }
 \usage{
 gui_icon
@@ -305,4 +305,3 @@ gui_icon$filetype_icon
 \code{\link{gui_value_box_property}}
 }
 }
-\keyword{datasets}

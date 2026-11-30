@@ -3,9 +3,9 @@
 \docType{data}
 \name{log_level}
 \alias{log_level}
-\title{log Level}
+\title{Log Level}
 \format{
-An object of class \code{list} of length 8.
+A named list of 8 numbers: the raylib values of the names in the table.
 }
 \usage{
 log_level
@@ -44,4 +44,3 @@ log_level$none
 \code{\link{shader_uniform}}
 }
 }
-\keyword{datasets}

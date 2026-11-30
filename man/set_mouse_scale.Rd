@@ -11,6 +11,9 @@ set_mouse_scale(scale_x, scale_y)
 
 \item{scale_y}{A number.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Set mouse scaling.
 }
@@ -21,8 +24,11 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-set_mouse_scale(1.0, 1.0)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  set_mouse_scale(2.0, 2.0)
+  set_mouse_scale(1.0, 1.0)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

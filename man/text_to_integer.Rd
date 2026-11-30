@@ -10,7 +10,7 @@ text_to_integer(text)
 \item{text}{A string.}
 }
 \value{
-An integer
+A single integer: the integer value parsed from \code{text}, or 0 if \code{text} does not contain a valid integer.
 }
 \description{
 Get integer value from text.
@@ -22,9 +22,9 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-text_to_integer("Hello")
-\dontshow{\}) # examplesIf}
+text_to_integer("42")
+text_to_integer("-7")
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the Text & fonts section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other Text & fonts:

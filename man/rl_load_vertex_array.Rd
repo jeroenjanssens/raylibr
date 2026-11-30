@@ -7,13 +7,16 @@
 rl_load_vertex_array()
 }
 \value{
-An integer
+A single integer: the OpenGL ID of the newly created vertex array object (VAO), or 0 if VAOs are not supported.
 }
 \description{
 Rl Load Vertex Array
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_load_vertex_array()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  vao <- rl_load_vertex_array()
+  rl_unload_vertex_array(vao)
+})
 \dontshow{\}) # examplesIf}
 }

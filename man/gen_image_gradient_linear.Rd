@@ -18,7 +18,7 @@ gen_image_gradient_linear(width, height, direction, start, end)
 \item{end}{A color.}
 }
 \value{
-An image
+An object of class \code{image}: a procedural image with a linear gradient from \code{start} to \code{end}, in the direction given by \code{direction} in degrees (0 = vertical). Free it with \code{\link[=unload_image]{unload_image()}} when no longer needed.
 }
 \description{
 Generate image: linear gradient, direction in degrees \[0..360\], 0=Vertical gradient.

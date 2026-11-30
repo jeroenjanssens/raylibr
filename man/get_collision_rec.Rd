@@ -12,7 +12,7 @@ get_collision_rec(rec1, rec2)
 \item{rec2}{A rectangle.}
 }
 \value{
-A rectangle
+An object of class \code{rectangle} with fields \code{x}, \code{y}, \code{width}, and \code{height}: the intersection of \code{rec1} and \code{rec2}, or a zero-size rectangle if they do not overlap.
 }
 \description{
 Get collision rectangle for two rectangles collision.
