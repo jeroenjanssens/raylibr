@@ -19,6 +19,9 @@ draw_model_ex(model, position, rotation_axis, rotation_angle, scale, tint)
 
 \item{tint}{A color.}
 }
+\value{
+No return value, called for the side effect of drawing.
+}
 \description{
 Draw a model with extended parameters.
 }
@@ -29,8 +32,18 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-draw_model_ex(load_model("model.obj"), c(0, 5, 0), c(0, 0, 0), 0.0, c(1, 1, 1), "red")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  mesh <- gen_mesh_cube(1.0, 1.0, 1.0)
+  model <- load_model_from_mesh(mesh)
+  img <- raylibr_screenshot_3d(function() {
+    draw_model_ex(model, c(0, 0, 0),
+      rotation_axis = c(0, 1, 0), rotation_angle = 45.0,
+      scale = c(1, 1, 1), tint = "white")
+  })
+  unload_model(model)
+  img
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{
@@ -82,7 +95,6 @@ draw_model_ex(load_model("model.obj"), c(0, 5, 0), c(0, 0, 0), 0.0, c(1, 1, 1), 
 \code{\link{get_mesh_bounding_box}()},
 \code{\link{get_model_bounding_box}()},
 \code{\link{is_material_valid}()},
-\code{\link{is_model_animation_valid}()},
 \code{\link{is_model_valid}()},
 \code{\link{load_material_default}()},
 \code{\link{load_model}()},
@@ -93,8 +105,6 @@ draw_model_ex(load_model("model.obj"), c(0, 5, 0), c(0, 0, 0), 0.0, c(1, 1, 1), 
 \code{\link{unload_material}()},
 \code{\link{unload_mesh}()},
 \code{\link{unload_model}()},
-\code{\link{update_model_animation}()},
-\code{\link{update_model_animation_ex}()},
 \code{\link{upload_mesh}()}
 }
 }

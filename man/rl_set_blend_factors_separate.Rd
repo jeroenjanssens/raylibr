@@ -26,11 +26,21 @@ rl_set_blend_factors_separate(
 
 \item{gl_eq_alpha}{An integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Set Blend Factors Separate
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_set_blend_factors_separate(0L, 0L, 0L, 0L, 0L, 0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot(function() {
+  clear_background("darkgray")
+  rl_set_blend_mode(7L)  # RL_BLEND_CUSTOM_SEPARATE
+  rl_set_blend_factors_separate(770L, 771L, 1L, 771L, 32774L, 32774L)
+  draw_circle(180L, 150L, 60.0, color_alpha("limegreen", 0.7))
+  draw_circle(220L, 150L, 60.0, color_alpha("yellow", 0.7))
+  rl_set_blend_mode(0L)  # restore
+})
 \dontshow{\}) # examplesIf}
 }

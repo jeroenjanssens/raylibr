@@ -7,7 +7,7 @@
 get_shapes_texture_rectangle()
 }
 \value{
-A rectangle
+An object of class \code{rectangle} with fields \code{x}, \code{y}, \code{width}, and \code{height}: the source region within the shapes texture used for drawing shapes.
 }
 \description{
 Get texture source rectangle that is used for shapes drawing.

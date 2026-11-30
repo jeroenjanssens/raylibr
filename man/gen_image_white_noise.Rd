@@ -14,7 +14,7 @@ gen_image_white_noise(width, height, factor)
 \item{factor}{A number.}
 }
 \value{
-An image
+An object of class \code{image}: a procedural white noise image of \code{width} x \code{height} pixels; \code{factor} (0.0 to 1.0) controls the threshold between white and black pixels. Free it with \code{\link[=unload_image]{unload_image()}} when no longer needed.
 }
 \description{
 Generate image: white noise.

@@ -12,7 +12,9 @@ vector3_ortho_normalize(v1, v2)
 \item{v2}{A numeric vector of length 3.}
 }
 \value{
-A list with elements \code{v1} and \code{v2}, both numeric vectors of length 3.
+A list with elements \code{v1} and \code{v2}, numeric vectors of length 3
+(x, y, z): \code{v1} normalized, and \code{v2} made perpendicular to \code{v1} and
+normalized.
 }
 \description{
 Makes vectors normalized and orthogonal to each other.

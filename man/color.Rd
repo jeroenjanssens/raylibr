@@ -16,7 +16,7 @@ color(r, g, b, a = 255)
 \item{a}{A non-negative integer (0-255). Color alpha value.}
 }
 \value{
-A color
+An object of class \code{color}: an external pointer to a raylib \code{Color} struct with the given values. Its fields can be read and changed with \code{$}, e.g. \code{x$r}.
 }
 \description{
 Create a new color object.

@@ -12,13 +12,27 @@ rl_load_shader_program(vs_code, fs_code)
 \item{fs_code}{A string.}
 }
 \value{
-An integer
+A single integer: the OpenGL ID of the linked shader program compiled from \code{vs_code} and \code{fs_code}, or 0 if compilation or linking failed.
 }
 \description{
 Rl Load Shader Program
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_load_shader_program("text", "text")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  vs_src <- paste(c(
+    "#version 330",
+    "in vec3 vertexPosition;",
+    "uniform mat4 mvp;",
+    "void main() { gl_Position = mvp * vec4(vertexPosition, 1.0); }"
+  ), collapse = "\n")
+  fs_src <- paste(c(
+    "#version 330",
+    "out vec4 finalColor;",
+    "void main() { finalColor = vec4(0.2, 0.6, 1.0, 1.0); }"
+  ), collapse = "\n")
+  prog_id <- rl_load_shader_program(vs_src, fs_src)
+  rl_unload_shader_program(prog_id)
+})
 \dontshow{\}) # examplesIf}
 }

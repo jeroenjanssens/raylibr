@@ -10,7 +10,7 @@ vector3_perpendicular(v)
 \item{v}{A numeric vector of length 3.}
 }
 \value{
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): a vector perpendicular to \code{v}.
 }
 \description{
 Vector3 Perpendicular

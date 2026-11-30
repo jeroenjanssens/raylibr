@@ -6,6 +6,9 @@
 \usage{
 end_scissor_mode()
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 End scissor mode.
 }
@@ -16,8 +19,13 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-end_scissor_mode()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot(function() {
+  draw_rectangle(0L, 0L, 640L, 480L, "lightgray")
+  begin_scissor_mode(100L, 100L, 300L, 200L)
+  draw_rectangle(0L, 0L, 640L, 480L, "skyblue")
+  end_scissor_mode()
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{
@@ -25,11 +33,7 @@ end_scissor_mode()
 \code{\link{begin_blend_mode}()},
 \code{\link{begin_scissor_mode}()},
 \code{\link{begin_texture_mode}()},
-\code{\link{begin_vr_stereo_mode}()},
 \code{\link{end_blend_mode}()},
-\code{\link{end_texture_mode}()},
-\code{\link{end_vr_stereo_mode}()},
-\code{\link{load_vr_stereo_config}()},
-\code{\link{unload_vr_stereo_config}()}
+\code{\link{end_texture_mode}()}
 }
 }

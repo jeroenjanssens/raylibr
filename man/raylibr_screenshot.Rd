@@ -15,9 +15,11 @@ raylibr_screenshot(draw, width = 640L, height = 480L)
 \item{height}{An integer. Window height in pixels.}
 }
 \value{
-An image object. On HiDPI displays the framebuffer is captured at
-full pixel density (e.g., 1280x960 for a 640x480 window at 2x scale);
-knitr still displays it at \code{width} x \code{height}.
+An object of class \code{image} holding the drawn frame. On HiDPI
+displays the framebuffer is captured at full pixel density (e.g.,
+1280x960 for a 640x480 window at 2x scale); knitr still displays it at
+\code{width} x \code{height}. Free it with \code{\link[=unload_image]{unload_image()}} when it is
+no longer needed.
 }
 \description{
 Creates a hidden window, calls the supplied drawing function
@@ -25,10 +27,23 @@ on a black background, and returns the captured framebuffer as an
 \code{image} object. The image auto-displays in knitr documents
 (like ggplot2 plots) and can be saved with \code{export_image()}.
 }
+\details{
+If a window is already open, for example inside \code{\link[=with_window]{with_window()}}, that
+window is used and left open, and \code{width} and \code{height} are ignored. This
+way, textures, fonts and other resources that need a window can be
+created before drawing them.
+}
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
 raylibr_screenshot(function() {
   draw_circle(200L, 150L, 80.0, "yellow")
+})
+
+with_window({
+  texture <- load_texture_from_image(gen_image_checked(64L, 64L, 8L, 8L, "red", "white"))
+  img <- raylibr_screenshot(function() draw_texture(texture, 100L, 100L, "white"))
+  unload_texture(texture)
+  img
 })
 \dontshow{\}) # examplesIf}
 }
@@ -37,6 +52,7 @@ raylibr_screenshot(function() {
 \code{\link{get_clipboard_image}()},
 \code{\link{get_clipboard_text}()},
 \code{\link{get_random_value}()},
+\code{\link{has_display}()},
 \code{\link{open_url}()},
 \code{\link{raylib_version}()},
 \code{\link{raylibr_resource}()},
@@ -47,6 +63,7 @@ raylibr_screenshot(function() {
 \code{\link{set_random_seed}()},
 \code{\link{set_trace_log_level}()},
 \code{\link{take_screenshot}()},
-\code{\link{wait_time}()}
+\code{\link{wait_time}()},
+\code{\link{with_window}()}
 }
 }

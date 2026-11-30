@@ -5,7 +5,7 @@
 \alias{gui_color_picker_property}
 \title{Gui Color Picker Property}
 \format{
-An object of class \code{list} of length 5.
+A named list of 5 integers: the raygui values of the names in the table.
 }
 \usage{
 gui_color_picker_property

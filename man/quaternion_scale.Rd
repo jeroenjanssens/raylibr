@@ -12,7 +12,7 @@ quaternion_scale(q, mul)
 \item{mul}{A number.}
 }
 \value{
-A numeric vector of length 4
+A quaternion, as a numeric vector of length 4 (x, y, z, w): \code{q} with each component multiplied by \code{mul}.
 }
 \description{
 Quaternion Scale

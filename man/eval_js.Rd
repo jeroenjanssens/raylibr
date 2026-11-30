@@ -10,13 +10,15 @@ eval_js(script)
 \item{script}{Character string of JavaScript to evaluate.}
 }
 \value{
-Character string result.
+A single string: the result of the JavaScript expression,
+converted to a string.
 }
 \description{
-Evaluate JavaScript
+Evaluates JavaScript in the browser page when R runs in webR. On the
+desktop it gives an error.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
+\dontshow{if (is_web()) withAutoprint(\{ # examplesIf}
 eval_js("document.title")
 \dontshow{\}) # examplesIf}
 }

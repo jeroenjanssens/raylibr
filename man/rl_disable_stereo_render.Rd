@@ -6,11 +6,19 @@
 \usage{
 rl_disable_stereo_render()
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Disable Stereo Render
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_disable_stereo_render()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  rl_enable_stereo_render()
+  enabled <- rl_is_stereo_render_enabled()
+  rl_disable_stereo_render()
+  enabled
+})
 \dontshow{\}) # examplesIf}
 }

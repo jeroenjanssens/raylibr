@@ -13,6 +13,9 @@ set_shader_value_matrix(shader, loc_index, mat)
 
 \item{mat}{A 4x4 numeric matrix.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Set shader uniform value (matrix 4x4).
 }
@@ -23,8 +26,20 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-set_shader_value_matrix(load_shader("", "shader.fs"), 0L, diag(4))
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  shader <- load_shader_from_memory("", "
+    #version 330
+    uniform mat4 myMatrix;
+    in vec2 fragTexCoord;
+    in vec4 fragColor;
+    out vec4 finalColor;
+    void main() { finalColor = fragColor; }
+  ")
+  loc <- get_shader_location(shader, "myMatrix")
+  set_shader_value_matrix(shader, loc, matrix_identity())
+  unload_shader(shader)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

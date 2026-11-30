@@ -10,7 +10,7 @@ get_monitor_position(monitor)
 \item{monitor}{An integer.}
 }
 \value{
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the position of \code{monitor}'s top-left corner on the virtual desktop in pixels.
 }
 \description{
 Get specified monitor position.
@@ -22,8 +22,11 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-get_monitor_position(0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  m <- get_current_monitor()
+  get_monitor_position(m)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

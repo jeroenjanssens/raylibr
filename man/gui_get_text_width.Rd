@@ -10,14 +10,16 @@ gui_get_text_width(text)
 \item{text}{A string.}
 }
 \value{
-An integer
+A single integer: the width of \code{text} in pixels, as rendered with the current raygui font and size.
 }
 \description{
 Get text width considering gui style and icon size (if required).
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gui_get_text_width("Hello")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  gui_get_text_width("Hello World")
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

@@ -9,6 +9,9 @@ set_window_icon(image)
 \arguments{
 \item{image}{An image.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Set icon for window (single image, RGBA 32bit).
 }
@@ -19,8 +22,12 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-set_window_icon(gen_image_color(200, 200, "blue"))
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  img <- gen_image_color(32L, 32L, "blue")
+  set_window_icon(img)
+  unload_image(img)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

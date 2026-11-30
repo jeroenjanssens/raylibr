@@ -16,7 +16,7 @@ text_replace_between_alloc(text, begin, end, replacement)
 \item{replacement}{A string.}
 }
 \value{
-A string
+A single string: a new string with the content of \code{text} between the first occurrence of \code{begin} and the following occurrence of \code{end} replaced by \code{replacement}.
 }
 \description{
 Replace text between two specific strings, memory must be MemFree().
@@ -28,9 +28,9 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-text_replace_between_alloc("Hello", "text", "text", "text")
-\dontshow{\}) # examplesIf}
+# Same result as text_replace_between(); in C, the result is newly allocated memory
+text_replace_between_alloc("say [HELLO] world", "[", "]", "HI")
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the Text & fonts section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other Text & fonts:

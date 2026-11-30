@@ -16,7 +16,7 @@ get_screen_to_world_ray_ex(position, camera, width, height)
 \item{height}{An integer.}
 }
 \value{
-A ray
+An object of class \code{ray} with fields \code{position} and \code{direction}: a ray from screen position \code{position} into the 3D scene, computed with \code{camera} over a viewport of \code{width} x \code{height} pixels.
 }
 \description{
 Get a ray trace from screen position (i.e mouse) in a viewport.

@@ -10,7 +10,7 @@ get_file_name_without_ext(file_path)
 \item{file_path}{A string.}
 }
 \value{
-A string
+A single string: the filename component of \code{file_path} without its extension (uses a static string; value is overwritten by the next call).
 }
 \description{
 Get filename string without extension (uses static string).
@@ -22,9 +22,9 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-get_file_name_without_ext("file.png")
-\dontshow{\}) # examplesIf}
+get_file_name_without_ext("/path/to/image.png")
+get_file_name_without_ext("archive.tar.gz")
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the File system section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other File system:

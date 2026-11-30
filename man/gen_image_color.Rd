@@ -14,7 +14,7 @@ gen_image_color(width, height, color)
 \item{color}{A color.}
 }
 \value{
-An image
+An object of class \code{image}: a solid-color image of \code{width} x \code{height} pixels filled with \code{color}. Free it with \code{\link[=unload_image]{unload_image()}} when no longer needed.
 }
 \description{
 Generate image: plain color.

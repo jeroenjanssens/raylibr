@@ -17,6 +17,9 @@ draw_rectangle_lines(pos_x, pos_y, width, height, color)
 
 \item{color}{A color.}
 }
+\value{
+No return value, called for the side effect of drawing.
+}
 \description{
 Draw rectangle outline.
 }
@@ -27,7 +30,7 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (raylibr:::has_display()) withAutoprint(\{ # examplesIf}
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
 raylibr_screenshot(function() draw_rectangle_lines(100L, 100L, 200L, 100L, "red"))
 \dontshow{\}) # examplesIf}
 }

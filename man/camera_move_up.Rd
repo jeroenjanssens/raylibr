@@ -11,6 +11,10 @@ camera_move_up(camera, distance)
 
 \item{distance}{A number.}
 }
+\value{
+\code{camera}, invisibly. The camera is modified in place, so the
+result does not need to be assigned.
+}
 \description{
 Move camera up
 }

@@ -12,14 +12,17 @@ gui_panel(bounds, text)
 \item{text}{A string.}
 }
 \value{
-An integer
+A single integer, always 0 (the control is decorative and has no interaction).
 }
 \description{
 Panel control, useful to group controls.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gui_panel(rectangle(10, 10, 200, 100), "Hello")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot(function() {
+  gui_panel(rectangle(20, 20, 300, 200), "My Panel")
+  gui_label(rectangle(40, 60, 200, 25), "Panel content")
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

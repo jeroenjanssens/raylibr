@@ -7,7 +7,7 @@
 vector4_zero()
 }
 \value{
-A numeric vector of length 4
+A numeric vector of length 4 (x, y, z, w): the zero vector (0.0, 0.0, 0.0, 0.0).
 }
 \description{
 Vector4 Zero

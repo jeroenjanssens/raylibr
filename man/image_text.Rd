@@ -14,7 +14,7 @@ image_text(text, font_size, color)
 \item{color}{A color.}
 }
 \value{
-An image
+An object of class \code{image}: a new image with \code{text} rendered using the default font at \code{font_size} in \code{color}. Free it with \code{\link[=unload_image]{unload_image()}} when no longer needed.
 }
 \description{
 Create an image from text (default font).
@@ -26,8 +26,15 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-image_text("Hello", 20L, "red")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  img <- image_text("Hello", 20L, "darkblue")
+  tex <- load_texture_from_image(img)
+  unload_image(img)
+  out <- raylibr_screenshot(function() draw_texture(tex, 20L, 20L, "white"))
+  unload_texture(tex)
+  out
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

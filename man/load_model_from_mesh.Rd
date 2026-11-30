@@ -10,7 +10,7 @@ load_model_from_mesh(mesh)
 \item{mesh}{A mesh.}
 }
 \value{
-A model
+An object of class \code{model}: a model built from \code{mesh} with the default material applied. Free it with \code{\link[=unload_model]{unload_model()}} when no longer needed.
 }
 \description{
 Load model from generated mesh (default material).
@@ -22,8 +22,15 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-load_model_from_mesh(gen_mesh_cube(1.0, 1.0, 1.0))
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  mesh <- gen_mesh_sphere(0.5, 8L, 8L)
+  # load_model_from_mesh transfers mesh ownership to the model;
+  # call unload_model() only — not unload_mesh() — to avoid a double-free.
+  model <- load_model_from_mesh(mesh)
+  is_model_valid(model)
+  unload_model(model)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{
@@ -76,7 +83,6 @@ load_model_from_mesh(gen_mesh_cube(1.0, 1.0, 1.0))
 \code{\link{get_mesh_bounding_box}()},
 \code{\link{get_model_bounding_box}()},
 \code{\link{is_material_valid}()},
-\code{\link{is_model_animation_valid}()},
 \code{\link{is_model_valid}()},
 \code{\link{load_material_default}()},
 \code{\link{load_model}()},
@@ -86,8 +92,6 @@ load_model_from_mesh(gen_mesh_cube(1.0, 1.0, 1.0))
 \code{\link{unload_material}()},
 \code{\link{unload_mesh}()},
 \code{\link{unload_model}()},
-\code{\link{update_model_animation}()},
-\code{\link{update_model_animation_ex}()},
 \code{\link{upload_mesh}()}
 }
 }

@@ -6,6 +6,9 @@
 \usage{
 set_window_focused()
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Set window focused.
 }
@@ -16,8 +19,10 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-set_window_focused()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  set_window_focused()
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

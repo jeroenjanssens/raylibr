@@ -10,7 +10,7 @@ get_gamepad_name(gamepad)
 \item{gamepad}{An integer.}
 }
 \value{
-A string
+A single string: the internal name of \code{gamepad} as reported by the driver, or an empty string if the gamepad is not available.
 }
 \description{
 Get gamepad internal name id.

@@ -9,11 +9,18 @@ rl_set_framebuffer_height(height)
 \arguments{
 \item{height}{An integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Set Framebuffer Height
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_set_framebuffer_height(450L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  old <- rl_get_framebuffer_height()
+  rl_set_framebuffer_height(600L)
+  rl_set_framebuffer_height(old)
+})
 \dontshow{\}) # examplesIf}
 }

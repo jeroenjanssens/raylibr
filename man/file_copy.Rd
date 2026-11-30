@@ -12,7 +12,7 @@ file_copy(src_path, dst_path)
 \item{dst_path}{A string.}
 }
 \value{
-An integer
+A single integer: 0 on success, or -1 if \code{src_path} could not be read or \code{dst_path} could not be written.
 }
 \description{
 Copy file from one path to another, dstPath created if it doesn't exist.
@@ -24,9 +24,13 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-file_copy("file.png", "file.png")
-\dontshow{\}) # examplesIf}
+src <- tempfile()
+dst <- tempfile()
+writeLines("hello", src)
+file_copy(src, dst)
+file_exists(dst)
+unlink(c(src, dst))
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the File system section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other File system:

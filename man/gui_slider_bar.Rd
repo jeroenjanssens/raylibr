@@ -20,14 +20,19 @@ gui_slider_bar(bounds, text_left, text_right, value, min_value, max_value)
 \item{max_value}{A number.}
 }
 \value{
-A list with \code{result} (integer), \code{value} (number).
+A list with \code{result}, a single integer that is 2 if the value changed and 0 otherwise, and \code{value}, the new bar value (a single number between \code{min_value} and \code{max_value}).
 }
 \description{
 Slider Bar control.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gui_slider_bar(rectangle(10, 10, 200, 100), "Hello", "Hello", 0.0, 0.0, 0.0)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$res <- gui_slider_bar(rectangle(100, 50, 300, 30), "Min", "Max", 0.4, 0.0, 1.0)
+})
+state$res$value
+img
 \dontshow{\}) # examplesIf}
 }
 \seealso{

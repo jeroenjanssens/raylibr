@@ -36,7 +36,8 @@ not specified.}
 emitted.}
 }
 \value{
-The output file path (invisibly). Also copies required
+A single string, invisibly: the path of the HTML file that was
+written. Also copies required
 JavaScript helper files (\code{coi-serviceworker.js},
 \code{raylibr-host.js}, \code{raylibr-audio.js}) to the output
 directory if they are not already present.
@@ -67,10 +68,24 @@ single-character fallback so letter, digit, and punctuation keys
 work without explicit map entries.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-export_html("game.R")
-export_html("game.R", "output/game.html", title = "My Game")
-\dontshow{\}) # examplesIf}
+script <- tempfile(fileext = ".R")
+writeLines(c(
+  'library(raylibr)',
+  'init_window(400L, 300L, "Hello")',
+  'while (!window_should_close()) {',
+  '  begin_drawing()',
+  '  clear_background("white")',
+  '  draw_text("Hello, browser!", 100L, 140L, 20L, "black")',
+  '  end_drawing()',
+  '}',
+  'close_window()'
+), script)
+out_dir <- file.path(tempdir(), "game")
+dir.create(out_dir)
+export_html(script, file.path(out_dir, "index.html"))
+list.files(out_dir)
+unlink(c(script, out_dir), recursive = TRUE)
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the webR / Emscripten section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other webR / Emscripten:

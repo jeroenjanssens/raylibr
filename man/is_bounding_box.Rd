@@ -10,7 +10,7 @@ is_bounding_box(x)
 \item{x}{An object to test.}
 }
 \value{
-A logical.
+\code{TRUE} if \code{x} is an object of class \code{bounding_box}, otherwise \code{FALSE}.
 }
 \description{
 Test if object is a bounding_box

@@ -16,7 +16,7 @@ get_ray_collision_triangle(ray, p1, p2, p3)
 \item{p3}{A numeric vector of length 3.}
 }
 \value{
-A ray_collision
+An object of class \code{ray_collision} with fields \code{hit}, \code{distance}, \code{point}, and \code{normal}: intersection data between \code{ray} and the triangle defined by \code{p1}, \code{p2}, \code{p3}; \code{hit} is \code{TRUE} if they intersect.
 }
 \description{
 Get collision info between ray and triangle.

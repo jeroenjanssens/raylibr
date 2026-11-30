@@ -12,7 +12,7 @@ vector3_divide(v1, v2)
 \item{v2}{A numeric vector of length 3.}
 }
 \value{
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): the component-wise quotient of \code{v1} by \code{v2}.
 }
 \description{
 Vector3 Divide

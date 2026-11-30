@@ -1,0 +1,5 @@
+f <- tempfile()
+writeLines("hello world", f)
+file_text_find_index(f, "world")
+file_text_find_index(f, "xyz")
+unlink(f)

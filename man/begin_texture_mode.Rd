@@ -9,6 +9,9 @@ begin_texture_mode(target)
 \arguments{
 \item{target}{A render texture.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Begin drawing to render texture.
 }
@@ -19,20 +22,25 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-begin_texture_mode(load_render_texture(800, 450))
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  rt <- load_render_texture(200L, 150L)
+  begin_texture_mode(rt)
+  clear_background("navy")
+  draw_circle(100L, 75L, 50.0, "gold")
+  end_texture_mode()
+  out <- raylibr_screenshot(function() draw_texture(rt$texture, 0L, 0L, "white"))
+  unload_render_texture(rt)
+  out
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{
 \ifelse{latex}{The other topics in the Rendering modes section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other Rendering modes:
 \code{\link{begin_blend_mode}()},
 \code{\link{begin_scissor_mode}()},
-\code{\link{begin_vr_stereo_mode}()},
 \code{\link{end_blend_mode}()},
 \code{\link{end_scissor_mode}()},
-\code{\link{end_texture_mode}()},
-\code{\link{end_vr_stereo_mode}()},
-\code{\link{load_vr_stereo_config}()},
-\code{\link{unload_vr_stereo_config}()}
+\code{\link{end_texture_mode}()}
 }
 }

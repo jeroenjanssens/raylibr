@@ -11,11 +11,14 @@ draw_line_strip(points, color)
 
 \item{color}{A color.}
 }
+\value{
+No return value, called for the side effect of drawing.
+}
 \description{
 Draw lines sequence (using gl lines).
 }
 \examples{
-\dontshow{if (raylibr:::has_display()) withAutoprint(\{ # examplesIf}
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
 pts <- matrix(c(50, 200, 350, 50, 150, 250), ncol = 2)
 raylibr_screenshot(function() draw_line_strip(pts, "red"))
 \dontshow{\}) # examplesIf}

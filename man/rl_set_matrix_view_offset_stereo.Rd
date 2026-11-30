@@ -11,11 +11,20 @@ rl_set_matrix_view_offset_stereo(right, left)
 
 \item{left}{A 4x4 numeric matrix.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Set Matrix View Offset Stereo
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_set_matrix_view_offset_stereo(diag(4), diag(4))
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  rl_enable_stereo_render()
+  # Shift the view of each eye by half the distance between the eyes
+  rl_set_matrix_view_offset_stereo(matrix_translate(-0.032, 0, 0), matrix_translate(0.032, 0, 0))
+  rl_disable_stereo_render()
+  rl_is_stereo_render_enabled()
+})
 \dontshow{\}) # examplesIf}
 }

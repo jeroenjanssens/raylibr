@@ -11,6 +11,9 @@ set_sound_volume(sound, volume)
 
 \item{volume}{A number.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Set volume for a sound (1.0 is max level).
 }
@@ -21,8 +24,17 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-set_sound_volume(load_sound("sound.wav"), 0.5)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+sound <- load_sound(beep)
+set_sound_volume(sound, 0.5)
+set_sound_pitch(sound, 1.2)
+set_sound_pan(sound, 0.5)
+play_sound(sound)
+stop_sound(sound)
+unload_sound(sound)
+close_audio_device()
 \dontshow{\}) # examplesIf}
 }
 \seealso{

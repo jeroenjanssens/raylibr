@@ -14,7 +14,7 @@ vector3_unproject(source, projection, view)
 \item{view}{A 4x4 numeric matrix.}
 }
 \value{
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): \code{source} (a point in normalized device coordinates) unprojected back into world space using the given \code{projection} and \code{view} matrices.
 }
 \description{
 Vector3 Unproject

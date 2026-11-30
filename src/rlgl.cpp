@@ -478,18 +478,6 @@ void rl_set_blend_factors_separate_(int gl_src_rgb, int gl_dst_rgb, int gl_src_a
 }
 
 // [[Rcpp::export]]
-void rl_gl_init_(int width, int height) {
-  raylibr_require_window("rl_gl_init");
-  return rlglInit(width, height);
-}
-
-// [[Rcpp::export]]
-void rl_gl_close_() {
-  raylibr_require_window("rl_gl_close");
-  return rlglClose();
-}
-
-// [[Rcpp::export]]
 int rl_get_version_() {
   return rlGetVersion();
 }

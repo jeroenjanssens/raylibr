@@ -1,0 +1,5 @@
+f <- tempfile()
+writeLines("test", f)
+file_exists(f)
+file_exists(paste0(f, "_no_such"))
+unlink(f)

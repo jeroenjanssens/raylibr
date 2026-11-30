@@ -2,7 +2,7 @@
 #'
 #' @param x An object to test.
 #'
-#' @return A logical.
+#' @return `TRUE` if `x` is an object of class `model`, otherwise `FALSE`.
 #'
 #' @examples
 #' is_model("not a model")

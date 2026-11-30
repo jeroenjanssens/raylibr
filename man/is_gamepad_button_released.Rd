@@ -12,7 +12,7 @@ is_gamepad_button_released(gamepad, button)
 \item{button}{An integer.}
 }
 \value{
-A logical
+\code{TRUE} if \code{button} on \code{gamepad} was released this frame (transition from down to up), otherwise \code{FALSE}.
 }
 \description{
 Check if a gamepad button has been released once.

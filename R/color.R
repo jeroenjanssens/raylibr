@@ -4,7 +4,7 @@
 #'
 #' @param x An object to test.
 #'
-#' @return A logical.
+#' @return `TRUE` if `x` is an object of class `color`, otherwise `FALSE`.
 #'
 #' @examples
 #' is_color("not a color")
@@ -26,7 +26,7 @@ is_color <- function(x) {
 #' @param b A non-negative integer (0-255). Color blue value.
 #' @param a A non-negative integer (0-255). Color alpha value.
 #'
-#' @return A color
+#' @return An object of class `color`: an external pointer to a raylib `Color` struct with the given values. Its fields can be read and changed with `$`, e.g. `x$r`.
 #'
 #' @note This class has been auto-generated from the following Raylib struct definition:
 #'
@@ -131,6 +131,8 @@ as.character.color <- function(x, ...) {
   fields <- .DollarNames(x)
   values <- vapply(fields, function(field) {
     val <- x[[field]]
+    # Opaque structs, such as the image of a glyph_info, have no fields to show
+    if (typeof(val) == "externalptr" && !length(.DollarNames(val))) return(paste0("<", class(val)[1], ">"))
     paste(as.character(val), collapse = ", ")
   }, character(1))
   res <- paste(fields, values, sep = " = ", collapse = ", ")

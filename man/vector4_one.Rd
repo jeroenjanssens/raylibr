@@ -7,7 +7,7 @@
 vector4_one()
 }
 \value{
-A numeric vector of length 4
+A numeric vector of length 4 (x, y, z, w): the vector (1.0, 1.0, 1.0, 1.0).
 }
 \description{
 Vector4 One

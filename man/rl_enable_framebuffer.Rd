@@ -9,11 +9,19 @@ rl_enable_framebuffer(id)
 \arguments{
 \item{id}{A non-negative integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Enable Framebuffer
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_enable_framebuffer(0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  fbo <- rl_load_framebuffer()
+  rl_enable_framebuffer(fbo)
+  rl_disable_framebuffer()
+  rl_unload_framebuffer(fbo)
+})
 \dontshow{\}) # examplesIf}
 }

@@ -7,7 +7,7 @@
 is_window_fullscreen()
 }
 \value{
-A logical
+\code{TRUE} if the window is in fullscreen mode, otherwise \code{FALSE}.
 }
 \description{
 Check if window is currently fullscreen.

@@ -12,7 +12,7 @@ vector2_subtract(v1, v2)
 \item{v2}{A numeric vector of length 2.}
 }
 \value{
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the component-wise difference of \code{v1} minus \code{v2}.
 }
 \description{
 Vector2 Subtract

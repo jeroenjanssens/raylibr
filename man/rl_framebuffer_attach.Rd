@@ -17,11 +17,20 @@ rl_framebuffer_attach(id, tex_id, attach_type, tex_type, mip_level)
 
 \item{mip_level}{An integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Framebuffer Attach
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_framebuffer_attach(0L, 0L, 0L, 0L, 0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  fbo <- rl_load_framebuffer()
+  tex_id <- rl_load_texture_depth(128L, 128L, FALSE)
+  rl_framebuffer_attach(fbo, tex_id, 100L, 100L, 0L)  # depth attach, texture2D, mip 0
+  rl_unload_texture(tex_id)
+  rl_unload_framebuffer(fbo)
+})
 \dontshow{\}) # examplesIf}
 }

@@ -14,7 +14,7 @@ gen_image_cellular(width, height, tile_size)
 \item{tile_size}{An integer.}
 }
 \value{
-An image
+An object of class \code{image}: a procedural image generated using the cellular algorithm, with cells of approximately \code{tile_size} pixels. Free it with \code{\link[=unload_image]{unload_image()}} when no longer needed.
 }
 \description{
 Generate image: cellular algorithm, bigger tileSize means bigger cells.

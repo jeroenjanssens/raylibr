@@ -16,14 +16,21 @@ gui_list_view(bounds, text, scroll_index, active)
 \item{active}{An integer (current value).}
 }
 \value{
-A list with \code{result} (integer), \code{scroll_index} (integer), \code{active} (integer).
+A list with \code{result}, a single integer that is 2 if the selection changed and 0 otherwise, \code{scroll_index}, the new scroll offset (a single integer), and \code{active}, the 0-based index of the selected item (a single integer, or -1 if no item is selected).
 }
 \description{
 List View control.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gui_list_view(rectangle(10, 10, 200, 100), "Hello", 0L, 0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$res <- gui_list_view(
+    rectangle(50, 20, 250, 200), "Apple;Banana;Cherry;Date;Elderberry", 0L, 1L
+  )
+})
+state$res$active  # index of selected item
+img
 \dontshow{\}) # examplesIf}
 }
 \seealso{

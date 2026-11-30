@@ -12,7 +12,7 @@ vector2_divide(v1, v2)
 \item{v2}{A numeric vector of length 2.}
 }
 \value{
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the component-wise quotient of \code{v1} by \code{v2}.
 }
 \description{
 Vector2 Divide

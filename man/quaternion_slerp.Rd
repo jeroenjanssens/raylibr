@@ -14,7 +14,7 @@ quaternion_slerp(q1, q2, amount)
 \item{amount}{A number.}
 }
 \value{
-A numeric vector of length 4
+A quaternion, as a numeric vector of length 4 (x, y, z, w): the spherical linear interpolation between \code{q1} and \code{q2} at \code{amount} (0.0 gives \code{q1}, 1.0 gives \code{q2}).
 }
 \description{
 Quaternion Slerp

@@ -12,7 +12,7 @@ vector2_line_angle(start, end)
 \item{end}{A numeric vector of length 2.}
 }
 \value{
-A number
+A single number: the angle in radians of the directed line from \code{start} to \code{end}, measured clockwise from the positive x-axis.
 }
 \description{
 Vector2 Line Angle

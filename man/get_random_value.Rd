@@ -12,7 +12,7 @@ get_random_value(min, max)
 \item{max}{An integer.}
 }
 \value{
-An integer
+A single integer: a pseudo-random integer in the range [\code{min}, \code{max}] (both inclusive).
 }
 \description{
 Get a random value between min and max (both included).
@@ -31,6 +31,7 @@ get_random_value(0L, 0L)
 \ifelse{latex}{The other topics in the Utility section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other Utility:
 \code{\link{get_clipboard_image}()},
 \code{\link{get_clipboard_text}()},
+\code{\link{has_display}()},
 \code{\link{open_url}()},
 \code{\link{raylib_version}()},
 \code{\link{raylibr_resource}()},
@@ -42,6 +43,7 @@ get_random_value(0L, 0L)
 \code{\link{set_random_seed}()},
 \code{\link{set_trace_log_level}()},
 \code{\link{take_screenshot}()},
-\code{\link{wait_time}()}
+\code{\link{wait_time}()},
+\code{\link{with_window}()}
 }
 }

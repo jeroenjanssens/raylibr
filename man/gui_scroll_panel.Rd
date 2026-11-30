@@ -18,19 +18,34 @@ gui_scroll_panel(bounds, text, content, scroll, view)
 \item{view}{A rectangle (current view area).}
 }
 \value{
-A list with \code{result} (integer), \code{scroll} (numeric vector of length 2),
-and \code{view} (rectangle).
+A list with \code{result}, a single integer (always 0); \code{scroll}, the
+updated scroll offset as a numeric vector of length 2 (x, y), in pixels;
+and \code{view}, the visible part of the panel as a rectangle, to use with
+\code{\link[=begin_scissor_mode]{begin_scissor_mode()}} when drawing the content.
 }
 \description{
 Scroll panel control, returns scroll offset and view rectangle.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gui_scroll_panel(
-  rectangle(10, 10, 200, 200), "Panel",
-  rectangle(0, 0, 400, 400), c(0, 0),
-  rectangle(0, 0, 200, 200)
-)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+state <- new.env()
+state$scroll <- c(0, -50)
+img <- raylibr_screenshot(function() {
+  panel <- gui_scroll_panel(rectangle(20, 20, 300, 200), "Scroll panel",
+                            rectangle(0, 0, 500, 400), state$scroll,
+                            rectangle(0, 0, 0, 0))
+  state$scroll <- panel$scroll
+  view <- panel$view
+  begin_scissor_mode(as.integer(view$x), as.integer(view$y),
+                     as.integer(view$width), as.integer(view$height))
+  # Content scrolls with the panel: offset its position by the scroll offset
+  x <- as.integer(view$x + 150 + state$scroll[1])
+  y <- as.integer(view$y + 150 + state$scroll[2])
+  draw_circle(x, y, 80, "orange")
+  end_scissor_mode()
+})
+state$scroll
+img
 \dontshow{\}) # examplesIf}
 }
 \seealso{

@@ -18,7 +18,7 @@ float_remap(value, input_start, input_end, output_start, output_end)
 \item{output_end}{A number.}
 }
 \value{
-A number
+A single number: \code{value} remapped from the input range [\code{input_start}, \code{input_end}] to the output range [\code{output_start}, \code{output_end}].
 }
 \description{
 Float Remap

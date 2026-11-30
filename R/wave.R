@@ -2,7 +2,7 @@
 #'
 #' @param x An object to test.
 #'
-#' @return A logical.
+#' @return `TRUE` if `x` is an object of class `wave`, otherwise `FALSE`.
 #'
 #' @examples
 #' is_wave("not a wave")

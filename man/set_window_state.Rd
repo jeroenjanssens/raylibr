@@ -9,6 +9,9 @@ set_window_state(flags)
 \arguments{
 \item{flags}{A non-negative integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Set window configuration state using flags.
 }
@@ -19,8 +22,11 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-set_window_state(0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  set_window_state(flag$window_always_run)
+  is_window_state(flag$window_always_run)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

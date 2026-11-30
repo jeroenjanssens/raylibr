@@ -10,7 +10,7 @@ text_to_float(text)
 \item{text}{A string.}
 }
 \value{
-A number
+A single number: the floating-point value parsed from \code{text}, or 0.0 if \code{text} does not contain a valid number.
 }
 \description{
 Get float value from text.
@@ -22,9 +22,9 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-text_to_float("Hello")
-\dontshow{\}) # examplesIf}
+text_to_float("3.14")
+text_to_float("-1.5")
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the Text & fonts section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other Text & fonts:

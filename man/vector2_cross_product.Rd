@@ -12,7 +12,7 @@ vector2_cross_product(v1, v2)
 \item{v2}{A numeric vector of length 2.}
 }
 \value{
-A number
+A single number: the z-component of the cross product of \code{v1} and \code{v2} (v1.x * v2.y - v1.y * v2.x).
 }
 \description{
 Vector2 Cross Product

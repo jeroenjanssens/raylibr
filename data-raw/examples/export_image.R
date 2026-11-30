@@ -1,0 +1,6 @@
+img <- gen_image_checked(64L, 64L, 8L, 8L, "white", "lightgray")
+out <- tempfile(fileext = ".png")
+export_image(img, out)
+file.exists(out)
+unlink(out)
+unload_image(img)

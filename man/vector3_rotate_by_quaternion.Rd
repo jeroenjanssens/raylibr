@@ -12,7 +12,7 @@ vector3_rotate_by_quaternion(v, q)
 \item{q}{A numeric vector of length 4.}
 }
 \value{
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): \code{v} rotated by quaternion \code{q}.
 }
 \description{
 Vector3 Rotate By Quaternion

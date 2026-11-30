@@ -10,7 +10,7 @@ get_monitor_name(monitor)
 \item{monitor}{An integer.}
 }
 \value{
-A string
+A single string: the human-readable name of \code{monitor} (UTF-8 encoded).
 }
 \description{
 Get the human-readable, UTF-8 encoded name of the specified monitor.
@@ -22,8 +22,11 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-get_monitor_name(0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  m <- get_current_monitor()
+  get_monitor_name(m)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

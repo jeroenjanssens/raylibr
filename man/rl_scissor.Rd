@@ -15,11 +15,20 @@ rl_scissor(x, y, width, height)
 
 \item{height}{An integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Scissor
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_scissor(100L, 100L, 800L, 450L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot(function() {
+  clear_background("darkgray")
+  rl_enable_scissor_test()
+  rl_scissor(80L, 80L, 240L, 140L)
+  draw_rectangle(0L, 0L, 400L, 300L, "gold")
+  rl_disable_scissor_test()
+})
 \dontshow{\}) # examplesIf}
 }

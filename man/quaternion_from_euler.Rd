@@ -14,7 +14,7 @@ quaternion_from_euler(pitch, yaw, roll)
 \item{roll}{A number.}
 }
 \value{
-A numeric vector of length 4
+A quaternion, as a numeric vector of length 4 (x, y, z, w): the rotation equivalent to Euler angles \code{pitch}, \code{yaw}, \code{roll} (all in radians), applied in ZYX order.
 }
 \description{
 Quaternion From Euler

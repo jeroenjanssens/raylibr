@@ -7,7 +7,7 @@
 get_mouse_y()
 }
 \value{
-An integer
+A single integer: the current Y position of the mouse cursor in pixels, relative to the top edge of the window.
 }
 \description{
 Get mouse position Y.

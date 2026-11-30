@@ -9,11 +9,24 @@ rl_set_line_width(width)
 \arguments{
 \item{width}{A number.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Set Line Width
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_set_line_width(200.0)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot(function() {
+  clear_background("darkgray")
+  old_w <- rl_get_line_width()
+  rl_set_line_width(3.0)
+  rl_begin(1L)  # RL_LINES
+  rl_color4ub(255L, 255L, 0L, 255L)
+  rl_vertex2f(50.0, 150.0)
+  rl_vertex2f(350.0, 150.0)
+  rl_end()
+  rl_set_line_width(old_w)
+})
 \dontshow{\}) # examplesIf}
 }

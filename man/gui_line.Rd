@@ -12,14 +12,18 @@ gui_line(bounds, text)
 \item{text}{A string.}
 }
 \value{
-An integer
+A single integer, always 0 (the control is decorative and has no interaction).
 }
 \description{
 Line separator control, could contain text.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gui_line(rectangle(10, 10, 200, 100), "Hello")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot(function() {
+  gui_label(rectangle(50, 50, 200, 25), "Above the line")
+  gui_line(rectangle(20, 90, 400, 10), "")
+  gui_label(rectangle(50, 110, 200, 25), "Below the line")
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

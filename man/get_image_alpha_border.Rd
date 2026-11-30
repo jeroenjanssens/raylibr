@@ -12,7 +12,7 @@ get_image_alpha_border(image, threshold)
 \item{threshold}{A number.}
 }
 \value{
-A rectangle
+An object of class \code{rectangle} with fields \code{x}, \code{y}, \code{width}, and \code{height}: the smallest rectangle containing all pixels with alpha above \code{threshold} (range 0.0 to 1.0).
 }
 \description{
 Get image alpha border rectangle.

@@ -14,14 +14,19 @@ gui_toggle_group(bounds, text, active)
 \item{active}{An integer (current value).}
 }
 \value{
-A list with \code{result} (integer), \code{active} (integer).
+A list with \code{result}, a single integer that is 2 if the selection changed and 0 otherwise, and \code{active}, the 0-based index of the active toggle (a single integer).
 }
 \description{
 Toggle Group control.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gui_toggle_group(rectangle(10, 10, 200, 100), "Hello", 0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$res <- gui_toggle_group(rectangle(50, 50, 100, 35), "One;Two;Three", 0L)
+})
+state$res$active  # index of selected item
+img
 \dontshow{\}) # examplesIf}
 }
 \seealso{

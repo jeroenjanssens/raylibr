@@ -14,7 +14,7 @@ raylib_transform(translation, rotation, scale)
 \item{scale}{A numeric vector of length 3. Scale.}
 }
 \value{
-A raylib_transform
+An object of class \code{raylib_transform}: an external pointer to a raylib \code{Transform} struct with the given values. Its fields can be read and changed with \code{$}, e.g. \code{x$translation}.
 }
 \description{
 Create a new raylib_transform object.

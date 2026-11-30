@@ -12,7 +12,7 @@ get_shader_location_attrib(shader, attrib_name)
 \item{attrib_name}{A string.}
 }
 \value{
-An integer
+A single integer: the location index of the vertex attribute \code{attrib_name} in \code{shader}, or -1 if the attribute is not found.
 }
 \description{
 Get shader attribute location.
@@ -24,8 +24,18 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-get_shader_location_attrib(load_shader("", "shader.fs"), "text")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  shader <- load_shader_from_memory("", "
+    #version 330
+    in vec2 fragTexCoord;
+    in vec4 fragColor;
+    out vec4 finalColor;
+    void main() { finalColor = fragColor; }
+  ")
+  get_shader_location_attrib(shader, "vertexPosition")
+  unload_shader(shader)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

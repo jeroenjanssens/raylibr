@@ -12,7 +12,7 @@ get_screen_to_world_ray(position, camera)
 \item{camera}{A camera_3d.}
 }
 \value{
-A ray
+An object of class \code{ray} with fields \code{position} and \code{direction}: a ray from screen position \code{position} into the 3D scene, computed with \code{camera} over the current window dimensions.
 }
 \description{
 Get a ray trace from screen position (i.e mouse).

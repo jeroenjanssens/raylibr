@@ -16,14 +16,19 @@ gui_dropdown_box(bounds, text, active, edit_mode)
 \item{edit_mode}{A logical.}
 }
 \value{
-A list with \code{result} (integer), \code{active} (integer).
+A list with \code{result}, a single integer that is 1 when the user interacts (opens or closes the dropdown, or selects an item) and 0 otherwise, and \code{active}, the 0-based index of the currently selected item (a single integer).
 }
 \description{
 Dropdown Box control.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gui_dropdown_box(rectangle(10, 10, 200, 100), "Hello", 0L, TRUE)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$res <- gui_dropdown_box(rectangle(50, 50, 200, 35), "Red;Green;Blue", 1L, FALSE)
+})
+state$res$active  # index of selected item
+img
 \dontshow{\}) # examplesIf}
 }
 \seealso{

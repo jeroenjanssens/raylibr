@@ -2,7 +2,7 @@
 #'
 #' @param x An object to test.
 #'
-#' @return A logical.
+#' @return `TRUE` if `x` is an object of class `model_animation`, otherwise `FALSE`.
 #'
 #' @examples
 #' is_model_animation("not a model_animation")

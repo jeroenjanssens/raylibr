@@ -10,7 +10,7 @@ is_file_name_valid(file_name)
 \item{file_name}{A string.}
 }
 \value{
-A logical
+\code{TRUE} if \code{file_name} is a valid filename for the current platform/OS, otherwise \code{FALSE}.
 }
 \description{
 Check if fileName is valid for the platform/OS.
@@ -22,9 +22,9 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-is_file_name_valid("file.png")
-\dontshow{\}) # examplesIf}
+is_file_name_valid("image.png")
+is_file_name_valid("my file.txt")
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the File system section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other File system:

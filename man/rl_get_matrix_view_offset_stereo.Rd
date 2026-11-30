@@ -10,13 +10,18 @@ rl_get_matrix_view_offset_stereo(eye)
 \item{eye}{An integer.}
 }
 \value{
-A 4x4 numeric matrix
+A 4 x 4 numeric matrix: the view offset matrix for stereo eye \code{eye} (0 = left, 1 = right).
 }
 \description{
 Rl Get Matrix View Offset Stereo
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_get_matrix_view_offset_stereo(0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  rl_enable_stereo_render()
+  offset <- rl_get_matrix_view_offset_stereo(1L)  # right eye
+  rl_disable_stereo_render()
+  offset
+})
 \dontshow{\}) # examplesIf}
 }

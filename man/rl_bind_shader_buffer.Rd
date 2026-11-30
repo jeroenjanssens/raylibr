@@ -11,11 +11,18 @@ rl_bind_shader_buffer(id, index)
 
 \item{index}{A non-negative integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Bind Shader Buffer
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_bind_shader_buffer(0L, 0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  # SSBOs require OpenGL 4.3 (not available on macOS).
+  # Binding buffer ID 0 at index 0 is a no-op on unsupported platforms.
+  rl_bind_shader_buffer(0L, 0L)
+})
 \dontshow{\}) # examplesIf}
 }

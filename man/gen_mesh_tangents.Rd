@@ -9,13 +9,21 @@ gen_mesh_tangents(mesh)
 \arguments{
 \item{mesh}{A mesh.}
 }
+\value{
+\code{mesh}, invisibly. The mesh is modified in place, so the result
+does not need to be assigned.
+}
 \description{
 Compute mesh tangents. Modifies the mesh in place.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-mesh <- gen_mesh_cube(1.0, 1.0, 1.0)
-gen_mesh_tangents(mesh)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  # Tangents are needed by shaders that use normal maps
+  mesh <- gen_mesh_sphere(1, 16L, 16L)
+  gen_mesh_tangents(mesh)
+  unload_mesh(mesh)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{
@@ -67,7 +75,6 @@ gen_mesh_tangents(mesh)
 \code{\link{get_mesh_bounding_box}()},
 \code{\link{get_model_bounding_box}()},
 \code{\link{is_material_valid}()},
-\code{\link{is_model_animation_valid}()},
 \code{\link{is_model_valid}()},
 \code{\link{load_material_default}()},
 \code{\link{load_model}()},
@@ -78,8 +85,6 @@ gen_mesh_tangents(mesh)
 \code{\link{unload_material}()},
 \code{\link{unload_mesh}()},
 \code{\link{unload_model}()},
-\code{\link{update_model_animation}()},
-\code{\link{update_model_animation_ex}()},
 \code{\link{upload_mesh}()}
 }
 }

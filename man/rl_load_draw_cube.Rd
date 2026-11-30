@@ -6,11 +6,16 @@
 \usage{
 rl_load_draw_cube()
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Load Draw Cube
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_load_draw_cube()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot_3d(function() {
+  rl_load_draw_cube()
+})
 \dontshow{\}) # examplesIf}
 }

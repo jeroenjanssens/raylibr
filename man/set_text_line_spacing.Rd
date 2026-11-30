@@ -9,6 +9,9 @@ set_text_line_spacing(spacing)
 \arguments{
 \item{spacing}{An integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Set vertical line spacing when drawing with line-breaks.
 }

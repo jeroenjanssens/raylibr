@@ -13,11 +13,22 @@ rl_color3f(x, y, z)
 
 \item{z}{A number.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Color3f
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_color3f(0.0, 0.0, 0.0)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot(function() {
+  clear_background("darkgray")
+  rl_begin(4L)  # RL_TRIANGLES
+  rl_color3f(0.2, 0.8, 0.5)
+  rl_vertex2f(200.0, 50.0)
+  rl_vertex2f(100.0, 220.0)
+  rl_vertex2f(300.0, 220.0)
+  rl_end()
+})
 \dontshow{\}) # examplesIf}
 }

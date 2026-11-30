@@ -12,7 +12,7 @@ raylibr_resource(name)
 \code{"beatbox-samples"} gives all resources in it.}
 }
 \value{
-The full path to the resource file or directory.
+A single string: the full path to the resource file or directory.
 }
 \description{
 The demos use textures, fonts, sounds, shaders and a 3D model that are
@@ -43,6 +43,7 @@ list.files(shader_dir)
 \code{\link{get_clipboard_image}()},
 \code{\link{get_clipboard_text}()},
 \code{\link{get_random_value}()},
+\code{\link{has_display}()},
 \code{\link{open_url}()},
 \code{\link{raylib_version}()},
 \code{\link{raylibr_screenshot}()},
@@ -53,6 +54,7 @@ list.files(shader_dir)
 \code{\link{set_random_seed}()},
 \code{\link{set_trace_log_level}()},
 \code{\link{take_screenshot}()},
-\code{\link{wait_time}()}
+\code{\link{wait_time}()},
+\code{\link{with_window}()}
 }
 }

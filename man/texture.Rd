@@ -18,7 +18,7 @@ texture(id, width, height, mipmaps, format)
 \item{format}{An integer. Data format (PixelFormat type).}
 }
 \value{
-A texture
+An object of class \code{texture}: an external pointer to a raylib \code{Texture} struct with the given values. Its fields can be read and changed with \code{$}, e.g. \code{x$id}.
 }
 \description{
 Create a new texture object.

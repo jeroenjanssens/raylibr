@@ -2,15 +2,13 @@
 #
 # Usage: Rscript tools/patch_raylib.R <path to raylib src directory>
 #
-# Each patch replaces an exact snippet of rcore.c. If a snippet is not found
+# Each patch replaces an exact snippet of a source file (rcore.c unless the
+# patch names another file). If a snippet is not found
 # (e.g., after upgrading Raylib) the build stops, so the patch can be checked
 # against the new source instead of being silently skipped.
 
 args <- commandArgs(trailingOnly = TRUE)
 if (length(args) != 1L) stop("Usage: Rscript patch_raylib.R <raylib src dir>")
-path <- file.path(args[1], "rcore.c")
-src <- readChar(path, file.info(path)$size, useBytes = TRUE)
-
 patches <- list(
   # BeginMode2D() resets the modelview matrix without re-applying the HiDPI
   # screen scale (EndMode2D() does re-apply it), so 2D camera drawing ends up
@@ -39,17 +37,79 @@ patches <- list(
       "    CORE.Window.flags = 0;      // Don't carry config flags over to the next window [raylibr]\n",
       "    TRACELOG(LOG_INFO, \"Window closed successfully\");\n"
     )
+  ),
+  # FileCopy() returns the result of SaveFileData(), which is true (1) on
+  # success, but FileMove() only removes the source file when FileCopy()
+  # returns 0. So FileMove() copied the file, kept the source, and returned
+  # -1. Make FileCopy() return 0 on success and -1 on failure, like
+  # FileRemove() and FileRename().
+  list(
+    old = paste0(
+      "        if ((srcFileData != NULL) && (srcDataSize > 0))\n",
+      "            result = SaveFileData(dstPath, srcFileData, srcDataSize);\n"
+    ),
+    new = paste0(
+      "        if ((srcFileData != NULL) && (srcDataSize > 0))\n",
+      "            result = SaveFileData(dstPath, srcFileData, srcDataSize)? 0 : -1; // 0 on success [raylibr]\n",
+      "        else result = -1; // Source file could not be read [raylibr]\n"
+    )
+  ),
+  # Without an audio device, music streams get no stream buffer, but
+  # IsMusicValid() doesn't check the buffer, and SeekMusicStream() and
+  # LoadSoundAlias() dereference it, which crashes R. Return early instead,
+  # like the other audio functions do.
+  list(
+    file = "raudio.c",
+    old = paste0(
+      "    // Seeking is not supported in module formats\n",
+      "    if ((music.ctxType == MUSIC_MODULE_XM) || (music.ctxType == MUSIC_MODULE_MOD)) return;\n"
+    ),
+    new = paste0(
+      "    if (music.stream.buffer == NULL) return;    // No audio device or stream buffer [raylibr]\n",
+      "\n",
+      "    // Seeking is not supported in module formats\n",
+      "    if ((music.ctxType == MUSIC_MODULE_XM) || (music.ctxType == MUSIC_MODULE_MOD)) return;\n"
+    )
+  ),
+  list(
+    file = "raudio.c",
+    old = "    if (source.stream.buffer->data != NULL)\n",
+    new = "    if ((source.stream.buffer != NULL) && (source.stream.buffer->data != NULL)) // No audio device or stream buffer [raylibr]\n"
+  ),
+  # GLFW unloads libGL in glfwTerminate(), which CloseWindow() calls, and
+  # loads it again in the next InitWindow(). With Mesa, after 200 of these
+  # cycles in one process glXGetFBConfigs() returns nothing, so no window
+  # can be opened anymore (e.g. when running all examples in R CMD check on
+  # Linux). Keep libGL loaded; the next glfwInit() reuses it.
+  list(
+    file = "external/glfw/src/glx_context.c",
+    old = paste0(
+      "    if (_glfw.glx.handle)\n",
+      "    {\n",
+      "        _glfwPlatformFreeModule(_glfw.glx.handle);\n",
+      "        _glfw.glx.handle = NULL;\n",
+      "    }\n"
+    ),
+    new = paste0(
+      "    // Keep libGL loaded: unloading and reloading it in every glfwTerminate()\n",
+      "    // and glfwInit() makes GLX fail after 200 windows with Mesa [raylibr]\n",
+      "    _glfw.glx.handle = NULL;\n"
+    )
   )
 )
 
-for (p in patches) {
-  if (grepl(p$new, src, fixed = TRUE)) next  # Already applied
-  pos <- regexpr(p$old, src, fixed = TRUE)
-  if (pos == -1L) stop("raylibr: could not apply Raylib patch to rcore.c:\n", p$old)
-  src <- paste0(
-    substr(src, 1L, pos - 1L), p$new,
-    substr(src, pos + attr(pos, "match.length"), nchar(src))
-  )
+for (file in unique(vapply(patches, function(p) if (is.null(p$file)) "rcore.c" else p$file, ""))) {
+  path <- file.path(args[1], file)
+  src <- readChar(path, file.info(path)$size, useBytes = TRUE)
+  for (p in patches) {
+    if (!identical(if (is.null(p$file)) "rcore.c" else p$file, file)) next
+    if (grepl(p$new, src, fixed = TRUE)) next  # Already applied
+    pos <- regexpr(p$old, src, fixed = TRUE)
+    if (pos == -1L) stop("raylibr: could not apply Raylib patch to ", file, ":\n", p$old)
+    src <- paste0(
+      substr(src, 1L, pos - 1L), p$new,
+      substr(src, pos + attr(pos, "match.length"), nchar(src))
+    )
+  }
+  writeChar(src, path, eos = NULL, useBytes = TRUE)
 }
-
-writeChar(src, path, eos = NULL, useBytes = TRUE)

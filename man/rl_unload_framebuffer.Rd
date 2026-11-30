@@ -9,11 +9,22 @@ rl_unload_framebuffer(id)
 \arguments{
 \item{id}{A non-negative integer.}
 }
+\value{
+No return value, called for the side effect of freeing the memory used by \code{id}.
+}
 \description{
 Rl Unload Framebuffer
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_unload_framebuffer(0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  fbo <- rl_load_framebuffer()
+  tex_id <- rl_load_texture_depth(256L, 256L, FALSE)
+  rl_framebuffer_attach(fbo, tex_id, 100L, 100L, 0L)  # depth, texture2D, mip 0
+  complete <- rl_framebuffer_complete(fbo)
+  rl_unload_texture(tex_id)
+  rl_unload_framebuffer(fbo)
+  complete
+})
 \dontshow{\}) # examplesIf}
 }

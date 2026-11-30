@@ -10,7 +10,7 @@ is_material_valid(material)
 \item{material}{A material.}
 }
 \value{
-A logical
+\code{TRUE} if \code{material} has a shader assigned and its map textures are loaded on the GPU, otherwise \code{FALSE}.
 }
 \description{
 Check if a material is valid (shader assigned, map textures loaded in GPU).
@@ -22,8 +22,12 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-is_material_valid(load_material_default())
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  mat <- load_material_default()
+  is_material_valid(mat)
+  unload_material(mat)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{
@@ -75,7 +79,6 @@ is_material_valid(load_material_default())
 \code{\link{gen_mesh_torus}()},
 \code{\link{get_mesh_bounding_box}()},
 \code{\link{get_model_bounding_box}()},
-\code{\link{is_model_animation_valid}()},
 \code{\link{is_model_valid}()},
 \code{\link{load_material_default}()},
 \code{\link{load_model}()},
@@ -86,8 +89,6 @@ is_material_valid(load_material_default())
 \code{\link{unload_material}()},
 \code{\link{unload_mesh}()},
 \code{\link{unload_model}()},
-\code{\link{update_model_animation}()},
-\code{\link{update_model_animation_ex}()},
 \code{\link{upload_mesh}()}
 }
 }

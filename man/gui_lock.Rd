@@ -6,12 +6,19 @@
 \usage{
 gui_lock()
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Lock gui controls (global state).
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gui_lock()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot(function() {
+  gui_lock()
+  gui_button(rectangle(50, 50, 200, 40), "Locked (disabled)")
+  gui_unlock()
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

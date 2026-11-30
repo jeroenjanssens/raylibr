@@ -6,6 +6,9 @@
 \usage{
 disable_cursor()
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Disables cursor (lock cursor).
 }
@@ -16,8 +19,11 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-disable_cursor()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  disable_cursor()
+  enable_cursor()
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

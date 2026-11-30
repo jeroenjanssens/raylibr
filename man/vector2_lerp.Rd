@@ -14,7 +14,7 @@ vector2_lerp(v1, v2, amount)
 \item{amount}{A number.}
 }
 \value{
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the linear interpolation between \code{v1} and \code{v2} at \code{amount} (0.0 gives \code{v1}, 1.0 gives \code{v2}).
 }
 \description{
 Vector2 Lerp

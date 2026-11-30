@@ -12,7 +12,7 @@ float_equals(x, y)
 \item{y}{A number.}
 }
 \value{
-An integer
+A single integer: 1 if \code{x} and \code{y} are approximately equal (within a relative tolerance of 1e-6), 0 otherwise.
 }
 \description{
 Float Equals

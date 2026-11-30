@@ -20,14 +20,19 @@ gui_progress_bar(bounds, text_left, text_right, value, min_value, max_value)
 \item{max_value}{A number.}
 }
 \value{
-A list with \code{result} (integer), \code{value} (number).
+A list with \code{result}, a single integer that is 2 if the value changed and 0 otherwise, and \code{value}, the current progress value (a single number).
 }
 \description{
 Progress Bar control.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gui_progress_bar(rectangle(10, 10, 200, 100), "Hello", "Hello", 0.0, 0.0, 0.0)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$res <- gui_progress_bar(rectangle(100, 50, 300, 30), "0\%", "100\%", 0.65, 0.0, 1.0)
+})
+state$res$value
+img
 \dontshow{\}) # examplesIf}
 }
 \seealso{

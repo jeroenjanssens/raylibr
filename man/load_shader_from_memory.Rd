@@ -12,7 +12,7 @@ load_shader_from_memory(vs_code, fs_code)
 \item{fs_code}{A string.}
 }
 \value{
-A shader
+An object of class \code{shader}: a shader program compiled from the GLSL vertex shader source \code{vs_code} and fragment shader source \code{fs_code}, with default attribute and uniform locations bound. Free it with \code{\link[=unload_shader]{unload_shader()}} when no longer needed.
 }
 \description{
 Load shader from code strings and bind default locations.
@@ -24,8 +24,18 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-load_shader_from_memory("text", "text")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  shader <- load_shader_from_memory("", "
+    #version 330
+    in vec2 fragTexCoord;
+    in vec4 fragColor;
+    out vec4 finalColor;
+    void main() { finalColor = fragColor; }
+  ")
+  is_shader_valid(shader)
+  unload_shader(shader)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

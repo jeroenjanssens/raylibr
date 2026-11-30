@@ -10,7 +10,7 @@ matrix_rotate_xyz(angle)
 \item{angle}{A numeric vector of length 3.}
 }
 \value{
-A 4x4 numeric matrix
+A 4 x 4 numeric matrix: the combined rotation matrix for Euler angles \code{angle} (x, y, z components in radians), applied in XYZ order.
 }
 \description{
 Matrix Rotate Xyz

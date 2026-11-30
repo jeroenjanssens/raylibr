@@ -7,7 +7,7 @@
 get_mouse_wheel_move()
 }
 \value{
-A number
+A single number: the mouse wheel movement since the previous frame (positive = up/forward), taking the axis with the larger absolute value.
 }
 \description{
 Get mouse wheel movement for X or Y, whichever is larger.

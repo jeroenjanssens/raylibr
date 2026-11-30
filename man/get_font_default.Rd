@@ -7,7 +7,7 @@
 get_font_default()
 }
 \value{
-A font
+An object of class \code{font}: the built-in default raylib font (8 x 8 pixel bitmap); no need to unload it.
 }
 \description{
 Get the default Font.

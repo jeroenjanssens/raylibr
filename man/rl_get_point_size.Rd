@@ -7,13 +7,15 @@
 rl_get_point_size()
 }
 \value{
-A number
+A single number: the current point drawing size in pixels.
 }
 \description{
 Rl Get Point Size
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_get_point_size()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  rl_get_point_size()
+})
 \dontshow{\}) # examplesIf}
 }

@@ -11,6 +11,9 @@ set_music_pan(music, pan)
 
 \item{pan}{A number.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Set pan for a music (-1.0 left, 0.0 center, 1.0 right).
 }
@@ -21,8 +24,18 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-set_music_pan(load_music_stream("music.mp3"), 0.5)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+music <- load_music_stream(beep)
+set_music_volume(music, 0.5)
+set_music_pitch(music, 1.0)
+set_music_pan(music, 0.5)
+play_music_stream(music)
+for (i in seq_len(3)) update_music_stream(music)
+stop_music_stream(music)
+unload_music_stream(music)
+close_audio_device()
 \dontshow{\}) # examplesIf}
 }
 \seealso{

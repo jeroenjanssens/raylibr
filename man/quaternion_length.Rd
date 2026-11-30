@@ -10,7 +10,7 @@ quaternion_length(q)
 \item{q}{A numeric vector of length 4.}
 }
 \value{
-A number
+A single number: the magnitude (Euclidean norm) of quaternion \code{q}.
 }
 \description{
 Quaternion Length

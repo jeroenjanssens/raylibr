@@ -7,7 +7,7 @@
 get_shapes_texture()
 }
 \value{
-A texture
+An object of class \code{texture} with fields \code{id}, \code{width}, \code{height}, \code{mipmaps}, and \code{format}: the texture currently used as the source for drawing shapes.
 }
 \description{
 Get texture that is used for shapes drawing.

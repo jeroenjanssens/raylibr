@@ -10,7 +10,7 @@ change_directory(dir_path)
 \item{dir_path}{A string.}
 }
 \value{
-A logical
+\code{TRUE} if the working directory was changed to \code{dir_path}, otherwise \code{FALSE}.
 }
 \description{
 Change working directory, return true on success.
@@ -22,9 +22,11 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-change_directory("file.png")
-\dontshow{\}) # examplesIf}
+old <- getwd()
+change_directory(tempdir())
+getwd()
+change_directory(old)
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the File system section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other File system:

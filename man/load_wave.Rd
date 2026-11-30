@@ -10,7 +10,7 @@ load_wave(file_name)
 \item{file_name}{A string.}
 }
 \value{
-A wave
+An object of class \code{wave}: the audio data from \code{file_name} loaded into CPU memory. Free it with \code{\link[=unload_wave]{unload_wave()}} when no longer needed.
 }
 \description{
 Load wave data from file.
@@ -22,8 +22,13 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-load_wave("file.png")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+wave <- load_wave(beep)
+is_wave_valid(wave)
+unload_wave(wave)
+close_audio_device()
 \dontshow{\}) # examplesIf}
 }
 \seealso{

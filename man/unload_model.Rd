@@ -9,6 +9,9 @@ unload_model(model)
 \arguments{
 \item{model}{A model.}
 }
+\value{
+No return value, called for the side effect of freeing the memory used by \code{model}.
+}
 \description{
 Unload model (including meshes) from memory (RAM and/or VRAM).
 }
@@ -19,8 +22,15 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-unload_model(load_model("model.obj"))
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  mesh <- gen_mesh_sphere(0.5, 8L, 8L)
+  # load_model_from_mesh transfers mesh ownership to the model;
+  # call unload_model() only — not unload_mesh() — to avoid a double-free.
+  model <- load_model_from_mesh(mesh)
+  is_model_valid(model)
+  unload_model(model)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{
@@ -73,7 +83,6 @@ unload_model(load_model("model.obj"))
 \code{\link{get_mesh_bounding_box}()},
 \code{\link{get_model_bounding_box}()},
 \code{\link{is_material_valid}()},
-\code{\link{is_model_animation_valid}()},
 \code{\link{is_model_valid}()},
 \code{\link{load_material_default}()},
 \code{\link{load_model}()},
@@ -83,8 +92,6 @@ unload_model(load_model("model.obj"))
 \code{\link{set_model_texture}()},
 \code{\link{unload_material}()},
 \code{\link{unload_mesh}()},
-\code{\link{update_model_animation}()},
-\code{\link{update_model_animation_ex}()},
 \code{\link{upload_mesh}()}
 }
 }

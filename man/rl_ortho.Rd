@@ -19,11 +19,20 @@ rl_ortho(left, right, bottom, top, znear, zfar)
 
 \item{zfar}{A number.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Ortho
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_ortho(0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  rl_matrix_mode(5889L)  # RL_PROJECTION
+  rl_load_identity()
+  rl_ortho(0.0, 800.0, 600.0, 0.0, -1.0, 1.0)
+  rl_matrix_mode(5888L)  # RL_MODELVIEW
+  rl_load_identity()
+})
 \dontshow{\}) # examplesIf}
 }

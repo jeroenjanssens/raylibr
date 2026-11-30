@@ -10,13 +10,17 @@ rl_get_shader_buffer_size(id)
 \item{id}{A non-negative integer.}
 }
 \value{
-An integer
+A single integer: the size of shader storage buffer object (SSBO) \code{id} in bytes, or 0 if unavailable (requires OpenGL 4.3).
 }
 \description{
 Rl Get Shader Buffer Size
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_get_shader_buffer_size(0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  # SSBOs require OpenGL 4.3 (not available on macOS).
+  # Returns 0 on unsupported platforms.
+  rl_get_shader_buffer_size(0L)
+})
 \dontshow{\}) # examplesIf}
 }

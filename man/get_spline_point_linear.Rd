@@ -14,7 +14,7 @@ get_spline_point_linear(start_pos, end_pos, t)
 \item{t}{A number.}
 }
 \value{
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the linearly interpolated point between \code{start_pos} and \code{end_pos} at parameter \code{t} (0.0 = \code{start_pos}, 1.0 = \code{end_pos}).
 }
 \description{
 Get (evaluate) spline point: Linear.

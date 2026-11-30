@@ -6,11 +6,20 @@
 \usage{
 rl_disable_vertex_array()
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Disable Vertex Array
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_disable_vertex_array()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  vao <- rl_load_vertex_array()
+  bound <- rl_enable_vertex_array(vao)
+  rl_disable_vertex_array()
+  rl_unload_vertex_array(vao)
+  bound
+})
 \dontshow{\}) # examplesIf}
 }

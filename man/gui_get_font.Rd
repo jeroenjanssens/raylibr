@@ -7,7 +7,7 @@
 gui_get_font()
 }
 \value{
-A font
+An object of class \code{font}: the current raygui custom font (the raylib default font if none has been set with \code{\link[=gui_set_font]{gui_set_font()}}).
 }
 \description{
 Get gui custom font (global state).

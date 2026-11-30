@@ -7,7 +7,7 @@
 vector2_zero()
 }
 \value{
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the zero vector (0.0, 0.0).
 }
 \description{
 Vector2 Zero

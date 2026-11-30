@@ -10,13 +10,15 @@ rl_check_render_batch_limit(v_count)
 \item{v_count}{An integer.}
 }
 \value{
-A logical
+\code{TRUE} if the internal render batch was flushed because adding \code{v_count} more vertices would overflow the buffer, otherwise \code{FALSE}.
 }
 \description{
 Rl Check Render Batch Limit
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_check_render_batch_limit(10L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  rl_check_render_batch_limit(3L)  # FALSE: 3 vertices well within batch
+})
 \dontshow{\}) # examplesIf}
 }

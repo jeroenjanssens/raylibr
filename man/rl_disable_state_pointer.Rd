@@ -9,11 +9,18 @@ rl_disable_state_pointer(vertex_attrib_type)
 \arguments{
 \item{vertex_attrib_type}{An integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Disable State Pointer
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_disable_state_pointer(0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  # Disables a fixed-function vertex array pointer (legacy OpenGL 1.x).
+  # In OpenGL 3.3+ core profile this is a no-op.
+  rl_disable_state_pointer(0L)
+})
 \dontshow{\}) # examplesIf}
 }

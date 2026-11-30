@@ -5,7 +5,7 @@
 \alias{camera_mode}
 \title{Camera Mode}
 \format{
-An object of class \code{list} of length 5.
+A named list of 5 numbers: the raylib values of the names in the table.
 }
 \usage{
 camera_mode

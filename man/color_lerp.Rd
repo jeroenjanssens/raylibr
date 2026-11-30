@@ -14,7 +14,7 @@ color_lerp(color1, color2, factor)
 \item{factor}{A number.}
 }
 \value{
-A color
+A color (an object of class \code{color}): the linear interpolation between \code{color1} and \code{color2}, where \code{factor} = 0.0 gives \code{color1} and \code{factor} = 1.0 gives \code{color2}.
 }
 \description{
 Get color lerp interpolation between two colors, factor \[0.0f..1.0f\].

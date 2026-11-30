@@ -12,7 +12,7 @@ export_image(image, file_name)
 \item{file_name}{A string.}
 }
 \value{
-A logical
+\code{TRUE} if \code{image} data was written successfully to \code{file_name}, otherwise \code{FALSE}.
 }
 \description{
 Export image data to file, returns true on success.
@@ -24,9 +24,13 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-export_image(gen_image_color(200, 200, "blue"), "file.png")
-\dontshow{\}) # examplesIf}
+img <- gen_image_checked(64L, 64L, 8L, 8L, "white", "lightgray")
+out <- tempfile(fileext = ".png")
+export_image(img, out)
+file.exists(out)
+unlink(out)
+unload_image(img)
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the Textures & images section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other Textures & images:

@@ -18,7 +18,7 @@ load_image_raw(file_name, width, height, format, header_size)
 \item{header_size}{An integer.}
 }
 \value{
-An image
+An object of class \code{image}: image data loaded from the raw binary file \code{file_name}, interpreted as \code{width} x \code{height} pixels in \code{format}, skipping \code{header_size} bytes at the start. Free it with \code{\link[=unload_image]{unload_image()}} when no longer needed.
 }
 \description{
 Load image from RAW file data.
@@ -30,9 +30,12 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-load_image_raw("file.png", 800L, 450L, 0L, 32L)
-\dontshow{\}) # examplesIf}
+raw_file <- tempfile(fileext = ".raw")
+writeBin(as.raw(rep(c(255L, 0L, 0L, 255L), 4L)), raw_file)  # 4 red RGBA pixels
+img <- load_image_raw(raw_file, 2L, 2L, 7L, 0L)             # 7 = R8G8B8A8
+unlink(raw_file)
+unload_image(img)
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the Textures & images section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other Textures & images:

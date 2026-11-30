@@ -19,6 +19,9 @@ draw_rectangle_gradient_h(pos_x, pos_y, width, height, left, right)
 
 \item{right}{A color.}
 }
+\value{
+No return value, called for the side effect of drawing.
+}
 \description{
 Draw a horizontal-gradient-filled rectangle.
 }
@@ -29,7 +32,7 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (raylibr:::has_display()) withAutoprint(\{ # examplesIf}
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
 raylibr_screenshot(function() draw_rectangle_gradient_h(100L, 100L, 200L, 100L, "red", "red"))
 \dontshow{\}) # examplesIf}
 }

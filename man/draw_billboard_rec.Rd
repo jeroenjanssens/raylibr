@@ -19,6 +19,9 @@ draw_billboard_rec(camera, texture, source, position, size, tint)
 
 \item{tint}{A color.}
 }
+\value{
+No return value, called for the side effect of drawing.
+}
 \description{
 Draw a billboard texture defined by source.
 }
@@ -29,15 +32,17 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-draw_billboard_rec(
-    camera_3d(c(0, 10, 10)),
-    texture(0L, 64L, 64L, 1L, 7L),
-    rectangle(10, 10, 200, 100),
-    c(0, 5, 0),
-    c(100, 100),
-    "red"
-  )
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+cam <- camera_3d(c(4, 4, 4))
+with_window({
+  tex <- load_texture_from_image(gen_image_checked(32L, 32L, 4L, 4L, "blue", "white"))
+  src <- rectangle(0, 0, 32, 32)
+  img <- raylibr_screenshot_3d(function() {
+    draw_billboard_rec(cam, tex, src, c(0, 1, 0), c(1.0, 1.0), "white")
+  })
+  unload_texture(tex)
+  img
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{
@@ -89,7 +94,6 @@ draw_billboard_rec(
 \code{\link{get_mesh_bounding_box}()},
 \code{\link{get_model_bounding_box}()},
 \code{\link{is_material_valid}()},
-\code{\link{is_model_animation_valid}()},
 \code{\link{is_model_valid}()},
 \code{\link{load_material_default}()},
 \code{\link{load_model}()},
@@ -100,8 +104,6 @@ draw_billboard_rec(
 \code{\link{unload_material}()},
 \code{\link{unload_mesh}()},
 \code{\link{unload_model}()},
-\code{\link{update_model_animation}()},
-\code{\link{update_model_animation_ex}()},
 \code{\link{upload_mesh}()}
 }
 }

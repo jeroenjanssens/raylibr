@@ -12,7 +12,7 @@ get_glyph_index(font, codepoint)
 \item{codepoint}{An integer.}
 }
 \value{
-An integer
+A single integer: the index of \code{codepoint} in \code{font}'s glyph array, or the index of the fallback '?' glyph if \code{codepoint} is not in the font.
 }
 \description{
 Get glyph index position in font for a codepoint (unicode character), fallback to '?' if not found.
@@ -24,8 +24,10 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-get_glyph_index(get_font_default(), 0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  get_glyph_index(get_font_default(), 65L)  # codepoint 65 = 'A'
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

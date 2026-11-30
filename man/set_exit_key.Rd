@@ -9,6 +9,9 @@ set_exit_key(key)
 \arguments{
 \item{key}{An integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Set a custom key to exit program (default is ESC).
 }
@@ -19,8 +22,11 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-set_exit_key(0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  set_exit_key(key$q)
+  set_exit_key(key$escape)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{
@@ -28,6 +34,7 @@ set_exit_key(0L)
 \code{\link{get_clipboard_image}()},
 \code{\link{get_clipboard_text}()},
 \code{\link{get_random_value}()},
+\code{\link{has_display}()},
 \code{\link{open_url}()},
 \code{\link{raylib_version}()},
 \code{\link{raylibr_resource}()},
@@ -38,6 +45,7 @@ set_exit_key(0L)
 \code{\link{set_random_seed}()},
 \code{\link{set_trace_log_level}()},
 \code{\link{take_screenshot}()},
-\code{\link{wait_time}()}
+\code{\link{wait_time}()},
+\code{\link{with_window}()}
 }
 }

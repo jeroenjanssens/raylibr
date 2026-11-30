@@ -7,7 +7,7 @@
 is_window_focused()
 }
 \value{
-A logical
+\code{TRUE} if the window currently has input focus, otherwise \code{FALSE}.
 }
 \description{
 Check if window is currently focused.

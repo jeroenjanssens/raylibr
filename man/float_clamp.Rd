@@ -14,7 +14,7 @@ float_clamp(value, min, max)
 \item{max}{A number.}
 }
 \value{
-A number
+A single number: \code{value} clamped to the range [\code{min}, \code{max}].
 }
 \description{
 Float Clamp

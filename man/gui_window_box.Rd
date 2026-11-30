@@ -12,14 +12,19 @@ gui_window_box(bounds, title)
 \item{title}{A string.}
 }
 \value{
-An integer
+A single integer: 1 if the close button was clicked in this frame, 0 otherwise.
 }
 \description{
 Window Box control, shows a window that can be closed.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gui_window_box(rectangle(10, 10, 200, 100), "My Window")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$res <- gui_window_box(rectangle(50, 20, 500, 400), "My Window")
+})
+state$res  # 1 when the close button is clicked
+img
 \dontshow{\}) # examplesIf}
 }
 \seealso{

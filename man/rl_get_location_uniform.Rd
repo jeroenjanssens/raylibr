@@ -12,13 +12,29 @@ rl_get_location_uniform(id, uniform_name)
 \item{uniform_name}{A string.}
 }
 \value{
-An integer
+A single integer: the location index of uniform \code{uniform_name} in shader program \code{id}, or -1 if not found.
 }
 \description{
 Rl Get Location Uniform
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_get_location_uniform(0L, "text")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  vs_src <- paste(c(
+    "#version 330",
+    "in vec3 vertexPosition;",
+    "uniform mat4 mvp;",
+    "void main() { gl_Position = mvp * vec4(vertexPosition, 1.0); }"
+  ), collapse = "\n")
+  fs_src <- paste(c(
+    "#version 330",
+    "out vec4 finalColor;",
+    "void main() { finalColor = vec4(1.0, 1.0, 1.0, 1.0); }"
+  ), collapse = "\n")
+  prog_id <- rl_load_shader_program(vs_src, fs_src)
+  loc <- rl_get_location_uniform(prog_id, "mvp")
+  rl_unload_shader_program(prog_id)
+  loc
+})
 \dontshow{\}) # examplesIf}
 }

@@ -112,6 +112,75 @@ return_map <- list(
   "Camera"         = list(r_doc = "A camera_3d")
 )
 
+# Rd titles must be capitalized; tools::toTitleCase() keeps small words such
+# as "log" and "n" in lowercase, also at the start
+snake_to_title <- function(x) {
+  sub("^(.)", "\\U\\1", tools::toTitleCase(gsub("_", " ", x)), perl = TRUE)
+}
+
+# Return value documentation -------------------------------------------------
+# data-raw/return_values.csv holds the @return text of every generated
+# function that returns a value: the structure (class, type, length) and
+# what the value means. Functions that return nothing get a text based on
+# their name. Generation stops when a function that returns a value has no
+# text in the file.
+return_values <- utils::read.csv("data-raw/return_values.csv", encoding = "UTF-8",
+                                 stringsAsFactors = FALSE)
+stopifnot(!anyDuplicated(return_values$name))
+values_used <- new.env()
+values_missing <- new.env()
+
+void_return_text <- function(cname, param_names) {
+  if (grepl("^(Draw|rlDraw|ClearBackground$|GuiDrawIcon$)", cname)) {
+    "No return value, called for the side effect of drawing."
+  } else if (grepl("^(Unload|rlUnload)", cname) && length(param_names) > 0) {
+    paste0("No return value, called for the side effect of freeing the memory used by `",
+           param_names[1], "`.")
+  } else {
+    "No return value, called for side effects."
+  }
+}
+
+return_lines <- function(snake, cname, ret_type, param_names = character(0)) {
+  i <- match(snake, return_values$name)
+  if (!is.na(i)) {
+    assign(snake, TRUE, envir = values_used)
+    text <- return_values$value[i]
+  } else if (ret_type == "void") {
+    text <- void_return_text(cname, param_names)
+  } else {
+    assign(snake, TRUE, envir = values_missing)
+    return(character(0))
+  }
+  c(paste0("#' @return ", text), "#'")
+}
+
+# Hand-written examples live in data-raw/examples/<name>.R and take
+# precedence over generated ones. The first line of a file may be
+#   "# examplesIf: <condition>" to run the example only if the condition holds
+#     (e.g. has_display() for examples that open a window or audio device), or
+#   "# same as: <name>" to reuse the example of a related function.
+# Every function needs an example that R CMD check can run: generation stops
+# when a function has neither a generated nor a hand-written example.
+examples_used <- new.env()
+read_example <- function(snake) {
+  path <- file.path("data-raw", "examples", paste0(snake, ".R"))
+  if (!file.exists(path)) return(NULL)
+  assign(snake, TRUE, envir = examples_used)
+  ex <- readLines(path)
+  if (grepl("^# same as: ", ex[1])) return(read_example(sub("^# same as: ", "", ex[1])))
+  tag <- "#' @examples"
+  if (grepl("^# examplesIf: ", ex[1])) {
+    tag <- paste0("#' @examplesIf ", sub("^# examplesIf: ", "", ex[1]))
+    ex <- ex[-1]
+  }
+  c(tag, ifelse(nzchar(ex), paste0("#' ", ex), "#'"))
+}
+examples_missing <- new.env()
+missing_example <- function(snake) {
+  assign(snake, TRUE, envir = examples_missing)
+}
+
 # Example value generation for @examples in documentation
 get_example_value <- function(type, param_name = "") {
   pn <- tolower(param_name)
@@ -383,7 +452,16 @@ skip_functions <- c(
   "GetWindowHandle",
   "DrawModelPoints",
   # Functions taking non-const char * (need mutable strings)
-  "UnloadFileText", "UnloadUTF8", "TextCopy", "TextAppend"
+  "UnloadFileText", "UnloadUTF8", "TextCopy", "TextAppend",
+  # Functions whose arguments cannot be created from R: model animations
+  # come from LoadModelAnimations() and VR configs from a VrDeviceInfo,
+  # neither of which is wrapped
+  "UpdateModelAnimation", "UpdateModelAnimationEx", "IsModelAnimationValid",
+  "LoadVrStereoConfig", "UnloadVrStereoConfig", "BeginVrStereoMode", "EndVrStereoMode",
+  # Recording writes to the event list set with SetAutomationEventList(),
+  # which is not wrapped, so recording would dereference a NULL pointer
+  "StartAutomationEventRecording", "StopAutomationEventRecording",
+  "SetAutomationEventBaseFrame"
 )
 
 # String parameters where Raylib treats NULL as "use the default". R passes
@@ -557,6 +635,12 @@ needs_window <- function(cname) {
   patterns <- c(
     "^Draw", "^(Begin|End)[A-Z]", "^ClearBackground$", "^CloseWindow$",
     "^SwapScreenBuffer$", "^PollInputEvents$",
+    # WaitTime() busy-waits on the timer that InitWindow() starts, so without
+    # a window it never returns
+    "^WaitTime$",
+    # GetFPS() reads the timer and GetKeyName() asks GLFW, which only works
+    # once InitWindow() has initialized GLFW
+    "^GetFPS$", "^GetKeyName$",
     "^(Maximize|Minimize|Restore)Window$", "^SetWindow", "^Toggle(Fullscreen|BorderlessWindowed)$",
     "^(Show|Hide|Enable|Disable)Cursor$", "^SetMouse(Position|Cursor)$",
     "^(Load|Unload|Update)Texture", "^(Load|Unload)RenderTexture$", "^SetTexture(Filter|Wrap)$",
@@ -1029,10 +1113,8 @@ generate_function_r <- function(func_row) {
   lines <- c(lines, "#'")
 
   # Return
-  if (ret_type %in% names(return_map) && !is.null(return_map[[ret_type]]$r_doc)) {
-    lines <- c(lines, paste0("#' @return ", return_map[[ret_type]]$r_doc))
-    lines <- c(lines, "#'")
-  }
+  lines <- c(lines, return_lines(snake, name, ret_type,
+                                 if (is.null(params) || nrow(params) == 0) character(0) else field_to_snake(params$name)))
 
   # Note with original C signature
   lines <- c(lines, "#' @note This function has been auto-generated from the following Raylib function definition:")
@@ -1046,14 +1128,13 @@ generate_function_r <- function(func_row) {
   lines <- c(lines, family_lines(snake))
 
   # Examples
-  example_file <- file.path("man", "examples", paste0(snake, ".R"))
   param_types <- if (!is.null(params) && nrow(params) > 0) params$type else character(0)
   draw_cat <- classify_draw_example(name, param_types)
 
-  if (file.exists(example_file)) {
-    lines <- c(lines, "#' @examplesIf raylibr:::has_display()")
-    ex_lines <- readLines(example_file)
-    lines <- c(lines, paste0("#' ", ex_lines))
+  hand_written <- read_example(snake)
+
+  if (!is.null(hand_written)) {
+    lines <- c(lines, hand_written)
   } else if (is_safe_example(name) || runs_without_window(name, param_types)) {
     lines <- c(lines, "#' @examples")
     if (is.null(params) || nrow(params) == 0) {
@@ -1065,7 +1146,7 @@ generate_function_r <- function(func_row) {
       lines <- c(lines, format_roxygen_call(snake, example_args))
     }
   } else if (draw_cat == "2d") {
-    lines <- c(lines, "#' @examplesIf raylibr:::has_display()")
+    lines <- c(lines, "#' @examplesIf has_display()")
     if (is.null(params) || nrow(params) == 0) {
       lines <- c(lines, paste0("#' raylibr_screenshot(function() ", snake, "())"))
     } else {
@@ -1075,7 +1156,7 @@ generate_function_r <- function(func_row) {
       lines <- c(lines, format_roxygen_call(snake, example_args, prefix = "raylibr_screenshot(function() ", suffix = ")"))
     }
   } else if (draw_cat == "3d") {
-    lines <- c(lines, "#' @examplesIf raylibr:::has_display()")
+    lines <- c(lines, "#' @examplesIf has_display()")
     if (is.null(params) || nrow(params) == 0) {
       lines <- c(lines, paste0("#' raylibr_screenshot_3d(function() ", snake, "())"))
     } else {
@@ -1085,15 +1166,7 @@ generate_function_r <- function(func_row) {
       lines <- c(lines, format_roxygen_call(snake, example_args, prefix = "raylibr_screenshot_3d(function() ", suffix = ")"))
     }
   } else {
-    lines <- c(lines, "#' @examplesIf FALSE")
-    if (is.null(params) || nrow(params) == 0) {
-      lines <- c(lines, paste0("#' ", snake, "()"))
-    } else {
-      example_args <- sapply(seq_len(nrow(params)), function(i) {
-        get_example_value(params$type[i], field_to_snake(params$name[i]))
-      })
-      lines <- c(lines, format_roxygen_call(snake, example_args))
-    }
+    missing_example(snake)
   }
   lines <- c(lines, "#'")
   lines <- c(lines, "#' @export")
@@ -1189,7 +1262,7 @@ generate_struct_r <- function(struct_row) {
       "#'",
       paste0("#' @param x An object to test."),
       "#'",
-      paste0("#' @return A logical."),
+      paste0("#' @return `TRUE` if `x` is an object of class `", snake, "`, otherwise `FALSE`."),
       "#'",
       example_lines,
       "#'",
@@ -1215,7 +1288,7 @@ generate_struct_r <- function(struct_row) {
   lines <- c(lines, "#'")
   lines <- c(lines, "#' @param x An object to test.")
   lines <- c(lines, "#'")
-  lines <- c(lines, "#' @return A logical.")
+  lines <- c(lines, paste0("#' @return `TRUE` if `x` is an object of class `", snake, "`, otherwise `FALSE`."))
   lines <- c(lines, "#'")
   lines <- c(lines, "#' @examples")
   lines <- c(lines, paste0("#' is_", snake, '("not a ', snake, '")'))
@@ -1229,7 +1302,7 @@ generate_struct_r <- function(struct_row) {
 
   # Roxygen for constructor
   lines <- c(lines, "")
-  lines <- c(lines, paste0("#' ", gsub("_", " ", snake) |> tools::toTitleCase()))
+  lines <- c(lines, paste0("#' ", snake_to_title(snake)))
   lines <- c(lines, "#'")
   lines <- c(lines, paste0("#' Create a new ", snake, " object."))
   lines <- c(lines, "#'")
@@ -1243,7 +1316,9 @@ generate_struct_r <- function(struct_row) {
   }
 
   lines <- c(lines, "#'")
-  lines <- c(lines, paste0("#' @return A ", snake))
+  lines <- c(lines, paste0("#' @return An object of class `", snake, "`: an external pointer to a raylib `",
+                            name, "` struct with the given values. Its fields can be read and changed with `$`, e.g. `x$",
+                            field_snakes[1], "`."))
   lines <- c(lines, "#'")
   if (name == "Transform") {
     lines <- c(lines, "#' @details Raylib calls this struct `Transform`. In raylibr it is named")
@@ -1410,6 +1485,8 @@ generate_struct_r <- function(struct_row) {
   lines <- c(lines, "  fields <- .DollarNames(x)")
   lines <- c(lines, '  values <- vapply(fields, function(field) {')
   lines <- c(lines, '    val <- x[[field]]')
+  lines <- c(lines, '    # Opaque structs, such as the image of a glyph_info, have no fields to show')
+  lines <- c(lines, '    if (typeof(val) == "externalptr" && !length(.DollarNames(val))) return(paste0("<", class(val)[1], ">"))')
   lines <- c(lines, '    paste(as.character(val), collapse = ", ")')
   lines <- c(lines, '  }, character(1))')
   lines <- c(lines, '  res <- paste(fields, values, sep = " = ", collapse = ", ")')
@@ -1458,7 +1535,7 @@ generate_enums_r <- function(enums) {
     prefix <- prefix_map[[enum_name]]
     values <- enums$values[[i]]
 
-    all_lines <- c(all_lines, paste0("#' ", gsub("_", " ", r_name) |> tools::toTitleCase()))
+    all_lines <- c(all_lines, paste0("#' ", snake_to_title(r_name)))
     all_lines <- c(all_lines, "#'")
     all_lines <- c(all_lines, paste0("#' Enum values for `", r_name, "`."))
     all_lines <- c(all_lines, "#'")
@@ -1487,6 +1564,10 @@ generate_enums_r <- function(enums) {
     all_lines <- c(all_lines, "#' | Name | Value |")
     all_lines <- c(all_lines, "#' | --- | ---: |")
     all_lines <- c(all_lines, table_rows)
+    all_lines <- c(all_lines, "#'")
+    all_lines <- c(all_lines, "#' @docType data")
+    all_lines <- c(all_lines, paste0("#' @format A named list of ", length(entries),
+                                     " numbers: the raylib values of the names in the table."))
     all_lines <- c(all_lines, "#'")
 
     # Add examples
@@ -1689,6 +1770,9 @@ if (file.exists(rlgl_api_file)) {
   rlgl_funcs <- rlgl_api$functions
 
   rlgl_skip <- c(
+    # init_window() and close_window() call these; calling them again would
+    # destroy raylib's default shader, texture and render batch
+    "rlglInit", "rlglClose",
     "rlMultMatrixf",
     "rlEnableStatePointer", "rlLoadExtensions", "rlGetProcAddress",
     "rlGetShaderLocsDefault",
@@ -1797,25 +1881,31 @@ if (file.exists(rlgl_api_file)) {
       lines <- c(lines, "#'")
     }
 
-    if (ret_type %in% names(return_map) && !is.null(return_map[[ret_type]]$r_doc)) {
-      lines <- c(lines, paste0("#' @return ", return_map[[ret_type]]$r_doc))
-      lines <- c(lines, "#'")
-    }
+    lines <- c(lines, return_lines(snake, name, ret_type,
+                                   if (is.null(params) || !is.data.frame(params) || nrow(params) == 0) character(0)
+                                   else field_to_snake(params$name)))
 
 
     # Examples
     rlgl_param_types <- if (is.null(params) || nrow(params) == 0) character(0) else params$type
-    lines <- c(lines, if (runs_without_window(name, rlgl_param_types)) "#' @examples" else "#' @examplesIf FALSE")
-    if (is.null(params) || (is.data.frame(params) && nrow(params) == 0)) {
-      lines <- c(lines, paste0("#' ", snake, "()"))
+    hand_written <- read_example(snake)
+    if (!is.null(hand_written)) {
+      lines <- c(lines, hand_written)
+    } else if (runs_without_window(name, rlgl_param_types)) {
+      lines <- c(lines, "#' @examples")
+      if (is.null(params) || (is.data.frame(params) && nrow(params) == 0)) {
+        lines <- c(lines, paste0("#' ", snake, "()"))
+      } else {
+        param_names <- field_to_snake(params$name)
+        rlgl_example_args <- sapply(seq_len(nrow(params)), function(j) {
+          ptype <- params$type[j]
+          if (ptype == "unsigned short") ptype <- "unsigned int"
+          get_example_value(ptype, param_names[j])
+        })
+        lines <- c(lines, paste0("#' ", snake, "(", paste(rlgl_example_args, collapse = ", "), ")"))
+      }
     } else {
-      param_names <- field_to_snake(params$name)
-      rlgl_example_args <- sapply(seq_len(nrow(params)), function(j) {
-        ptype <- params$type[j]
-        if (ptype == "unsigned short") ptype <- "unsigned int"
-        get_example_value(ptype, param_names[j])
-      })
-      lines <- c(lines, paste0("#' ", snake, "(", paste(rlgl_example_args, collapse = ", "), ")"))
+      missing_example(snake)
     }
     lines <- c(lines, "#'")
     lines <- c(lines, "#' @export")
@@ -1947,10 +2037,9 @@ if (file.exists(raymath_api_file)) {
       lines <- c(lines, "#'")
     }
 
-    if (ret_type %in% names(return_map) && !is.null(return_map[[ret_type]]$r_doc)) {
-      lines <- c(lines, paste0("#' @return ", return_map[[ret_type]]$r_doc))
-      lines <- c(lines, "#'")
-    }
+    lines <- c(lines, return_lines(snake, name, ret_type,
+                                   if (is.null(params) || !is.data.frame(params) || nrow(params) == 0) character(0)
+                                   else field_to_snake(params$name)))
 
     lines <- c(lines, family_lines(snake))
 
@@ -2226,38 +2315,31 @@ if (file.exists(raygui_api_file)) {
       lines <- c(lines, "#'")
     }
 
-    if (uses_ptrs) {
-      # Document the list return
-      out_parts <- c("\\code{result} (integer)")
-      for (j in seq_len(nrow(params))) {
-        if (is_output_ptr(params$type[j])) {
-          base <- ptr_base_type(params$type[j])
-          pname <- field_to_snake(params$name[j])
-          out_parts <- c(out_parts, paste0("\\code{", pname, "} (", ptr_r_doc(base), ")"))
-        }
-      }
-      lines <- c(lines, paste0("#' @return A list with ", paste(out_parts, collapse = ", "), "."))
-      lines <- c(lines, "#'")
-    } else if (ret_type %in% names(return_map) && !is.null(return_map[[ret_type]]$r_doc)) {
-      lines <- c(lines, paste0("#' @return ", return_map[[ret_type]]$r_doc))
-      lines <- c(lines, "#'")
-    }
+    lines <- c(lines, return_lines(snake, name, ret_type,
+                                   if (is.null(params) || nrow(params) == 0) character(0) else field_to_snake(params$name)))
 
     lines <- c(lines, family_lines(snake))
 
     # Examples
     gui_param_types <- if (is.null(params) || nrow(params) == 0) character(0) else params$type
-    lines <- c(lines, if (runs_without_window(name, gui_param_types)) "#' @examples" else "#' @examplesIf FALSE")
-    if (is.null(params) || (is.data.frame(params) && nrow(params) == 0)) {
-      lines <- c(lines, paste0("#' ", snake, "()"))
+    hand_written <- read_example(snake)
+    if (!is.null(hand_written)) {
+      lines <- c(lines, hand_written)
+    } else if (runs_without_window(name, gui_param_types)) {
+      lines <- c(lines, "#' @examples")
+      if (is.null(params) || (is.data.frame(params) && nrow(params) == 0)) {
+        lines <- c(lines, paste0("#' ", snake, "()"))
+      } else {
+        param_names <- field_to_snake(params$name)
+        gui_example_args <- sapply(seq_len(nrow(params)), function(j) {
+          ptype <- params$type[j]
+          if (is_output_ptr(ptype)) ptype <- ptr_base_type(ptype)
+          get_example_value(ptype, param_names[j])
+        })
+        lines <- c(lines, paste0("#' ", snake, "(", paste(gui_example_args, collapse = ", "), ")"))
+      }
     } else {
-      param_names <- field_to_snake(params$name)
-      gui_example_args <- sapply(seq_len(nrow(params)), function(j) {
-        ptype <- params$type[j]
-        if (is_output_ptr(ptype)) ptype <- ptr_base_type(ptype)
-        get_example_value(ptype, param_names[j])
-      })
-      lines <- c(lines, paste0("#' ", snake, "(", paste(gui_example_args, collapse = ", "), ")"))
+      missing_example(snake)
     }
     lines <- c(lines, "#'")
     lines <- c(lines, "#' @export")
@@ -2327,7 +2409,7 @@ if (file.exists(raygui_api_file)) {
       prefix <- cfg$prefix
       values <- raygui_enums$values[[i]]
 
-      enum_lines <- c(enum_lines, paste0("#' ", gsub("_", " ", r_name) |> tools::toTitleCase()))
+      enum_lines <- c(enum_lines, paste0("#' ", snake_to_title(r_name)))
       enum_lines <- c(enum_lines, "#'")
       enum_lines <- c(enum_lines, paste0("#' Enum values for `", r_name, "`."))
       enum_lines <- c(enum_lines, "#'")
@@ -2360,6 +2442,10 @@ if (file.exists(raygui_api_file)) {
       enum_lines <- c(enum_lines, "#' | --- | ---: |")
       enum_lines <- c(enum_lines, table_rows)
       enum_lines <- c(enum_lines, "#'")
+      enum_lines <- c(enum_lines, "#' @docType data")
+      enum_lines <- c(enum_lines, paste0("#' @format A named list of ", length(entries),
+                                         " integers: the raygui values of the names in the table."))
+      enum_lines <- c(enum_lines, "#'")
 
       # Add examples
       n_vals <- length(example_names)
@@ -2387,6 +2473,29 @@ if (file.exists(raygui_api_file)) {
 # --- Family lists (needs all R files written above) ---------------------------
 
 write_families_r()
+
+if (length(ls(values_missing)) > 0) {
+  message("No @return text in data-raw/return_values.csv for:\n", paste(ls(values_missing), collapse = "\n"))
+  stop(length(ls(values_missing)), " functions have no @return text.", call. = FALSE)
+}
+unused_values <- setdiff(return_values$name, ls(values_used))
+if (length(unused_values) > 0) {
+  stop("Unused rows in data-raw/return_values.csv: ", paste(unused_values, collapse = ", "), call. = FALSE)
+}
+
+if (length(ls(examples_missing)) > 0) {
+  message("No runnable example for:\n", paste(ls(examples_missing), collapse = "\n"))
+  stop(length(ls(examples_missing)), " functions have no runnable example; add them to data-raw/examples/.",
+       call. = FALSE)
+}
+
+# An example file whose name matches no generated function is a typo or is
+# left over from a function that is no longer wrapped
+unused_examples <- setdiff(sub("\\.R$", "", list.files("data-raw/examples", pattern = "\\.R$")),
+                           ls(examples_used))
+if (length(unused_examples) > 0) {
+  stop("Unused files in data-raw/examples: ", paste0(unused_examples, ".R", collapse = ", "), call. = FALSE)
+}
 
 cat("\nDone! Now run:\n")
 cat("  Rcpp::compileAttributes()\n")

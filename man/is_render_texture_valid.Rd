@@ -10,7 +10,7 @@ is_render_texture_valid(target)
 \item{target}{A render texture.}
 }
 \value{
-A logical
+\code{TRUE} if \code{target} is a valid render texture loaded on the GPU, otherwise \code{FALSE}.
 }
 \description{
 Check if a render texture is valid (loaded in GPU).
@@ -22,8 +22,13 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-is_render_texture_valid(load_render_texture(800, 450))
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  rt <- load_render_texture(100L, 100L)
+  valid <- is_render_texture_valid(rt)
+  unload_render_texture(rt)
+  valid
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

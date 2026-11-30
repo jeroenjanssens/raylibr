@@ -15,11 +15,19 @@ rl_color_mask(r, g, b, a)
 
 \item{a}{A logical.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Color Mask
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_color_mask(TRUE, TRUE, TRUE, TRUE)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot(function() {
+  clear_background("white")
+  rl_color_mask(TRUE, FALSE, FALSE, TRUE)  # draw only red channel
+  draw_circle(200L, 150L, 80.0, "blue")   # only red component (0) written
+  rl_color_mask(TRUE, TRUE, TRUE, TRUE)   # restore
+})
 \dontshow{\}) # examplesIf}
 }

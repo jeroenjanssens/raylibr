@@ -9,6 +9,9 @@ set_audio_stream_buffer_size_default(size)
 \arguments{
 \item{size}{An integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Default size for new audio streams.
 }
@@ -19,8 +22,13 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-set_audio_stream_buffer_size_default(32L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+init_audio_device()
+set_audio_stream_buffer_size_default(4096L)
+stream <- load_audio_stream(22050L, 16L, 1L)
+is_audio_stream_valid(stream)
+unload_audio_stream(stream)
+close_audio_device()
 \dontshow{\}) # examplesIf}
 }
 \seealso{

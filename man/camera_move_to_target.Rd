@@ -11,6 +11,10 @@ camera_move_to_target(camera, delta)
 
 \item{delta}{A number.}
 }
+\value{
+\code{camera}, invisibly. The camera is modified in place, so the
+result does not need to be assigned.
+}
 \description{
 Move camera to target
 }

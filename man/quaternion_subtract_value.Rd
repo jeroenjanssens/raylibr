@@ -12,7 +12,7 @@ quaternion_subtract_value(q, sub)
 \item{sub}{A number.}
 }
 \value{
-A numeric vector of length 4
+A quaternion, as a numeric vector of length 4 (x, y, z, w): \code{q} with \code{sub} subtracted from each component.
 }
 \description{
 Quaternion Subtract Value

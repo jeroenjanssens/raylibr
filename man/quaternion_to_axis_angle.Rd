@@ -10,7 +10,9 @@ quaternion_to_axis_angle(q)
 \item{q}{A numeric vector of length 4 (quaternion).}
 }
 \value{
-A list with elements \code{axis} (numeric vector of length 3) and \code{angle} (number).
+A list with elements \code{axis}, the rotation axis as a numeric vector
+of length 3 (x, y, z), and \code{angle}, the rotation angle in radians (a
+single number).
 }
 \description{
 Get the rotation angle and axis for a given quaternion.

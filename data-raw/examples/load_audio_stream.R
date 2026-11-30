@@ -1,0 +1,6 @@
+# examplesIf: has_display()
+init_audio_device()
+stream <- load_audio_stream(22050L, 16L, 1L)
+is_audio_stream_valid(stream)
+unload_audio_stream(stream)
+close_audio_device()

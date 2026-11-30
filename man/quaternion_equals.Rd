@@ -12,7 +12,7 @@ quaternion_equals(p, q)
 \item{q}{A numeric vector of length 4.}
 }
 \value{
-An integer
+A single integer: 1 if \code{p} and \code{q} represent approximately the same rotation (component-wise within a relative tolerance of 1e-6, treating \code{q} and \code{-q} as equivalent), 0 otherwise.
 }
 \description{
 Quaternion Equals

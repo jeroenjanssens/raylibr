@@ -12,7 +12,7 @@ bounding_box(min, max)
 \item{max}{A numeric vector of length 3. Maximum vertex box-corner.}
 }
 \value{
-A bounding_box
+An object of class \code{bounding_box}: an external pointer to a raylib \code{BoundingBox} struct with the given values. Its fields can be read and changed with \code{$}, e.g. \code{x$min}.
 }
 \description{
 Create a new bounding_box object.

@@ -7,13 +7,15 @@
 rl_get_framebuffer_width()
 }
 \value{
-An integer
+A single integer: the width of the default framebuffer in pixels.
 }
 \description{
 Rl Get Framebuffer Width
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_get_framebuffer_width()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  rl_get_framebuffer_width()
+})
 \dontshow{\}) # examplesIf}
 }

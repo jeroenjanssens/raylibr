@@ -5,7 +5,7 @@
 \alias{gui_scroll_bar_property}
 \title{Gui Scroll Bar Property}
 \format{
-An object of class \code{list} of length 6.
+A named list of 6 integers: the raygui values of the names in the table.
 }
 \usage{
 gui_scroll_bar_property

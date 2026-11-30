@@ -13,6 +13,9 @@ set_shader_value_texture(shader, loc_index, texture)
 
 \item{texture}{A texture.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Set shader uniform value and bind the texture (sampler2d).
 }
@@ -23,8 +26,22 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-set_shader_value_texture(load_shader("", "shader.fs"), 0L, texture(0L, 64L, 64L, 1L, 7L))
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  shader <- load_shader_from_memory("", "
+    #version 330
+    uniform sampler2D myTex;
+    in vec2 fragTexCoord;
+    in vec4 fragColor;
+    out vec4 finalColor;
+    void main() { finalColor = texture(myTex, fragTexCoord) * fragColor; }
+  ")
+  tex <- load_texture_from_image(gen_image_color(16L, 16L, "blue"))
+  loc <- get_shader_location(shader, "myTex")
+  set_shader_value_texture(shader, loc, tex)
+  unload_shader(shader)
+  unload_texture(tex)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

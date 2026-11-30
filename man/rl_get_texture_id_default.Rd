@@ -7,13 +7,15 @@
 rl_get_texture_id_default()
 }
 \value{
-An integer
+A single integer: the OpenGL ID of the default 1x1 white texture.
 }
 \description{
 Rl Get Texture Id Default
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_get_texture_id_default()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  rl_get_texture_id_default()
+})
 \dontshow{\}) # examplesIf}
 }

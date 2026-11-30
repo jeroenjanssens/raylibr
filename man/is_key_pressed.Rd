@@ -10,7 +10,7 @@ is_key_pressed(key)
 \item{key}{An integer.}
 }
 \value{
-A logical
+\code{TRUE} if \code{key} was pressed this frame (transition from up to down), otherwise \code{FALSE}.
 }
 \description{
 Check if a key has been pressed once.

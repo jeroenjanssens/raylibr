@@ -10,7 +10,7 @@ get_music_time_played(music)
 \item{music}{A music.}
 }
 \value{
-A number
+A single number: the number of seconds of \code{music} that have been played so far.
 }
 \description{
 Get current music time played (in seconds).
@@ -22,8 +22,15 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-get_music_time_played(load_music_stream("music.mp3"))
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+music <- load_music_stream(beep)
+play_music_stream(music)
+seek_music_stream(music, 0)
+get_music_time_played(music)
+unload_music_stream(music)
+close_audio_device()
 \dontshow{\}) # examplesIf}
 }
 \seealso{

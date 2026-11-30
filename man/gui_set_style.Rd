@@ -13,6 +13,9 @@ gui_set_style(control, property, value)
 
 \item{value}{An integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Set one style property.
 }

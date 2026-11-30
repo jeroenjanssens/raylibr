@@ -10,7 +10,7 @@ color_normalize(color)
 \item{color}{A color.}
 }
 \value{
-A numeric vector of length 4
+A numeric vector of length 4 (x, y, z, w): the RGBA components of \code{color} normalized to [0, 1], in the order red, green, blue, alpha.
 }
 \description{
 Get Color normalized as float \[0..1\].

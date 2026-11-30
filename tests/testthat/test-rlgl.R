@@ -31,7 +31,6 @@ test_that("rlgl functions exist in namespace", {
     "rl_clear_color", "rl_clear_screen_buffers",
     "rl_check_errors", "rl_set_blend_mode", "rl_set_blend_factors",
     "rl_set_blend_factors_separate",
-    "rl_gl_init", "rl_gl_close",
     "rl_get_version", "rl_get_framebuffer_width", "rl_get_framebuffer_height",
     "rl_get_texture_id_default", "rl_get_shader_id_default",
     "rl_draw_render_batch_active",

@@ -9,11 +9,19 @@ rl_enable_vertex_buffer(id)
 \arguments{
 \item{id}{A non-negative integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Enable Vertex Buffer
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_enable_vertex_buffer(0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  # VBOs are typically managed by raylib internally;
+  # here we show the bind/unbind pattern with buffer ID 0 (no-op).
+  rl_enable_vertex_buffer(0L)
+  rl_disable_vertex_buffer()
+})
 \dontshow{\}) # examplesIf}
 }

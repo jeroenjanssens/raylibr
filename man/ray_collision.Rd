@@ -16,7 +16,7 @@ ray_collision(hit, distance, point, normal)
 \item{normal}{A numeric vector of length 3. Surface normal of hit.}
 }
 \value{
-A ray_collision
+An object of class \code{ray_collision}: an external pointer to a raylib \code{RayCollision} struct with the given values. Its fields can be read and changed with \code{$}, e.g. \code{x$hit}.
 }
 \description{
 Create a new ray_collision object.

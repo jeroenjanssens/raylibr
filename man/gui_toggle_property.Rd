@@ -5,7 +5,7 @@
 \alias{gui_toggle_property}
 \title{Gui Toggle Property}
 \format{
-An object of class \code{list} of length 2.
+A named list of 2 integers: the raygui values of the names in the table.
 }
 \usage{
 gui_toggle_property

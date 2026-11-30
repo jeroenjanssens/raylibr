@@ -5,7 +5,7 @@
 \alias{camera_projection}
 \title{Camera Projection}
 \format{
-An object of class \code{list} of length 2.
+A named list of 2 numbers: the raylib values of the names in the table.
 }
 \usage{
 camera_projection

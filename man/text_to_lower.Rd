@@ -10,7 +10,7 @@ text_to_lower(text)
 \item{text}{A string.}
 }
 \value{
-A string
+A single string: \code{text} converted to lower-case.
 }
 \description{
 Get lower case version of provided string.
@@ -22,9 +22,8 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-text_to_lower("Hello")
-\dontshow{\}) # examplesIf}
+text_to_lower("Hello World")
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the Text & fonts section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other Text & fonts:

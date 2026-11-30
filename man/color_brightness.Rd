@@ -12,7 +12,7 @@ color_brightness(color, factor)
 \item{factor}{A number.}
 }
 \value{
-A color
+A color (an object of class \code{color}): \code{color} with brightness adjusted by \code{factor} (-1.0 = fully dark, 1.0 = fully bright).
 }
 \description{
 Get color with brightness correction, brightness factor goes from -1.0f to 1.0f.

@@ -6,12 +6,20 @@
 \usage{
 gui_enable_tooltip()
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Enable gui tooltips (global state).
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gui_enable_tooltip()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot(function() {
+  gui_enable_tooltip()
+  gui_set_tooltip("Hover tooltip text")
+  gui_button(rectangle(50, 50, 200, 40), "Hover me")
+  gui_disable_tooltip()
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

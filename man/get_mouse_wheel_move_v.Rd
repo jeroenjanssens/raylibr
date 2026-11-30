@@ -7,7 +7,7 @@
 get_mouse_wheel_move_v()
 }
 \value{
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the mouse wheel movement along the X and Y axes since the previous frame.
 }
 \description{
 Get mouse wheel movement for both X and Y.

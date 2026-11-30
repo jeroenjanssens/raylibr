@@ -14,7 +14,7 @@ vector4_move_towards(v, target, max_distance)
 \item{max_distance}{A number.}
 }
 \value{
-A numeric vector of length 4
+A numeric vector of length 4 (x, y, z, w): \code{v} moved toward \code{target} by at most \code{max_distance}.
 }
 \description{
 Vector4 Move Towards

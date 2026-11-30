@@ -12,7 +12,7 @@ matrix_multiply_value(left, value)
 \item{value}{A number.}
 }
 \value{
-A 4x4 numeric matrix
+A 4 x 4 numeric matrix: \code{left} with every element multiplied by \code{value}.
 }
 \description{
 Matrix Multiply Value

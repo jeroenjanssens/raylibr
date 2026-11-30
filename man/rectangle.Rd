@@ -16,7 +16,7 @@ rectangle(x, y, width, height)
 \item{height}{A number. Rectangle height.}
 }
 \value{
-A rectangle
+An object of class \code{rectangle}: an external pointer to a raylib \code{Rectangle} struct with the given values. Its fields can be read and changed with \code{$}, e.g. \code{x$x}.
 }
 \description{
 Create a new rectangle object.

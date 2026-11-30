@@ -13,11 +13,14 @@ draw_spline_linear(points, thick, color)
 
 \item{color}{A color.}
 }
+\value{
+No return value, called for the side effect of drawing.
+}
 \description{
 Draw spline: linear, minimum 2 points.
 }
 \examples{
-\dontshow{if (raylibr:::has_display()) withAutoprint(\{ # examplesIf}
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
 pts <- matrix(c(50, 200, 350, 50, 250, 100), ncol = 2)
 raylibr_screenshot(function() draw_spline_linear(pts, 3.0, "red"))
 \dontshow{\}) # examplesIf}

@@ -7,7 +7,7 @@
 gui_is_locked()
 }
 \value{
-A logical
+\code{TRUE} if the raygui state is locked (inputs are ignored across all controls), otherwise \code{FALSE}.
 }
 \description{
 Check if gui is locked (global state).

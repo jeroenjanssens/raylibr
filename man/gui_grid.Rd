@@ -18,14 +18,19 @@ gui_grid(bounds, text, spacing, subdivs, mouse_cell)
 \item{mouse_cell}{A numeric vector of length 2 (current value).}
 }
 \value{
-A list with \code{result} (integer), \code{mouse_cell} (numeric vector of length 2).
+A list with \code{result}, a single integer that is 1 if the mouse is over a cell and 0 otherwise, and \code{mouse_cell}, a numeric vector of length 2 giving the (column, row) indices of the cell under the mouse (or (-1, -1) when the mouse is outside the grid).
 }
 \description{
 Grid control.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gui_grid(rectangle(10, 10, 200, 100), "Hello", 1.0, 0L, c(100, 100))
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$res <- gui_grid(rectangle(20, 20, 400, 300), "", 30.0, 3L, c(0, 0))
+})
+state$res$mouse_cell  # grid cell under the mouse pointer
+img
 \dontshow{\}) # examplesIf}
 }
 \seealso{

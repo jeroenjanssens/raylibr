@@ -16,7 +16,7 @@ get_spline_point_bezier_quad(p1, c2, p3, t)
 \item{t}{A number.}
 }
 \value{
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the point on the quadratic Bezier curve at parameter \code{t} (0.0 to 1.0), with endpoints \code{p1} and \code{p3} and control point \code{c2}.
 }
 \description{
 Get (evaluate) spline point: Quadratic Bezier.

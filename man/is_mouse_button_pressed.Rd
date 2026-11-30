@@ -10,7 +10,7 @@ is_mouse_button_pressed(button)
 \item{button}{An integer.}
 }
 \value{
-A logical
+\code{TRUE} if \code{button} was pressed this frame (transition from up to down), otherwise \code{FALSE}.
 }
 \description{
 Check if a mouse button has been pressed once.

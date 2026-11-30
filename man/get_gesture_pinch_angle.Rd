@@ -7,7 +7,7 @@
 get_gesture_pinch_angle()
 }
 \value{
-A number
+A single number: the angle between the two pinch touch points in degrees (0 = right, counterclockwise).
 }
 \description{
 Get gesture pinch angle.

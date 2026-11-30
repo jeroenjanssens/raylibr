@@ -9,11 +9,20 @@ rl_set_blend_mode(mode)
 \arguments{
 \item{mode}{An integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Set Blend Mode
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_set_blend_mode(0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot(function() {
+  clear_background("darkgray")
+  rl_set_blend_mode(1L)  # RL_BLEND_ADDITIVE
+  draw_circle(180L, 150L, 60.0, "red")
+  draw_circle(220L, 150L, 60.0, "blue")
+  rl_set_blend_mode(0L)  # RL_BLEND_ALPHA (restore)
+})
 \dontshow{\}) # examplesIf}
 }

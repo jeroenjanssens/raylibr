@@ -14,7 +14,7 @@ gen_mesh_sphere(radius, rings, slices)
 \item{slices}{An integer.}
 }
 \value{
-A mesh
+An object of class \code{mesh}: a sphere mesh with the given \code{radius}, \code{rings}, and \code{slices}. Free it with \code{\link[=unload_mesh]{unload_mesh()}} when no longer needed.
 }
 \description{
 Generate sphere mesh (standard sphere).
@@ -26,8 +26,12 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gen_mesh_sphere(50.0, 8L, 16L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  mesh <- gen_mesh_sphere(0.5, 16L, 16L)
+  get_mesh_bounding_box(mesh)
+  unload_mesh(mesh)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{
@@ -79,7 +83,6 @@ gen_mesh_sphere(50.0, 8L, 16L)
 \code{\link{get_mesh_bounding_box}()},
 \code{\link{get_model_bounding_box}()},
 \code{\link{is_material_valid}()},
-\code{\link{is_model_animation_valid}()},
 \code{\link{is_model_valid}()},
 \code{\link{load_material_default}()},
 \code{\link{load_model}()},
@@ -90,8 +93,6 @@ gen_mesh_sphere(50.0, 8L, 16L)
 \code{\link{unload_material}()},
 \code{\link{unload_mesh}()},
 \code{\link{unload_model}()},
-\code{\link{update_model_animation}()},
-\code{\link{update_model_animation_ex}()},
 \code{\link{upload_mesh}()}
 }
 }

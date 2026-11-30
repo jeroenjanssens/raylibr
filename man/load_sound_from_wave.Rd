@@ -10,7 +10,7 @@ load_sound_from_wave(wave)
 \item{wave}{A wave.}
 }
 \value{
-A sound
+An object of class \code{sound}: the sample data from \code{wave} loaded into audio memory, ready to be played with \code{\link[=play_sound]{play_sound()}}. Free it with \code{\link[=unload_sound]{unload_sound()}} when no longer needed.
 }
 \description{
 Load sound from wave data.
@@ -22,8 +22,15 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-load_sound_from_wave(load_wave("sound.wav"))
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+wave <- load_wave(beep)
+sound <- load_sound_from_wave(wave)
+is_sound_valid(sound)
+unload_sound(sound)
+unload_wave(wave)
+close_audio_device()
 \dontshow{\}) # examplesIf}
 }
 \seealso{

@@ -6,11 +6,20 @@
 \usage{
 rl_disable_color_blend()
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Disable Color Blend
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_disable_color_blend()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot(function() {
+  clear_background("darkgray")
+  rl_enable_color_blend()
+  draw_circle(180L, 150L, 60.0, color_alpha("red", 0.6))
+  draw_circle(220L, 150L, 60.0, color_alpha("blue", 0.6))
+  rl_disable_color_blend()
+})
 \dontshow{\}) # examplesIf}
 }

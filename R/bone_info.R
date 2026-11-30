@@ -2,7 +2,7 @@
 #'
 #' @param x An object to test.
 #'
-#' @return A logical.
+#' @return `TRUE` if `x` is an object of class `bone_info`, otherwise `FALSE`.
 #'
 #' @examples
 #' is_bone_info("not a bone_info")

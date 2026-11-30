@@ -10,7 +10,7 @@ wave_copy(wave)
 \item{wave}{A wave.}
 }
 \value{
-A wave
+An object of class \code{wave}: an independent copy of \code{wave} stored in CPU memory. Free it with \code{\link[=unload_wave]{unload_wave()}} when no longer needed.
 }
 \description{
 Copy a wave to a new wave.
@@ -22,8 +22,15 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-wave_copy(load_wave("sound.wav"))
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+wave <- load_wave(beep)
+wave2 <- wave_copy(wave)
+is_wave_valid(wave2)
+unload_wave(wave)
+unload_wave(wave2)
+close_audio_device()
 \dontshow{\}) # examplesIf}
 }
 \seealso{

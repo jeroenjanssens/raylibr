@@ -10,7 +10,7 @@ load_model(file_name)
 \item{file_name}{A string.}
 }
 \value{
-A model
+An object of class \code{model}: the model loaded from \code{file_name} including all meshes and materials, or a model with no meshes if the file could not be loaded. Free it with \code{\link[=unload_model]{unload_model()}} when no longer needed.
 }
 \description{
 Load model from files (meshes and materials).
@@ -22,8 +22,17 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-load_model("file.png")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  mesh <- gen_mesh_cube(1.0, 1.0, 1.0)
+  tmp <- tempfile(fileext = ".obj")
+  export_mesh(mesh, tmp)
+  unload_mesh(mesh)
+  model <- load_model(tmp)
+  is_model_valid(model)
+  unload_model(model)
+  unlink(tmp)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{
@@ -76,7 +85,6 @@ load_model("file.png")
 \code{\link{get_mesh_bounding_box}()},
 \code{\link{get_model_bounding_box}()},
 \code{\link{is_material_valid}()},
-\code{\link{is_model_animation_valid}()},
 \code{\link{is_model_valid}()},
 \code{\link{load_material_default}()},
 \code{\link{load_model_from_mesh}()},
@@ -86,8 +94,6 @@ load_model("file.png")
 \code{\link{unload_material}()},
 \code{\link{unload_mesh}()},
 \code{\link{unload_model}()},
-\code{\link{update_model_animation}()},
-\code{\link{update_model_animation_ex}()},
 \code{\link{upload_mesh}()}
 }
 }

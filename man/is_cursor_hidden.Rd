@@ -7,7 +7,7 @@
 is_cursor_hidden()
 }
 \value{
-A logical
+\code{TRUE} if the cursor is currently hidden, otherwise \code{FALSE}.
 }
 \description{
 Check if cursor is not visible.

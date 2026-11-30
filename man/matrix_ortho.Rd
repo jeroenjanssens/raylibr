@@ -20,7 +20,7 @@ matrix_ortho(left, right, bottom, top, near_plane, far_plane)
 \item{far_plane}{A number.}
 }
 \value{
-A 4x4 numeric matrix
+A 4 x 4 numeric matrix: the orthographic projection matrix for the specified view volume.
 }
 \description{
 Matrix Ortho

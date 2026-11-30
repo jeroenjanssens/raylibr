@@ -7,13 +7,15 @@
 rl_get_shader_id_default()
 }
 \value{
-An integer
+A single integer: the OpenGL ID of the default shader program.
 }
 \description{
 Rl Get Shader Id Default
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_get_shader_id_default()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  rl_get_shader_id_default()
+})
 \dontshow{\}) # examplesIf}
 }

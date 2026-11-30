@@ -9,6 +9,9 @@ set_mouse_cursor(cursor)
 \arguments{
 \item{cursor}{An integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Set mouse cursor.
 }
@@ -19,8 +22,11 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-set_mouse_cursor(0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  set_mouse_cursor(mouse_cursor$crosshair)
+  set_mouse_cursor(mouse_cursor$default)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

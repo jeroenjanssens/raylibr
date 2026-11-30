@@ -13,6 +13,10 @@ camera_yaw(camera, angle, rotate_around_target)
 
 \item{rotate_around_target}{A logical.}
 }
+\value{
+\code{camera}, invisibly. The camera is modified in place, so the
+result does not need to be assigned.
+}
 \description{
 Rotate camera around up axis (yaw)
 }

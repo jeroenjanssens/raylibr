@@ -9,11 +9,17 @@ rl_enable_vertex_buffer_element(id)
 \arguments{
 \item{id}{A non-negative integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Enable Vertex Buffer Element
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_enable_vertex_buffer_element(0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  rl_enable_vertex_buffer_element(0L)
+  rl_disable_vertex_buffer_element()
+})
 \dontshow{\}) # examplesIf}
 }

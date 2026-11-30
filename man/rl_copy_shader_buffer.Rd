@@ -17,11 +17,18 @@ rl_copy_shader_buffer(dest_id, src_id, dest_offset, src_offset, count)
 
 \item{count}{A non-negative integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Copy Shader Buffer
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_copy_shader_buffer(0L, 0L, 0L, 0L, 10L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  # SSBOs require OpenGL 4.3 (not available on macOS).
+  # This call is guarded and a no-op on unsupported platforms.
+  rl_copy_shader_buffer(0L, 0L, 0L, 0L, 0L)
+})
 \dontshow{\}) # examplesIf}
 }

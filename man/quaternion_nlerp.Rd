@@ -14,7 +14,7 @@ quaternion_nlerp(q1, q2, amount)
 \item{amount}{A number.}
 }
 \value{
-A numeric vector of length 4
+A quaternion, as a numeric vector of length 4 (x, y, z, w): the normalized linear interpolation between \code{q1} and \code{q2} at \code{amount}.
 }
 \description{
 Quaternion Nlerp

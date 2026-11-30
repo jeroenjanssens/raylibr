@@ -15,11 +15,18 @@ rl_clear_color(r, g, b, a)
 
 \item{a}{A non-negative integer (0-255).}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Clear Color
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_clear_color(255L, 255L, 255L, 255L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot(function() {
+  rl_clear_color(30L, 60L, 90L, 255L)
+  rl_clear_screen_buffers()
+  draw_circle(200L, 150L, 60.0, "gold")
+})
 \dontshow{\}) # examplesIf}
 }

@@ -10,7 +10,7 @@ vector2_normalize(v)
 \item{v}{A numeric vector of length 2.}
 }
 \value{
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): \code{v} scaled to unit length.
 }
 \description{
 Vector2 Normalize

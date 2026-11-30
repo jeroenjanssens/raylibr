@@ -5,7 +5,7 @@
 \alias{gui_progress_bar_property}
 \title{Gui Progress Bar Property}
 \format{
-An object of class \code{list} of length 2.
+A named list of 2 integers: the raygui values of the names in the table.
 }
 \usage{
 gui_progress_bar_property

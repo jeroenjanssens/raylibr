@@ -10,7 +10,7 @@ is_material_map(x)
 \item{x}{An object to test.}
 }
 \value{
-A logical.
+\code{TRUE} if \code{x} is an object of class \code{material_map}, otherwise \code{FALSE}.
 }
 \description{
 Test if object is a material_map

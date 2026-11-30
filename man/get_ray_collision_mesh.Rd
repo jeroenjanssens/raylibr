@@ -14,7 +14,7 @@ get_ray_collision_mesh(ray, mesh, transform)
 \item{transform}{A 4x4 numeric matrix.}
 }
 \value{
-A ray_collision
+An object of class \code{ray_collision} with fields \code{hit}, \code{distance}, \code{point}, and \code{normal}: intersection data between \code{ray} and \code{mesh} transformed by \code{transform}; \code{hit} is \code{TRUE} if they intersect.
 }
 \description{
 Get collision info between ray and mesh.
@@ -26,8 +26,14 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-get_ray_collision_mesh(ray(c(0, 0, 0), c(0, 0, 1)), gen_mesh_cube(1.0, 1.0, 1.0), diag(4))
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  mesh <- gen_mesh_sphere(0.5, 8L, 8L)
+  r <- ray(c(0, 0, -5), c(0, 0, 1))
+  col <- get_ray_collision_mesh(r, mesh, matrix_identity())
+  col$hit
+  unload_mesh(mesh)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

@@ -10,7 +10,7 @@ is_mouse_button_released(button)
 \item{button}{An integer.}
 }
 \value{
-A logical
+\code{TRUE} if \code{button} was released this frame (transition from down to up), otherwise \code{FALSE}.
 }
 \description{
 Check if a mouse button has been released once.

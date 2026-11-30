@@ -9,6 +9,9 @@ take_screenshot(file_name)
 \arguments{
 \item{file_name}{A string.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Takes a screenshot of current screen (filename extension defines format).
 }
@@ -19,8 +22,15 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-take_screenshot("file.png")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+shot_dir <- file.path(tempdir(), "rl_screenshot")
+dir.create(shot_dir, showWarnings = FALSE)
+old <- setwd(shot_dir)
+with_window({
+  take_screenshot("screen.png")
+})
+setwd(old)
+unlink(shot_dir, recursive = TRUE)
 \dontshow{\}) # examplesIf}
 }
 \seealso{
@@ -28,6 +38,7 @@ take_screenshot("file.png")
 \code{\link{get_clipboard_image}()},
 \code{\link{get_clipboard_text}()},
 \code{\link{get_random_value}()},
+\code{\link{has_display}()},
 \code{\link{open_url}()},
 \code{\link{raylib_version}()},
 \code{\link{raylibr_resource}()},
@@ -38,6 +49,7 @@ take_screenshot("file.png")
 \code{\link{set_exit_key}()},
 \code{\link{set_random_seed}()},
 \code{\link{set_trace_log_level}()},
-\code{\link{wait_time}()}
+\code{\link{wait_time}()},
+\code{\link{with_window}()}
 }
 }

@@ -6,7 +6,7 @@
 #' @param min A number.
 #' @param max A number.
 #'
-#' @return A number
+#' @return A single number: `value` clamped to the range \[`min`, `max`\].
 #'
 #' @eval .family_seealso("float_clamp")
 #'
@@ -27,7 +27,7 @@ float_clamp <- function(value, min, max) {
 #' @param end A number.
 #' @param amount A number.
 #'
-#' @return A number
+#' @return A single number: the linear interpolation between `start` and `end` at `amount` (0.0 gives `start`, 1.0 gives `end`).
 #'
 #' @eval .family_seealso("float_lerp")
 #'
@@ -48,7 +48,7 @@ float_lerp <- function(start, end, amount) {
 #' @param start A number.
 #' @param end A number.
 #'
-#' @return A number
+#' @return A single number: `value` mapped from the range \[`start`, `end`\] to \[0.0, 1.0\].
 #'
 #' @eval .family_seealso("float_normalize")
 #'
@@ -71,7 +71,7 @@ float_normalize <- function(value, start, end) {
 #' @param output_start A number.
 #' @param output_end A number.
 #'
-#' @return A number
+#' @return A single number: `value` remapped from the input range \[`input_start`, `input_end`\] to the output range \[`output_start`, `output_end`\].
 #'
 #' @eval .family_seealso("float_remap")
 #'
@@ -94,7 +94,7 @@ float_remap <- function(value, input_start, input_end, output_start, output_end)
 #' @param min A number.
 #' @param max A number.
 #'
-#' @return A number
+#' @return A single number: `value` wrapped cyclically to stay within \[`min`, `max`\].
 #'
 #' @eval .family_seealso("float_wrap")
 #'
@@ -114,7 +114,7 @@ float_wrap <- function(value, min, max) {
 #' @param x A number.
 #' @param y A number.
 #'
-#' @return An integer
+#' @return A single integer: 1 if `x` and `y` are approximately equal (within a relative tolerance of 1e-6), 0 otherwise.
 #'
 #' @eval .family_seealso("float_equals")
 #'
@@ -130,7 +130,7 @@ float_equals <- function(x, y) {
 
 #' Vector2 Zero
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): the zero vector (0.0, 0.0).
 #'
 #' @eval .family_seealso("vector2_zero")
 #'
@@ -144,7 +144,7 @@ vector2_zero <- function() {
 
 #' Vector2 One
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): the vector (1.0, 1.0).
 #'
 #' @eval .family_seealso("vector2_one")
 #'
@@ -161,7 +161,7 @@ vector2_one <- function() {
 #' @param v1 A numeric vector of length 2.
 #' @param v2 A numeric vector of length 2.
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): the component-wise sum of `v1` and `v2`.
 #'
 #' @eval .family_seealso("vector2_add")
 #'
@@ -180,7 +180,7 @@ vector2_add <- function(v1, v2) {
 #' @param v A numeric vector of length 2.
 #' @param add A number.
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): `v` with `add` added to each component.
 #'
 #' @eval .family_seealso("vector2_add_value")
 #'
@@ -199,7 +199,7 @@ vector2_add_value <- function(v, add) {
 #' @param v1 A numeric vector of length 2.
 #' @param v2 A numeric vector of length 2.
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): the component-wise difference of `v1` minus `v2`.
 #'
 #' @eval .family_seealso("vector2_subtract")
 #'
@@ -218,7 +218,7 @@ vector2_subtract <- function(v1, v2) {
 #' @param v A numeric vector of length 2.
 #' @param sub A number.
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): `v` with `sub` subtracted from each component.
 #'
 #' @eval .family_seealso("vector2_subtract_value")
 #'
@@ -236,7 +236,7 @@ vector2_subtract_value <- function(v, sub) {
 #'
 #' @param v A numeric vector of length 2.
 #'
-#' @return A number
+#' @return A single number: the length (Euclidean norm) of `v`.
 #'
 #' @eval .family_seealso("vector2_length")
 #'
@@ -253,7 +253,7 @@ vector2_length <- function(v) {
 #'
 #' @param v A numeric vector of length 2.
 #'
-#' @return A number
+#' @return A single number: the squared length (squared Euclidean norm) of `v`.
 #'
 #' @eval .family_seealso("vector2_length_sqr")
 #'
@@ -271,7 +271,7 @@ vector2_length_sqr <- function(v) {
 #' @param v1 A numeric vector of length 2.
 #' @param v2 A numeric vector of length 2.
 #'
-#' @return A number
+#' @return A single number: the dot product of `v1` and `v2`.
 #'
 #' @eval .family_seealso("vector2_dot_product")
 #'
@@ -290,7 +290,7 @@ vector2_dot_product <- function(v1, v2) {
 #' @param v1 A numeric vector of length 2.
 #' @param v2 A numeric vector of length 2.
 #'
-#' @return A number
+#' @return A single number: the z-component of the cross product of `v1` and `v2` (v1.x * v2.y - v1.y * v2.x).
 #'
 #' @eval .family_seealso("vector2_cross_product")
 #'
@@ -309,7 +309,7 @@ vector2_cross_product <- function(v1, v2) {
 #' @param v1 A numeric vector of length 2.
 #' @param v2 A numeric vector of length 2.
 #'
-#' @return A number
+#' @return A single number: the Euclidean distance between `v1` and `v2`.
 #'
 #' @eval .family_seealso("vector2_distance")
 #'
@@ -328,7 +328,7 @@ vector2_distance <- function(v1, v2) {
 #' @param v1 A numeric vector of length 2.
 #' @param v2 A numeric vector of length 2.
 #'
-#' @return A number
+#' @return A single number: the squared Euclidean distance between `v1` and `v2`.
 #'
 #' @eval .family_seealso("vector2_distance_sqr")
 #'
@@ -347,7 +347,7 @@ vector2_distance_sqr <- function(v1, v2) {
 #' @param v1 A numeric vector of length 2.
 #' @param v2 A numeric vector of length 2.
 #'
-#' @return A number
+#' @return A single number: the signed angle in radians from `v1` to `v2`, in the range (-pi, pi].
 #'
 #' @eval .family_seealso("vector2_angle")
 #'
@@ -366,7 +366,7 @@ vector2_angle <- function(v1, v2) {
 #' @param start A numeric vector of length 2.
 #' @param end A numeric vector of length 2.
 #'
-#' @return A number
+#' @return A single number: the angle in radians of the directed line from `start` to `end`, measured clockwise from the positive x-axis.
 #'
 #' @eval .family_seealso("vector2_line_angle")
 #'
@@ -385,7 +385,7 @@ vector2_line_angle <- function(start, end) {
 #' @param v A numeric vector of length 2.
 #' @param scale A number.
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): `v` with each component multiplied by `scale`.
 #'
 #' @eval .family_seealso("vector2_scale")
 #'
@@ -404,7 +404,7 @@ vector2_scale <- function(v, scale) {
 #' @param v1 A numeric vector of length 2.
 #' @param v2 A numeric vector of length 2.
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): the component-wise product of `v1` and `v2`.
 #'
 #' @eval .family_seealso("vector2_multiply")
 #'
@@ -422,7 +422,7 @@ vector2_multiply <- function(v1, v2) {
 #'
 #' @param v A numeric vector of length 2.
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): `v` with each component negated.
 #'
 #' @eval .family_seealso("vector2_negate")
 #'
@@ -440,7 +440,7 @@ vector2_negate <- function(v) {
 #' @param v1 A numeric vector of length 2.
 #' @param v2 A numeric vector of length 2.
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): the component-wise quotient of `v1` by `v2`.
 #'
 #' @eval .family_seealso("vector2_divide")
 #'
@@ -458,7 +458,7 @@ vector2_divide <- function(v1, v2) {
 #'
 #' @param v A numeric vector of length 2.
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): `v` scaled to unit length.
 #'
 #' @eval .family_seealso("vector2_normalize")
 #'
@@ -476,7 +476,7 @@ vector2_normalize <- function(v) {
 #' @param v A numeric vector of length 2.
 #' @param mat A 4x4 numeric matrix.
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): `v` transformed by 4x4 matrix `mat` (applies the full affine transform including translation).
 #'
 #' @eval .family_seealso("vector2_transform")
 #'
@@ -496,7 +496,7 @@ vector2_transform <- function(v, mat) {
 #' @param v2 A numeric vector of length 2.
 #' @param amount A number.
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): the linear interpolation between `v1` and `v2` at `amount` (0.0 gives `v1`, 1.0 gives `v2`).
 #'
 #' @eval .family_seealso("vector2_lerp")
 #'
@@ -516,7 +516,7 @@ vector2_lerp <- function(v1, v2, amount) {
 #' @param v A numeric vector of length 2.
 #' @param normal A numeric vector of length 2.
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): `v` reflected about a surface with the given unit `normal`.
 #'
 #' @eval .family_seealso("vector2_reflect")
 #'
@@ -535,7 +535,7 @@ vector2_reflect <- function(v, normal) {
 #' @param v1 A numeric vector of length 2.
 #' @param v2 A numeric vector of length 2.
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): the component-wise minimum of `v1` and `v2`.
 #'
 #' @eval .family_seealso("vector2_min")
 #'
@@ -554,7 +554,7 @@ vector2_min <- function(v1, v2) {
 #' @param v1 A numeric vector of length 2.
 #' @param v2 A numeric vector of length 2.
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): the component-wise maximum of `v1` and `v2`.
 #'
 #' @eval .family_seealso("vector2_max")
 #'
@@ -573,7 +573,7 @@ vector2_max <- function(v1, v2) {
 #' @param v A numeric vector of length 2.
 #' @param angle A number.
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): `v` rotated counter-clockwise by `angle` radians.
 #'
 #' @eval .family_seealso("vector2_rotate")
 #'
@@ -593,7 +593,7 @@ vector2_rotate <- function(v, angle) {
 #' @param target A numeric vector of length 2.
 #' @param max_distance A number.
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): `v` moved toward `target` by at most `max_distance`.
 #'
 #' @eval .family_seealso("vector2_move_towards")
 #'
@@ -612,7 +612,7 @@ vector2_move_towards <- function(v, target, max_distance) {
 #'
 #' @param v A numeric vector of length 2.
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): the component-wise reciprocal of `v` (1/x, 1/y).
 #'
 #' @eval .family_seealso("vector2_invert")
 #'
@@ -631,7 +631,7 @@ vector2_invert <- function(v) {
 #' @param min A numeric vector of length 2.
 #' @param max A numeric vector of length 2.
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): `v` clamped component-wise to the box \[`min`, `max`\].
 #'
 #' @eval .family_seealso("vector2_clamp")
 #'
@@ -652,7 +652,7 @@ vector2_clamp <- function(v, min, max) {
 #' @param min A number.
 #' @param max A number.
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): `v` with its length clamped to \[`min`, `max`\], preserving direction.
 #'
 #' @eval .family_seealso("vector2_clamp_value")
 #'
@@ -672,7 +672,7 @@ vector2_clamp_value <- function(v, min, max) {
 #' @param p A numeric vector of length 2.
 #' @param q A numeric vector of length 2.
 #'
-#' @return An integer
+#' @return A single integer: 1 if `p` and `q` are approximately equal component-wise (within a relative tolerance of 1e-6), 0 otherwise.
 #'
 #' @eval .family_seealso("vector2_equals")
 #'
@@ -692,7 +692,7 @@ vector2_equals <- function(p, q) {
 #' @param n A numeric vector of length 2.
 #' @param r A number.
 #'
-#' @return A numeric vector of length 2
+#' @return A numeric vector of length 2 (x, y): the refracted direction of `v` through a surface with unit normal `n` and index-of-refraction ratio `r`.
 #'
 #' @eval .family_seealso("vector2_refract")
 #'
@@ -709,7 +709,7 @@ vector2_refract <- function(v, n, r) {
 
 #' Vector3 Zero
 #'
-#' @return A numeric vector of length 3
+#' @return A numeric vector of length 3 (x, y, z): the zero vector (0.0, 0.0, 0.0).
 #'
 #' @eval .family_seealso("vector3_zero")
 #'
@@ -723,7 +723,7 @@ vector3_zero <- function() {
 
 #' Vector3 One
 #'
-#' @return A numeric vector of length 3
+#' @return A numeric vector of length 3 (x, y, z): the vector (1.0, 1.0, 1.0).
 #'
 #' @eval .family_seealso("vector3_one")
 #'
@@ -740,7 +740,7 @@ vector3_one <- function() {
 #' @param v1 A numeric vector of length 3.
 #' @param v2 A numeric vector of length 3.
 #'
-#' @return A numeric vector of length 3
+#' @return A numeric vector of length 3 (x, y, z): the component-wise sum of `v1` and `v2`.
 #'
 #' @eval .family_seealso("vector3_add")
 #'
@@ -759,7 +759,7 @@ vector3_add <- function(v1, v2) {
 #' @param v A numeric vector of length 3.
 #' @param add A number.
 #'
-#' @return A numeric vector of length 3
+#' @return A numeric vector of length 3 (x, y, z): `v` with `add` added to each component.
 #'
 #' @eval .family_seealso("vector3_add_value")
 #'
@@ -778,7 +778,7 @@ vector3_add_value <- function(v, add) {
 #' @param v1 A numeric vector of length 3.
 #' @param v2 A numeric vector of length 3.
 #'
-#' @return A numeric vector of length 3
+#' @return A numeric vector of length 3 (x, y, z): the component-wise difference of `v1` minus `v2`.
 #'
 #' @eval .family_seealso("vector3_subtract")
 #'
@@ -797,7 +797,7 @@ vector3_subtract <- function(v1, v2) {
 #' @param v A numeric vector of length 3.
 #' @param sub A number.
 #'
-#' @return A numeric vector of length 3
+#' @return A numeric vector of length 3 (x, y, z): `v` with `sub` subtracted from each component.
 #'
 #' @eval .family_seealso("vector3_subtract_value")
 #'
@@ -816,7 +816,7 @@ vector3_subtract_value <- function(v, sub) {
 #' @param v A numeric vector of length 3.
 #' @param scalar A number.
 #'
-#' @return A numeric vector of length 3
+#' @return A numeric vector of length 3 (x, y, z): `v` with each component multiplied by `scalar`.
 #'
 #' @eval .family_seealso("vector3_scale")
 #'
@@ -835,7 +835,7 @@ vector3_scale <- function(v, scalar) {
 #' @param v1 A numeric vector of length 3.
 #' @param v2 A numeric vector of length 3.
 #'
-#' @return A numeric vector of length 3
+#' @return A numeric vector of length 3 (x, y, z): the component-wise product of `v1` and `v2`.
 #'
 #' @eval .family_seealso("vector3_multiply")
 #'
@@ -854,7 +854,7 @@ vector3_multiply <- function(v1, v2) {
 #' @param v1 A numeric vector of length 3.
 #' @param v2 A numeric vector of length 3.
 #'
-#' @return A numeric vector of length 3
+#' @return A numeric vector of length 3 (x, y, z): the cross product of `v1` and `v2`.
 #'
 #' @eval .family_seealso("vector3_cross_product")
 #'
@@ -872,7 +872,7 @@ vector3_cross_product <- function(v1, v2) {
 #'
 #' @param v A numeric vector of length 3.
 #'
-#' @return A numeric vector of length 3
+#' @return A numeric vector of length 3 (x, y, z): a vector perpendicular to `v`.
 #'
 #' @eval .family_seealso("vector3_perpendicular")
 #'
@@ -889,7 +889,7 @@ vector3_perpendicular <- function(v) {
 #'
 #' @param v A numeric vector of length 3.
 #'
-#' @return A number
+#' @return A single number: the length (Euclidean norm) of `v`.
 #'
 #' @eval .family_seealso("vector3_length")
 #'
@@ -906,7 +906,7 @@ vector3_length <- function(v) {
 #'
 #' @param v A numeric vector of length 3.
 #'
-#' @return A number
+#' @return A single number: the squared length (squared Euclidean norm) of `v`.
 #'
 #' @eval .family_seealso("vector3_length_sqr")
 #'
@@ -924,7 +924,7 @@ vector3_length_sqr <- function(v) {
 #' @param v1 A numeric vector of length 3.
 #' @param v2 A numeric vector of length 3.
 #'
-#' @return A number
+#' @return A single number: the dot product of `v1` and `v2`.
 #'
 #' @eval .family_seealso("vector3_dot_product")
 #'
@@ -943,7 +943,7 @@ vector3_dot_product <- function(v1, v2) {
 #' @param v1 A numeric vector of length 3.
 #' @param v2 A numeric vector of length 3.
 #'
-#' @return A number
+#' @return A single number: the Euclidean distance between `v1` and `v2`.
 #'
 #' @eval .family_seealso("vector3_distance")
 #'
@@ -962,7 +962,7 @@ vector3_distance <- function(v1, v2) {
 #' @param v1 A numeric vector of length 3.
 #' @param v2 A numeric vector of length 3.
 #'
-#' @return A number
+#' @return A single number: the squared Euclidean distance between `v1` and `v2`.
 #'
 #' @eval .family_seealso("vector3_distance_sqr")
 #'
@@ -981,7 +981,7 @@ vector3_distance_sqr <- function(v1, v2) {
 #' @param v1 A numeric vector of length 3.
 #' @param v2 A numeric vector of length 3.
 #'
-#' @return A number
+#' @return A single number: the angle in radians between `v1` and `v2`, in the range \[0, pi\].
 #'
 #' @eval .family_seealso("vector3_angle")
 #'
@@ -999,7 +999,7 @@ vector3_angle <- function(v1, v2) {
 #'
 #' @param v A numeric vector of length 3.
 #'
-#' @return A numeric vector of length 3
+#' @return A numeric vector of length 3 (x, y, z): `v` with each component negated.
 #'
 #' @eval .family_seealso("vector3_negate")
 #'
@@ -1017,7 +1017,7 @@ vector3_negate <- function(v) {
 #' @param v1 A numeric vector of length 3.
 #' @param v2 A numeric vector of length 3.
 #'
-#' @return A numeric vector of length 3
+#' @return A numeric vector of length 3 (x, y, z): the component-wise quotient of `v1` by `v2`.
 #'
 #' @eval .family_seealso("vector3_divide")
 #'
@@ -1035,7 +1035,7 @@ vector3_divide <- function(v1, v2) {
 #'
 #' @param v A numeric vector of length 3.
 #'
-#' @return A numeric vector of length 3
+#' @return A numeric vector of length 3 (x, y, z): `v` scaled to unit length.
 #'
 #' @eval .family_seealso("vector3_normalize")
 #'
@@ -1053,7 +1053,7 @@ vector3_normalize <- function(v) {
 #' @param v1 A numeric vector of length 3.
 #' @param v2 A numeric vector of length 3.
 #'
-#' @return A numeric vector of length 3
+#' @return A numeric vector of length 3 (x, y, z): the projection of `v1` onto `v2`.
 #'
 #' @eval .family_seealso("vector3_project")
 #'
@@ -1072,7 +1072,7 @@ vector3_project <- function(v1, v2) {
 #' @param v1 A numeric vector of length 3.
 #' @param v2 A numeric vector of length 3.
 #'
-#' @return A numeric vector of length 3
+#' @return A numeric vector of length 3 (x, y, z): the rejection of `v1` from `v2` (the component of `v1` perpendicular to `v2`).
 #'
 #' @eval .family_seealso("vector3_reject")
 #'
@@ -1091,7 +1091,7 @@ vector3_reject <- function(v1, v2) {
 #' @param v A numeric vector of length 3.
 #' @param mat A 4x4 numeric matrix.
 #'
-#' @return A numeric vector of length 3
+#' @return A numeric vector of length 3 (x, y, z): `v` transformed by 4x4 matrix `mat` (applies the full affine transform including translation).
 #'
 #' @eval .family_seealso("vector3_transform")
 #'
@@ -1110,7 +1110,7 @@ vector3_transform <- function(v, mat) {
 #' @param v A numeric vector of length 3.
 #' @param q A numeric vector of length 4.
 #'
-#' @return A numeric vector of length 3
+#' @return A numeric vector of length 3 (x, y, z): `v` rotated by quaternion `q`.
 #'
 #' @eval .family_seealso("vector3_rotate_by_quaternion")
 #'
@@ -1130,7 +1130,7 @@ vector3_rotate_by_quaternion <- function(v, q) {
 #' @param axis A numeric vector of length 3.
 #' @param angle A number.
 #'
-#' @return A numeric vector of length 3
+#' @return A numeric vector of length 3 (x, y, z): `v` rotated by `angle` radians around `axis` using the Rodrigues formula.
 #'
 #' @eval .family_seealso("vector3_rotate_by_axis_angle")
 #'
@@ -1151,7 +1151,7 @@ vector3_rotate_by_axis_angle <- function(v, axis, angle) {
 #' @param target A numeric vector of length 3.
 #' @param max_distance A number.
 #'
-#' @return A numeric vector of length 3
+#' @return A numeric vector of length 3 (x, y, z): `v` moved toward `target` by at most `max_distance`.
 #'
 #' @eval .family_seealso("vector3_move_towards")
 #'
@@ -1172,7 +1172,7 @@ vector3_move_towards <- function(v, target, max_distance) {
 #' @param v2 A numeric vector of length 3.
 #' @param amount A number.
 #'
-#' @return A numeric vector of length 3
+#' @return A numeric vector of length 3 (x, y, z): the linear interpolation between `v1` and `v2` at `amount` (0.0 gives `v1`, 1.0 gives `v2`).
 #'
 #' @eval .family_seealso("vector3_lerp")
 #'
@@ -1195,7 +1195,7 @@ vector3_lerp <- function(v1, v2, amount) {
 #' @param tangent2 A numeric vector of length 3.
 #' @param amount A number.
 #'
-#' @return A numeric vector of length 3
+#' @return A numeric vector of length 3 (x, y, z): the cubic Hermite spline interpolation between `v1` and `v2` at `amount`, using `tangent1` and `tangent2` as tangent vectors.
 #'
 #' @eval .family_seealso("vector3_cubic_hermite")
 #'
@@ -1217,7 +1217,7 @@ vector3_cubic_hermite <- function(v1, tangent1, v2, tangent2, amount) {
 #' @param v A numeric vector of length 3.
 #' @param normal A numeric vector of length 3.
 #'
-#' @return A numeric vector of length 3
+#' @return A numeric vector of length 3 (x, y, z): `v` reflected about a surface with the given unit `normal`.
 #'
 #' @eval .family_seealso("vector3_reflect")
 #'
@@ -1236,7 +1236,7 @@ vector3_reflect <- function(v, normal) {
 #' @param v1 A numeric vector of length 3.
 #' @param v2 A numeric vector of length 3.
 #'
-#' @return A numeric vector of length 3
+#' @return A numeric vector of length 3 (x, y, z): the component-wise minimum of `v1` and `v2`.
 #'
 #' @eval .family_seealso("vector3_min")
 #'
@@ -1255,7 +1255,7 @@ vector3_min <- function(v1, v2) {
 #' @param v1 A numeric vector of length 3.
 #' @param v2 A numeric vector of length 3.
 #'
-#' @return A numeric vector of length 3
+#' @return A numeric vector of length 3 (x, y, z): the component-wise maximum of `v1` and `v2`.
 #'
 #' @eval .family_seealso("vector3_max")
 #'
@@ -1276,7 +1276,7 @@ vector3_max <- function(v1, v2) {
 #' @param b A numeric vector of length 3.
 #' @param c A numeric vector of length 3.
 #'
-#' @return A numeric vector of length 3
+#' @return A numeric vector of length 3 (x, y, z): the barycentric coordinates of point `p` with respect to triangle (`a`, `b`, `c`).
 #'
 #' @eval .family_seealso("vector3_barycenter")
 #'
@@ -1298,7 +1298,7 @@ vector3_barycenter <- function(p, a, b, c) {
 #' @param projection A 4x4 numeric matrix.
 #' @param view A 4x4 numeric matrix.
 #'
-#' @return A numeric vector of length 3
+#' @return A numeric vector of length 3 (x, y, z): `source` (a point in normalized device coordinates) unprojected back into world space using the given `projection` and `view` matrices.
 #'
 #' @eval .family_seealso("vector3_unproject")
 #'
@@ -1317,7 +1317,7 @@ vector3_unproject <- function(source, projection, view) {
 #'
 #' @param v A numeric vector of length 3.
 #'
-#' @return A numeric vector of length 3
+#' @return A numeric vector of length 3 (x, y, z): the component-wise reciprocal of `v` (1/x, 1/y, 1/z).
 #'
 #' @eval .family_seealso("vector3_invert")
 #'
@@ -1336,7 +1336,7 @@ vector3_invert <- function(v) {
 #' @param min A numeric vector of length 3.
 #' @param max A numeric vector of length 3.
 #'
-#' @return A numeric vector of length 3
+#' @return A numeric vector of length 3 (x, y, z): `v` clamped component-wise to the box \[`min`, `max`\].
 #'
 #' @eval .family_seealso("vector3_clamp")
 #'
@@ -1357,7 +1357,7 @@ vector3_clamp <- function(v, min, max) {
 #' @param min A number.
 #' @param max A number.
 #'
-#' @return A numeric vector of length 3
+#' @return A numeric vector of length 3 (x, y, z): `v` with its length clamped to \[`min`, `max`\], preserving direction.
 #'
 #' @eval .family_seealso("vector3_clamp_value")
 #'
@@ -1377,7 +1377,7 @@ vector3_clamp_value <- function(v, min, max) {
 #' @param p A numeric vector of length 3.
 #' @param q A numeric vector of length 3.
 #'
-#' @return An integer
+#' @return A single integer: 1 if `p` and `q` are approximately equal component-wise (within a relative tolerance of 1e-6), 0 otherwise.
 #'
 #' @eval .family_seealso("vector3_equals")
 #'
@@ -1397,7 +1397,7 @@ vector3_equals <- function(p, q) {
 #' @param n A numeric vector of length 3.
 #' @param r A number.
 #'
-#' @return A numeric vector of length 3
+#' @return A numeric vector of length 3 (x, y, z): the refracted direction of `v` through a surface with unit normal `n` and index-of-refraction ratio `r`, or the zero vector if total internal reflection occurs.
 #'
 #' @eval .family_seealso("vector3_refract")
 #'
@@ -1414,7 +1414,7 @@ vector3_refract <- function(v, n, r) {
 
 #' Vector4 Zero
 #'
-#' @return A numeric vector of length 4
+#' @return A numeric vector of length 4 (x, y, z, w): the zero vector (0.0, 0.0, 0.0, 0.0).
 #'
 #' @eval .family_seealso("vector4_zero")
 #'
@@ -1428,7 +1428,7 @@ vector4_zero <- function() {
 
 #' Vector4 One
 #'
-#' @return A numeric vector of length 4
+#' @return A numeric vector of length 4 (x, y, z, w): the vector (1.0, 1.0, 1.0, 1.0).
 #'
 #' @eval .family_seealso("vector4_one")
 #'
@@ -1445,7 +1445,7 @@ vector4_one <- function() {
 #' @param v1 A numeric vector of length 4.
 #' @param v2 A numeric vector of length 4.
 #'
-#' @return A numeric vector of length 4
+#' @return A numeric vector of length 4 (x, y, z, w): the component-wise sum of `v1` and `v2`.
 #'
 #' @eval .family_seealso("vector4_add")
 #'
@@ -1464,7 +1464,7 @@ vector4_add <- function(v1, v2) {
 #' @param v A numeric vector of length 4.
 #' @param add A number.
 #'
-#' @return A numeric vector of length 4
+#' @return A numeric vector of length 4 (x, y, z, w): `v` with `add` added to each component.
 #'
 #' @eval .family_seealso("vector4_add_value")
 #'
@@ -1483,7 +1483,7 @@ vector4_add_value <- function(v, add) {
 #' @param v1 A numeric vector of length 4.
 #' @param v2 A numeric vector of length 4.
 #'
-#' @return A numeric vector of length 4
+#' @return A numeric vector of length 4 (x, y, z, w): the component-wise difference of `v1` minus `v2`.
 #'
 #' @eval .family_seealso("vector4_subtract")
 #'
@@ -1502,7 +1502,7 @@ vector4_subtract <- function(v1, v2) {
 #' @param v A numeric vector of length 4.
 #' @param add A number.
 #'
-#' @return A numeric vector of length 4
+#' @return A numeric vector of length 4 (x, y, z, w): `v` with `add` subtracted from each component.
 #'
 #' @eval .family_seealso("vector4_subtract_value")
 #'
@@ -1520,7 +1520,7 @@ vector4_subtract_value <- function(v, add) {
 #'
 #' @param v A numeric vector of length 4.
 #'
-#' @return A number
+#' @return A single number: the length (Euclidean norm) of `v`.
 #'
 #' @eval .family_seealso("vector4_length")
 #'
@@ -1537,7 +1537,7 @@ vector4_length <- function(v) {
 #'
 #' @param v A numeric vector of length 4.
 #'
-#' @return A number
+#' @return A single number: the squared length (squared Euclidean norm) of `v`.
 #'
 #' @eval .family_seealso("vector4_length_sqr")
 #'
@@ -1555,7 +1555,7 @@ vector4_length_sqr <- function(v) {
 #' @param v1 A numeric vector of length 4.
 #' @param v2 A numeric vector of length 4.
 #'
-#' @return A number
+#' @return A single number: the dot product of `v1` and `v2`.
 #'
 #' @eval .family_seealso("vector4_dot_product")
 #'
@@ -1574,7 +1574,7 @@ vector4_dot_product <- function(v1, v2) {
 #' @param v1 A numeric vector of length 4.
 #' @param v2 A numeric vector of length 4.
 #'
-#' @return A number
+#' @return A single number: the Euclidean distance between `v1` and `v2`.
 #'
 #' @eval .family_seealso("vector4_distance")
 #'
@@ -1593,7 +1593,7 @@ vector4_distance <- function(v1, v2) {
 #' @param v1 A numeric vector of length 4.
 #' @param v2 A numeric vector of length 4.
 #'
-#' @return A number
+#' @return A single number: the squared Euclidean distance between `v1` and `v2`.
 #'
 #' @eval .family_seealso("vector4_distance_sqr")
 #'
@@ -1612,7 +1612,7 @@ vector4_distance_sqr <- function(v1, v2) {
 #' @param v A numeric vector of length 4.
 #' @param scale A number.
 #'
-#' @return A numeric vector of length 4
+#' @return A numeric vector of length 4 (x, y, z, w): `v` with each component multiplied by `scale`.
 #'
 #' @eval .family_seealso("vector4_scale")
 #'
@@ -1631,7 +1631,7 @@ vector4_scale <- function(v, scale) {
 #' @param v1 A numeric vector of length 4.
 #' @param v2 A numeric vector of length 4.
 #'
-#' @return A numeric vector of length 4
+#' @return A numeric vector of length 4 (x, y, z, w): the component-wise product of `v1` and `v2`.
 #'
 #' @eval .family_seealso("vector4_multiply")
 #'
@@ -1649,7 +1649,7 @@ vector4_multiply <- function(v1, v2) {
 #'
 #' @param v A numeric vector of length 4.
 #'
-#' @return A numeric vector of length 4
+#' @return A numeric vector of length 4 (x, y, z, w): `v` with each component negated.
 #'
 #' @eval .family_seealso("vector4_negate")
 #'
@@ -1667,7 +1667,7 @@ vector4_negate <- function(v) {
 #' @param v1 A numeric vector of length 4.
 #' @param v2 A numeric vector of length 4.
 #'
-#' @return A numeric vector of length 4
+#' @return A numeric vector of length 4 (x, y, z, w): the component-wise quotient of `v1` by `v2`.
 #'
 #' @eval .family_seealso("vector4_divide")
 #'
@@ -1685,7 +1685,7 @@ vector4_divide <- function(v1, v2) {
 #'
 #' @param v A numeric vector of length 4.
 #'
-#' @return A numeric vector of length 4
+#' @return A numeric vector of length 4 (x, y, z, w): `v` scaled to unit length.
 #'
 #' @eval .family_seealso("vector4_normalize")
 #'
@@ -1703,7 +1703,7 @@ vector4_normalize <- function(v) {
 #' @param v1 A numeric vector of length 4.
 #' @param v2 A numeric vector of length 4.
 #'
-#' @return A numeric vector of length 4
+#' @return A numeric vector of length 4 (x, y, z, w): the component-wise minimum of `v1` and `v2`.
 #'
 #' @eval .family_seealso("vector4_min")
 #'
@@ -1722,7 +1722,7 @@ vector4_min <- function(v1, v2) {
 #' @param v1 A numeric vector of length 4.
 #' @param v2 A numeric vector of length 4.
 #'
-#' @return A numeric vector of length 4
+#' @return A numeric vector of length 4 (x, y, z, w): the component-wise maximum of `v1` and `v2`.
 #'
 #' @eval .family_seealso("vector4_max")
 #'
@@ -1742,7 +1742,7 @@ vector4_max <- function(v1, v2) {
 #' @param v2 A numeric vector of length 4.
 #' @param amount A number.
 #'
-#' @return A numeric vector of length 4
+#' @return A numeric vector of length 4 (x, y, z, w): the linear interpolation between `v1` and `v2` at `amount` (0.0 gives `v1`, 1.0 gives `v2`).
 #'
 #' @eval .family_seealso("vector4_lerp")
 #'
@@ -1763,7 +1763,7 @@ vector4_lerp <- function(v1, v2, amount) {
 #' @param target A numeric vector of length 4.
 #' @param max_distance A number.
 #'
-#' @return A numeric vector of length 4
+#' @return A numeric vector of length 4 (x, y, z, w): `v` moved toward `target` by at most `max_distance`.
 #'
 #' @eval .family_seealso("vector4_move_towards")
 #'
@@ -1782,7 +1782,7 @@ vector4_move_towards <- function(v, target, max_distance) {
 #'
 #' @param v A numeric vector of length 4.
 #'
-#' @return A numeric vector of length 4
+#' @return A numeric vector of length 4 (x, y, z, w): the component-wise reciprocal of `v` (1/x, 1/y, 1/z, 1/w).
 #'
 #' @eval .family_seealso("vector4_invert")
 #'
@@ -1800,7 +1800,7 @@ vector4_invert <- function(v) {
 #' @param p A numeric vector of length 4.
 #' @param q A numeric vector of length 4.
 #'
-#' @return An integer
+#' @return A single integer: 1 if `p` and `q` are approximately equal component-wise (within a relative tolerance of 1e-6), 0 otherwise.
 #'
 #' @eval .family_seealso("vector4_equals")
 #'
@@ -1818,7 +1818,7 @@ vector4_equals <- function(p, q) {
 #'
 #' @param mat A 4x4 numeric matrix.
 #'
-#' @return A number
+#' @return A single number: the determinant of `mat`.
 #'
 #' @eval .family_seealso("matrix_determinant")
 #'
@@ -1835,7 +1835,7 @@ matrix_determinant <- function(mat) {
 #'
 #' @param mat A 4x4 numeric matrix.
 #'
-#' @return A number
+#' @return A single number: the trace of `mat` (the sum of its main diagonal elements).
 #'
 #' @eval .family_seealso("matrix_trace")
 #'
@@ -1852,7 +1852,7 @@ matrix_trace <- function(mat) {
 #'
 #' @param mat A 4x4 numeric matrix.
 #'
-#' @return A 4x4 numeric matrix
+#' @return A 4 x 4 numeric matrix: the transpose of `mat`.
 #'
 #' @eval .family_seealso("matrix_transpose")
 #'
@@ -1869,7 +1869,7 @@ matrix_transpose <- function(mat) {
 #'
 #' @param mat A 4x4 numeric matrix.
 #'
-#' @return A 4x4 numeric matrix
+#' @return A 4 x 4 numeric matrix: the inverse of `mat`.
 #'
 #' @eval .family_seealso("matrix_invert")
 #'
@@ -1884,7 +1884,7 @@ matrix_invert <- function(mat) {
 
 #' Matrix Identity
 #'
-#' @return A 4x4 numeric matrix
+#' @return A 4 x 4 numeric matrix: the identity matrix.
 #'
 #' @eval .family_seealso("matrix_identity")
 #'
@@ -1901,7 +1901,7 @@ matrix_identity <- function() {
 #' @param left A 4x4 numeric matrix.
 #' @param right A 4x4 numeric matrix.
 #'
-#' @return A 4x4 numeric matrix
+#' @return A 4 x 4 numeric matrix: the element-wise sum of `left` and `right`.
 #'
 #' @eval .family_seealso("matrix_add")
 #'
@@ -1920,7 +1920,7 @@ matrix_add <- function(left, right) {
 #' @param left A 4x4 numeric matrix.
 #' @param right A 4x4 numeric matrix.
 #'
-#' @return A 4x4 numeric matrix
+#' @return A 4 x 4 numeric matrix: the element-wise difference `left` minus `right`.
 #'
 #' @eval .family_seealso("matrix_subtract")
 #'
@@ -1939,7 +1939,7 @@ matrix_subtract <- function(left, right) {
 #' @param left A 4x4 numeric matrix.
 #' @param right A 4x4 numeric matrix.
 #'
-#' @return A 4x4 numeric matrix
+#' @return A 4 x 4 numeric matrix: the product of `left` and `right`.
 #'
 #' @eval .family_seealso("matrix_multiply")
 #'
@@ -1958,7 +1958,7 @@ matrix_multiply <- function(left, right) {
 #' @param left A 4x4 numeric matrix.
 #' @param value A number.
 #'
-#' @return A 4x4 numeric matrix
+#' @return A 4 x 4 numeric matrix: `left` with every element multiplied by `value`.
 #'
 #' @eval .family_seealso("matrix_multiply_value")
 #'
@@ -1978,7 +1978,7 @@ matrix_multiply_value <- function(left, value) {
 #' @param y A number.
 #' @param z A number.
 #'
-#' @return A 4x4 numeric matrix
+#' @return A 4 x 4 numeric matrix: the translation matrix that moves by (`x`, `y`, `z`).
 #'
 #' @eval .family_seealso("matrix_translate")
 #'
@@ -1998,7 +1998,7 @@ matrix_translate <- function(x, y, z) {
 #' @param axis A numeric vector of length 3.
 #' @param angle A number.
 #'
-#' @return A 4x4 numeric matrix
+#' @return A 4 x 4 numeric matrix: the rotation matrix for `angle` radians around the given `axis`.
 #'
 #' @eval .family_seealso("matrix_rotate")
 #'
@@ -2016,7 +2016,7 @@ matrix_rotate <- function(axis, angle) {
 #'
 #' @param angle A number.
 #'
-#' @return A 4x4 numeric matrix
+#' @return A 4 x 4 numeric matrix: the rotation matrix for `angle` radians around the x-axis.
 #'
 #' @eval .family_seealso("matrix_rotate_x")
 #'
@@ -2033,7 +2033,7 @@ matrix_rotate_x <- function(angle) {
 #'
 #' @param angle A number.
 #'
-#' @return A 4x4 numeric matrix
+#' @return A 4 x 4 numeric matrix: the rotation matrix for `angle` radians around the y-axis.
 #'
 #' @eval .family_seealso("matrix_rotate_y")
 #'
@@ -2050,7 +2050,7 @@ matrix_rotate_y <- function(angle) {
 #'
 #' @param angle A number.
 #'
-#' @return A 4x4 numeric matrix
+#' @return A 4 x 4 numeric matrix: the rotation matrix for `angle` radians around the z-axis.
 #'
 #' @eval .family_seealso("matrix_rotate_z")
 #'
@@ -2067,7 +2067,7 @@ matrix_rotate_z <- function(angle) {
 #'
 #' @param angle A numeric vector of length 3.
 #'
-#' @return A 4x4 numeric matrix
+#' @return A 4 x 4 numeric matrix: the combined rotation matrix for Euler angles `angle` (x, y, z components in radians), applied in XYZ order.
 #'
 #' @eval .family_seealso("matrix_rotate_xyz")
 #'
@@ -2084,7 +2084,7 @@ matrix_rotate_xyz <- function(angle) {
 #'
 #' @param angle A numeric vector of length 3.
 #'
-#' @return A 4x4 numeric matrix
+#' @return A 4 x 4 numeric matrix: the combined rotation matrix for Euler angles `angle` (x, y, z components in radians), applied in ZYX order.
 #'
 #' @eval .family_seealso("matrix_rotate_zyx")
 #'
@@ -2103,7 +2103,7 @@ matrix_rotate_zyx <- function(angle) {
 #' @param y A number.
 #' @param z A number.
 #'
-#' @return A 4x4 numeric matrix
+#' @return A 4 x 4 numeric matrix: the scaling matrix that scales by (`x`, `y`, `z`) along each axis.
 #'
 #' @eval .family_seealso("matrix_scale")
 #'
@@ -2127,7 +2127,7 @@ matrix_scale <- function(x, y, z) {
 #' @param near_plane A number.
 #' @param far_plane A number.
 #'
-#' @return A 4x4 numeric matrix
+#' @return A 4 x 4 numeric matrix: the perspective frustum projection matrix for the specified view volume.
 #'
 #' @eval .family_seealso("matrix_frustum")
 #'
@@ -2152,7 +2152,7 @@ matrix_frustum <- function(left, right, bottom, top, near_plane, far_plane) {
 #' @param near_plane A number.
 #' @param far_plane A number.
 #'
-#' @return A 4x4 numeric matrix
+#' @return A 4 x 4 numeric matrix: the perspective projection matrix for the given vertical field of view `fov_y` (in radians), aspect ratio, and near/far clip planes.
 #'
 #' @eval .family_seealso("matrix_perspective")
 #'
@@ -2177,7 +2177,7 @@ matrix_perspective <- function(fov_y, aspect, near_plane, far_plane) {
 #' @param near_plane A number.
 #' @param far_plane A number.
 #'
-#' @return A 4x4 numeric matrix
+#' @return A 4 x 4 numeric matrix: the orthographic projection matrix for the specified view volume.
 #'
 #' @eval .family_seealso("matrix_ortho")
 #'
@@ -2201,7 +2201,7 @@ matrix_ortho <- function(left, right, bottom, top, near_plane, far_plane) {
 #' @param target A numeric vector of length 3.
 #' @param up A numeric vector of length 3.
 #'
-#' @return A 4x4 numeric matrix
+#' @return A 4 x 4 numeric matrix: the view matrix placing the camera at `eye`, looking toward `target`, with `up` as the up direction.
 #'
 #' @eval .family_seealso("matrix_look_at")
 #'
@@ -2221,7 +2221,7 @@ matrix_look_at <- function(eye, target, up) {
 #' @param q1 A numeric vector of length 4.
 #' @param q2 A numeric vector of length 4.
 #'
-#' @return A numeric vector of length 4
+#' @return A quaternion, as a numeric vector of length 4 (x, y, z, w): the element-wise sum of `q1` and `q2`.
 #'
 #' @eval .family_seealso("quaternion_add")
 #'
@@ -2240,7 +2240,7 @@ quaternion_add <- function(q1, q2) {
 #' @param q A numeric vector of length 4.
 #' @param add A number.
 #'
-#' @return A numeric vector of length 4
+#' @return A quaternion, as a numeric vector of length 4 (x, y, z, w): `q` with `add` added to each component.
 #'
 #' @eval .family_seealso("quaternion_add_value")
 #'
@@ -2259,7 +2259,7 @@ quaternion_add_value <- function(q, add) {
 #' @param q1 A numeric vector of length 4.
 #' @param q2 A numeric vector of length 4.
 #'
-#' @return A numeric vector of length 4
+#' @return A quaternion, as a numeric vector of length 4 (x, y, z, w): the element-wise difference of `q1` minus `q2`.
 #'
 #' @eval .family_seealso("quaternion_subtract")
 #'
@@ -2278,7 +2278,7 @@ quaternion_subtract <- function(q1, q2) {
 #' @param q A numeric vector of length 4.
 #' @param sub A number.
 #'
-#' @return A numeric vector of length 4
+#' @return A quaternion, as a numeric vector of length 4 (x, y, z, w): `q` with `sub` subtracted from each component.
 #'
 #' @eval .family_seealso("quaternion_subtract_value")
 #'
@@ -2294,7 +2294,7 @@ quaternion_subtract_value <- function(q, sub) {
 
 #' Quaternion Identity
 #'
-#' @return A numeric vector of length 4
+#' @return A quaternion, as a numeric vector of length 4 (x, y, z, w): the identity quaternion (0, 0, 0, 1), representing no rotation.
 #'
 #' @eval .family_seealso("quaternion_identity")
 #'
@@ -2310,7 +2310,7 @@ quaternion_identity <- function() {
 #'
 #' @param q A numeric vector of length 4.
 #'
-#' @return A number
+#' @return A single number: the magnitude (Euclidean norm) of quaternion `q`.
 #'
 #' @eval .family_seealso("quaternion_length")
 #'
@@ -2327,7 +2327,7 @@ quaternion_length <- function(q) {
 #'
 #' @param q A numeric vector of length 4.
 #'
-#' @return A numeric vector of length 4
+#' @return A quaternion, as a numeric vector of length 4 (x, y, z, w): `q` scaled to unit length.
 #'
 #' @eval .family_seealso("quaternion_normalize")
 #'
@@ -2344,7 +2344,7 @@ quaternion_normalize <- function(q) {
 #'
 #' @param q A numeric vector of length 4.
 #'
-#' @return A numeric vector of length 4
+#' @return A quaternion, as a numeric vector of length 4 (x, y, z, w): the inverse of `q`.
 #'
 #' @eval .family_seealso("quaternion_invert")
 #'
@@ -2362,7 +2362,7 @@ quaternion_invert <- function(q) {
 #' @param q1 A numeric vector of length 4.
 #' @param q2 A numeric vector of length 4.
 #'
-#' @return A numeric vector of length 4
+#' @return A quaternion, as a numeric vector of length 4 (x, y, z, w): the Hamilton product of `q1` and `q2`.
 #'
 #' @eval .family_seealso("quaternion_multiply")
 #'
@@ -2381,7 +2381,7 @@ quaternion_multiply <- function(q1, q2) {
 #' @param q A numeric vector of length 4.
 #' @param mul A number.
 #'
-#' @return A numeric vector of length 4
+#' @return A quaternion, as a numeric vector of length 4 (x, y, z, w): `q` with each component multiplied by `mul`.
 #'
 #' @eval .family_seealso("quaternion_scale")
 #'
@@ -2400,7 +2400,7 @@ quaternion_scale <- function(q, mul) {
 #' @param q1 A numeric vector of length 4.
 #' @param q2 A numeric vector of length 4.
 #'
-#' @return A numeric vector of length 4
+#' @return A quaternion, as a numeric vector of length 4 (x, y, z, w): the element-wise quotient of `q1` by `q2`.
 #'
 #' @eval .family_seealso("quaternion_divide")
 #'
@@ -2420,7 +2420,7 @@ quaternion_divide <- function(q1, q2) {
 #' @param q2 A numeric vector of length 4.
 #' @param amount A number.
 #'
-#' @return A numeric vector of length 4
+#' @return A quaternion, as a numeric vector of length 4 (x, y, z, w): the linear interpolation between `q1` and `q2` at `amount` (unnormalized; use [quaternion_nlerp()] for a normalized result).
 #'
 #' @eval .family_seealso("quaternion_lerp")
 #'
@@ -2441,7 +2441,7 @@ quaternion_lerp <- function(q1, q2, amount) {
 #' @param q2 A numeric vector of length 4.
 #' @param amount A number.
 #'
-#' @return A numeric vector of length 4
+#' @return A quaternion, as a numeric vector of length 4 (x, y, z, w): the normalized linear interpolation between `q1` and `q2` at `amount`.
 #'
 #' @eval .family_seealso("quaternion_nlerp")
 #'
@@ -2462,7 +2462,7 @@ quaternion_nlerp <- function(q1, q2, amount) {
 #' @param q2 A numeric vector of length 4.
 #' @param amount A number.
 #'
-#' @return A numeric vector of length 4
+#' @return A quaternion, as a numeric vector of length 4 (x, y, z, w): the spherical linear interpolation between `q1` and `q2` at `amount` (0.0 gives `q1`, 1.0 gives `q2`).
 #'
 #' @eval .family_seealso("quaternion_slerp")
 #'
@@ -2485,7 +2485,7 @@ quaternion_slerp <- function(q1, q2, amount) {
 #' @param in_tangent2 A numeric vector of length 4.
 #' @param t A number.
 #'
-#' @return A numeric vector of length 4
+#' @return A quaternion, as a numeric vector of length 4 (x, y, z, w): the cubic Hermite spline interpolation between `q1` and `q2` at `t`, using `out_tangent1` and `in_tangent2` as tangent quaternions.
 #'
 #' @eval .family_seealso("quaternion_cubic_hermite_spline")
 #'
@@ -2507,7 +2507,7 @@ quaternion_cubic_hermite_spline <- function(q1, out_tangent1, q2, in_tangent2, t
 #' @param from A numeric vector of length 3.
 #' @param to A numeric vector of length 3.
 #'
-#' @return A numeric vector of length 4
+#' @return A quaternion, as a numeric vector of length 4 (x, y, z, w): the shortest-arc rotation from `from` to `to`.
 #'
 #' @eval .family_seealso("quaternion_from_vector3_to_vector3")
 #'
@@ -2525,7 +2525,7 @@ quaternion_from_vector3_to_vector3 <- function(from, to) {
 #'
 #' @param mat A 4x4 numeric matrix.
 #'
-#' @return A numeric vector of length 4
+#' @return A quaternion, as a numeric vector of length 4 (x, y, z, w): the rotation quaternion extracted from the rotation matrix `mat`.
 #'
 #' @eval .family_seealso("quaternion_from_matrix")
 #'
@@ -2542,7 +2542,7 @@ quaternion_from_matrix <- function(mat) {
 #'
 #' @param q A numeric vector of length 4.
 #'
-#' @return A 4x4 numeric matrix
+#' @return A 4 x 4 numeric matrix: the rotation matrix equivalent to quaternion `q`.
 #'
 #' @eval .family_seealso("quaternion_to_matrix")
 #'
@@ -2560,7 +2560,7 @@ quaternion_to_matrix <- function(q) {
 #' @param axis A numeric vector of length 3.
 #' @param angle A number.
 #'
-#' @return A numeric vector of length 4
+#' @return A quaternion, as a numeric vector of length 4 (x, y, z, w): the unit quaternion representing a rotation of `angle` radians around `axis`.
 #'
 #' @eval .family_seealso("quaternion_from_axis_angle")
 #'
@@ -2580,7 +2580,7 @@ quaternion_from_axis_angle <- function(axis, angle) {
 #' @param yaw A number.
 #' @param roll A number.
 #'
-#' @return A numeric vector of length 4
+#' @return A quaternion, as a numeric vector of length 4 (x, y, z, w): the rotation equivalent to Euler angles `pitch`, `yaw`, `roll` (all in radians), applied in ZYX order.
 #'
 #' @eval .family_seealso("quaternion_from_euler")
 #'
@@ -2599,7 +2599,7 @@ quaternion_from_euler <- function(pitch, yaw, roll) {
 #'
 #' @param q A numeric vector of length 4.
 #'
-#' @return A numeric vector of length 3
+#' @return A numeric vector of length 3 (x, y, z): the Euler angles equivalent to `q` in radians, as roll (x-axis), pitch (y-axis), and yaw (z-axis).
 #'
 #' @eval .family_seealso("quaternion_to_euler")
 #'
@@ -2617,7 +2617,7 @@ quaternion_to_euler <- function(q) {
 #' @param q A numeric vector of length 4.
 #' @param mat A 4x4 numeric matrix.
 #'
-#' @return A numeric vector of length 4
+#' @return A quaternion, as a numeric vector of length 4 (x, y, z, w): `q` transformed by matrix `mat`.
 #'
 #' @eval .family_seealso("quaternion_transform")
 #'
@@ -2636,7 +2636,7 @@ quaternion_transform <- function(q, mat) {
 #' @param p A numeric vector of length 4.
 #' @param q A numeric vector of length 4.
 #'
-#' @return An integer
+#' @return A single integer: 1 if `p` and `q` represent approximately the same rotation (component-wise within a relative tolerance of 1e-6, treating `q` and `-q` as equivalent), 0 otherwise.
 #'
 #' @eval .family_seealso("quaternion_equals")
 #'
@@ -2656,7 +2656,7 @@ quaternion_equals <- function(p, q) {
 #' @param rotation A numeric vector of length 4.
 #' @param scale A numeric vector of length 3.
 #'
-#' @return A 4x4 numeric matrix
+#' @return A 4 x 4 numeric matrix: the transformation matrix built from `translation`, `rotation`, and `scale`.
 #'
 #' @eval .family_seealso("matrix_compose")
 #'

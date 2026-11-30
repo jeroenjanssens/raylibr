@@ -4,10 +4,17 @@
 #'
 #' Enable gui controls (global state).
 #'
+#' @return No return value, called for side effects.
+#'
 #' @eval .family_seealso("gui_enable")
 #'
-#' @examplesIf FALSE
-#' gui_enable()
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() {
+#'   gui_disable()
+#'   gui_button(rectangle(50, 50, 200, 40), "Disabled button")
+#'   gui_enable()
+#'   gui_button(rectangle(50, 120, 200, 40), "Enabled button")
+#' })
 #'
 #' @export
 gui_enable <- function() {
@@ -18,10 +25,17 @@ gui_enable <- function() {
 #'
 #' Disable gui controls (global state).
 #'
+#' @return No return value, called for side effects.
+#'
 #' @eval .family_seealso("gui_disable")
 #'
-#' @examplesIf FALSE
-#' gui_disable()
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() {
+#'   gui_disable()
+#'   gui_button(rectangle(50, 50, 200, 40), "Disabled button")
+#'   gui_enable()
+#'   gui_button(rectangle(50, 120, 200, 40), "Enabled button")
+#' })
 #'
 #' @export
 gui_disable <- function() {
@@ -32,10 +46,16 @@ gui_disable <- function() {
 #'
 #' Lock gui controls (global state).
 #'
+#' @return No return value, called for side effects.
+#'
 #' @eval .family_seealso("gui_lock")
 #'
-#' @examplesIf FALSE
-#' gui_lock()
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() {
+#'   gui_lock()
+#'   gui_button(rectangle(50, 50, 200, 40), "Locked (disabled)")
+#'   gui_unlock()
+#' })
 #'
 #' @export
 gui_lock <- function() {
@@ -46,10 +66,16 @@ gui_lock <- function() {
 #'
 #' Unlock gui controls (global state).
 #'
+#' @return No return value, called for side effects.
+#'
 #' @eval .family_seealso("gui_unlock")
 #'
-#' @examplesIf FALSE
-#' gui_unlock()
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() {
+#'   gui_lock()
+#'   gui_button(rectangle(50, 50, 200, 40), "Locked (disabled)")
+#'   gui_unlock()
+#' })
 #'
 #' @export
 gui_unlock <- function() {
@@ -60,7 +86,7 @@ gui_unlock <- function() {
 #'
 #' Check if gui is locked (global state).
 #'
-#' @return A logical
+#' @return `TRUE` if the raygui state is locked (inputs are ignored across all controls), otherwise `FALSE`.
 #'
 #' @eval .family_seealso("gui_is_locked")
 #'
@@ -78,10 +104,17 @@ gui_is_locked <- function() {
 #'
 #' @param alpha A number.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @eval .family_seealso("gui_set_alpha")
 #'
-#' @examplesIf FALSE
-#' gui_set_alpha(0.0)
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() {
+#'   gui_set_alpha(0.4)
+#'   gui_button(rectangle(50, 50, 200, 40), "Faded out")
+#'   gui_set_alpha(1)
+#'   gui_button(rectangle(50, 120, 200, 40), "Full opacity")
+#' })
 #'
 #' @export
 gui_set_alpha <- function(alpha) {
@@ -95,10 +128,17 @@ gui_set_alpha <- function(alpha) {
 #'
 #' @param state An integer.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @eval .family_seealso("gui_set_state")
 #'
-#' @examplesIf FALSE
-#' gui_set_state(0L)
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() {
+#'   gui_set_state(gui_state$disabled)
+#'   gui_button(rectangle(50, 50, 200, 40), "Disabled state")
+#'   gui_set_state(gui_state$normal)
+#'   gui_button(rectangle(50, 120, 200, 40), "Normal state")
+#' })
 #'
 #' @export
 gui_set_state <- function(state) {
@@ -110,7 +150,7 @@ gui_set_state <- function(state) {
 #'
 #' Get gui state (global state).
 #'
-#' @return An integer
+#' @return A single integer: the current raygui interaction state (0 = normal, 1 = focused, 2 = pressed, 3 = disabled).
 #'
 #' @eval .family_seealso("gui_get_state")
 #'
@@ -128,10 +168,21 @@ gui_get_state <- function() {
 #'
 #' @param font A font.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @eval .family_seealso("gui_set_font")
 #'
-#' @examplesIf FALSE
-#' gui_set_font(get_font_default())
+#' @examplesIf has_display()
+#' with_window({
+#'   font <- get_font_default()
+#'   gui_set_font(font)
+#'   img <- raylibr_screenshot(function() {
+#'     gui_label(rectangle(50, 50, 400, 40), "Text rendered with custom font")
+#'     gui_button(rectangle(50, 120, 200, 40), "Button")
+#'   })
+#'   gui_set_font(get_font_default())
+#'   img
+#' })
 #'
 #' @export
 gui_set_font <- function(font) {
@@ -143,7 +194,7 @@ gui_set_font <- function(font) {
 #'
 #' Get gui custom font (global state).
 #'
-#' @return A font
+#' @return An object of class `font`: the current raygui custom font (the raylib default font if none has been set with [gui_set_font()]).
 #'
 #' @eval .family_seealso("gui_get_font")
 #'
@@ -162,6 +213,8 @@ gui_get_font <- function() {
 #' @param control An integer.
 #' @param property An integer.
 #' @param value An integer.
+#'
+#' @return No return value, called for side effects.
 #'
 #' @eval .family_seealso("gui_set_style")
 #'
@@ -183,7 +236,7 @@ gui_set_style <- function(control, property, value) {
 #' @param control An integer.
 #' @param property An integer.
 #'
-#' @return An integer
+#' @return A single integer: the value of the requested style property for `control`.
 #'
 #' @eval .family_seealso("gui_get_style")
 #'
@@ -203,10 +256,25 @@ gui_get_style <- function(control, property) {
 #'
 #' @param file_name A string.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @eval .family_seealso("gui_load_style")
 #'
-#' @examplesIf FALSE
-#' gui_load_style("file.png")
+#' @examplesIf has_display()
+#' rgs <- tempfile(fileext = ".rgs")
+#' writeLines(c(
+#'   "# raygui style",
+#'   "p 0 1 0x2f7486ff",
+#'   "p 0 2 0xffffffff"
+#' ), rgs)
+#' gui_load_style(rgs)
+#' unlink(rgs)
+#' img <- raylibr_screenshot(function() {
+#'   gui_button(rectangle(50, 50, 200, 40), "Styled button")
+#'   gui_label(rectangle(50, 120, 300, 30), "Custom style applied")
+#' })
+#' gui_load_style_default()
+#' img
 #'
 #' @export
 gui_load_style <- function(file_name) {
@@ -218,10 +286,25 @@ gui_load_style <- function(file_name) {
 #'
 #' Load style default over global style.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @eval .family_seealso("gui_load_style_default")
 #'
-#' @examplesIf FALSE
+#' @examplesIf has_display()
+#' rgs <- tempfile(fileext = ".rgs")
+#' writeLines(c(
+#'   "# raygui style",
+#'   "p 0 1 0x2f7486ff",
+#'   "p 0 2 0xffffffff"
+#' ), rgs)
+#' gui_load_style(rgs)
+#' unlink(rgs)
+#' img <- raylibr_screenshot(function() {
+#'   gui_button(rectangle(50, 50, 200, 40), "Styled button")
+#'   gui_label(rectangle(50, 120, 300, 30), "Custom style applied")
+#' })
 #' gui_load_style_default()
+#' img
 #'
 #' @export
 gui_load_style_default <- function() {
@@ -232,10 +315,17 @@ gui_load_style_default <- function() {
 #'
 #' Enable gui tooltips (global state).
 #'
+#' @return No return value, called for side effects.
+#'
 #' @eval .family_seealso("gui_enable_tooltip")
 #'
-#' @examplesIf FALSE
-#' gui_enable_tooltip()
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() {
+#'   gui_enable_tooltip()
+#'   gui_set_tooltip("Hover tooltip text")
+#'   gui_button(rectangle(50, 50, 200, 40), "Hover me")
+#'   gui_disable_tooltip()
+#' })
 #'
 #' @export
 gui_enable_tooltip <- function() {
@@ -246,10 +336,17 @@ gui_enable_tooltip <- function() {
 #'
 #' Disable gui tooltips (global state).
 #'
+#' @return No return value, called for side effects.
+#'
 #' @eval .family_seealso("gui_disable_tooltip")
 #'
-#' @examplesIf FALSE
-#' gui_disable_tooltip()
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() {
+#'   gui_enable_tooltip()
+#'   gui_set_tooltip("Hover tooltip text")
+#'   gui_button(rectangle(50, 50, 200, 40), "Hover me")
+#'   gui_disable_tooltip()
+#' })
 #'
 #' @export
 gui_disable_tooltip <- function() {
@@ -262,10 +359,17 @@ gui_disable_tooltip <- function() {
 #'
 #' @param tooltip A string.
 #'
+#' @return No return value, called for side effects.
+#'
 #' @eval .family_seealso("gui_set_tooltip")
 #'
-#' @examplesIf FALSE
-#' gui_set_tooltip("text")
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() {
+#'   gui_enable_tooltip()
+#'   gui_set_tooltip("This button does something useful")
+#'   gui_button(rectangle(50, 50, 200, 40), "Hover for tip")
+#'   gui_disable_tooltip()
+#' })
 #'
 #' @export
 gui_set_tooltip <- function(tooltip) {
@@ -278,6 +382,8 @@ gui_set_tooltip <- function(tooltip) {
 #' Set default icon drawing size.
 #'
 #' @param scale An integer.
+#'
+#' @return No return value, called for side effects.
 #'
 #' @eval .family_seealso("gui_set_icon_scale")
 #'
@@ -300,10 +406,16 @@ gui_set_icon_scale <- function(scale) {
 #' @param pixel_size An integer.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @eval .family_seealso("gui_draw_icon")
 #'
-#' @examplesIf FALSE
-#' gui_draw_icon(0L, 100L, 100L, 32L, "red")
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() {
+#'   gui_draw_icon(gui_icon$heart, 50L, 50L, 4L, "red")
+#'   gui_draw_icon(gui_icon$star, 150L, 50L, 4L, "yellow")
+#'   gui_draw_icon(gui_icon$gear, 250L, 50L, 4L, "white")
+#' })
 #'
 #' @export
 gui_draw_icon <- function(icon_id, pos_x, pos_y, pixel_size, color) {
@@ -321,12 +433,14 @@ gui_draw_icon <- function(icon_id, pos_x, pos_y, pixel_size, color) {
 #'
 #' @param text A string.
 #'
-#' @return An integer
+#' @return A single integer: the width of `text` in pixels, as rendered with the current raygui font and size.
 #'
 #' @eval .family_seealso("gui_get_text_width")
 #'
-#' @examplesIf FALSE
-#' gui_get_text_width("Hello")
+#' @examplesIf has_display()
+#' with_window({
+#'   gui_get_text_width("Hello World")
+#' })
 #'
 #' @export
 gui_get_text_width <- function(text) {
@@ -341,12 +455,17 @@ gui_get_text_width <- function(text) {
 #' @param bounds A rectangle.
 #' @param title A string.
 #'
-#' @return An integer
+#' @return A single integer: 1 if the close button was clicked in this frame, 0 otherwise.
 #'
 #' @eval .family_seealso("gui_window_box")
 #'
-#' @examplesIf FALSE
-#' gui_window_box(rectangle(10, 10, 200, 100), "My Window")
+#' @examplesIf has_display()
+#' state <- new.env()
+#' img <- raylibr_screenshot(function() {
+#'   state$res <- gui_window_box(rectangle(50, 20, 500, 400), "My Window")
+#' })
+#' state$res  # 1 when the close button is clicked
+#' img
 #'
 #' @export
 gui_window_box <- function(bounds, title) {
@@ -362,12 +481,15 @@ gui_window_box <- function(bounds, title) {
 #' @param bounds A rectangle.
 #' @param text A string.
 #'
-#' @return An integer
+#' @return A single integer, always 0 (the control is decorative and has no interaction).
 #'
 #' @eval .family_seealso("gui_group_box")
 #'
-#' @examplesIf FALSE
-#' gui_group_box(rectangle(10, 10, 200, 100), "Hello")
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() {
+#'   gui_group_box(rectangle(20, 20, 300, 150), "Settings")
+#'   gui_label(rectangle(40, 60, 200, 25), "Some option")
+#' })
 #'
 #' @export
 gui_group_box <- function(bounds, text) {
@@ -383,12 +505,16 @@ gui_group_box <- function(bounds, text) {
 #' @param bounds A rectangle.
 #' @param text A string.
 #'
-#' @return An integer
+#' @return A single integer, always 0 (the control is decorative and has no interaction).
 #'
 #' @eval .family_seealso("gui_line")
 #'
-#' @examplesIf FALSE
-#' gui_line(rectangle(10, 10, 200, 100), "Hello")
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() {
+#'   gui_label(rectangle(50, 50, 200, 25), "Above the line")
+#'   gui_line(rectangle(20, 90, 400, 10), "")
+#'   gui_label(rectangle(50, 110, 200, 25), "Below the line")
+#' })
 #'
 #' @export
 gui_line <- function(bounds, text) {
@@ -404,12 +530,15 @@ gui_line <- function(bounds, text) {
 #' @param bounds A rectangle.
 #' @param text A string.
 #'
-#' @return An integer
+#' @return A single integer, always 0 (the control is decorative and has no interaction).
 #'
 #' @eval .family_seealso("gui_panel")
 #'
-#' @examplesIf FALSE
-#' gui_panel(rectangle(10, 10, 200, 100), "Hello")
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() {
+#'   gui_panel(rectangle(20, 20, 300, 200), "My Panel")
+#'   gui_label(rectangle(40, 60, 200, 25), "Panel content")
+#' })
 #'
 #' @export
 gui_panel <- function(bounds, text) {
@@ -425,12 +554,14 @@ gui_panel <- function(bounds, text) {
 #' @param bounds A rectangle.
 #' @param text A string.
 #'
-#' @return An integer
+#' @return A single integer, always 0 (the control is display-only and has no interaction).
 #'
 #' @eval .family_seealso("gui_label")
 #'
-#' @examplesIf FALSE
-#' gui_label(rectangle(10, 10, 200, 100), "Hello")
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() {
+#'   gui_label(rectangle(50, 50, 300, 30), "Hello from raygui!")
+#' })
 #'
 #' @export
 gui_label <- function(bounds, text) {
@@ -446,12 +577,17 @@ gui_label <- function(bounds, text) {
 #' @param bounds A rectangle.
 #' @param text A string.
 #'
-#' @return An integer
+#' @return A single integer: 1 if the button was clicked in this frame, 0 otherwise.
 #'
 #' @eval .family_seealso("gui_button")
 #'
-#' @examplesIf FALSE
-#' gui_button(rectangle(10, 10, 200, 100), "Hello")
+#' @examplesIf has_display()
+#' state <- new.env()
+#' img <- raylibr_screenshot(function() {
+#'   state$res <- gui_button(rectangle(50, 50, 200, 40), "Click Me")
+#' })
+#' state$res  # 0 normally; 1 when clicked
+#' img
 #'
 #' @export
 gui_button <- function(bounds, text) {
@@ -467,12 +603,17 @@ gui_button <- function(bounds, text) {
 #' @param bounds A rectangle.
 #' @param text A string.
 #'
-#' @return An integer
+#' @return A single integer: 1 if the label button was clicked in this frame, 0 otherwise.
 #'
 #' @eval .family_seealso("gui_label_button")
 #'
-#' @examplesIf FALSE
-#' gui_label_button(rectangle(10, 10, 200, 100), "Hello")
+#' @examplesIf has_display()
+#' state <- new.env()
+#' img <- raylibr_screenshot(function() {
+#'   state$res <- gui_label_button(rectangle(50, 50, 200, 30), "Click this link")
+#' })
+#' state$res
+#' img
 #'
 #' @export
 gui_label_button <- function(bounds, text) {
@@ -489,12 +630,17 @@ gui_label_button <- function(bounds, text) {
 #' @param text A string.
 #' @param active A logical (current value).
 #'
-#' @return A list with \code{result} (integer), \code{active} (logical).
+#' @return A list with `result`, a single integer that is 2 if the toggle state changed and 0 otherwise, and `active`, a logical with the new toggle state.
 #'
 #' @eval .family_seealso("gui_toggle")
 #'
-#' @examplesIf FALSE
-#' gui_toggle(rectangle(10, 10, 200, 100), "Hello", TRUE)
+#' @examplesIf has_display()
+#' state <- new.env()
+#' img <- raylibr_screenshot(function() {
+#'   state$res <- gui_toggle(rectangle(50, 50, 120, 35), "Active", TRUE)
+#' })
+#' state$res$active  # current toggle state
+#' img
 #'
 #' @export
 gui_toggle <- function(bounds, text, active) {
@@ -512,12 +658,17 @@ gui_toggle <- function(bounds, text, active) {
 #' @param text A string.
 #' @param active An integer (current value).
 #'
-#' @return A list with \code{result} (integer), \code{active} (integer).
+#' @return A list with `result`, a single integer that is 2 if the selection changed and 0 otherwise, and `active`, the 0-based index of the active toggle (a single integer).
 #'
 #' @eval .family_seealso("gui_toggle_group")
 #'
-#' @examplesIf FALSE
-#' gui_toggle_group(rectangle(10, 10, 200, 100), "Hello", 0L)
+#' @examplesIf has_display()
+#' state <- new.env()
+#' img <- raylibr_screenshot(function() {
+#'   state$res <- gui_toggle_group(rectangle(50, 50, 100, 35), "One;Two;Three", 0L)
+#' })
+#' state$res$active  # index of selected item
+#' img
 #'
 #' @export
 gui_toggle_group <- function(bounds, text, active) {
@@ -535,12 +686,17 @@ gui_toggle_group <- function(bounds, text, active) {
 #' @param text A string.
 #' @param active An integer (current value).
 #'
-#' @return A list with \code{result} (integer), \code{active} (integer).
+#' @return A list with `result`, a single integer that is 2 if the active option changed and 0 otherwise, and `active`, the 0-based index of the active option (a single integer).
 #'
 #' @eval .family_seealso("gui_toggle_slider")
 #'
-#' @examplesIf FALSE
-#' gui_toggle_slider(rectangle(10, 10, 200, 100), "Hello", 0L)
+#' @examplesIf has_display()
+#' state <- new.env()
+#' img <- raylibr_screenshot(function() {
+#'   state$res <- gui_toggle_slider(rectangle(50, 50, 300, 35), "Low;Mid;High", 1L)
+#' })
+#' state$res$active  # index of active segment
+#' img
 #'
 #' @export
 gui_toggle_slider <- function(bounds, text, active) {
@@ -558,12 +714,17 @@ gui_toggle_slider <- function(bounds, text, active) {
 #' @param text A string.
 #' @param checked A logical (current value).
 #'
-#' @return A list with \code{result} (integer), \code{checked} (logical).
+#' @return A list with `result`, a single integer that is 2 if the checkbox state changed and 0 otherwise, and `checked`, a logical with the new checked state.
 #'
 #' @eval .family_seealso("gui_check_box")
 #'
-#' @examplesIf FALSE
-#' gui_check_box(rectangle(10, 10, 200, 100), "Hello", TRUE)
+#' @examplesIf has_display()
+#' state <- new.env()
+#' img <- raylibr_screenshot(function() {
+#'   state$res <- gui_check_box(rectangle(50, 50, 20, 20), "Enable feature", TRUE)
+#' })
+#' state$res$checked  # current checked state
+#' img
 #'
 #' @export
 gui_check_box <- function(bounds, text, checked) {
@@ -581,12 +742,17 @@ gui_check_box <- function(bounds, text, checked) {
 #' @param text A string.
 #' @param active An integer (current value).
 #'
-#' @return A list with \code{result} (integer), \code{active} (integer).
+#' @return A list with `result`, a single integer that is 2 if the selection changed and 0 otherwise, and `active`, the 0-based index of the currently selected item (a single integer).
 #'
 #' @eval .family_seealso("gui_combo_box")
 #'
-#' @examplesIf FALSE
-#' gui_combo_box(rectangle(10, 10, 200, 100), "Hello", 0L)
+#' @examplesIf has_display()
+#' state <- new.env()
+#' img <- raylibr_screenshot(function() {
+#'   state$res <- gui_combo_box(rectangle(50, 50, 200, 35), "Option A;Option B;Option C", 0L)
+#' })
+#' state$res$active  # index of selected item
+#' img
 #'
 #' @export
 gui_combo_box <- function(bounds, text, active) {
@@ -605,12 +771,17 @@ gui_combo_box <- function(bounds, text, active) {
 #' @param active An integer (current value).
 #' @param edit_mode A logical.
 #'
-#' @return A list with \code{result} (integer), \code{active} (integer).
+#' @return A list with `result`, a single integer that is 1 when the user interacts (opens or closes the dropdown, or selects an item) and 0 otherwise, and `active`, the 0-based index of the currently selected item (a single integer).
 #'
 #' @eval .family_seealso("gui_dropdown_box")
 #'
-#' @examplesIf FALSE
-#' gui_dropdown_box(rectangle(10, 10, 200, 100), "Hello", 0L, TRUE)
+#' @examplesIf has_display()
+#' state <- new.env()
+#' img <- raylibr_screenshot(function() {
+#'   state$res <- gui_dropdown_box(rectangle(50, 50, 200, 35), "Red;Green;Blue", 1L, FALSE)
+#' })
+#' state$res$active  # index of selected item
+#' img
 #'
 #' @export
 gui_dropdown_box <- function(bounds, text, active, edit_mode) {
@@ -632,12 +803,17 @@ gui_dropdown_box <- function(bounds, text, active, edit_mode) {
 #' @param max_value An integer.
 #' @param edit_mode A logical.
 #'
-#' @return A list with \code{result} (integer), \code{value} (integer).
+#' @return A list with `result`, a single integer that is 1 when the user confirms an edit (presses Enter or clicks outside) and 0 otherwise, and `value`, the current integer value (a single integer between `min_value` and `max_value`).
 #'
 #' @eval .family_seealso("gui_spinner")
 #'
-#' @examplesIf FALSE
-#' gui_spinner(rectangle(10, 10, 200, 100), "Hello", 0L, 0L, 0L, TRUE)
+#' @examplesIf has_display()
+#' state <- new.env()
+#' img <- raylibr_screenshot(function() {
+#'   state$res <- gui_spinner(rectangle(50, 50, 180, 35), "Count:", 5L, 0L, 100L, FALSE)
+#' })
+#' state$res$value
+#' img
 #'
 #' @export
 gui_spinner <- function(bounds, text, value, min_value, max_value, edit_mode) {
@@ -661,12 +837,17 @@ gui_spinner <- function(bounds, text, value, min_value, max_value, edit_mode) {
 #' @param max_value An integer.
 #' @param edit_mode A logical.
 #'
-#' @return A list with \code{result} (integer), \code{value} (integer).
+#' @return A list with `result`, a single integer that is 1 when editing is confirmed and 0 otherwise, and `value`, the current integer value (a single integer between `min_value` and `max_value`).
 #'
 #' @eval .family_seealso("gui_value_box")
 #'
-#' @examplesIf FALSE
-#' gui_value_box(rectangle(10, 10, 200, 100), "Hello", 0L, 0L, 0L, TRUE)
+#' @examplesIf has_display()
+#' state <- new.env()
+#' img <- raylibr_screenshot(function() {
+#'   state$res <- gui_value_box(rectangle(50, 50, 180, 35), "Score:", 42L, 0L, 999L, FALSE)
+#' })
+#' state$res$value
+#' img
 #'
 #' @export
 gui_value_box <- function(bounds, text, value, min_value, max_value, edit_mode) {
@@ -690,12 +871,17 @@ gui_value_box <- function(bounds, text, value, min_value, max_value, edit_mode) 
 #' @param min_value A number.
 #' @param max_value A number.
 #'
-#' @return A list with \code{result} (integer), \code{value} (number).
+#' @return A list with `result`, a single integer that is 2 if the value changed and 0 otherwise, and `value`, the new slider position (a single number between `min_value` and `max_value`).
 #'
 #' @eval .family_seealso("gui_slider")
 #'
-#' @examplesIf FALSE
-#' gui_slider(rectangle(10, 10, 200, 100), "Hello", "Hello", 0.0, 0.0, 0.0)
+#' @examplesIf has_display()
+#' state <- new.env()
+#' img <- raylibr_screenshot(function() {
+#'   state$res <- gui_slider(rectangle(100, 50, 300, 30), "0", "100", 60.0, 0.0, 100.0)
+#' })
+#' state$res$value
+#' img
 #'
 #' @export
 gui_slider <- function(bounds, text_left, text_right, value, min_value, max_value) {
@@ -719,12 +905,17 @@ gui_slider <- function(bounds, text_left, text_right, value, min_value, max_valu
 #' @param min_value A number.
 #' @param max_value A number.
 #'
-#' @return A list with \code{result} (integer), \code{value} (number).
+#' @return A list with `result`, a single integer that is 2 if the value changed and 0 otherwise, and `value`, the new bar value (a single number between `min_value` and `max_value`).
 #'
 #' @eval .family_seealso("gui_slider_bar")
 #'
-#' @examplesIf FALSE
-#' gui_slider_bar(rectangle(10, 10, 200, 100), "Hello", "Hello", 0.0, 0.0, 0.0)
+#' @examplesIf has_display()
+#' state <- new.env()
+#' img <- raylibr_screenshot(function() {
+#'   state$res <- gui_slider_bar(rectangle(100, 50, 300, 30), "Min", "Max", 0.4, 0.0, 1.0)
+#' })
+#' state$res$value
+#' img
 #'
 #' @export
 gui_slider_bar <- function(bounds, text_left, text_right, value, min_value, max_value) {
@@ -748,12 +939,17 @@ gui_slider_bar <- function(bounds, text_left, text_right, value, min_value, max_
 #' @param min_value A number.
 #' @param max_value A number.
 #'
-#' @return A list with \code{result} (integer), \code{value} (number).
+#' @return A list with `result`, a single integer that is 2 if the value changed and 0 otherwise, and `value`, the current progress value (a single number).
 #'
 #' @eval .family_seealso("gui_progress_bar")
 #'
-#' @examplesIf FALSE
-#' gui_progress_bar(rectangle(10, 10, 200, 100), "Hello", "Hello", 0.0, 0.0, 0.0)
+#' @examplesIf has_display()
+#' state <- new.env()
+#' img <- raylibr_screenshot(function() {
+#'   state$res <- gui_progress_bar(rectangle(100, 50, 300, 30), "0%", "100%", 0.65, 0.0, 1.0)
+#' })
+#' state$res$value
+#' img
 #'
 #' @export
 gui_progress_bar <- function(bounds, text_left, text_right, value, min_value, max_value) {
@@ -773,12 +969,14 @@ gui_progress_bar <- function(bounds, text_left, text_right, value, min_value, ma
 #' @param bounds A rectangle.
 #' @param text A string.
 #'
-#' @return An integer
+#' @return A single integer, always 0 (the control is display-only and has no interaction).
 #'
 #' @eval .family_seealso("gui_status_bar")
 #'
-#' @examplesIf FALSE
-#' gui_status_bar(rectangle(10, 10, 200, 100), "Hello")
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() {
+#'   gui_status_bar(rectangle(0, 450, 640, 30), "Ready  |  FPS: 60")
+#' })
 #'
 #' @export
 gui_status_bar <- function(bounds, text) {
@@ -794,12 +992,14 @@ gui_status_bar <- function(bounds, text) {
 #' @param bounds A rectangle.
 #' @param text A string.
 #'
-#' @return An integer
+#' @return A single integer, always 0 (the control is a placeholder with no interaction).
 #'
 #' @eval .family_seealso("gui_dummy_rec")
 #'
-#' @examplesIf FALSE
-#' gui_dummy_rec(rectangle(10, 10, 200, 100), "Hello")
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() {
+#'   gui_dummy_rec(rectangle(50, 50, 300, 150), "Placeholder")
+#' })
 #'
 #' @export
 gui_dummy_rec <- function(bounds, text) {
@@ -818,12 +1018,17 @@ gui_dummy_rec <- function(bounds, text) {
 #' @param subdivs An integer.
 #' @param mouse_cell A numeric vector of length 2 (current value).
 #'
-#' @return A list with \code{result} (integer), \code{mouse_cell} (numeric vector of length 2).
+#' @return A list with `result`, a single integer that is 1 if the mouse is over a cell and 0 otherwise, and `mouse_cell`, a numeric vector of length 2 giving the (column, row) indices of the cell under the mouse (or (-1, -1) when the mouse is outside the grid).
 #'
 #' @eval .family_seealso("gui_grid")
 #'
-#' @examplesIf FALSE
-#' gui_grid(rectangle(10, 10, 200, 100), "Hello", 1.0, 0L, c(100, 100))
+#' @examplesIf has_display()
+#' state <- new.env()
+#' img <- raylibr_screenshot(function() {
+#'   state$res <- gui_grid(rectangle(20, 20, 400, 300), "", 30.0, 3L, c(0, 0))
+#' })
+#' state$res$mouse_cell  # grid cell under the mouse pointer
+#' img
 #'
 #' @export
 gui_grid <- function(bounds, text, spacing, subdivs, mouse_cell) {
@@ -844,12 +1049,19 @@ gui_grid <- function(bounds, text, spacing, subdivs, mouse_cell) {
 #' @param scroll_index An integer (current value).
 #' @param active An integer (current value).
 #'
-#' @return A list with \code{result} (integer), \code{scroll_index} (integer), \code{active} (integer).
+#' @return A list with `result`, a single integer that is 2 if the selection changed and 0 otherwise, `scroll_index`, the new scroll offset (a single integer), and `active`, the 0-based index of the selected item (a single integer, or -1 if no item is selected).
 #'
 #' @eval .family_seealso("gui_list_view")
 #'
-#' @examplesIf FALSE
-#' gui_list_view(rectangle(10, 10, 200, 100), "Hello", 0L, 0L)
+#' @examplesIf has_display()
+#' state <- new.env()
+#' img <- raylibr_screenshot(function() {
+#'   state$res <- gui_list_view(
+#'     rectangle(50, 20, 250, 200), "Apple;Banana;Cherry;Date;Elderberry", 0L, 1L
+#'   )
+#' })
+#' state$res$active  # index of selected item
+#' img
 #'
 #' @export
 gui_list_view <- function(bounds, text, scroll_index, active) {
@@ -869,12 +1081,17 @@ gui_list_view <- function(bounds, text, scroll_index, active) {
 #' @param hscroll An integer (current value).
 #' @param active An integer (current value).
 #'
-#' @return A list with \code{result} (integer), \code{hscroll} (integer), \code{active} (integer).
+#' @return A list with `result`, a single integer that is 2 if the active tab changed, 4 if a tab-close was requested, and 0 otherwise, `hscroll`, the horizontal scroll offset (a single integer), and `active`, the 0-based index of the active tab (a single integer).
 #'
 #' @eval .family_seealso("gui_tab_bar")
 #'
-#' @examplesIf FALSE
-#' gui_tab_bar(rectangle(10, 10, 200, 100), "Hello", 0L, 0L)
+#' @examplesIf has_display()
+#' state <- new.env()
+#' img <- raylibr_screenshot(function() {
+#'   state$res <- gui_tab_bar(rectangle(20, 20, 500, 35), "Overview;Details;Settings", 0L, 0L)
+#' })
+#' state$res$active  # index of active tab
+#' img
 #'
 #' @export
 gui_tab_bar <- function(bounds, text, hscroll, active) {
@@ -895,12 +1112,20 @@ gui_tab_bar <- function(bounds, text, hscroll, active) {
 #' @param btn_text A string.
 #' @param btn_active An integer (current value).
 #'
-#' @return A list with \code{result} (integer), \code{btn_active} (integer).
+#' @return A list with `result`, a single integer that is 1 if any button was activated and 0 otherwise, and `btn_active`, the 1-based index of the button clicked, or 0 if the window close button was used (a single integer).
 #'
 #' @eval .family_seealso("gui_message_box")
 #'
-#' @examplesIf FALSE
-#' gui_message_box(rectangle(10, 10, 200, 100), "My Window", "Hello", "Hello", 0L)
+#' @examplesIf has_display()
+#' state <- new.env()
+#' img <- raylibr_screenshot(function() {
+#'   state$res <- gui_message_box(
+#'     rectangle(100, 100, 400, 200), "Confirm",
+#'     "Are you sure you want to continue?", "Yes;No", 0L
+#'   )
+#' })
+#' state$res$btn_active
+#' img
 #'
 #' @export
 gui_message_box <- function(bounds, title, message, btn_text, btn_active) {
@@ -920,12 +1145,17 @@ gui_message_box <- function(bounds, title, message, btn_text, btn_active) {
 #' @param text A string.
 #' @param color A color (current value).
 #'
-#' @return A list with \code{result} (integer), \code{color} (color).
+#' @return A list with `result`, a single integer that is 2 if the color changed and 0 otherwise, and `color`, the new selected color (an object of class `color`).
 #'
 #' @eval .family_seealso("gui_color_picker")
 #'
-#' @examplesIf FALSE
-#' gui_color_picker(rectangle(10, 10, 200, 100), "Hello", "red")
+#' @examplesIf has_display()
+#' state <- new.env()
+#' img <- raylibr_screenshot(function() {
+#'   state$res <- gui_color_picker(rectangle(50, 20, 200, 200), "", "steelblue")
+#' })
+#' state$res$color
+#' img
 #'
 #' @export
 gui_color_picker <- function(bounds, text, color) {
@@ -943,12 +1173,17 @@ gui_color_picker <- function(bounds, text, color) {
 #' @param text A string.
 #' @param color A color (current value).
 #'
-#' @return A list with \code{result} (integer), \code{color} (color).
+#' @return A list with `result`, a single integer that is 2 if the color changed and 0 otherwise, and `color`, the new selected color (an object of class `color`).
 #'
 #' @eval .family_seealso("gui_color_panel")
 #'
-#' @examplesIf FALSE
-#' gui_color_panel(rectangle(10, 10, 200, 100), "Hello", "red")
+#' @examplesIf has_display()
+#' state <- new.env()
+#' img <- raylibr_screenshot(function() {
+#'   state$res <- gui_color_panel(rectangle(50, 20, 300, 250), "", "royalblue")
+#' })
+#' state$res$color
+#' img
 #'
 #' @export
 gui_color_panel <- function(bounds, text, color) {
@@ -966,12 +1201,17 @@ gui_color_panel <- function(bounds, text, color) {
 #' @param text A string.
 #' @param alpha A number (current value).
 #'
-#' @return A list with \code{result} (integer), \code{alpha} (number).
+#' @return A list with `result`, a single integer that is 2 if the alpha changed and 0 otherwise, and `alpha`, the new alpha value (a single number in \[0.0, 1.0\]).
 #'
 #' @eval .family_seealso("gui_color_bar_alpha")
 #'
-#' @examplesIf FALSE
-#' gui_color_bar_alpha(rectangle(10, 10, 200, 100), "Hello", 0.0)
+#' @examplesIf has_display()
+#' state <- new.env()
+#' img <- raylibr_screenshot(function() {
+#'   state$res <- gui_color_bar_alpha(rectangle(50, 50, 400, 30), "", 0.75)
+#' })
+#' state$res$alpha
+#' img
 #'
 #' @export
 gui_color_bar_alpha <- function(bounds, text, alpha) {
@@ -989,12 +1229,17 @@ gui_color_bar_alpha <- function(bounds, text, alpha) {
 #' @param text A string.
 #' @param value A number (current value).
 #'
-#' @return A list with \code{result} (integer), \code{value} (number).
+#' @return A list with `result`, a single integer that is 2 if the hue changed and 0 otherwise, and `value`, the new hue angle in degrees (a single number in \[0.0, 359.0\]).
 #'
 #' @eval .family_seealso("gui_color_bar_hue")
 #'
-#' @examplesIf FALSE
-#' gui_color_bar_hue(rectangle(10, 10, 200, 100), "Hello", 0.0)
+#' @examplesIf has_display()
+#' state <- new.env()
+#' img <- raylibr_screenshot(function() {
+#'   state$res <- gui_color_bar_hue(rectangle(50, 50, 30, 300), "", 180.0)
+#' })
+#' state$res$value  # hue angle in [0, 360]
+#' img
 #'
 #' @export
 gui_color_bar_hue <- function(bounds, text, value) {
@@ -1012,12 +1257,17 @@ gui_color_bar_hue <- function(bounds, text, value) {
 #' @param text A string.
 #' @param color_hsv A numeric vector of length 3 (current value).
 #'
-#' @return A list with \code{result} (integer), \code{color_hsv} (numeric vector of length 3).
+#' @return A list with `result`, a single integer that is 2 if the color changed and 0 otherwise, and `color_hsv`, the updated HSV color as a numeric vector of length 3 (hue in degrees \[0, 360\], saturation and value each in \[0, 1\]).
 #'
 #' @eval .family_seealso("gui_color_picker_hsv")
 #'
-#' @examplesIf FALSE
-#' gui_color_picker_hsv(rectangle(10, 10, 200, 100), "Hello", c(0, 0, 0))
+#' @examplesIf has_display()
+#' state <- new.env()
+#' img <- raylibr_screenshot(function() {
+#'   state$res <- gui_color_picker_hsv(rectangle(50, 20, 200, 200), "", c(210.0, 0.7, 0.8))
+#' })
+#' state$res$color_hsv  # hue, saturation, value
+#' img
 #'
 #' @export
 gui_color_picker_hsv <- function(bounds, text, color_hsv) {
@@ -1035,12 +1285,17 @@ gui_color_picker_hsv <- function(bounds, text, color_hsv) {
 #' @param text A string.
 #' @param color_hsv A numeric vector of length 3 (current value).
 #'
-#' @return A list with \code{result} (integer), \code{color_hsv} (numeric vector of length 3).
+#' @return A list with `result`, a single integer that is 2 if the color changed and 0 otherwise, and `color_hsv`, the updated HSV color as a numeric vector of length 3 (hue in degrees \[0, 360\], saturation and value each in \[0, 1\]).
 #'
 #' @eval .family_seealso("gui_color_panel_hsv")
 #'
-#' @examplesIf FALSE
-#' gui_color_panel_hsv(rectangle(10, 10, 200, 100), "Hello", c(0, 0, 0))
+#' @examplesIf has_display()
+#' state <- new.env()
+#' img <- raylibr_screenshot(function() {
+#'   state$res <- gui_color_panel_hsv(rectangle(50, 20, 300, 250), "", c(200.0, 0.6, 0.9))
+#' })
+#' state$res$color_hsv  # hue, saturation, value
+#' img
 #'
 #' @export
 gui_color_panel_hsv <- function(bounds, text, color_hsv) {

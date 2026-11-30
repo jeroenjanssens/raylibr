@@ -369,30 +369,6 @@ void end_scissor_mode_() {
 }
 
 // [[Rcpp::export]]
-void begin_vr_stereo_mode_(VrStereoConfig config) {
-  raylibr_require_window("begin_vr_stereo_mode");
-  return BeginVrStereoMode(config);
-}
-
-// [[Rcpp::export]]
-void end_vr_stereo_mode_() {
-  raylibr_require_window("end_vr_stereo_mode");
-  return EndVrStereoMode();
-}
-
-// [[Rcpp::export]]
-VrStereoConfig load_vr_stereo_config_(VrDeviceInfo device) {
-  raylibr_require_window("load_vr_stereo_config");
-  return LoadVrStereoConfig(device);
-}
-
-// [[Rcpp::export]]
-void unload_vr_stereo_config_(VrStereoConfig config) {
-  raylibr_require_window("unload_vr_stereo_config");
-  return UnloadVrStereoConfig(config);
-}
-
-// [[Rcpp::export]]
 Shader load_shader_(const char * vs_file_name, const char * fs_file_name) {
   raylibr_require_window("load_shader");
   return LoadShader((vs_file_name[0] ? vs_file_name : nullptr), (fs_file_name[0] ? fs_file_name : nullptr));
@@ -496,6 +472,7 @@ double get_time_() {
 
 // [[Rcpp::export]]
 int get_fps_() {
+  raylibr_require_window("get_fps");
   return GetFPS();
 }
 
@@ -513,6 +490,7 @@ void poll_input_events_() {
 
 // [[Rcpp::export]]
 void wait_time_(double seconds) {
+  raylibr_require_window("wait_time");
   return WaitTime(seconds);
 }
 
@@ -682,21 +660,6 @@ unsigned int get_directory_file_count_ex_(const char * base_path, const char * f
 }
 
 // [[Rcpp::export]]
-void set_automation_event_base_frame_(int frame) {
-  return SetAutomationEventBaseFrame(frame);
-}
-
-// [[Rcpp::export]]
-void start_automation_event_recording_() {
-  return StartAutomationEventRecording();
-}
-
-// [[Rcpp::export]]
-void stop_automation_event_recording_() {
-  return StopAutomationEventRecording();
-}
-
-// [[Rcpp::export]]
 bool is_key_pressed_(int key) {
   return IsKeyPressed(key);
 }
@@ -733,6 +696,7 @@ int get_char_pressed_() {
 
 // [[Rcpp::export]]
 const char * get_key_name_(int key) {
+  raylibr_require_window("get_key_name");
   return GetKeyName(key);
 }
 
@@ -996,16 +960,6 @@ void draw_bounding_box_(BoundingBox box, Color color) {
 void unload_mesh_(Mesh mesh) {
   raylibr_require_window("unload_mesh");
   return UnloadMesh(mesh);
-}
-
-// [[Rcpp::export]]
-void update_model_animation_(Model model, ModelAnimation anim, float frame) {
-  return UpdateModelAnimation(model, anim, frame);
-}
-
-// [[Rcpp::export]]
-void update_model_animation_ex_(Model model, ModelAnimation anim_a, float frame_a, ModelAnimation anim_b, float frame_b, float blend) {
-  return UpdateModelAnimationEx(model, anim_a, frame_a, anim_b, frame_b, blend);
 }
 
 // [[Rcpp::export]]

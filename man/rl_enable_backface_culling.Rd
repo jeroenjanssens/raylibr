@@ -6,11 +6,18 @@
 \usage{
 rl_enable_backface_culling()
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Enable Backface Culling
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_enable_backface_culling()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot_3d(function() {
+  rl_enable_backface_culling()
+  draw_cube(c(0, 0, 0), 2.0, 2.0, 2.0, "orange")
+  rl_disable_backface_culling()
+})
 \dontshow{\}) # examplesIf}
 }

@@ -10,7 +10,7 @@ get_file_mod_time(file_name)
 \item{file_name}{A string.}
 }
 \value{
-A number
+A single integer: the last-modification time of \code{file_name} as a Unix timestamp (seconds since 1970-01-01 UTC), or 0 if the file does not exist.
 }
 \description{
 Get file modification time (last write time).
@@ -22,9 +22,12 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-get_file_mod_time("file.png")
-\dontshow{\}) # examplesIf}
+f <- tempfile()
+writeLines("hello", f)
+t <- get_file_mod_time(f)
+t > 0L
+unlink(f)
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the File system section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other File system:

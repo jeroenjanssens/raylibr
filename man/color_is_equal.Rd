@@ -12,7 +12,7 @@ color_is_equal(col1, col2)
 \item{col2}{A color.}
 }
 \value{
-A logical
+\code{TRUE} if \code{col1} and \code{col2} have identical RGBA components, otherwise \code{FALSE}.
 }
 \description{
 Check if two colors are equal.

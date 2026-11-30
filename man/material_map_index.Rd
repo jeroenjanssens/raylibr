@@ -5,7 +5,7 @@
 \alias{material_map_index}
 \title{Material Map Index}
 \format{
-An object of class \code{list} of length 11.
+A named list of 11 numbers: the raylib values of the names in the table.
 }
 \usage{
 material_map_index

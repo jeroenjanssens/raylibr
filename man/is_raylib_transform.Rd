@@ -10,7 +10,7 @@ is_raylib_transform(x)
 \item{x}{An object to test.}
 }
 \value{
-A logical.
+\code{TRUE} if \code{x} is an object of class \code{raylib_transform}, otherwise \code{FALSE}.
 }
 \description{
 Test if object is a raylib_transform

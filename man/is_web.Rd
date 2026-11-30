@@ -7,7 +7,7 @@
 is_web()
 }
 \value{
-Logical
+\code{TRUE} if R runs in the browser (webR), otherwise \code{FALSE}.
 }
 \description{
 Returns TRUE when running under Emscripten/webR, FALSE otherwise.

@@ -2,7 +2,7 @@
 #'
 #' @param x An object to test.
 #'
-#' @return A logical.
+#' @return `TRUE` if `x` is an object of class `mesh`, otherwise `FALSE`.
 #'
 #' @examples
 #' is_mesh("not a mesh")

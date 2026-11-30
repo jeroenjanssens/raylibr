@@ -12,14 +12,17 @@ gui_group_box(bounds, text)
 \item{text}{A string.}
 }
 \value{
-An integer
+A single integer, always 0 (the control is decorative and has no interaction).
 }
 \description{
 Group Box control with text name.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gui_group_box(rectangle(10, 10, 200, 100), "Hello")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot(function() {
+  gui_group_box(rectangle(20, 20, 300, 150), "Settings")
+  gui_label(rectangle(40, 60, 200, 25), "Some option")
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

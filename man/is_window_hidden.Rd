@@ -7,7 +7,7 @@
 is_window_hidden()
 }
 \value{
-A logical
+\code{TRUE} if the window is currently hidden, otherwise \code{FALSE}.
 }
 \description{
 Check if window is currently hidden.

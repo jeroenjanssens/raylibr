@@ -1,0 +1,5 @@
+# examplesIf: has_display()
+set_config_flags(flag$window_hidden)
+init_window(640L, 480L, "raylibr")
+is_window_hidden()
+close_window()

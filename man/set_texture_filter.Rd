@@ -11,6 +11,9 @@ set_texture_filter(texture, filter)
 
 \item{filter}{An integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Set texture scaling filter mode.
 }
@@ -21,8 +24,16 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-set_texture_filter(texture(0L, 64L, 64L, 1L, 7L), 0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  img <- gen_image_checked(64L, 64L, 8L, 8L, "white", "gray")
+  tex <- load_texture_from_image(img)
+  unload_image(img)
+  set_texture_filter(tex, 1L)  # 1 = TEXTURE_FILTER_BILINEAR
+  out <- raylibr_screenshot(function() draw_texture_ex(tex, c(50, 50), 0.0, 2.0, "white"))
+  unload_texture(tex)
+  out
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

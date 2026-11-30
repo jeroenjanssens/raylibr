@@ -11,6 +11,9 @@ seek_music_stream(music, position)
 
 \item{position}{A number.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Seek music to a position (in seconds).
 }
@@ -21,8 +24,15 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-seek_music_stream(load_music_stream("music.mp3"), 0.0)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+music <- load_music_stream(beep)
+play_music_stream(music)
+seek_music_stream(music, 0)
+get_music_time_played(music)
+unload_music_stream(music)
+close_audio_device()
 \dontshow{\}) # examplesIf}
 }
 \seealso{

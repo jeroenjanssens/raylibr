@@ -17,14 +17,19 @@ image_draw_line_ex(dst, start, end, thick, color)
 
 \item{color}{A color.}
 }
+\value{
+\code{dst}, invisibly. The image is modified in place, so the result
+does not need to be assigned.
+}
 \description{
 Draw line within an image (Vector version). Modifies the image in place.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-img <- gen_image_color(100, 100, "white")
-image_draw_line_ex(img, c(0, 0), c(100, 100), 2L, "red")
-\dontshow{\}) # examplesIf}
+img <- gen_image_color(100L, 100L, "white")
+image_draw_line_ex(img, c(10, 10), c(90, 90), 5L, "red")
+img
+unload_image(img)
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the Textures & images section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other Textures & images:

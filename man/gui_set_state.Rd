@@ -9,12 +9,20 @@ gui_set_state(state)
 \arguments{
 \item{state}{An integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Set gui state (global state).
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gui_set_state(0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot(function() {
+  gui_set_state(gui_state$disabled)
+  gui_button(rectangle(50, 50, 200, 40), "Disabled state")
+  gui_set_state(gui_state$normal)
+  gui_button(rectangle(50, 120, 200, 40), "Normal state")
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

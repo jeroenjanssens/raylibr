@@ -19,6 +19,9 @@ draw_spline_segment_catmull_rom(p1, p2, p3, p4, thick, color)
 
 \item{color}{A color.}
 }
+\value{
+No return value, called for the side effect of drawing.
+}
 \description{
 Draw spline segment: Catmull-Rom, 4 points.
 }
@@ -29,7 +32,7 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (raylibr:::has_display()) withAutoprint(\{ # examplesIf}
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
 raylibr_screenshot(function() draw_spline_segment_catmull_rom(
                                   c(200, 50),
                                   c(100, 250),

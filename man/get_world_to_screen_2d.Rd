@@ -12,7 +12,7 @@ get_world_to_screen_2d(position, camera)
 \item{camera}{A camera_2d.}
 }
 \value{
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the screen-space position corresponding to the 2D camera world-space position \code{position}.
 }
 \description{
 Get the screen space position for a 2d camera world space position.

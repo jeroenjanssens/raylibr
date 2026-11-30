@@ -9,6 +9,9 @@ set_trace_log_level(log_level)
 \arguments{
 \item{log_level}{An integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Set the current threshold (minimum) log level.
 }
@@ -19,15 +22,16 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-set_trace_log_level(0L)
-\dontshow{\}) # examplesIf}
+set_trace_log_level(log_level$warning)
+set_trace_log_level(log_level$info)
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the Utility section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other Utility:
 \code{\link{get_clipboard_image}()},
 \code{\link{get_clipboard_text}()},
 \code{\link{get_random_value}()},
+\code{\link{has_display}()},
 \code{\link{open_url}()},
 \code{\link{raylib_version}()},
 \code{\link{raylibr_resource}()},
@@ -38,6 +42,7 @@ set_trace_log_level(0L)
 \code{\link{set_exit_key}()},
 \code{\link{set_random_seed}()},
 \code{\link{take_screenshot}()},
-\code{\link{wait_time}()}
+\code{\link{wait_time}()},
+\code{\link{with_window}()}
 }
 }

@@ -7,7 +7,7 @@
 get_mouse_x()
 }
 \value{
-An integer
+A single integer: the current X position of the mouse cursor in pixels, relative to the left edge of the window.
 }
 \description{
 Get mouse position X.

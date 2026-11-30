@@ -15,6 +15,9 @@ draw_rectangle_rounded(rec, roundness, segments, color)
 
 \item{color}{A color.}
 }
+\value{
+No return value, called for the side effect of drawing.
+}
 \description{
 Draw rectangle with rounded edges.
 }
@@ -25,7 +28,7 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (raylibr:::has_display()) withAutoprint(\{ # examplesIf}
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
 raylibr_screenshot(function() draw_rectangle_rounded(
                                   rectangle(100, 75, 200, 150),
                                   0.3,

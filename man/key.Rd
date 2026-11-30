@@ -5,7 +5,7 @@
 \alias{key}
 \title{Key}
 \format{
-An object of class \code{list} of length 109.
+A named list of 109 numbers: the raylib values of the names in the table.
 }
 \usage{
 key

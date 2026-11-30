@@ -10,7 +10,7 @@ color_to_int(color)
 \item{color}{A color.}
 }
 \value{
-An integer
+A single integer: the packed 32-bit hexadecimal representation of \code{color} as 0xRRGGBBAA.
 }
 \description{
 Get hexadecimal value for a Color (0xRRGGBBAA).

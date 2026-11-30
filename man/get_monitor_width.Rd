@@ -10,7 +10,7 @@ get_monitor_width(monitor)
 \item{monitor}{An integer.}
 }
 \value{
-An integer
+A single integer: the width of \code{monitor} in pixels (current video mode).
 }
 \description{
 Get specified monitor width (current video mode used by monitor).
@@ -22,8 +22,11 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-get_monitor_width(0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  m <- get_current_monitor()
+  get_monitor_width(m)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

@@ -6,11 +6,21 @@
 \usage{
 rl_load_identity()
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Load Identity
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_load_identity()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot(function() {
+  clear_background("darkgray")
+  rl_push_matrix()
+  rl_translatef(200.0, 150.0, 0.0)
+  rl_load_identity()  # reset to identity, translation cancelled
+  draw_rectangle(80L, 60L, 120L, 80L, "coral")
+  rl_pop_matrix()
+})
 \dontshow{\}) # examplesIf}
 }

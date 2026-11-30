@@ -7,7 +7,7 @@
 window_should_close()
 }
 \value{
-A logical
+\code{TRUE} if the application should exit (the user closed the window or pressed KEY_ESCAPE), otherwise \code{FALSE}.
 }
 \description{
 Check if application should close (KEY_ESCAPE pressed or windows close icon clicked).

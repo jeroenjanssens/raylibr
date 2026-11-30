@@ -14,7 +14,7 @@ float_normalize(value, start, end)
 \item{end}{A number.}
 }
 \value{
-A number
+A single number: \code{value} mapped from the range [\code{start}, \code{end}] to [0.0, 1.0].
 }
 \description{
 Float Normalize

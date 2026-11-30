@@ -6,6 +6,9 @@
 \usage{
 end_blend_mode()
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 End blending mode (reset to default: alpha blending).
 }
@@ -16,8 +19,13 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-end_blend_mode()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot(function() {
+  draw_circle(140L, 200L, 100.0, "red")
+  begin_blend_mode(1L)   # 1 = BLEND_ADDITIVE
+  draw_circle(200L, 200L, 100.0, "blue")
+  end_blend_mode()
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{
@@ -25,11 +33,7 @@ end_blend_mode()
 \code{\link{begin_blend_mode}()},
 \code{\link{begin_scissor_mode}()},
 \code{\link{begin_texture_mode}()},
-\code{\link{begin_vr_stereo_mode}()},
 \code{\link{end_scissor_mode}()},
-\code{\link{end_texture_mode}()},
-\code{\link{end_vr_stereo_mode}()},
-\code{\link{load_vr_stereo_config}()},
-\code{\link{unload_vr_stereo_config}()}
+\code{\link{end_texture_mode}()}
 }
 }

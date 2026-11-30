@@ -14,7 +14,7 @@ file_text_replace(file_name, search, replacement)
 \item{replacement}{A string.}
 }
 \value{
-An integer
+A single integer: 0 on success (text replaced and file saved), or a non-zero value on failure.
 }
 \description{
 Replace text in an existing file.
@@ -26,9 +26,12 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-file_text_replace("file.png", "text", "text")
-\dontshow{\}) # examplesIf}
+f <- tempfile()
+writeLines("hello world", f)
+file_text_replace(f, "world", "raylib")
+readLines(f)
+unlink(f)
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the File system section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other File system:

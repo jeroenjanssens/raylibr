@@ -14,7 +14,7 @@ color_from_hsv(hue, saturation, value)
 \item{value}{A number.}
 }
 \value{
-A color
+A color (an object of class \code{color}): the RGBA color for the given \code{hue} (0 to 360 degrees), \code{saturation} (0 to 1), and \code{value} (0 to 1).
 }
 \description{
 Get a Color from HSV values, hue \[0..360\], saturation/value \[0..1\].

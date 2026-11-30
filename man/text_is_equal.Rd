@@ -12,7 +12,7 @@ text_is_equal(text1, text2)
 \item{text2}{A string.}
 }
 \value{
-A logical
+\code{TRUE} if \code{text1} and \code{text2} are identical (case-sensitive), otherwise \code{FALSE}.
 }
 \description{
 Check if two text string are equal.
@@ -24,9 +24,9 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-text_is_equal("Hello", "Hello")
-\dontshow{\}) # examplesIf}
+text_is_equal("raylib", "raylib")
+text_is_equal("raylib", "Raylib")
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the Text & fonts section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other Text & fonts:

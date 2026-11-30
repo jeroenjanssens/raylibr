@@ -12,7 +12,7 @@ vector2_max(v1, v2)
 \item{v2}{A numeric vector of length 2.}
 }
 \value{
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the component-wise maximum of \code{v1} and \code{v2}.
 }
 \description{
 Vector2 Max

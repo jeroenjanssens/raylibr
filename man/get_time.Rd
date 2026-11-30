@@ -7,7 +7,7 @@
 get_time()
 }
 \value{
-A number
+A single number: the elapsed time in seconds since \code{\link[=init_window]{init_window()}} was called.
 }
 \description{
 Get elapsed time in seconds since InitWindow().
@@ -19,8 +19,11 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-get_time()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  t <- get_time()
+  t >= 0
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

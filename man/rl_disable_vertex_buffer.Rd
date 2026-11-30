@@ -6,11 +6,19 @@
 \usage{
 rl_disable_vertex_buffer()
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Disable Vertex Buffer
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_disable_vertex_buffer()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  # VBOs are typically managed by raylib internally;
+  # here we show the bind/unbind pattern with buffer ID 0 (no-op).
+  rl_enable_vertex_buffer(0L)
+  rl_disable_vertex_buffer()
+})
 \dontshow{\}) # examplesIf}
 }

@@ -7,7 +7,7 @@
 get_screen_width()
 }
 \value{
-An integer
+A single integer: the current screen (window) width in pixels.
 }
 \description{
 Get current screen width.

@@ -12,7 +12,7 @@ vector2_equals(p, q)
 \item{q}{A numeric vector of length 2.}
 }
 \value{
-An integer
+A single integer: 1 if \code{p} and \code{q} are approximately equal component-wise (within a relative tolerance of 1e-6), 0 otherwise.
 }
 \description{
 Vector2 Equals

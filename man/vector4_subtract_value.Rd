@@ -12,7 +12,7 @@ vector4_subtract_value(v, add)
 \item{add}{A number.}
 }
 \value{
-A numeric vector of length 4
+A numeric vector of length 4 (x, y, z, w): \code{v} with \code{add} subtracted from each component.
 }
 \description{
 Vector4 Subtract Value

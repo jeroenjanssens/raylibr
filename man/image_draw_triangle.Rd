@@ -17,14 +17,20 @@ image_draw_triangle(dst, v1, v2, v3, color)
 
 \item{color}{A color.}
 }
+\value{
+\code{dst}, invisibly. The image is modified in place, so the result
+does not need to be assigned.
+}
 \description{
 Draw triangle within an image. Modifies the image in place.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-img <- gen_image_color(200, 200, "white")
+img <- gen_image_color(200L, 200L, "white")
+# Vertices in counter-clockwise order
 image_draw_triangle(img, c(100, 10), c(10, 190), c(190, 190), "blue")
-\dontshow{\}) # examplesIf}
+img
+unload_image(img)
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the Textures & images section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other Textures & images:

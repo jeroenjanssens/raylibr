@@ -15,14 +15,20 @@ update_camera_pro(camera, movement, rotation, zoom)
 
 \item{zoom}{A number.}
 }
+\value{
+\code{camera}, invisibly. The camera is modified in place, so the
+result does not need to be assigned.
+}
 \description{
 Update camera movement/rotation. Modifies the camera in place.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-cam <- camera_3d(c(0, 10, 10))
-update_camera_pro(cam, c(0, 0, 0), c(0, 0, 0), 1.0)
-\dontshow{\}) # examplesIf}
+cam <- camera_3d(c(0, 2, 10), target = c(0, 2, 0))
+# Move 1 unit forward and turn 10 degrees to the right
+update_camera_pro(cam, movement = c(1, 0, 0), rotation = c(10, 0, 0), zoom = 0)
+cam$position
+cam$target
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the Camera section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other Camera:

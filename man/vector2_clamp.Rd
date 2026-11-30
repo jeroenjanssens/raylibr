@@ -14,7 +14,7 @@ vector2_clamp(v, min, max)
 \item{max}{A numeric vector of length 2.}
 }
 \value{
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): \code{v} clamped component-wise to the box [\code{min}, \code{max}].
 }
 \description{
 Vector2 Clamp

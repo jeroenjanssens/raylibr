@@ -13,14 +13,23 @@ wave_crop(wave, init_frame, final_frame)
 
 \item{final_frame}{An integer. Final frame.}
 }
+\value{
+\code{wave}, invisibly. The wave is modified in place, so the result
+does not need to be assigned.
+}
 \description{
 Crop a wave to defined frames range. Modifies the wave in place.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-w <- load_wave("sound.wav")
-wave_crop(w, 0L, 44100L)
-\dontshow{\}) # examplesIf}
+wave <- load_wave(system.file("extdata", "beep.wav", package = "raylibr"))
+# Keep the first 0.1 seconds (the beep has 22050 frames per second)
+wave_crop(wave, 0L, 2205L)
+path <- tempfile(fileext = ".wav")
+export_wave(wave, path)
+file.size(path)
+unlink(path)
+unload_wave(wave)
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the Audio section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other Audio:

@@ -9,12 +9,24 @@ gui_set_font(font)
 \arguments{
 \item{font}{A font.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Set gui custom font (global state).
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gui_set_font(get_font_default())
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  font <- get_font_default()
+  gui_set_font(font)
+  img <- raylibr_screenshot(function() {
+    gui_label(rectangle(50, 50, 400, 40), "Text rendered with custom font")
+    gui_button(rectangle(50, 120, 200, 40), "Button")
+  })
+  gui_set_font(get_font_default())
+  img
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

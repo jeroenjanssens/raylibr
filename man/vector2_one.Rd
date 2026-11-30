@@ -7,7 +7,7 @@
 vector2_one()
 }
 \value{
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the vector (1.0, 1.0).
 }
 \description{
 Vector2 One

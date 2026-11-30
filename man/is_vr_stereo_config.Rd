@@ -10,7 +10,7 @@ is_vr_stereo_config(x)
 \item{x}{An object to test.}
 }
 \value{
-A logical.
+\code{TRUE} if \code{x} is an object of class \code{vr_stereo_config}, otherwise \code{FALSE}.
 }
 \description{
 Test if object is a vr_stereo_config

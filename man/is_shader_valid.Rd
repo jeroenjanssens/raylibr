@@ -10,7 +10,7 @@ is_shader_valid(shader)
 \item{shader}{A shader.}
 }
 \value{
-A logical
+\code{TRUE} if \code{shader} is loaded on the GPU, otherwise \code{FALSE}.
 }
 \description{
 Check if a shader is valid (loaded on GPU).
@@ -22,8 +22,18 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-is_shader_valid(load_shader("", "shader.fs"))
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  shader <- load_shader_from_memory("", "
+    #version 330
+    in vec2 fragTexCoord;
+    in vec4 fragColor;
+    out vec4 finalColor;
+    void main() { finalColor = fragColor; }
+  ")
+  is_shader_valid(shader)
+  unload_shader(shader)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

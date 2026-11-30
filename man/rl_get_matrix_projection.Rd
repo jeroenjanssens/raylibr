@@ -7,13 +7,15 @@
 rl_get_matrix_projection()
 }
 \value{
-A 4x4 numeric matrix
+A 4 x 4 numeric matrix: the current projection matrix from the rlgl internal state.
 }
 \description{
 Rl Get Matrix Projection
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_get_matrix_projection()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  rl_get_matrix_projection()
+})
 \dontshow{\}) # examplesIf}
 }

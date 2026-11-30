@@ -12,7 +12,7 @@ get_shader_location(shader, uniform_name)
 \item{uniform_name}{A string.}
 }
 \value{
-An integer
+A single integer: the location index of the uniform \code{uniform_name} in \code{shader}, or -1 if the uniform is not found.
 }
 \description{
 Get shader uniform location.
@@ -24,8 +24,19 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-get_shader_location(load_shader("", "shader.fs"), "text")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  shader <- load_shader_from_memory("", "
+    #version 330
+    uniform float brightness;
+    in vec2 fragTexCoord;
+    in vec4 fragColor;
+    out vec4 finalColor;
+    void main() { finalColor = fragColor * brightness; }
+  ")
+  get_shader_location(shader, "brightness")
+  unload_shader(shader)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

@@ -9,6 +9,9 @@ unload_material(material)
 \arguments{
 \item{material}{A material.}
 }
+\value{
+No return value, called for the side effect of freeing the memory used by \code{material}.
+}
 \description{
 Unload material from GPU memory (VRAM).
 }
@@ -19,8 +22,12 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-unload_material(load_material_default())
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  mat <- load_material_default()
+  is_material_valid(mat)
+  unload_material(mat)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{
@@ -73,7 +80,6 @@ unload_material(load_material_default())
 \code{\link{get_mesh_bounding_box}()},
 \code{\link{get_model_bounding_box}()},
 \code{\link{is_material_valid}()},
-\code{\link{is_model_animation_valid}()},
 \code{\link{is_model_valid}()},
 \code{\link{load_material_default}()},
 \code{\link{load_model}()},
@@ -83,8 +89,6 @@ unload_material(load_material_default())
 \code{\link{set_model_texture}()},
 \code{\link{unload_mesh}()},
 \code{\link{unload_model}()},
-\code{\link{update_model_animation}()},
-\code{\link{update_model_animation_ex}()},
 \code{\link{upload_mesh}()}
 }
 }

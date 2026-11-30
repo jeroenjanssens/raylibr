@@ -6,13 +6,30 @@
 #' @param loc_index An integer.
 #' @param value A number or numerical vector of length 2, 3, or 4.
 #'
+#' @return No return value, called for the side effect of setting the
+#'   uniform of `shader`.
+#'
 #' @eval .family_seealso("set_shader_value")
 #'
-#' @examplesIf FALSE
-#' shader <- load_shader("", "shader.fs")
-#' loc <- get_shader_location(shader, "myUniform")
-#' set_shader_value(shader, loc, 1.0)
-#' set_shader_value(shader, loc, c(1.0, 0.0))
+#' @examplesIf has_display()
+#' fs <- c(
+#'   "#version 330",
+#'   "in vec4 fragColor;",
+#'   "out vec4 finalColor;",
+#'   "uniform vec3 tint;",
+#'   "void main() { finalColor = vec4(fragColor.rgb * tint, fragColor.a); }"
+#' )
+#' with_window({
+#'   shader <- load_shader_from_memory("", paste(fs, collapse = "\n"))
+#'   set_shader_value(shader, get_shader_location(shader, "tint"), c(1, 0.5, 0))
+#'   img <- raylibr_screenshot(function() {
+#'     begin_shader_mode(shader)
+#'     draw_rectangle(100L, 100L, 200L, 150L, "white")
+#'     end_shader_mode()
+#'   })
+#'   unload_shader(shader)
+#'   img
+#' })
 #'
 #' @export
 set_shader_value <- function(shader, loc_index, value) {
@@ -40,7 +57,10 @@ set_shader_value <- function(shader, loc_index, value) {
 #' @param file_name A string.
 #' @param font_size An integer.
 #'
-#' @return A font
+#' @return An object of class `font` with the glyphs of the default character
+#'   set rendered at `font_size` pixels, or the default font if the file
+#'   could not be loaded. Free it with [unload_font()] when it is no longer
+#'   needed.
 #'
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
@@ -50,8 +70,19 @@ set_shader_value <- function(shader, loc_index, value) {
 #'
 #' @eval .family_seealso("load_font_ex")
 #'
-#' @examplesIf FALSE
-#' font <- load_font_ex("myfont.ttf", 32L)
+#' @examplesIf has_display()
+#' \donttest{
+#' # Downloads a font file from the raylibr repository the first time
+#' font_file <- raylibr_resource("ShareTechMono-Regular.ttf")
+#' with_window({
+#'   font <- load_font_ex(font_file, 48L)
+#'   img <- raylibr_screenshot(function() {
+#'     draw_text_ex(font, "Share Tech Mono", c(40, 200), 48, 1, "white")
+#'   })
+#'   unload_font(font)
+#'   img
+#' })
+#' }
 #'
 #' @export
 load_font_ex <- function(file_name, font_size) {
@@ -64,7 +95,8 @@ load_font_ex <- function(file_name, font_size) {
 #'
 #' Get the version of the Raylib library that is being used.
 #'
-#' @return A string
+#' @return A single string: the version of the bundled raylib library, e.g.
+#'   `"6.0"`.
 #'
 #' @examples
 #' raylib_version()
@@ -82,7 +114,9 @@ raylib_version <- function() {
 #' hex integers, lists with r/g/b/a components, or existing color objects.
 #'
 #' @param x A color name (string), hex integer, list, or color object.
-#' @return A color object.
+#' @return A color: an object of class `color` with the red, green, blue and
+#'   alpha components (integers from 0 to 255) as fields `r`, `g`, `b` and
+#'   `a`.
 #'
 #' @examples
 #' as_color("red")
@@ -99,7 +133,7 @@ as_color <- function(x) {
 #'
 #' Returns TRUE when running under Emscripten/webR, FALSE otherwise.
 #'
-#' @return Logical
+#' @return `TRUE` if R runs in the browser (webR), otherwise `FALSE`.
 #'
 #' @examples
 #' is_web()
@@ -113,10 +147,14 @@ is_web <- function() {
 
 #' Evaluate JavaScript
 #'
-#' @param script Character string of JavaScript to evaluate.
-#' @return Character string result.
+#' Evaluates JavaScript in the browser page when R runs in webR. On the
+#' desktop it gives an error.
 #'
-#' @examplesIf FALSE
+#' @param script Character string of JavaScript to evaluate.
+#' @return A single string: the result of the JavaScript expression,
+#'   converted to a string.
+#'
+#' @examplesIf is_web()
 #' eval_js("document.title")
 #'
 #' @eval .family_seealso("eval_js")
@@ -138,15 +176,30 @@ eval_js <- function(script) {
 #' @param cleanup_fn Optional function called after the loop ends
 #'   (e.g., to call \code{close_window()}).
 #'
-#' @examplesIf FALSE
+#' @details
+#' To keep state between frames, store it in an environment, as in the
+#' example, rather than assigning to variables outside the functions.
+#'
+#' @return No return value, called for the side effect of running the game
+#'   loop. On the desktop it returns when the window is closed; on the web it
+#'   returns immediately and the browser calls `update_fn` once per frame.
+#'
+#' @examplesIf interactive() && has_display()
+#' # Opens a window; close it to end the loop
+#' state <- new.env()
+#' state$x <- 0
 #' run_game_loop(
+#'   init_fn = function() {
+#'     init_window(800L, 450L, "Game")
+#'     set_target_fps(60L)
+#'   },
 #'   update_fn = function() {
+#'     state$x <- (state$x + 4) %% 800
 #'     begin_drawing()
 #'     clear_background("white")
-#'     draw_text("Hello!", 100L, 100L, 20L, "black")
+#'     draw_circle(as.integer(state$x), 225L, 40, "red")
 #'     end_drawing()
 #'   },
-#'   init_fn = function() init_window(800L, 450L, "Game"),
 #'   cleanup_fn = function() close_window()
 #' )
 #'
@@ -163,6 +216,7 @@ run_game_loop <- function(update_fn, init_fn = NULL, cleanup_fn = NULL) {
     }
     if (!is.null(cleanup_fn)) cleanup_fn()
   }
+  invisible()
 }
 
 #' Get the path to a demo resource
@@ -184,7 +238,7 @@ run_game_loop <- function(update_fn, init_fn = NULL, cleanup_fn = NULL) {
 #' @param name Path of a resource relative to the resource directory, e.g.
 #'   `"space.png"` or `"model/grayscale.fs"`. A directory such as
 #'   `"beatbox-samples"` gives all resources in it.
-#' @return The full path to the resource file or directory.
+#' @return A single string: the full path to the resource file or directory.
 #'
 #' @examplesIf interactive()
 #' texture_file <- raylibr_resource("space.png")
@@ -241,9 +295,26 @@ raylibr_resource <- function(name) {
   file.path(cache, name)
 }
 
-# Whether examples and guides may open a window. Non-interactive sessions
-# (R CMD check, CRAN, CI) only render with RAYLIBR_GL=true, which CI and
-# local site builds set once a display or software GL is available.
+#' Check whether raylibr may open a window
+#'
+#' Reports whether a window, and with it an OpenGL context, can be opened
+#' in the current session. The examples in this package use it to decide
+#' whether to run code that opens a window or an audio device.
+#'
+#' The environment variable `RAYLIBR_GL` takes precedence: `"true"` gives
+#' `TRUE` and `"false"` gives `FALSE`. Otherwise, non-interactive sessions,
+#' such as `R CMD check`, give `FALSE`, and interactive sessions give `TRUE`,
+#' except on Linux without a `DISPLAY`.
+#'
+#' @return A single logical: `TRUE` if raylibr may open a window in this
+#'   session, `FALSE` otherwise.
+#'
+#' @examples
+#' has_display()
+#'
+#' @eval .family_seealso("has_display")
+#'
+#' @export
 has_display <- function() {
   gl <- tolower(Sys.getenv("RAYLIBR_GL"))
   if (gl == "true") return(TRUE)
@@ -253,6 +324,60 @@ has_display <- function() {
   TRUE
 }
 
+#' Run code with a hidden window
+#'
+#' Many functions, such as those that load textures, fonts, shaders and
+#' meshes, need an open window, because the window provides the OpenGL
+#' context. `with_window()` opens a hidden window, evaluates `code`, and
+#' closes the window again, also when `code` throws an error. If a window is
+#' already open, `code` is evaluated in that window and the window stays
+#' open.
+#'
+#' Code that draws must still be placed between [begin_drawing()] and
+#' [end_drawing()]. To capture what is drawn, use [raylibr_screenshot()].
+#'
+#' @param code Code to evaluate while the window is open.
+#' @param width An integer. Window width in pixels.
+#' @param height An integer. Window height in pixels.
+#'
+#' @return The value of `code`.
+#'
+#' @examplesIf has_display()
+#' with_window(get_screen_width())
+#'
+#' with_window({
+#'   texture <- load_texture_from_image(gen_image_checked(64L, 64L, 8L, 8L, "red", "white"))
+#'   size <- c(texture$width, texture$height)
+#'   unload_texture(texture)
+#'   size
+#' })
+#'
+#' @eval .family_seealso("with_window")
+#'
+#' @export
+with_window <- function(code, width = 640L, height = 480L) {
+  if (!is_window_ready()) open_hidden_window(width, height)
+  code
+}
+
+# Open a hidden window that is closed when the calling function exits.
+# Returns the size at which knitr should display screenshots.
+open_hidden_window <- function(width, height, envir = parent.frame()) {
+  set_config_flags(flag$window_hidden + flag$window_highdpi)
+  init_window(width, height, "raylibr")
+  if (!is_window_ready()) {
+    abort("Could not open a window. Is a display available and awake?", call = NULL)
+  }
+  do.call(on.exit, list(quote(close_window()), add = TRUE), envir = envir)
+  c(width, height)
+}
+
+# Use the open window, e.g. inside with_window(), or open a hidden one
+screenshot_window <- function(width, height, envir = parent.frame()) {
+  if (is_window_ready()) return(c(get_screen_width(), get_screen_height()))
+  open_hidden_window(width, height, envir)
+}
+
 #' Render a 2D scene to an image
 #'
 #' Creates a hidden window, calls the supplied drawing function
@@ -260,27 +385,39 @@ has_display <- function() {
 #' \code{image} object. The image auto-displays in knitr documents
 #' (like ggplot2 plots) and can be saved with \code{export_image()}.
 #'
+#' If a window is already open, for example inside [with_window()], that
+#' window is used and left open, and `width` and `height` are ignored. This
+#' way, textures, fonts and other resources that need a window can be
+#' created before drawing them.
+#'
 #' @param draw A function containing drawing calls
 #'   (e.g., \code{draw_circle}, \code{draw_text}).
 #' @param width An integer. Window width in pixels.
 #' @param height An integer. Window height in pixels.
 #'
-#' @return An image object. On HiDPI displays the framebuffer is captured at
-#'   full pixel density (e.g., 1280x960 for a 640x480 window at 2x scale);
-#'   knitr still displays it at \code{width} x \code{height}.
+#' @return An object of class `image` holding the drawn frame. On HiDPI
+#'   displays the framebuffer is captured at full pixel density (e.g.,
+#'   1280x960 for a 640x480 window at 2x scale); knitr still displays it at
+#'   \code{width} x \code{height}. Free it with [unload_image()] when it is
+#'   no longer needed.
 #'
-#' @examplesIf FALSE
+#' @examplesIf has_display()
 #' raylibr_screenshot(function() {
 #'   draw_circle(200L, 150L, 80.0, "yellow")
+#' })
+#'
+#' with_window({
+#'   texture <- load_texture_from_image(gen_image_checked(64L, 64L, 8L, 8L, "red", "white"))
+#'   img <- raylibr_screenshot(function() draw_texture(texture, 100L, 100L, "white"))
+#'   unload_texture(texture)
+#'   img
 #' })
 #'
 #' @eval .family_seealso("raylibr_screenshot")
 #'
 #' @export
 raylibr_screenshot <- function(draw, width = 640L, height = 480L) {
-  set_config_flags(flag$window_hidden + flag$window_highdpi)
-  init_window(width, height, "raylibr")
-  on.exit(close_window())
+  display_size <- screenshot_window(width, height)
   for (i in 1:2) {
     begin_drawing()
     clear_background("black")
@@ -288,7 +425,7 @@ raylibr_screenshot <- function(draw, width = 640L, height = 480L) {
     end_drawing()
   }
   img <- load_image_from_screen()
-  attr(img, "display_size") <- c(width, height)
+  attr(img, "display_size") <- display_size
   img
 }
 
@@ -296,18 +433,24 @@ raylibr_screenshot <- function(draw, width = 640L, height = 480L) {
 #'
 #' Creates a hidden window with a default camera, calls the supplied
 #' drawing function inside a 3D mode block, and returns the captured
-#' framebuffer as an \code{image} object.
+#' framebuffer as an \code{image} object. The camera is at (4, 4, 4) and
+#' looks at the origin, where a 10 x 10 grid is drawn.
+#'
+#' If a window is already open, for example inside [with_window()], that
+#' window is used and left open, and `width` and `height` are ignored.
 #'
 #' @param draw A function containing 3D drawing calls
 #'   (e.g., \code{draw_cube}, \code{draw_sphere}).
 #' @param width An integer. Window width in pixels.
 #' @param height An integer. Window height in pixels.
 #'
-#' @return An image object. On HiDPI displays the framebuffer is captured at
-#'   full pixel density (e.g., 1280x960 for a 640x480 window at 2x scale);
-#'   knitr still displays it at \code{width} x \code{height}.
+#' @return An object of class `image` holding the drawn frame. On HiDPI
+#'   displays the framebuffer is captured at full pixel density (e.g.,
+#'   1280x960 for a 640x480 window at 2x scale); knitr still displays it at
+#'   \code{width} x \code{height}. Free it with [unload_image()] when it is
+#'   no longer needed.
 #'
-#' @examplesIf FALSE
+#' @examplesIf has_display()
 #' raylibr_screenshot_3d(function() {
 #'   draw_cube(c(0, 0, 0), 2.0, 2.0, 2.0, "red")
 #' })
@@ -316,9 +459,7 @@ raylibr_screenshot <- function(draw, width = 640L, height = 480L) {
 #'
 #' @export
 raylibr_screenshot_3d <- function(draw, width = 640L, height = 480L) {
-  set_config_flags(flag$window_hidden + flag$window_highdpi)
-  init_window(width, height, "raylibr")
-  on.exit(close_window())
+  display_size <- screenshot_window(width, height)
   cam <- camera_3d(c(4, 4, 4))
   for (i in 1:2) {
     begin_drawing()
@@ -330,7 +471,7 @@ raylibr_screenshot_3d <- function(draw, width = 640L, height = 480L) {
     end_drawing()
   }
   img <- load_image_from_screen()
-  attr(img, "display_size") <- c(width, height)
+  attr(img, "display_size") <- display_size
   img
 }
 
@@ -367,11 +508,23 @@ knit_print.image <- function(x, ...) {
 #' @param camera A camera_3d.
 #' @param mode An integer. Camera mode (use camera_mode enum).
 #'
+#' @return `camera`, invisibly. The camera is modified in place, so the
+#'   result does not need to be assigned.
+#'
 #' @eval .family_seealso("update_camera")
 #'
-#' @examplesIf FALSE
+#' @examplesIf has_display()
 #' cam <- camera_3d(c(0, 10, 10))
-#' update_camera(cam, camera_mode$orbital)
+#' with_window({
+#'   # The orbital mode rotates the camera around its target, by an angle that
+#'   # depends on the time since the previous frame
+#'   for (i in 1:3) {
+#'     begin_drawing()
+#'     end_drawing()
+#'     update_camera(cam, camera_mode$orbital)
+#'   }
+#' })
+#' cam$position
 #'
 #' @export
 update_camera <- function(camera, mode) {
@@ -390,11 +543,17 @@ update_camera <- function(camera, mode) {
 #' @param rotation A numeric vector of length 3.
 #' @param zoom A number.
 #'
+#' @return `camera`, invisibly. The camera is modified in place, so the
+#'   result does not need to be assigned.
+#'
 #' @eval .family_seealso("update_camera_pro")
 #'
-#' @examplesIf FALSE
-#' cam <- camera_3d(c(0, 10, 10))
-#' update_camera_pro(cam, c(0, 0, 0), c(0, 0, 0), 1.0)
+#' @examples
+#' cam <- camera_3d(c(0, 2, 10), target = c(0, 2, 0))
+#' # Move 1 unit forward and turn 10 degrees to the right
+#' update_camera_pro(cam, movement = c(1, 0, 0), rotation = c(10, 0, 0), zoom = 0)
+#' cam$position
+#' cam$target
 #'
 #' @export
 update_camera_pro <- function(camera, movement, rotation, zoom) {
@@ -415,9 +574,11 @@ update_camera_pro <- function(camera, movement, rotation, zoom) {
 #' @param points A numeric matrix with 2 columns (x, y).
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @eval .family_seealso("draw_line_strip")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' pts <- matrix(c(50, 200, 350, 50, 150, 250), ncol = 2)
 #' raylibr_screenshot(function() draw_line_strip(pts, "red"))
 #'
@@ -434,9 +595,11 @@ draw_line_strip <- function(points, color) {
 #' @param points A numeric matrix with 2 columns (x, y).
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @eval .family_seealso("draw_triangle_fan")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' pts <- matrix(c(200, 300, 100, 300, 100, 50, 250, 250), ncol = 2)
 #' raylibr_screenshot(function() draw_triangle_fan(pts, "blue"))
 #'
@@ -453,9 +616,11 @@ draw_triangle_fan <- function(points, color) {
 #' @param points A numeric matrix with 2 columns (x, y).
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @eval .family_seealso("draw_triangle_strip")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' pts <- matrix(c(50, 150, 250, 350, 80, 220, 80, 220), ncol = 2)
 #' raylibr_screenshot(function() draw_triangle_strip(pts, "green"))
 #'
@@ -473,9 +638,11 @@ draw_triangle_strip <- function(points, color) {
 #' @param thick A number. Line thickness.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @eval .family_seealso("draw_spline_linear")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' pts <- matrix(c(50, 200, 350, 50, 250, 100), ncol = 2)
 #' raylibr_screenshot(function() draw_spline_linear(pts, 3.0, "red"))
 #'
@@ -493,9 +660,11 @@ draw_spline_linear <- function(points, thick, color) {
 #' @param thick A number. Line thickness.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @eval .family_seealso("draw_spline_basis")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' pts <- matrix(c(50, 150, 250, 350, 50, 200, 50, 250), ncol = 2)
 #' raylibr_screenshot(function() draw_spline_basis(pts, 3.0, "blue"))
 #'
@@ -513,9 +682,11 @@ draw_spline_basis <- function(points, thick, color) {
 #' @param thick A number. Line thickness.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @eval .family_seealso("draw_spline_catmull_rom")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' pts <- matrix(c(50, 150, 250, 350, 50, 250, 250, 50), ncol = 2)
 #' raylibr_screenshot(function() draw_spline_catmull_rom(pts, 3.0, "green"))
 #'
@@ -533,9 +704,11 @@ draw_spline_catmull_rom <- function(points, thick, color) {
 #' @param thick A number. Line thickness.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @eval .family_seealso("draw_spline_bezier_quadratic")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' pts <- matrix(c(50, 200, 350, 250, 50, 250), ncol = 2)
 #' raylibr_screenshot(function() draw_spline_bezier_quadratic(pts, 3.0, "purple"))
 #'
@@ -553,9 +726,11 @@ draw_spline_bezier_quadratic <- function(points, thick, color) {
 #' @param thick A number. Line thickness.
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @eval .family_seealso("draw_spline_bezier_cubic")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' pts <- matrix(c(50, 150, 250, 350, 50, 250, 250, 50), ncol = 2)
 #' raylibr_screenshot(function() draw_spline_bezier_cubic(pts, 3.0, "orange"))
 #'
@@ -572,9 +747,11 @@ draw_spline_bezier_cubic <- function(points, thick, color) {
 #' @param points A numeric matrix with 3 columns (x, y, z).
 #' @param color A color.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @eval .family_seealso("draw_triangle_strip_3d")
 #'
-#' @examplesIf raylibr:::has_display()
+#' @examplesIf has_display()
 #' pts <- matrix(c(0, 1, 2, 3, 0, 1, 0, 1, 0, 0, 0, 0), ncol = 3)
 #' raylibr_screenshot_3d(function() draw_triangle_strip_3d(pts, "red"))
 #'
@@ -594,11 +771,20 @@ draw_triangle_strip_3d <- function(points, color) {
 #' @param init_frame An integer. Initial frame.
 #' @param final_frame An integer. Final frame.
 #'
+#' @return `wave`, invisibly. The wave is modified in place, so the result
+#'   does not need to be assigned.
+#'
 #' @eval .family_seealso("wave_crop")
 #'
-#' @examplesIf FALSE
-#' w <- load_wave("sound.wav")
-#' wave_crop(w, 0L, 44100L)
+#' @examples
+#' wave <- load_wave(system.file("extdata", "beep.wav", package = "raylibr"))
+#' # Keep the first 0.1 seconds (the beep has 22050 frames per second)
+#' wave_crop(wave, 0L, 2205L)
+#' path <- tempfile(fileext = ".wav")
+#' export_wave(wave, path)
+#' file.size(path)
+#' unlink(path)
+#' unload_wave(wave)
 #'
 #' @export
 wave_crop <- function(wave, init_frame, final_frame) {
@@ -618,11 +804,20 @@ wave_crop <- function(wave, init_frame, final_frame) {
 #' @param sample_size An integer.
 #' @param channels An integer.
 #'
+#' @return `wave`, invisibly. The wave is modified in place, so the result
+#'   does not need to be assigned.
+#'
 #' @eval .family_seealso("wave_format")
 #'
-#' @examplesIf FALSE
-#' w <- load_wave("sound.wav")
-#' wave_format(w, 44100L, 16L, 1L)
+#' @examples
+#' wave <- load_wave(system.file("extdata", "beep.wav", package = "raylibr"))
+#' # Convert from 22050 Hz, 16-bit to 11025 Hz, 8-bit, which halves the size twice
+#' wave_format(wave, 11025L, 8L, 1L)
+#' path <- tempfile(fileext = ".wav")
+#' export_wave(wave, path)
+#' file.size(path)
+#' unlink(path)
+#' unload_wave(wave)
 #'
 #' @export
 wave_format <- function(wave, sample_rate, sample_size, channels) {
@@ -645,12 +840,21 @@ wave_format <- function(wave, sample_rate, sample_size, channels) {
 #' @param map_type An integer. Material map type.
 #' @param texture A texture.
 #'
+#' @return `model`, invisibly. The model is modified in place, so the result
+#'   does not need to be assigned.
+#'
 #' @eval .family_seealso("set_model_texture")
 #'
-#' @examplesIf FALSE
-#' model <- load_model("model.obj")
-#' tex <- load_texture("texture.png")
-#' set_model_texture(model, 0L, material_map_index$albedo, tex)
+#' @examplesIf has_display()
+#' with_window({
+#'   model <- load_model_from_mesh(gen_mesh_cube(2, 2, 2))
+#'   texture <- load_texture_from_image(gen_image_checked(64L, 64L, 16L, 16L, "orange", "white"))
+#'   set_model_texture(model, 0L, material_map_index$albedo, texture)
+#'   img <- raylibr_screenshot_3d(function() draw_model(model, c(0, 1, 0), 1, "white"))
+#'   unload_model(model)
+#'   unload_texture(texture)
+#'   img
+#' })
 #'
 #' @export
 set_model_texture <- function(model, material_id, map_type, texture) {
@@ -670,12 +874,22 @@ set_model_texture <- function(model, material_id, map_type, texture) {
 #' @param map_type An integer. Material map type.
 #' @param texture A texture.
 #'
+#' @return `material`, invisibly. The material is modified in place, so the
+#'   result does not need to be assigned.
+#'
 #' @eval .family_seealso("set_material_texture")
 #'
-#' @examplesIf FALSE
-#' mat <- load_material_default()
-#' tex <- load_texture("texture.png")
-#' set_material_texture(mat, material_map_index$albedo, tex)
+#' @examplesIf has_display()
+#' with_window({
+#'   mesh <- gen_mesh_sphere(1.5, 16L, 16L)
+#'   material <- load_material_default()
+#'   texture <- load_texture_from_image(gen_image_checked(64L, 64L, 8L, 8L, "purple", "white"))
+#'   set_material_texture(material, material_map_index$albedo, texture)
+#'   img <- raylibr_screenshot_3d(function() draw_mesh(mesh, material, matrix_translate(0, 1.5, 0)))
+#'   unload_mesh(mesh)
+#'   unload_texture(texture)
+#'   img
+#' })
 #'
 #' @export
 set_material_texture <- function(material, map_type, texture) {
@@ -694,11 +908,20 @@ set_material_texture <- function(material, map_type, texture) {
 #' @param mesh_id An integer. Mesh index.
 #' @param material_id An integer. Material index.
 #'
+#' @return `model`, invisibly. The model is modified in place, so the result
+#'   does not need to be assigned.
+#'
 #' @eval .family_seealso("set_model_mesh_material")
 #'
-#' @examplesIf FALSE
-#' model <- load_model("model.obj")
-#' set_model_mesh_material(model, 0L, 0L)
+#' @examplesIf has_display()
+#' with_window({
+#'   # A model made from one mesh has one mesh and one material, both with index 0
+#'   model <- load_model_from_mesh(gen_mesh_cube(2, 2, 2))
+#'   set_model_mesh_material(model, 0L, 0L)
+#'   img <- raylibr_screenshot_3d(function() draw_model(model, c(0, 1, 0), 1, "skyblue"))
+#'   unload_model(model)
+#'   img
+#' })
 #'
 #' @export
 set_model_mesh_material <- function(model, mesh_id, material_id) {
@@ -715,11 +938,18 @@ set_model_mesh_material <- function(model, mesh_id, material_id) {
 #'
 #' @param mesh A mesh.
 #'
+#' @return `mesh`, invisibly. The mesh is modified in place, so the result
+#'   does not need to be assigned.
+#'
 #' @eval .family_seealso("gen_mesh_tangents")
 #'
-#' @examplesIf FALSE
-#' mesh <- gen_mesh_cube(1.0, 1.0, 1.0)
-#' gen_mesh_tangents(mesh)
+#' @examplesIf has_display()
+#' with_window({
+#'   # Tangents are needed by shaders that use normal maps
+#'   mesh <- gen_mesh_sphere(1, 16L, 16L)
+#'   gen_mesh_tangents(mesh)
+#'   unload_mesh(mesh)
+#' })
 #'
 #' @export
 gen_mesh_tangents <- function(mesh) {
@@ -735,11 +965,22 @@ gen_mesh_tangents <- function(mesh) {
 #' @param mesh A mesh.
 #' @param dynamic A logical. Whether the mesh data is dynamic.
 #'
+#' @return `mesh`, invisibly. The mesh is modified in place: it gets the ids
+#'   of its vertex array and buffers on the GPU.
+#'
+#' @details
+#' The `gen_mesh_*()` functions upload their meshes already; uploading a
+#' mesh a second time does nothing except log a warning.
+#'
 #' @eval .family_seealso("upload_mesh")
 #'
-#' @examplesIf FALSE
-#' mesh <- gen_mesh_cube(1.0, 1.0, 1.0)
-#' upload_mesh(mesh, FALSE)
+#' @examplesIf has_display()
+#' with_window({
+#'   mesh <- gen_mesh_cube(1, 1, 1)
+#'   # Already uploaded by gen_mesh_cube(), so raylib only logs a warning
+#'   upload_mesh(mesh, FALSE)
+#'   unload_mesh(mesh)
+#' })
 #'
 #' @export
 upload_mesh <- function(mesh, dynamic) {
@@ -761,11 +1002,16 @@ upload_mesh <- function(mesh, dynamic) {
 #' @param thick An integer. Line thickness.
 #' @param color A color.
 #'
+#' @return `dst`, invisibly. The image is modified in place, so the result
+#'   does not need to be assigned.
+#'
 #' @eval .family_seealso("image_draw_line_ex")
 #'
-#' @examplesIf FALSE
-#' img <- gen_image_color(100, 100, "white")
-#' image_draw_line_ex(img, c(0, 0), c(100, 100), 2L, "red")
+#' @examples
+#' img <- gen_image_color(100L, 100L, "white")
+#' image_draw_line_ex(img, c(10, 10), c(90, 90), 5L, "red")
+#' img
+#' unload_image(img)
 #'
 #' @export
 image_draw_line_ex <- function(dst, start, end, thick, color) {
@@ -786,11 +1032,17 @@ image_draw_line_ex <- function(dst, start, end, thick, color) {
 #' @param v3 A numeric vector of length 2.
 #' @param color A color.
 #'
+#' @return `dst`, invisibly. The image is modified in place, so the result
+#'   does not need to be assigned.
+#'
 #' @eval .family_seealso("image_draw_triangle")
 #'
-#' @examplesIf FALSE
-#' img <- gen_image_color(200, 200, "white")
+#' @examples
+#' img <- gen_image_color(200L, 200L, "white")
+#' # Vertices in counter-clockwise order
 #' image_draw_triangle(img, c(100, 10), c(10, 190), c(190, 190), "blue")
+#' img
+#' unload_image(img)
 #'
 #' @export
 image_draw_triangle <- function(dst, v1, v2, v3, color) {
@@ -812,13 +1064,20 @@ image_draw_triangle <- function(dst, v1, v2, v3, color) {
 #' @param material A material.
 #' @param transforms A list of 4x4 numeric matrices.
 #'
+#' @return No return value, called for the side effect of drawing.
+#'
 #' @eval .family_seealso("draw_mesh_instanced")
 #'
-#' @examplesIf FALSE
-#' mesh <- gen_mesh_cube(1.0, 1.0, 1.0)
-#' mat <- load_material_default()
-#' transforms <- list(diag(4), diag(4))
-#' draw_mesh_instanced(mesh, mat, transforms)
+#' @examplesIf has_display()
+#' with_window({
+#'   mesh <- gen_mesh_cube(1, 1, 1)
+#'   material <- load_material_default()
+#'   # One transform per instance: a row of cubes along the x axis
+#'   transforms <- lapply(-2:2, function(i) matrix_translate(i * 1.5, 0.5, 0))
+#'   img <- raylibr_screenshot_3d(function() draw_mesh_instanced(mesh, material, transforms))
+#'   unload_mesh(mesh)
+#'   img
+#' })
 #'
 #' @export
 draw_mesh_instanced <- function(mesh, material, transforms) {
@@ -837,7 +1096,9 @@ draw_mesh_instanced <- function(mesh, material, transforms) {
 #' @param v1 A numeric vector of length 3.
 #' @param v2 A numeric vector of length 3.
 #'
-#' @return A list with elements `v1` and `v2`, both numeric vectors of length 3.
+#' @return A list with elements `v1` and `v2`, numeric vectors of length 3
+#'   (x, y, z): `v1` normalized, and `v2` made perpendicular to `v1` and
+#'   normalized.
 #'
 #' @eval .family_seealso("vector3_ortho_normalize")
 #'
@@ -859,7 +1120,9 @@ vector3_ortho_normalize <- function(v1, v2) {
 #'
 #' @param q A numeric vector of length 4 (quaternion).
 #'
-#' @return A list with elements `axis` (numeric vector of length 3) and `angle` (number).
+#' @return A list with elements `axis`, the rotation axis as a numeric vector
+#'   of length 3 (x, y, z), and `angle`, the rotation angle in radians (a
+#'   single number).
 #'
 #' @eval .family_seealso("quaternion_to_axis_angle")
 #'
@@ -880,8 +1143,10 @@ quaternion_to_axis_angle <- function(q) {
 #'
 #' @param mat A 4x4 numeric matrix.
 #'
-#' @return A list with elements `translation` (numeric vector of length 3),
-#'   `rotation` (numeric vector of length 4, quaternion), and `scale` (numeric vector of length 3).
+#' @return A list with elements `translation`, a numeric vector of length 3
+#'   (x, y, z); `rotation`, a quaternion as a numeric vector of length 4 (x,
+#'   y, z, w); and `scale`, a numeric vector of length 3 with the scale factor
+#'   along each axis.
 #'
 #' @eval .family_seealso("matrix_decompose")
 #'
@@ -903,7 +1168,7 @@ matrix_decompose <- function(mat) {
 #'
 #' @param camera A camera_3d.
 #'
-#' @return A numeric vector of length 3.
+#' @return A numeric vector of length 3 (x, y, z): the normalized direction the camera looks in, from its position to its target.
 #'
 #' @eval .family_seealso("get_camera_forward")
 #'
@@ -921,7 +1186,7 @@ get_camera_forward <- function(camera) {
 #'
 #' @param camera A camera_3d.
 #'
-#' @return A numeric vector of length 3.
+#' @return A numeric vector of length 3 (x, y, z): the normalized up direction of the camera.
 #'
 #' @eval .family_seealso("get_camera_up")
 #'
@@ -939,7 +1204,7 @@ get_camera_up <- function(camera) {
 #'
 #' @param camera A camera_3d.
 #'
-#' @return A numeric vector of length 3.
+#' @return A numeric vector of length 3 (x, y, z): the normalized direction to the right of the camera.
 #'
 #' @eval .family_seealso("get_camera_right")
 #'
@@ -957,7 +1222,8 @@ get_camera_right <- function(camera) {
 #'
 #' @param camera A camera_3d.
 #'
-#' @return A 4x4 numeric matrix.
+#' @return A 4 x 4 numeric matrix: the view matrix of the camera, which
+#'   transforms world coordinates to camera coordinates.
 #'
 #' @eval .family_seealso("get_camera_view_matrix")
 #'
@@ -976,7 +1242,8 @@ get_camera_view_matrix <- function(camera) {
 #' @param camera A camera_3d.
 #' @param aspect A number. Screen aspect ratio (width/height).
 #'
-#' @return A 4x4 numeric matrix.
+#' @return A 4 x 4 numeric matrix: the perspective or orthographic projection
+#'   matrix of the camera for the given aspect ratio.
 #'
 #' @eval .family_seealso("get_camera_projection_matrix")
 #'
@@ -996,6 +1263,9 @@ get_camera_projection_matrix <- function(camera, aspect) {
 #' @param camera A camera_3d.
 #' @param distance A number.
 #' @param move_in_world_plane A logical.
+#'
+#' @return `camera`, invisibly. The camera is modified in place, so the
+#'   result does not need to be assigned.
 #'
 #' @eval .family_seealso("camera_move_forward")
 #'
@@ -1017,6 +1287,9 @@ camera_move_forward <- function(camera, distance, move_in_world_plane) {
 #' @param camera A camera_3d.
 #' @param distance A number.
 #'
+#' @return `camera`, invisibly. The camera is modified in place, so the
+#'   result does not need to be assigned.
+#'
 #' @eval .family_seealso("camera_move_up")
 #'
 #' @examples
@@ -1036,6 +1309,9 @@ camera_move_up <- function(camera, distance) {
 #' @param camera A camera_3d.
 #' @param distance A number.
 #' @param move_in_world_plane A logical.
+#'
+#' @return `camera`, invisibly. The camera is modified in place, so the
+#'   result does not need to be assigned.
 #'
 #' @eval .family_seealso("camera_move_right")
 #'
@@ -1057,6 +1333,9 @@ camera_move_right <- function(camera, distance, move_in_world_plane) {
 #' @param camera A camera_3d.
 #' @param delta A number.
 #'
+#' @return `camera`, invisibly. The camera is modified in place, so the
+#'   result does not need to be assigned.
+#'
 #' @eval .family_seealso("camera_move_to_target")
 #'
 #' @examples
@@ -1076,6 +1355,9 @@ camera_move_to_target <- function(camera, delta) {
 #' @param camera A camera_3d.
 #' @param angle A number. Rotation angle in radians.
 #' @param rotate_around_target A logical.
+#'
+#' @return `camera`, invisibly. The camera is modified in place, so the
+#'   result does not need to be assigned.
 #'
 #' @eval .family_seealso("camera_yaw")
 #'
@@ -1100,6 +1382,9 @@ camera_yaw <- function(camera, angle, rotate_around_target) {
 #' @param rotate_around_target A logical.
 #' @param rotate_up A logical.
 #'
+#' @return `camera`, invisibly. The camera is modified in place, so the
+#'   result does not need to be assigned.
+#'
 #' @eval .family_seealso("camera_pitch")
 #'
 #' @examples
@@ -1121,6 +1406,9 @@ camera_pitch <- function(camera, angle, lock_view, rotate_around_target, rotate_
 #'
 #' @param camera A camera_3d.
 #' @param angle A number. Rotation angle in radians.
+#'
+#' @return `camera`, invisibly. The camera is modified in place, so the
+#'   result does not need to be assigned.
 #'
 #' @eval .family_seealso("camera_roll")
 #'
@@ -1148,17 +1436,32 @@ camera_roll <- function(camera, angle) {
 #' @param scroll A numeric vector of length 2 (current scroll offset).
 #' @param view A rectangle (current view area).
 #'
-#' @return A list with \code{result} (integer), \code{scroll} (numeric vector of length 2),
-#'   and \code{view} (rectangle).
+#' @return A list with `result`, a single integer (always 0); `scroll`, the
+#'   updated scroll offset as a numeric vector of length 2 (x, y), in pixels;
+#'   and `view`, the visible part of the panel as a rectangle, to use with
+#'   [begin_scissor_mode()] when drawing the content.
 #'
 #' @eval .family_seealso("gui_scroll_panel")
 #'
-#' @examplesIf FALSE
-#' gui_scroll_panel(
-#'   rectangle(10, 10, 200, 200), "Panel",
-#'   rectangle(0, 0, 400, 400), c(0, 0),
-#'   rectangle(0, 0, 200, 200)
-#' )
+#' @examplesIf has_display()
+#' state <- new.env()
+#' state$scroll <- c(0, -50)
+#' img <- raylibr_screenshot(function() {
+#'   panel <- gui_scroll_panel(rectangle(20, 20, 300, 200), "Scroll panel",
+#'                             rectangle(0, 0, 500, 400), state$scroll,
+#'                             rectangle(0, 0, 0, 0))
+#'   state$scroll <- panel$scroll
+#'   view <- panel$view
+#'   begin_scissor_mode(as.integer(view$x), as.integer(view$y),
+#'                      as.integer(view$width), as.integer(view$height))
+#'   # Content scrolls with the panel: offset its position by the scroll offset
+#'   x <- as.integer(view$x + 150 + state$scroll[1])
+#'   y <- as.integer(view$y + 150 + state$scroll[2])
+#'   draw_circle(x, y, 80, "orange")
+#'   end_scissor_mode()
+#' })
+#' state$scroll
+#' img
 #'
 #' @export
 gui_scroll_panel <- function(bounds, text, content, scroll, view) {
@@ -1178,12 +1481,19 @@ gui_scroll_panel <- function(bounds, text, content, scroll, view) {
 #' @param text_size An integer (max text size).
 #' @param edit_mode A logical.
 #'
-#' @return A list with \code{result} (integer) and \code{text} (string).
+#' @return A list with `result`, a single integer that is 1 when the user
+#'   clicked the box or pressed Enter (to toggle `edit_mode`) and 0
+#'   otherwise, and `text`, the (edited) text as a single string.
 #'
 #' @eval .family_seealso("gui_text_box")
 #'
-#' @examplesIf FALSE
-#' gui_text_box(rectangle(10, 10, 200, 30), "Hello", 64L, FALSE)
+#' @examplesIf has_display()
+#' state <- new.env()
+#' img <- raylibr_screenshot(function() {
+#'   state$box <- gui_text_box(rectangle(20, 20, 250, 40), "Hello, raygui!", 64L, FALSE)
+#' })
+#' state$box
+#' img
 #'
 #' @export
 gui_text_box <- function(bounds, text, text_size, edit_mode) {
@@ -1204,16 +1514,24 @@ gui_text_box <- function(bounds, text, text_size, edit_mode) {
 #' @param btn_active An integer (current active button).
 #' @param secret_view_active A logical.
 #'
-#' @return A list with \code{result} (integer), \code{text} (string),
-#'   \code{btn_active} (integer), and \code{secret_view_active} (logical).
+#' @return A list with `result`, a single integer that is 1 if one of the
+#'   buttons or the close button was clicked and 0 otherwise; `text`, the
+#'   (edited) text as a single string; `btn_active`, a single integer: the
+#'   number of the button that was clicked (1 for the first button), or 0
+#'   for the close button; and `secret_view_active`, a single logical that is
+#'   `TRUE` if a secret text is shown as plain text.
 #'
 #' @eval .family_seealso("gui_text_input_box")
 #'
-#' @examplesIf FALSE
-#' gui_text_input_box(
-#'   rectangle(100, 100, 400, 200), "Title", "Enter text:",
-#'   "", 256L, "Ok;Cancel", 0L, FALSE
-#' )
+#' @examplesIf has_display()
+#' state <- new.env()
+#' img <- raylibr_screenshot(function() {
+#'   state$input <- gui_text_input_box(rectangle(100, 100, 400, 200), "Name",
+#'                                     "What is your name?", "Ada", 64L,
+#'                                     "Ok;Cancel", 0L, FALSE)
+#' })
+#' state$input$btn_active
+#' img
 #'
 #' @export
 gui_text_input_box <- function(bounds, title, message, text, text_size, btn_text,
@@ -1233,13 +1551,20 @@ gui_text_input_box <- function(bounds, title, message, text, text_size, btn_text
 #' @param value A number (current float value).
 #' @param edit_mode A logical.
 #'
-#' @return A list with \code{result} (integer), \code{text_value} (string),
-#'   and \code{value} (number).
+#' @return A list with `result`, a single integer that is 1 when the user
+#'   clicked the box or pressed Enter (to toggle `edit_mode`) and 0
+#'   otherwise; `text_value`, the text shown in the box as a single string;
+#'   and `value`, the number parsed from it.
 #'
 #' @eval .family_seealso("gui_value_box_float")
 #'
-#' @examplesIf FALSE
-#' gui_value_box_float(rectangle(10, 10, 100, 30), "Value:", "0.0", 0.0, FALSE)
+#' @examplesIf has_display()
+#' state <- new.env()
+#' img <- raylibr_screenshot(function() {
+#'   state$box <- gui_value_box_float(rectangle(120, 20, 120, 30), "Speed ", "2.5", 2.5, FALSE)
+#' })
+#' state$box$value
+#' img
 #'
 #' @export
 gui_value_box_float <- function(bounds, text, text_value, value, edit_mode) {
@@ -1267,7 +1592,8 @@ gui_value_box_float <- function(bounds, text, text_value, value, edit_mode) {
 #'   \code{"default"}). When \code{NULL} (the default), no cursor rule is
 #'   emitted.
 #'
-#' @return The output file path (invisibly). Also copies required
+#' @return A single string, invisibly: the path of the HTML file that was
+#'   written. Also copies required
 #'   JavaScript helper files (\code{coi-serviceworker.js},
 #'   \code{raylibr-host.js}, \code{raylibr-audio.js}) to the output
 #'   directory if they are not already present.
@@ -1292,9 +1618,24 @@ gui_value_box_float <- function(bounds, text, text_value, value, edit_mode) {
 #' single-character fallback so letter, digit, and punctuation keys
 #' work without explicit map entries.
 #'
-#' @examplesIf FALSE
-#' export_html("game.R")
-#' export_html("game.R", "output/game.html", title = "My Game")
+#' @examples
+#' script <- tempfile(fileext = ".R")
+#' writeLines(c(
+#'   'library(raylibr)',
+#'   'init_window(400L, 300L, "Hello")',
+#'   'while (!window_should_close()) {',
+#'   '  begin_drawing()',
+#'   '  clear_background("white")',
+#'   '  draw_text("Hello, browser!", 100L, 140L, 20L, "black")',
+#'   '  end_drawing()',
+#'   '}',
+#'   'close_window()'
+#' ), script)
+#' out_dir <- file.path(tempdir(), "game")
+#' dir.create(out_dir)
+#' export_html(script, file.path(out_dir, "index.html"))
+#' list.files(out_dir)
+#' unlink(c(script, out_dir), recursive = TRUE)
 #'
 #' @eval .family_seealso("export_html")
 #'

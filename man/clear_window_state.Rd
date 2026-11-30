@@ -9,6 +9,9 @@ clear_window_state(flags)
 \arguments{
 \item{flags}{A non-negative integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Clear window configuration state flags.
 }

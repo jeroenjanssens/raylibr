@@ -7,7 +7,7 @@
 get_clipboard_image()
 }
 \value{
-An image
+An object of class \code{image}: the current clipboard image content, or an image with no data if the clipboard does not contain an image. Free it with \code{\link[=unload_image]{unload_image()}} when no longer needed.
 }
 \description{
 Get clipboard image content.
@@ -19,14 +19,24 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-get_clipboard_image()
+\dontshow{if (interactive() && has_display()) withAutoprint(\{ # examplesIf}
+# Reading the clipboard requires an active user session; guarded accordingly.
+with_window({
+  img <- get_clipboard_image()
+  if (is_image_valid(img)) {
+    unload_image(img)
+    TRUE
+  } else {
+    FALSE
+  }
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{
 \ifelse{latex}{The other topics in the Utility section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other Utility:
 \code{\link{get_clipboard_text}()},
 \code{\link{get_random_value}()},
+\code{\link{has_display}()},
 \code{\link{open_url}()},
 \code{\link{raylib_version}()},
 \code{\link{raylibr_resource}()},
@@ -38,6 +48,7 @@ get_clipboard_image()
 \code{\link{set_random_seed}()},
 \code{\link{set_trace_log_level}()},
 \code{\link{take_screenshot}()},
-\code{\link{wait_time}()}
+\code{\link{wait_time}()},
+\code{\link{with_window}()}
 }
 }

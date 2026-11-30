@@ -14,7 +14,7 @@ get_text_between(text, begin, end)
 \item{end}{A string.}
 }
 \value{
-A string
+A single string: the substring of \code{text} found between the first occurrence of \code{begin} and the next occurrence of \code{end}, or an empty string if the delimiters are not found.
 }
 \description{
 Get text between two strings.
@@ -26,9 +26,8 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-get_text_between("Hello", "text", "text")
-\dontshow{\}) # examplesIf}
+get_text_between("say [hello] world", "[", "]")
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the Text & fonts section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other Text & fonts:

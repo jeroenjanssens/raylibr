@@ -10,7 +10,7 @@ is_mouse_button_up(button)
 \item{button}{An integer.}
 }
 \value{
-A logical
+\code{TRUE} if \code{button} is not currently being pressed, otherwise \code{FALSE}.
 }
 \description{
 Check if a mouse button is NOT being pressed.

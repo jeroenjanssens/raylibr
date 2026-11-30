@@ -10,7 +10,7 @@ color_to_hsv(color)
 \item{color}{A color.}
 }
 \value{
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): the hue (0 to 360 degrees), saturation (0 to 1), and value (0 to 1) of \code{color}.
 }
 \description{
 Get HSV values for a Color, hue \[0..360\], saturation/value \[0..1\].

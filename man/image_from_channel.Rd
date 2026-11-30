@@ -12,7 +12,7 @@ image_from_channel(image, selected_channel)
 \item{selected_channel}{An integer.}
 }
 \value{
-An image
+An object of class \code{image}: a new GRAYSCALE image containing only the channel selected by \code{selected_channel} from \code{image}. Free it with \code{\link[=unload_image]{unload_image()}} when no longer needed.
 }
 \description{
 Create an image from a selected channel of another image (GRAYSCALE).

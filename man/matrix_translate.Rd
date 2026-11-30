@@ -14,7 +14,7 @@ matrix_translate(x, y, z)
 \item{z}{A number.}
 }
 \value{
-A 4x4 numeric matrix
+A 4 x 4 numeric matrix: the translation matrix that moves by (\code{x}, \code{y}, \code{z}).
 }
 \description{
 Matrix Translate

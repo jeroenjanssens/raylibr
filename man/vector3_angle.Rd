@@ -12,7 +12,7 @@ vector3_angle(v1, v2)
 \item{v2}{A numeric vector of length 3.}
 }
 \value{
-A number
+A single number: the angle in radians between \code{v1} and \code{v2}, in the range [0, pi].
 }
 \description{
 Vector3 Angle

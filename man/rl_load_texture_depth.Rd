@@ -14,13 +14,16 @@ rl_load_texture_depth(width, height, use_render_buffer)
 \item{use_render_buffer}{A logical.}
 }
 \value{
-An integer
+A single integer: the OpenGL ID of the depth texture or renderbuffer created with the given dimensions, or 0 on failure.
 }
 \description{
 Rl Load Texture Depth
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_load_texture_depth(800L, 450L, TRUE)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  depth_id <- rl_load_texture_depth(256L, 256L, FALSE)
+  rl_unload_texture(depth_id)
+})
 \dontshow{\}) # examplesIf}
 }

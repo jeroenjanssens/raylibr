@@ -14,7 +14,7 @@ text_replace_alloc(text, search, replacement)
 \item{replacement}{A string.}
 }
 \value{
-A string
+A single string: a new string with every occurrence of \code{search} in \code{text} replaced by \code{replacement}.
 }
 \description{
 Replace text string with new string, memory must be MemFree().
@@ -26,9 +26,9 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-text_replace_alloc("Hello", "text", "text")
-\dontshow{\}) # examplesIf}
+# Same result as text_replace(); in C, the result is newly allocated memory
+text_replace_alloc("one fish, two fish", "fish", "cat")
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the Text & fonts section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other Text & fonts:

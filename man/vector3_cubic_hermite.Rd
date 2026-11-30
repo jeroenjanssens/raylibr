@@ -18,7 +18,7 @@ vector3_cubic_hermite(v1, tangent1, v2, tangent2, amount)
 \item{amount}{A number.}
 }
 \value{
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): the cubic Hermite spline interpolation between \code{v1} and \code{v2} at \code{amount}, using \code{tangent1} and \code{tangent2} as tangent vectors.
 }
 \description{
 Vector3 Cubic Hermite

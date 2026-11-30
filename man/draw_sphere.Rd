@@ -13,6 +13,9 @@ draw_sphere(center_pos, radius, color)
 
 \item{color}{A color.}
 }
+\value{
+No return value, called for the side effect of drawing.
+}
 \description{
 Draw sphere.
 }
@@ -23,7 +26,7 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (raylibr:::has_display()) withAutoprint(\{ # examplesIf}
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
 raylibr_screenshot_3d(function() draw_sphere(c(0, 0, 0), 1.0, "red"))
 \dontshow{\}) # examplesIf}
 }
@@ -76,7 +79,6 @@ raylibr_screenshot_3d(function() draw_sphere(c(0, 0, 0), 1.0, "red"))
 \code{\link{get_mesh_bounding_box}()},
 \code{\link{get_model_bounding_box}()},
 \code{\link{is_material_valid}()},
-\code{\link{is_model_animation_valid}()},
 \code{\link{is_model_valid}()},
 \code{\link{load_material_default}()},
 \code{\link{load_model}()},
@@ -87,8 +89,6 @@ raylibr_screenshot_3d(function() draw_sphere(c(0, 0, 0), 1.0, "red"))
 \code{\link{unload_material}()},
 \code{\link{unload_mesh}()},
 \code{\link{unload_model}()},
-\code{\link{update_model_animation}()},
-\code{\link{update_model_animation_ex}()},
 \code{\link{upload_mesh}()}
 }
 }

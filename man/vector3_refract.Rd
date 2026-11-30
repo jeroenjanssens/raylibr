@@ -14,7 +14,7 @@ vector3_refract(v, n, r)
 \item{r}{A number.}
 }
 \value{
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): the refracted direction of \code{v} through a surface with unit normal \code{n} and index-of-refraction ratio \code{r}, or the zero vector if total internal reflection occurs.
 }
 \description{
 Vector3 Refract

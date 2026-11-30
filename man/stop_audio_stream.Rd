@@ -9,6 +9,9 @@ stop_audio_stream(stream)
 \arguments{
 \item{stream}{An audio_stream.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Stop audio stream.
 }
@@ -19,8 +22,15 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-stop_audio_stream(load_audio_stream(44100L, 16L, 1L))
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+init_audio_device()
+stream <- load_audio_stream(22050L, 16L, 1L)
+play_audio_stream(stream)
+is_audio_stream_playing(stream)
+is_audio_stream_processed(stream)
+stop_audio_stream(stream)
+unload_audio_stream(stream)
+close_audio_device()
 \dontshow{\}) # examplesIf}
 }
 \seealso{

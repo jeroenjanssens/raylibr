@@ -14,7 +14,7 @@ text_subtext(text, position, length)
 \item{length}{An integer.}
 }
 \value{
-A string
+A single string: the substring of \code{text} starting at byte \code{position} with \code{length} bytes.
 }
 \description{
 Get a piece of a text string.
@@ -26,9 +26,8 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-text_subtext("Hello", 0L, 0L)
-\dontshow{\}) # examplesIf}
+text_subtext("hello world", 6L, 5L)
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the Text & fonts section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other Text & fonts:

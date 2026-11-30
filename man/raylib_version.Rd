@@ -7,7 +7,8 @@
 raylib_version()
 }
 \value{
-A string
+A single string: the version of the bundled raylib library, e.g.
+\code{"6.0"}.
 }
 \description{
 Get the version of the Raylib library that is being used.
@@ -21,6 +22,7 @@ raylib_version()
 \code{\link{get_clipboard_image}()},
 \code{\link{get_clipboard_text}()},
 \code{\link{get_random_value}()},
+\code{\link{has_display}()},
 \code{\link{open_url}()},
 \code{\link{raylibr_resource}()},
 \code{\link{raylibr_screenshot}()},
@@ -31,6 +33,7 @@ raylib_version()
 \code{\link{set_random_seed}()},
 \code{\link{set_trace_log_level}()},
 \code{\link{take_screenshot}()},
-\code{\link{wait_time}()}
+\code{\link{wait_time}()},
+\code{\link{with_window}()}
 }
 }

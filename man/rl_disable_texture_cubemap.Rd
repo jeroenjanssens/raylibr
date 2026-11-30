@@ -6,11 +6,18 @@
 \usage{
 rl_disable_texture_cubemap()
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Disable Texture Cubemap
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_disable_texture_cubemap()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  id <- rl_get_texture_id_default()
+  rl_enable_texture_cubemap(id)
+  rl_disable_texture_cubemap()
+})
 \dontshow{\}) # examplesIf}
 }

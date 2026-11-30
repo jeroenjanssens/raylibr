@@ -10,7 +10,7 @@ text_length(text)
 \item{text}{A string.}
 }
 \value{
-An integer
+A single integer: the number of bytes in \code{text} up to (but not including) the null terminator.
 }
 \description{
 Get text length, checks for '\0' ending.
@@ -22,9 +22,9 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-text_length("Hello")
-\dontshow{\}) # examplesIf}
+text_length("hello")
+text_length("")
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the Text & fonts section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other Text & fonts:

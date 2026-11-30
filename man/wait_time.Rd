@@ -9,6 +9,9 @@ wait_time(seconds)
 \arguments{
 \item{seconds}{A number.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Wait for some time (halt program execution).
 }
@@ -19,8 +22,10 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-wait_time(0.0)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  wait_time(0.01)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{
@@ -28,6 +33,7 @@ wait_time(0.0)
 \code{\link{get_clipboard_image}()},
 \code{\link{get_clipboard_text}()},
 \code{\link{get_random_value}()},
+\code{\link{has_display}()},
 \code{\link{open_url}()},
 \code{\link{raylib_version}()},
 \code{\link{raylibr_resource}()},
@@ -38,6 +44,7 @@ wait_time(0.0)
 \code{\link{set_exit_key}()},
 \code{\link{set_random_seed}()},
 \code{\link{set_trace_log_level}()},
-\code{\link{take_screenshot}()}
+\code{\link{take_screenshot}()},
+\code{\link{with_window}()}
 }
 }

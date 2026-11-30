@@ -11,6 +11,9 @@
 #' | `changed` | 2 |
 #' | `tab_close` | 4 |
 #'
+#' @docType data
+#' @format A named list of 4 integers: the raygui values of the names in the table.
+#'
 #' @examples
 #' gui_result$none
 #' gui_result$pressed
@@ -37,6 +40,9 @@ gui_result <- list(
 #' | `pressed` | 2 |
 #' | `disabled` | 3 |
 #'
+#' @docType data
+#' @format A named list of 4 integers: the raygui values of the names in the table.
+#'
 #' @examples
 #' gui_state$normal
 #' gui_state$focused
@@ -62,6 +68,9 @@ gui_state <- list(
 #' | `center` | 1 |
 #' | `right` | 2 |
 #'
+#' @docType data
+#' @format A named list of 3 integers: the raygui values of the names in the table.
+#'
 #' @examples
 #' gui_text_alignment$left
 #' gui_text_alignment$center
@@ -86,6 +95,9 @@ gui_text_alignment <- list(
 #' | `middle` | 1 |
 #' | `bottom` | 2 |
 #'
+#' @docType data
+#' @format A named list of 3 integers: the raygui values of the names in the table.
+#'
 #' @examples
 #' gui_text_alignment_vertical$top
 #' gui_text_alignment_vertical$middle
@@ -109,6 +121,9 @@ gui_text_alignment_vertical <- list(
 #' | `none` | 0 |
 #' | `char` | 1 |
 #' | `word` | 2 |
+#'
+#' @docType data
+#' @format A named list of 3 integers: the raygui values of the names in the table.
 #'
 #' @examples
 #' gui_text_wrap_mode$none
@@ -146,6 +161,9 @@ gui_text_wrap_mode <- list(
 #' | `colorpicker` | 13 |
 #' | `scrollbar` | 14 |
 #' | `statusbar` | 15 |
+#'
+#' @docType data
+#' @format A named list of 16 integers: the raygui values of the names in the table.
 #'
 #' @examples
 #' gui_control$default
@@ -197,6 +215,9 @@ gui_control <- list(
 #' | `text_alignment` | 14 |
 #' | `baseprop16` | 15 |
 #'
+#' @docType data
+#' @format A named list of 16 integers: the raygui values of the names in the table.
+#'
 #' @examples
 #' gui_control_property$border_color_normal
 #' gui_control_property$base_color_pressed
@@ -239,6 +260,9 @@ gui_control_property <- list(
 #' | `text_wrap_mode` | 22 |
 #' | `extprop08` | 23 |
 #'
+#' @docType data
+#' @format A named list of 8 integers: the raygui values of the names in the table.
+#'
 #' @examples
 #' gui_default_property$text_size
 #' gui_default_property$background_color
@@ -267,6 +291,9 @@ gui_default_property <- list(
 #' | `group_padding` | 16 |
 #' | `group_width_full` | 17 |
 #'
+#' @docType data
+#' @format A named list of 2 integers: the raygui values of the names in the table.
+#'
 #' @examples
 #' gui_toggle_property$group_padding
 #' gui_toggle_property$group_width_full
@@ -288,6 +315,9 @@ gui_toggle_property <- list(
 #' | `slider_width` | 16 |
 #' | `slider_padding` | 17 |
 #'
+#' @docType data
+#' @format A named list of 2 integers: the raygui values of the names in the table.
+#'
 #' @examples
 #' gui_slider_property$slider_width
 #' gui_slider_property$slider_padding
@@ -308,6 +338,9 @@ gui_slider_property <- list(
 #' | --- | ---: |
 #' | `progress_padding` | 16 |
 #' | `progress_side` | 17 |
+#'
+#' @docType data
+#' @format A named list of 2 integers: the raygui values of the names in the table.
 #'
 #' @examples
 #' gui_progress_bar_property$progress_padding
@@ -334,6 +367,9 @@ gui_progress_bar_property <- list(
 #' | `scroll_padding` | 20 |
 #' | `scroll_speed` | 21 |
 #'
+#' @docType data
+#' @format A named list of 6 integers: the raygui values of the names in the table.
+#'
 #' @examples
 #' gui_scroll_bar_property$arrows_size
 #' gui_scroll_bar_property$scroll_slider_padding
@@ -359,6 +395,9 @@ gui_scroll_bar_property <- list(
 #' | --- | ---: |
 #' | `check_padding` | 16 |
 #'
+#' @docType data
+#' @format A named list of 1 integers: the raygui values of the names in the table.
+#'
 #' @examples
 #' gui_check_box_property$check_padding
 #'
@@ -377,6 +416,9 @@ gui_check_box_property <- list(
 #' | --- | ---: |
 #' | `combo_button_width` | 16 |
 #' | `combo_button_spacing` | 17 |
+#'
+#' @docType data
+#' @format A named list of 2 integers: the raygui values of the names in the table.
 #'
 #' @examples
 #' gui_combo_box_property$combo_button_width
@@ -401,6 +443,9 @@ gui_combo_box_property <- list(
 #' | `dropdown_arrow_hidden` | 18 |
 #' | `dropdown_roll_up` | 19 |
 #'
+#' @docType data
+#' @format A named list of 4 integers: the raygui values of the names in the table.
+#'
 #' @examples
 #' gui_dropdown_box_property$arrow_padding
 #' gui_dropdown_box_property$dropdown_items_spacing
@@ -424,6 +469,9 @@ gui_dropdown_box_property <- list(
 #' | --- | ---: |
 #' | `text_readonly` | 16 |
 #'
+#' @docType data
+#' @format A named list of 1 integers: the raygui values of the names in the table.
+#'
 #' @examples
 #' gui_text_box_property$text_readonly
 #'
@@ -442,6 +490,9 @@ gui_text_box_property <- list(
 #' | --- | ---: |
 #' | `spinner_button_width` | 16 |
 #' | `spinner_button_spacing` | 17 |
+#'
+#' @docType data
+#' @format A named list of 2 integers: the raygui values of the names in the table.
 #'
 #' @examples
 #' gui_value_box_property$spinner_button_width
@@ -464,6 +515,9 @@ gui_value_box_property <- list(
 #' | `tab_items_width` | 16 |
 #' | `tab_close_button` | 17 |
 #' | `tab_line_side` | 18 |
+#'
+#' @docType data
+#' @format A named list of 3 integers: the raygui values of the names in the table.
 #'
 #' @examples
 #' gui_tab_bar_property$tab_items_width
@@ -491,6 +545,9 @@ gui_tab_bar_property <- list(
 #' | `scrollbar_side` | 19 |
 #' | `list_items_border_normal` | 20 |
 #' | `list_items_border_width` | 21 |
+#'
+#' @docType data
+#' @format A named list of 6 integers: the raygui values of the names in the table.
 #'
 #' @examples
 #' gui_list_view_property$list_items_height
@@ -520,6 +577,9 @@ gui_list_view_property <- list(
 #' | `huebar_padding` | 18 |
 #' | `huebar_selector_height` | 19 |
 #' | `huebar_selector_overflow` | 20 |
+#'
+#' @docType data
+#' @format A named list of 5 integers: the raygui values of the names in the table.
 #'
 #' @examples
 #' gui_color_picker_property$color_selector_size
@@ -800,6 +860,9 @@ gui_color_picker_property <- list(
 #' | `filetype_code_python` | 254 |
 #' | `filetype_code_js` | 255 |
 #' | `filetype_icon` | 256 |
+#'
+#' @docType data
+#' @format A named list of 257 integers: the raygui values of the names in the table.
 #'
 #' @examples
 #' gui_icon$none

@@ -6,11 +6,20 @@
 \usage{
 rl_disable_scissor_test()
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Disable Scissor Test
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_disable_scissor_test()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot(function() {
+  clear_background("darkgray")
+  rl_enable_scissor_test()
+  rl_scissor(80L, 80L, 240L, 140L)
+  draw_rectangle(0L, 0L, 400L, 300L, "gold")
+  rl_disable_scissor_test()
+})
 \dontshow{\}) # examplesIf}
 }

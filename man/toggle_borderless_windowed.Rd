@@ -6,6 +6,9 @@
 \usage{
 toggle_borderless_windowed()
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Toggle window state: borderless windowed, resizes window to match monitor resolution.
 }
@@ -16,8 +19,11 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-toggle_borderless_windowed()
+\dontshow{if (interactive() && has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  toggle_borderless_windowed()
+  toggle_borderless_windowed()
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

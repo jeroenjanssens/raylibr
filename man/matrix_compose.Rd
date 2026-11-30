@@ -14,7 +14,7 @@ matrix_compose(translation, rotation, scale)
 \item{scale}{A numeric vector of length 3.}
 }
 \value{
-A 4x4 numeric matrix
+A 4 x 4 numeric matrix: the transformation matrix built from \code{translation}, \code{rotation}, and \code{scale}.
 }
 \description{
 Matrix Compose

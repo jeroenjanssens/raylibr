@@ -9,6 +9,9 @@ unload_sound_alias(alias)
 \arguments{
 \item{alias}{A sound.}
 }
+\value{
+No return value, called for the side effect of freeing the memory used by \code{alias}.
+}
 \description{
 Unload a sound alias (does not deallocate sample data).
 }
@@ -19,8 +22,15 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-unload_sound_alias(load_sound("sound.wav"))
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+sound <- load_sound(beep)
+alias <- load_sound_alias(sound)
+is_sound_valid(alias)
+unload_sound_alias(alias)
+unload_sound(sound)
+close_audio_device()
 \dontshow{\}) # examplesIf}
 }
 \seealso{

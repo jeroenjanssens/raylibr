@@ -14,7 +14,7 @@ render_texture(id, texture, depth)
 \item{depth}{A texture. Depth buffer attachment texture.}
 }
 \value{
-A render_texture
+An object of class \code{render_texture}: an external pointer to a raylib \code{RenderTexture} struct with the given values. Its fields can be read and changed with \code{$}, e.g. \code{x$id}.
 }
 \description{
 Create a new render_texture object.

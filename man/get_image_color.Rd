@@ -14,7 +14,7 @@ get_image_color(image, x, y)
 \item{y}{An integer.}
 }
 \value{
-A color
+A color (an object of class \code{color}): the RGBA color of the pixel at column \code{x} and row \code{y} of \code{image}.
 }
 \description{
 Get image pixel color at (x, y) position.

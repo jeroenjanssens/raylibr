@@ -14,7 +14,7 @@ vector3_clamp_value(v, min, max)
 \item{max}{A number.}
 }
 \value{
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): \code{v} with its length clamped to [\code{min}, \code{max}], preserving direction.
 }
 \description{
 Vector3 Clamp Value

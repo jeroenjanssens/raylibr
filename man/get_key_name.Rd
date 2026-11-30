@@ -10,7 +10,7 @@ get_key_name(key)
 \item{key}{An integer.}
 }
 \value{
-A string
+A single string: the name of \code{key} on the current keyboard layout (e.g. "q" for \code{key$a} on an AZERTY keyboard), or \code{NULL} for keys without a printable character, such as Enter.
 }
 \description{
 Get name of a QWERTY key on the current keyboard layout (eg returns string 'q' for KEY_A on an AZERTY keyboard).
@@ -22,8 +22,15 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-get_key_name(0L)
-
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  # The name depends on the keyboard layout
+  print(get_key_name(key$a))
+  print(get_key_name(key$slash))
+  # Keys without a printable character have no name
+  get_key_name(key$enter)
+})
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \ifelse{latex}{The other topics in the Input — Keyboard section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other Input — Keyboard:

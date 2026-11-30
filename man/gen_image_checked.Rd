@@ -20,7 +20,7 @@ gen_image_checked(width, height, checks_x, checks_y, col1, col2)
 \item{col2}{A color.}
 }
 \value{
-An image
+An object of class \code{image}: a procedural checkerboard image with \code{checks_x} x \code{checks_y} squares alternating between \code{col1} and \code{col2}. Free it with \code{\link[=unload_image]{unload_image()}} when no longer needed.
 }
 \description{
 Generate image: checked.

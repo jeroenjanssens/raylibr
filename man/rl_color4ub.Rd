@@ -15,11 +15,22 @@ rl_color4ub(r, g, b, a)
 
 \item{a}{A non-negative integer (0-255).}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Color4ub
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_color4ub(255L, 255L, 255L, 255L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot(function() {
+  clear_background("darkgray")
+  rl_begin(4L)  # RL_TRIANGLES
+  rl_color4ub(255L, 100L, 50L, 255L)
+  rl_vertex2f(200.0, 50.0)
+  rl_vertex2f(100.0, 200.0)
+  rl_vertex2f(300.0, 200.0)
+  rl_end()
+})
 \dontshow{\}) # examplesIf}
 }

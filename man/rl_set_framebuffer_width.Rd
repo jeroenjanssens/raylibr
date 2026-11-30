@@ -9,11 +9,18 @@ rl_set_framebuffer_width(width)
 \arguments{
 \item{width}{An integer.}
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Set Framebuffer Width
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_set_framebuffer_width(800L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  old <- rl_get_framebuffer_width()
+  rl_set_framebuffer_width(800L)
+  rl_set_framebuffer_width(old)
+})
 \dontshow{\}) # examplesIf}
 }

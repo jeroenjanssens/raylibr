@@ -9,11 +9,19 @@ rl_unload_texture(id)
 \arguments{
 \item{id}{A non-negative integer.}
 }
+\value{
+No return value, called for the side effect of freeing the memory used by \code{id}.
+}
 \description{
 Rl Unload Texture
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_unload_texture(0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  img <- gen_image_color(64L, 64L, "red")
+  tex <- load_texture_from_image(img)
+  unload_image(img)
+  rl_unload_texture(tex$id)
+})
 \dontshow{\}) # examplesIf}
 }

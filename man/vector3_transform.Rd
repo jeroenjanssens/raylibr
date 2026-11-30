@@ -12,7 +12,7 @@ vector3_transform(v, mat)
 \item{mat}{A 4x4 numeric matrix.}
 }
 \value{
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): \code{v} transformed by 4x4 matrix \code{mat} (applies the full affine transform including translation).
 }
 \description{
 Vector3 Transform

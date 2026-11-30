@@ -5,7 +5,7 @@
 \alias{mouse_button}
 \title{Mouse Button}
 \format{
-An object of class \code{list} of length 7.
+A named list of 7 numbers: the raylib values of the names in the table.
 }
 \usage{
 mouse_button

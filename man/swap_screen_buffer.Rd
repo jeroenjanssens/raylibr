@@ -6,6 +6,9 @@
 \usage{
 swap_screen_buffer()
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Swap back buffer with front buffer (screen drawing).
 }
@@ -16,8 +19,10 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-swap_screen_buffer()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  swap_screen_buffer()
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

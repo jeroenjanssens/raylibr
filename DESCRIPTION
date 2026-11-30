@@ -1,6 +1,6 @@
 Package: raylibr
-Title: R Wrapper for 'Raylib'
-Version: 6.0.6
+Title: Wrapper for 'raylib', a Simple Library for Video Game Programming
+Version: 6.0.7
 Authors@R: c(
     person("Jeroen", "Janssens", email = "jeroen@jeroenjanssens.com", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-5878-8924")),
@@ -23,14 +23,13 @@ Authors@R: c(
     person("Jeffery", "Myers", role = "cph", comment = "fix_win32_compatibility header"),
     person("The Khronos Group Inc.", role = "cph", comment = "OpenGL API definitions in glad")
   )
-Description: Wraps 'Raylib' (<https://www.raylib.com/>), a simple and easy-to-use
+Description: Wraps 'raylib' (<https://www.raylib.com/>), a simple and easy-to-use
     C library for video game programming. Provides R functions for 2D/3D
     rendering, audio, input handling, and GUI via 'raygui'.
 License: MIT + file LICENSE
 Copyright: See file inst/COPYRIGHTS for the bundled libraries.
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.3
 LinkingTo: 
     Rcpp
 SystemRequirements: GNU make, OpenGL. On Linux: X11 development headers
@@ -51,3 +50,4 @@ Suggests:
 Config/testthat/edition: 3
 URL: https://github.com/jeroenjanssens/raylibr, https://raylibr.jeroenjanssens.com/
 BugReports: https://github.com/jeroenjanssens/raylibr/issues
+RoxygenNote: 7.3.3

@@ -12,7 +12,7 @@ quaternion_from_axis_angle(axis, angle)
 \item{angle}{A number.}
 }
 \value{
-A numeric vector of length 4
+A quaternion, as a numeric vector of length 4 (x, y, z, w): the unit quaternion representing a rotation of \code{angle} radians around \code{axis}.
 }
 \description{
 Quaternion From Axis Angle

@@ -6,11 +6,18 @@
 \usage{
 rl_enable_wire_mode()
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Rl Enable Wire Mode
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_enable_wire_mode()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot_3d(function() {
+  rl_enable_wire_mode()
+  draw_sphere(c(0, 0, 0), 1.0, "limegreen")
+  rl_disable_wire_mode()
+})
 \dontshow{\}) # examplesIf}
 }

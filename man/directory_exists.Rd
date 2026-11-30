@@ -10,7 +10,7 @@ directory_exists(dir_path)
 \item{dir_path}{A string.}
 }
 \value{
-A logical
+\code{TRUE} if a directory exists at \code{dir_path}, otherwise \code{FALSE}.
 }
 \description{
 Check if a directory path exists.
@@ -22,9 +22,9 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-directory_exists("file.png")
-\dontshow{\}) # examplesIf}
+directory_exists(tempdir())
+directory_exists(file.path(tempdir(), "no_such_dir_xyz"))
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the File system section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other File system:

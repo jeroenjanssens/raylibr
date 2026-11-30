@@ -10,7 +10,7 @@ file_remove(file_name)
 \item{file_name}{A string.}
 }
 \value{
-An integer
+A single integer: 0 on success, -1 if the file does not exist, or the value returned by the system remove() call on failure.
 }
 \description{
 Remove file (if exists).
@@ -22,9 +22,12 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-file_remove("file.png")
-\dontshow{\}) # examplesIf}
+f <- tempfile()
+writeLines("hello", f)
+file_exists(f)
+file_remove(f)
+file_exists(f)
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the File system section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other File system:

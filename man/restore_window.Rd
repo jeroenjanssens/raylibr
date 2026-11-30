@@ -6,6 +6,9 @@
 \usage{
 restore_window()
 }
+\value{
+No return value, called for side effects.
+}
 \description{
 Restore window from being minimized/maximized.
 }
@@ -16,8 +19,11 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-restore_window()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  maximize_window()
+  restore_window()
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

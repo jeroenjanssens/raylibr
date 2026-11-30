@@ -12,7 +12,7 @@ gen_mesh_heightmap(heightmap, size)
 \item{size}{A numeric vector of length 3.}
 }
 \value{
-A mesh
+An object of class \code{mesh}: a terrain mesh built from \code{heightmap}, where pixel brightness determines vertex height; \code{size} sets the world-space dimensions. Free it with \code{\link[=unload_mesh]{unload_mesh()}} when no longer needed.
 }
 \description{
 Generate heightmap mesh from image data.
@@ -24,8 +24,15 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gen_mesh_heightmap(gen_image_color(200, 200, "blue"), c(1, 1, 1))
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  heightmap <- gen_image_perlin_noise(64L, 64L, 0L, 0L, 4.0)
+  mesh <- gen_mesh_heightmap(heightmap, c(16, 4, 16))
+  unload_image(heightmap)
+  bb <- get_mesh_bounding_box(mesh)
+  unload_mesh(mesh)
+  bb
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{
@@ -77,7 +84,6 @@ gen_mesh_heightmap(gen_image_color(200, 200, "blue"), c(1, 1, 1))
 \code{\link{get_mesh_bounding_box}()},
 \code{\link{get_model_bounding_box}()},
 \code{\link{is_material_valid}()},
-\code{\link{is_model_animation_valid}()},
 \code{\link{is_model_valid}()},
 \code{\link{load_material_default}()},
 \code{\link{load_model}()},
@@ -88,8 +94,6 @@ gen_mesh_heightmap(gen_image_color(200, 200, "blue"), c(1, 1, 1))
 \code{\link{unload_material}()},
 \code{\link{unload_mesh}()},
 \code{\link{unload_model}()},
-\code{\link{update_model_animation}()},
-\code{\link{update_model_animation_ex}()},
 \code{\link{upload_mesh}()}
 }
 }

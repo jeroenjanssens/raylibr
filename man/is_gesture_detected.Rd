@@ -10,7 +10,7 @@ is_gesture_detected(gesture)
 \item{gesture}{A non-negative integer.}
 }
 \value{
-A logical
+\code{TRUE} if the gesture identified by \code{gesture} was detected this frame, otherwise \code{FALSE}.
 }
 \description{
 Check if a gesture have been detected.

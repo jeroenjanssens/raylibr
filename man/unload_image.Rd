@@ -9,6 +9,9 @@ unload_image(image)
 \arguments{
 \item{image}{An image.}
 }
+\value{
+No return value, called for the side effect of freeing the memory used by \code{image}.
+}
 \description{
 Unload image from CPU memory (RAM).
 }
@@ -19,9 +22,9 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-unload_image(gen_image_color(200, 200, "blue"))
-\dontshow{\}) # examplesIf}
+img <- gen_image_color(64L, 64L, "coral")
+unload_image(img)
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the Textures & images section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other Textures & images:

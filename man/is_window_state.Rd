@@ -10,7 +10,7 @@ is_window_state(flag)
 \item{flag}{A non-negative integer.}
 }
 \value{
-A logical
+\code{TRUE} if the window flag \code{flag} is currently enabled, otherwise \code{FALSE}.
 }
 \description{
 Check if one specific window flag is enabled.

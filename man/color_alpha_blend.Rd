@@ -14,7 +14,7 @@ color_alpha_blend(dst, src, tint)
 \item{tint}{A color.}
 }
 \value{
-A color
+A color (an object of class \code{color}): \code{src} alpha-blended into \code{dst}, tinted by \code{tint}.
 }
 \description{
 Get src alpha-blended into dst color with tint.

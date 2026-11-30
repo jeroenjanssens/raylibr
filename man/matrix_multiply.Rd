@@ -12,7 +12,7 @@ matrix_multiply(left, right)
 \item{right}{A 4x4 numeric matrix.}
 }
 \value{
-A 4x4 numeric matrix
+A 4 x 4 numeric matrix: the product of \code{left} and \code{right}.
 }
 \description{
 Matrix Multiply

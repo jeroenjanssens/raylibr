@@ -18,14 +18,22 @@ gui_message_box(bounds, title, message, btn_text, btn_active)
 \item{btn_active}{An integer (current value).}
 }
 \value{
-A list with \code{result} (integer), \code{btn_active} (integer).
+A list with \code{result}, a single integer that is 1 if any button was activated and 0 otherwise, and \code{btn_active}, the 1-based index of the button clicked, or 0 if the window close button was used (a single integer).
 }
 \description{
 Message Box control, displays a message.
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-gui_message_box(rectangle(10, 10, 200, 100), "My Window", "Hello", "Hello", 0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$res <- gui_message_box(
+    rectangle(100, 100, 400, 200), "Confirm",
+    "Are you sure you want to continue?", "Yes;No", 0L
+  )
+})
+state$res$btn_active
+img
 \dontshow{\}) # examplesIf}
 }
 \seealso{

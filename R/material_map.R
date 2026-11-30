@@ -4,7 +4,7 @@
 #'
 #' @param x An object to test.
 #'
-#' @return A logical.
+#' @return `TRUE` if `x` is an object of class `material_map`, otherwise `FALSE`.
 #'
 #' @examples
 #' is_material_map("not a material_map")
@@ -25,7 +25,7 @@ is_material_map <- function(x) {
 #' @param color A color. Material map color.
 #' @param value A number. Material map value.
 #'
-#' @return A material_map
+#' @return An object of class `material_map`: an external pointer to a raylib `MaterialMap` struct with the given values. Its fields can be read and changed with `$`, e.g. `x$texture`.
 #'
 #' @note This class has been auto-generated from the following Raylib struct definition:
 #'
@@ -123,6 +123,8 @@ as.character.material_map <- function(x, ...) {
   fields <- .DollarNames(x)
   values <- vapply(fields, function(field) {
     val <- x[[field]]
+    # Opaque structs, such as the image of a glyph_info, have no fields to show
+    if (typeof(val) == "externalptr" && !length(.DollarNames(val))) return(paste0("<", class(val)[1], ">"))
     paste(as.character(val), collapse = ", ")
   }, character(1))
   res <- paste(fields, values, sep = " = ", collapse = ", ")

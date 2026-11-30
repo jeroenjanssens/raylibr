@@ -10,13 +10,19 @@ rl_enable_vertex_array(vao_id)
 \item{vao_id}{A non-negative integer.}
 }
 \value{
-A logical
+\code{TRUE} if the vertex array object (VAO) with ID \code{vao_id} was successfully bound, otherwise \code{FALSE}.
 }
 \description{
 Rl Enable Vertex Array
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_enable_vertex_array(0L)
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  vao <- rl_load_vertex_array()
+  bound <- rl_enable_vertex_array(vao)
+  rl_disable_vertex_array()
+  rl_unload_vertex_array(vao)
+  bound
+})
 \dontshow{\}) # examplesIf}
 }

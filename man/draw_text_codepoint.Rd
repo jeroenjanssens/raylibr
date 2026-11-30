@@ -17,6 +17,9 @@ draw_text_codepoint(font, codepoint, position, font_size, tint)
 
 \item{tint}{A color.}
 }
+\value{
+No return value, called for the side effect of drawing.
+}
 \description{
 Draw one character (codepoint).
 }
@@ -27,8 +30,11 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-draw_text_codepoint(get_font_default(), 0L, c(100, 100), 1.0, "red")
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+raylibr_screenshot(function() {
+  draw_text_codepoint(get_font_default(), 65L, c(100, 100), 64.0, "darkblue")  # 65 = 'A'
+  draw_text_codepoint(get_font_default(), 66L, c(180, 100), 64.0, "coral")     # 66 = 'B'
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{

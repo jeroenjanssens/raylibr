@@ -24,7 +24,7 @@ camera_3d(
 \item{projection}{An integer. Camera projection: CAMERA_PERSPECTIVE or CAMERA_ORTHOGRAPHIC.}
 }
 \value{
-A camera_3d
+An object of class \code{camera_3d}: an external pointer to a raylib \code{Camera3D} struct with the given values. Its fields can be read and changed with \code{$}, e.g. \code{x$position}.
 }
 \description{
 Create a new camera_3d object.

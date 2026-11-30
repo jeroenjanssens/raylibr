@@ -12,7 +12,7 @@ check_collision_recs(rec1, rec2)
 \item{rec2}{A rectangle.}
 }
 \value{
-A logical
+\code{TRUE} if \code{rec1} and \code{rec2} overlap, otherwise \code{FALSE}.
 }
 \description{
 Check collision between two rectangles.

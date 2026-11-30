@@ -7,7 +7,7 @@
 get_working_directory()
 }
 \value{
-A string
+A single string: the current working directory path (uses a static string; value is overwritten by the next call).
 }
 \description{
 Get current working directory (uses static string).
@@ -19,9 +19,8 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
 get_working_directory()
-\dontshow{\}) # examplesIf}
+
 }
 \seealso{
 \ifelse{latex}{The other topics in the File system section are listed in the HTML help and at \url{https://raylibr.jeroenjanssens.com/reference/}.}{Other File system:

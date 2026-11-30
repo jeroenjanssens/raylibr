@@ -14,7 +14,7 @@ check_collision_point_circle(point, center, radius)
 \item{radius}{A number.}
 }
 \value{
-A logical
+\code{TRUE} if \code{point} is inside the circle defined by \code{center} and \code{radius}, otherwise \code{FALSE}.
 }
 \description{
 Check if point is inside circle.

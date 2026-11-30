@@ -9,6 +9,9 @@ unload_mesh(mesh)
 \arguments{
 \item{mesh}{A mesh.}
 }
+\value{
+No return value, called for the side effect of freeing the memory used by \code{mesh}.
+}
 \description{
 Unload mesh data from CPU and GPU.
 }
@@ -19,8 +22,12 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-unload_mesh(gen_mesh_cube(1.0, 1.0, 1.0))
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  mesh <- gen_mesh_cube(1.0, 1.0, 1.0)
+  get_mesh_bounding_box(mesh)
+  unload_mesh(mesh)
+})
 \dontshow{\}) # examplesIf}
 }
 \seealso{
@@ -73,7 +80,6 @@ unload_mesh(gen_mesh_cube(1.0, 1.0, 1.0))
 \code{\link{get_mesh_bounding_box}()},
 \code{\link{get_model_bounding_box}()},
 \code{\link{is_material_valid}()},
-\code{\link{is_model_animation_valid}()},
 \code{\link{is_model_valid}()},
 \code{\link{load_material_default}()},
 \code{\link{load_model}()},
@@ -83,8 +89,6 @@ unload_mesh(gen_mesh_cube(1.0, 1.0, 1.0))
 \code{\link{set_model_texture}()},
 \code{\link{unload_material}()},
 \code{\link{unload_model}()},
-\code{\link{update_model_animation}()},
-\code{\link{update_model_animation_ex}()},
 \code{\link{upload_mesh}()}
 }
 }

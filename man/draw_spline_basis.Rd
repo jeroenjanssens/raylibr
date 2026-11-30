@@ -13,11 +13,14 @@ draw_spline_basis(points, thick, color)
 
 \item{color}{A color.}
 }
+\value{
+No return value, called for the side effect of drawing.
+}
 \description{
 Draw spline: B-Spline, minimum 4 points.
 }
 \examples{
-\dontshow{if (raylibr:::has_display()) withAutoprint(\{ # examplesIf}
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
 pts <- matrix(c(50, 150, 250, 350, 50, 200, 50, 250), ncol = 2)
 raylibr_screenshot(function() draw_spline_basis(pts, 3.0, "blue"))
 \dontshow{\}) # examplesIf}

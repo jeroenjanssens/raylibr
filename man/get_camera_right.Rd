@@ -10,7 +10,7 @@ get_camera_right(camera)
 \item{camera}{A camera_3d.}
 }
 \value{
-A numeric vector of length 3.
+A numeric vector of length 3 (x, y, z): the normalized direction to the right of the camera.
 }
 \description{
 Get camera right vector

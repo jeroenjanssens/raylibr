@@ -4,7 +4,7 @@
 #'
 #' @param x An object to test.
 #'
-#' @return A logical.
+#' @return `TRUE` if `x` is an object of class `raylib_transform`, otherwise `FALSE`.
 #'
 #' @examples
 #' is_raylib_transform("not a raylib_transform")
@@ -25,7 +25,7 @@ is_raylib_transform <- function(x) {
 #' @param rotation A numeric vector of length 4. Rotation.
 #' @param scale A numeric vector of length 3. Scale.
 #'
-#' @return A raylib_transform
+#' @return An object of class `raylib_transform`: an external pointer to a raylib `Transform` struct with the given values. Its fields can be read and changed with `$`, e.g. `x$translation`.
 #'
 #' @details Raylib calls this struct `Transform`. In raylibr it is named
 #'   `raylib_transform()` (class `"raylib_transform"`) so that it doesn't mask
@@ -128,6 +128,8 @@ as.character.raylib_transform <- function(x, ...) {
   fields <- .DollarNames(x)
   values <- vapply(fields, function(field) {
     val <- x[[field]]
+    # Opaque structs, such as the image of a glyph_info, have no fields to show
+    if (typeof(val) == "externalptr" && !length(.DollarNames(val))) return(paste0("<", class(val)[1], ">"))
     paste(as.character(val), collapse = ", ")
   }, character(1))
   res <- paste(fields, values, sep = " = ", collapse = ", ")

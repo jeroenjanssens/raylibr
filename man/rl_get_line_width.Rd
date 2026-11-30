@@ -7,13 +7,15 @@
 rl_get_line_width()
 }
 \value{
-A number
+A single number: the current line drawing width in pixels.
 }
 \description{
 Rl Get Line Width
 }
 \examples{
-\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
-rl_get_line_width()
+\dontshow{if (has_display()) withAutoprint(\{ # examplesIf}
+with_window({
+  rl_get_line_width()
+})
 \dontshow{\}) # examplesIf}
 }

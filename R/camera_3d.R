@@ -4,7 +4,7 @@
 #'
 #' @param x An object to test.
 #'
-#' @return A logical.
+#' @return `TRUE` if `x` is an object of class `camera_3d`, otherwise `FALSE`.
 #'
 #' @examples
 #' is_camera_3d("not a camera_3d")
@@ -27,7 +27,7 @@ is_camera_3d <- function(x) {
 #' @param fovy A number. Camera field-of-view aperture in Y (degrees) in perspective, used as near plane height in world units in orthographic.
 #' @param projection An integer. Camera projection: CAMERA_PERSPECTIVE or CAMERA_ORTHOGRAPHIC.
 #'
-#' @return A camera_3d
+#' @return An object of class `camera_3d`: an external pointer to a raylib `Camera3D` struct with the given values. Its fields can be read and changed with `$`, e.g. `x$position`.
 #'
 #' @note This class has been auto-generated from the following Raylib struct definition:
 #'
@@ -139,6 +139,8 @@ as.character.camera_3d <- function(x, ...) {
   fields <- .DollarNames(x)
   values <- vapply(fields, function(field) {
     val <- x[[field]]
+    # Opaque structs, such as the image of a glyph_info, have no fields to show
+    if (typeof(val) == "externalptr" && !length(.DollarNames(val))) return(paste0("<", class(val)[1], ">"))
     paste(as.character(val), collapse = ", ")
   }, character(1))
   res <- paste(fields, values, sep = " = ", collapse = ", ")
