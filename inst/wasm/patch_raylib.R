@@ -10,7 +10,9 @@
 # ring buffers. The worker generates PCM data each frame; the main thread's
 # ScriptProcessorNode reads from the ring buffer for playback.
 
-patch_failures <- 0L
+# Number of patches that could not be applied
+patch_state <- new.env()
+patch_state$failures <- 0L
 
 read_file <- function(path) {
   readChar(path, file.info(path)$size)
@@ -48,7 +50,7 @@ replace_function_body <- function(source, func_sig, new_body) {
   pat <- paste0("(?s)", escaped, "\\s*\\{.*?\\n\\}")
   m <- regexpr(pat, source, perl = TRUE)
   if (m == -1L) {
-    patch_failures <<- patch_failures + 1L
+    patch_state$failures <- patch_state$failures + 1L
     message("WARNING: Could not find function: ", func_sig)
     return(source)
   }
@@ -259,7 +261,7 @@ patch_platform <- function() {
     p <- str_replace1(p, old_callbacks, new_callbacks)
     message("DOM event callbacks wrapped in worker check")
   } else {
-    patch_failures <<- patch_failures + 1L
+    patch_state$failures <- patch_state$failures + 1L
     message("WARNING: Could not find callback registration block")
   }
 
@@ -328,7 +330,7 @@ patch_platform <- function() {
     p <- str_replace1(p, old_toggle, new_toggle)
     message("ToggleFullscreen patched (worker proxy)")
   } else {
-    patch_failures <<- patch_failures + 1L
+    patch_state$failures <- patch_state$failures + 1L
     message("WARNING: ToggleFullscreen patch target not found")
   }
 
@@ -395,7 +397,7 @@ patch_platform <- function() {
     p <- result
     message("PollInputEvents patched")
   } else {
-    patch_failures <<- patch_failures + 1L
+    patch_state$failures <- patch_state$failures + 1L
     message("WARNING: PollInputEvents patch target not found")
   }
 
@@ -671,7 +673,7 @@ patch_miniaudio <- function() {
     n_ok <- n_ok + 1L
     message("miniaudio [1/10]: capture_supported")
   } else {
-    patch_failures <<- patch_failures + 1L
+    patch_state$failures <- patch_state$failures + 1L
     message("WARNING: block 1 (capture_supported) not found")
   }
 
@@ -697,7 +699,7 @@ patch_miniaudio <- function() {
     n_ok <- n_ok + 1L
     message("miniaudio [2/10]: sample_rate_detect")
   } else {
-    patch_failures <<- patch_failures + 1L
+    patch_state$failures <- patch_state$failures + 1L
     message("WARNING: block 2 (sample_rate_detect) not found")
   }
 
@@ -714,7 +716,7 @@ patch_miniaudio <- function() {
     '        }')
   res3 <- regex_replace1(m, pat3, repl3)
   m <- res3$text; n_ok <- n_ok + res3$n
-  if (res3$n == 0L) patch_failures <<- patch_failures + 1L
+  if (res3$n == 0L) patch_state$failures <- patch_state$failures + 1L
   message(sprintf("miniaudio [3/10]: device_uninit %s", if (res3$n) "OK" else "NOT FOUND"))
 
   # Block 4: untrack device
@@ -733,7 +735,7 @@ patch_miniaudio <- function() {
     n_ok <- n_ok + 1L
     message("miniaudio [4/10]: untrack_device")
   } else {
-    patch_failures <<- patch_failures + 1L
+    patch_state$failures <- patch_state$failures + 1L
     message("WARNING: block 4 (untrack_device) not found")
   }
 
@@ -754,7 +756,7 @@ patch_miniaudio <- function() {
     '        }')
   res5 <- regex_replace1(m, pat5, repl5)
   m <- res5$text; n_ok <- n_ok + res5$n
-  if (res5$n == 0L) patch_failures <<- patch_failures + 1L
+  if (res5$n == 0L) patch_state$failures <- patch_state$failures + 1L
   message(sprintf("miniaudio [5/10]: device_init %s", if (res5$n) "OK" else "NOT FOUND"))
 
   # Block 6: get sample rate
@@ -772,7 +774,7 @@ patch_miniaudio <- function() {
     n_ok <- n_ok + 1L
     message("miniaudio [6/10]: get_sample_rate")
   } else {
-    patch_failures <<- patch_failures + 1L
+    patch_state$failures <- patch_state$failures + 1L
     message("WARNING: block 6 (get_sample_rate) not found")
   }
 
@@ -794,7 +796,7 @@ patch_miniaudio <- function() {
     n_ok <- n_ok + 1L
     message("miniaudio [7/10]: device_start")
   } else {
-    patch_failures <<- patch_failures + 1L
+    patch_state$failures <- patch_state$failures + 1L
     message("WARNING: block 7 (device_start) not found")
   }
 
@@ -816,7 +818,7 @@ patch_miniaudio <- function() {
     n_ok <- n_ok + 1L
     message("miniaudio [8/10]: device_stop")
   } else {
-    patch_failures <<- patch_failures + 1L
+    patch_state$failures <- patch_state$failures + 1L
     message("WARNING: block 8 (device_stop) not found")
   }
 
@@ -825,7 +827,7 @@ patch_miniaudio <- function() {
   repl9 <- '    emscripten_run_script("globalThis._ma_ctx_uninit()");'
   res9 <- regex_replace1(m, pat9, repl9)
   m <- res9$text; n_ok <- n_ok + res9$n
-  if (res9$n == 0L) patch_failures <<- patch_failures + 1L
+  if (res9$n == 0L) patch_state$failures <- patch_state$failures + 1L
   message(sprintf("miniaudio [9/10]: context_uninit %s", if (res9$n) "OK" else "NOT FOUND"))
 
   # Block 10: context init (regex — the big one)
@@ -847,7 +849,7 @@ patch_miniaudio <- function() {
     '    }')
   res10 <- regex_replace1(m, pat10, repl10)
   m <- res10$text; n_ok <- n_ok + res10$n
-  if (res10$n == 0L) patch_failures <<- patch_failures + 1L
+  if (res10$n == 0L) patch_state$failures <- patch_state$failures + 1L
   message(sprintf("miniaudio [10/10]: context_init %s", if (res10$n) "OK" else "NOT FOUND"))
 
   write_file(path, m)
@@ -862,8 +864,8 @@ patch_rcore()
 patch_platform()
 patch_miniaudio()
 
-if (patch_failures > 0L) {
+if (patch_state$failures > 0L) {
   message(sprintf("\nFATAL: %d patch(es) failed to apply. The upstream Raylib source may have changed.",
-                  patch_failures))
+                  patch_state$failures))
   quit(status = 1)
 }
