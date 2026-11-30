@@ -1003,9 +1003,7 @@ export(wave_format)
 export(window_should_close)
 export(with_window)
 importFrom(Rcpp,sourceCpp)
-importFrom(grDevices,
-  as.raster,
-  colors
-)
+importFrom(grDevices,as.raster)
+importFrom(grDevices,colors)
 importFrom(utils,.DollarNames)
 useDynLib(raylibr, .registration = TRUE)

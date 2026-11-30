@@ -47,3 +47,4 @@ mouse_cursor$not_allowed
 \code{\link{shader_uniform}}
 }
 }
+\keyword{datasets}

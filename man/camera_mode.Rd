@@ -41,3 +41,4 @@ camera_mode$third_person
 \code{\link{shader_uniform}}
 }
 }
+\keyword{datasets}

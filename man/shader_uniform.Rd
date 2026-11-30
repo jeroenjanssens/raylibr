@@ -49,3 +49,4 @@ shader_uniform$sampler2d
 \code{\link{mouse_cursor}}
 }
 }
+\keyword{datasets}

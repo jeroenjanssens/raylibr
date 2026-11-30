@@ -18,7 +18,7 @@ A single string: the full path to the resource file or directory.
 The demos use textures, fonts, sounds, shaders and a 3D model that are
 not part of the installed package, to keep it small. The first time a
 resource is needed it is downloaded from the raylibr GitHub repository
-into a cache directory (see \code{\link[tools:R_user_dir]{tools::R_user_dir()}}), and later calls use
+into a cache directory (see \code{\link[tools:userdir]{tools::R_user_dir()}}), and later calls use
 the cached copy.
 }
 \details{

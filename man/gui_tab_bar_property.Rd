@@ -51,3 +51,4 @@ gui_tab_bar_property$tab_line_side
 \code{\link{gui_value_box_property}}
 }
 }
+\keyword{datasets}

@@ -32,11 +32,6 @@ Useful links:
 \author{
 \strong{Maintainer}: Jeroen Janssens \email{jeroen@jeroenjanssens.com} (\href{https://orcid.org/0000-0002-5878-8924}{ORCID})
 
-Authors:
-\itemize{
-  \item Jeroen Janssens \email{jeroen@jeroenjanssens.com} (\href{https://orcid.org/0000-0002-5878-8924}{ORCID})
-}
-
 Other contributors:
 \itemize{
   \item Ramon Santamaria (Author of the bundled 'raylib' and 'raygui' libraries) [copyright holder]
