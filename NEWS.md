@@ -29,6 +29,10 @@
   `FileCopy()` returned 1 on success, so `file_move()` copied the file but
   kept the source and returned -1.
 
+* `seek_music_stream()` and `load_sound_alias()` no longer crash R on a
+  machine without an audio device. raylib then creates no stream buffer,
+  and these two functions used it without checking.
+
 * `get_fps()` and `get_key_name()` now give an error without a window.
   Before, they returned meaningless values and GLFW logged an error.
 

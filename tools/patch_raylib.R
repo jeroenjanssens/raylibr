@@ -2,15 +2,13 @@
 #
 # Usage: Rscript tools/patch_raylib.R <path to raylib src directory>
 #
-# Each patch replaces an exact snippet of rcore.c. If a snippet is not found
+# Each patch replaces an exact snippet of a source file (rcore.c unless the
+# patch names another file). If a snippet is not found
 # (e.g., after upgrading Raylib) the build stops, so the patch can be checked
 # against the new source instead of being silently skipped.
 
 args <- commandArgs(trailingOnly = TRUE)
 if (length(args) != 1L) stop("Usage: Rscript patch_raylib.R <raylib src dir>")
-path <- file.path(args[1], "rcore.c")
-src <- readChar(path, file.info(path)$size, useBytes = TRUE)
-
 patches <- list(
   # BeginMode2D() resets the modelview matrix without re-applying the HiDPI
   # screen scale (EndMode2D() does re-apply it), so 2D camera drawing ends up
@@ -55,17 +53,43 @@ patches <- list(
       "            result = SaveFileData(dstPath, srcFileData, srcDataSize)? 0 : -1; // 0 on success [raylibr]\n",
       "        else result = -1; // Source file could not be read [raylibr]\n"
     )
+  ),
+  # Without an audio device, music streams get no stream buffer, but
+  # IsMusicValid() doesn't check the buffer, and SeekMusicStream() and
+  # LoadSoundAlias() dereference it, which crashes R. Return early instead,
+  # like the other audio functions do.
+  list(
+    file = "raudio.c",
+    old = paste0(
+      "    // Seeking is not supported in module formats\n",
+      "    if ((music.ctxType == MUSIC_MODULE_XM) || (music.ctxType == MUSIC_MODULE_MOD)) return;\n"
+    ),
+    new = paste0(
+      "    if (music.stream.buffer == NULL) return;    // No audio device or stream buffer [raylibr]\n",
+      "\n",
+      "    // Seeking is not supported in module formats\n",
+      "    if ((music.ctxType == MUSIC_MODULE_XM) || (music.ctxType == MUSIC_MODULE_MOD)) return;\n"
+    )
+  ),
+  list(
+    file = "raudio.c",
+    old = "    if (source.stream.buffer->data != NULL)\n",
+    new = "    if ((source.stream.buffer != NULL) && (source.stream.buffer->data != NULL)) // No audio device or stream buffer [raylibr]\n"
   )
 )
 
-for (p in patches) {
-  if (grepl(p$new, src, fixed = TRUE)) next  # Already applied
-  pos <- regexpr(p$old, src, fixed = TRUE)
-  if (pos == -1L) stop("raylibr: could not apply Raylib patch to rcore.c:\n", p$old)
-  src <- paste0(
-    substr(src, 1L, pos - 1L), p$new,
-    substr(src, pos + attr(pos, "match.length"), nchar(src))
-  )
+for (file in unique(vapply(patches, function(p) if (is.null(p$file)) "rcore.c" else p$file, ""))) {
+  path <- file.path(args[1], file)
+  src <- readChar(path, file.info(path)$size, useBytes = TRUE)
+  for (p in patches) {
+    if (!identical(if (is.null(p$file)) "rcore.c" else p$file, file)) next
+    if (grepl(p$new, src, fixed = TRUE)) next  # Already applied
+    pos <- regexpr(p$old, src, fixed = TRUE)
+    if (pos == -1L) stop("raylibr: could not apply Raylib patch to ", file, ":\n", p$old)
+    src <- paste0(
+      substr(src, 1L, pos - 1L), p$new,
+      substr(src, pos + attr(pos, "match.length"), nchar(src))
+    )
+  }
+  writeChar(src, path, eos = NULL, useBytes = TRUE)
 }
-
-writeChar(src, path, eos = NULL, useBytes = TRUE)
