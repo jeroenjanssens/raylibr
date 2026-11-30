@@ -75,6 +75,26 @@ patches <- list(
     file = "raudio.c",
     old = "    if (source.stream.buffer->data != NULL)\n",
     new = "    if ((source.stream.buffer != NULL) && (source.stream.buffer->data != NULL)) // No audio device or stream buffer [raylibr]\n"
+  ),
+  # GLFW unloads libGL in glfwTerminate(), which CloseWindow() calls, and
+  # loads it again in the next InitWindow(). With Mesa, after 200 of these
+  # cycles in one process glXGetFBConfigs() returns nothing, so no window
+  # can be opened anymore (e.g. when running all examples in R CMD check on
+  # Linux). Keep libGL loaded; the next glfwInit() reuses it.
+  list(
+    file = "external/glfw/src/glx_context.c",
+    old = paste0(
+      "    if (_glfw.glx.handle)\n",
+      "    {\n",
+      "        _glfwPlatformFreeModule(_glfw.glx.handle);\n",
+      "        _glfw.glx.handle = NULL;\n",
+      "    }\n"
+    ),
+    new = paste0(
+      "    // Keep libGL loaded: unloading and reloading it in every glfwTerminate()\n",
+      "    // and glfwInit() makes GLX fail after 200 windows with Mesa [raylibr]\n",
+      "    _glfw.glx.handle = NULL;\n"
+    )
   )
 )
 

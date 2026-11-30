@@ -33,6 +33,10 @@
   machine without an audio device. raylib then creates no stream buffer,
   and these two functions used it without checking.
 
+* On Linux, an R session can now open more than 200 windows. GLFW unloaded
+  and reloaded libGL with every window, and with Mesa, GLX found no
+  framebuffer configurations after 200 of those cycles.
+
 * `get_fps()` and `get_key_name()` now give an error without a window.
   Before, they returned meaningless values and GLFW logged an error.
 
