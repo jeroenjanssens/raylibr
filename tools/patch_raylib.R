@@ -39,6 +39,22 @@ patches <- list(
       "    CORE.Window.flags = 0;      // Don't carry config flags over to the next window [raylibr]\n",
       "    TRACELOG(LOG_INFO, \"Window closed successfully\");\n"
     )
+  ),
+  # FileCopy() returns the result of SaveFileData(), which is true (1) on
+  # success, but FileMove() only removes the source file when FileCopy()
+  # returns 0. So FileMove() copied the file, kept the source, and returned
+  # -1. Make FileCopy() return 0 on success and -1 on failure, like
+  # FileRemove() and FileRename().
+  list(
+    old = paste0(
+      "        if ((srcFileData != NULL) && (srcDataSize > 0))\n",
+      "            result = SaveFileData(dstPath, srcFileData, srcDataSize);\n"
+    ),
+    new = paste0(
+      "        if ((srcFileData != NULL) && (srcDataSize > 0))\n",
+      "            result = SaveFileData(dstPath, srcFileData, srcDataSize)? 0 : -1; // 0 on success [raylibr]\n",
+      "        else result = -1; // Source file could not be read [raylibr]\n"
+    )
   )
 )
 
