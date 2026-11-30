@@ -139,7 +139,7 @@ Without a shader, the scene looks like this:
 draw_scene()
 ```
 
-![Image rendered by raylibr](file6c5c1f039e1.png)
+![Image rendered by raylibr](file6bf7330e23b8.png)
 
 raylibr ships with a collection of post-processing shaders from the
 Raylib examples, which you can find with
@@ -156,7 +156,7 @@ shader <- load_shader("", raylibr_resource("model/grayscale.fs"))
 post_process(shader)
 ```
 
-![Image rendered by raylibr](file6c5c6ea140d.png)
+![Image rendered by raylibr](file6bf73444ff0b.png)
 
 ### Pixelation
 
@@ -171,7 +171,7 @@ set_shader_value(shader, get_shader_location(shader, "pixelHeight"), 10)
 post_process(shader)
 ```
 
-![Image rendered by raylibr](file6c5c3aaa41fd.png)
+![Image rendered by raylibr](file6bf73756f6fd.png)
 
 ### Edge detection
 
@@ -183,7 +183,7 @@ shader <- load_shader("", raylibr_resource("model/sobel.fs"))
 post_process(shader)
 ```
 
-![Image rendered by raylibr](file6c5c15395168.png)
+![Image rendered by raylibr](file6bf77da67617.png)
 
 ### Thermal vision
 
@@ -195,7 +195,7 @@ shader <- load_shader("", raylibr_resource("model/predator.fs"))
 post_process(shader)
 ```
 
-![Image rendered by raylibr](file6c5c23aa957b.png)
+![Image rendered by raylibr](file6bf762be199b.png)
 
 ### Fisheye
 
@@ -208,7 +208,7 @@ shader <- load_shader("", raylibr_resource("model/fisheye.fs"))
 post_process(shader)
 ```
 
-![Image rendered by raylibr](file6c5c2d76a170.png)
+![Image rendered by raylibr](file6bf756d5239d.png)
 
 ### Writing your own
 
@@ -232,7 +232,7 @@ shader <- load_shader_from_memory("", fs_code)
 post_process(shader)
 ```
 
-![Image rendered by raylibr](file6c5c57df68b0.png)
+![Image rendered by raylibr](file6bf71b833876.png)
 
 In a real program, load shaders once before the game loop and free them
 with
