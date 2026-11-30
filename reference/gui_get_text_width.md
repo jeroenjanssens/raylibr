@@ -16,7 +16,8 @@ gui_get_text_width(text)
 
 ## Value
 
-An integer
+A single integer: the width of `text` in pixels, as rendered with the
+current raygui font and size.
 
 ## See also
 
@@ -44,7 +45,8 @@ Other raygui — State & style:
 ## Examples
 
 ``` r
-if (FALSE) {
-gui_get_text_width("Hello")
-}
+with_window({
+  gui_get_text_width("Hello World")
+})
+#> [1] 58
 ```

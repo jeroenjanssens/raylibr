@@ -20,7 +20,7 @@ matrix_add(left, right)
 
 ## Value
 
-A 4x4 numeric matrix
+A 4 x 4 numeric matrix: the element-wise sum of `left` and `right`.
 
 ## See also
 

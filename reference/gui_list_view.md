@@ -28,8 +28,10 @@ gui_list_view(bounds, text, scroll_index, active)
 
 ## Value
 
-A list with `result` (integer), `scroll_index` (integer), `active`
-(integer).
+A list with `result`, a single integer that is 2 if the selection
+changed and 0 otherwise, `scroll_index`, the new scroll offset (a single
+integer), and `active`, the 0-based index of the selected item (a single
+integer, or -1 if no item is selected).
 
 ## See also
 
@@ -71,7 +73,13 @@ Other raygui — Controls:
 ## Examples
 
 ``` r
-if (FALSE) {
-gui_list_view(rectangle(10, 10, 200, 100), "Hello", 0L, 0L)
-}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$res <- gui_list_view(
+    rectangle(50, 20, 250, 200), "Apple;Banana;Cherry;Date;Elderberry", 0L, 1L
+  )
+})
+state$res$active  # index of selected item
+#> [1] 1
+img
 ```

@@ -21,7 +21,10 @@ file_move(src_path, dst_path)
 
 ## Value
 
-An integer
+A single integer: 0 on success, -1 if `src_path` does not exist or could
+not be copied to `dst_path`, or the non-zero value of the system
+[`remove()`](https://rdrr.io/r/base/rm.html) call if the source file
+could not be removed after copying.
 
 ## Note
 
@@ -63,7 +66,12 @@ Other File system:
 ## Examples
 
 ``` r
-if (FALSE) {
-file_move("file.png", "file.png")
-}
+src <- tempfile()
+dst <- tempfile()
+writeLines("hello", src)
+file_move(src, dst)
+#> [1] 0
+c(file_exists(src), file_exists(dst))
+#> [1] FALSE  TRUE
+unlink(dst)
 ```

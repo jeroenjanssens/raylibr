@@ -16,7 +16,8 @@ set_gamepad_mappings(mappings)
 
 ## Value
 
-An integer
+A single integer: 1 if the SDL gamepad mapping string was parsed and
+applied successfully, or 0 if parsing failed.
 
 ## Note
 
@@ -42,7 +43,8 @@ Other Input — Gamepad:
 ## Examples
 
 ``` r
-if (FALSE) {
-set_gamepad_mappings("text")
-}
+with_window({
+  set_gamepad_mappings("")
+})
+#> [1] 1
 ```

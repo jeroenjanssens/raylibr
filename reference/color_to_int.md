@@ -16,7 +16,8 @@ color_to_int(color)
 
 ## Value
 
-An integer
+A single integer: the packed 32-bit hexadecimal representation of
+`color` as 0xRRGGBBAA.
 
 ## Note
 

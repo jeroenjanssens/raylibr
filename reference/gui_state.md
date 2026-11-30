@@ -10,7 +10,7 @@ gui_state
 
 ## Format
 
-An object of class `list` of length 4.
+A named list of 4 integers: the raygui values of the names in the table.
 
 ## Details
 

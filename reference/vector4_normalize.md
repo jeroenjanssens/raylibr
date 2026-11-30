@@ -16,7 +16,7 @@ vector4_normalize(v)
 
 ## Value
 
-A numeric vector of length 4
+A numeric vector of length 4 (x, y, z, w): `v` scaled to unit length.
 
 ## See also
 

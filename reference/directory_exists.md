@@ -16,7 +16,7 @@ directory_exists(dir_path)
 
 ## Value
 
-A logical
+`TRUE` if a directory exists at `dir_path`, otherwise `FALSE`.
 
 ## Note
 
@@ -58,7 +58,8 @@ Other File system:
 ## Examples
 
 ``` r
-if (FALSE) {
-directory_exists("file.png")
-}
+directory_exists(tempdir())
+#> [1] TRUE
+directory_exists(file.path(tempdir(), "no_such_dir_xyz"))
+#> [1] FALSE
 ```

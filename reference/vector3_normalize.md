@@ -16,7 +16,7 @@ vector3_normalize(v)
 
 ## Value
 
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): `v` scaled to unit length.
 
 ## See also
 

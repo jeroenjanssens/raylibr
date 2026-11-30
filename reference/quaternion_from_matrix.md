@@ -16,7 +16,8 @@ quaternion_from_matrix(mat)
 
 ## Value
 
-A numeric vector of length 4
+A quaternion, as a numeric vector of length 4 (x, y, z, w): the rotation
+quaternion extracted from the rotation matrix `mat`.
 
 ## See also
 

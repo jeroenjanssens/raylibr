@@ -16,7 +16,8 @@ get_prev_directory_path(dir_path)
 
 ## Value
 
-A string
+A single string: the parent directory of `dir_path` (uses a static
+string; value is overwritten by the next call).
 
 ## Note
 
@@ -58,7 +59,6 @@ Other File system:
 ## Examples
 
 ``` r
-if (FALSE) {
-get_prev_directory_path("file.png")
-}
+get_prev_directory_path("/usr/local/bin")
+#> [1] "/usr/local"
 ```

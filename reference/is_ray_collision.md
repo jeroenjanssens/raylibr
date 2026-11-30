@@ -16,7 +16,7 @@ is_ray_collision(x)
 
 ## Value
 
-A logical.
+`TRUE` if `x` is an object of class `ray_collision`, otherwise `FALSE`.
 
 ## See also
 

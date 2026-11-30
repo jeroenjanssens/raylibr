@@ -14,6 +14,10 @@ play_audio_stream(stream)
 
   An audio_stream.
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -82,7 +86,14 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
-play_audio_stream(load_audio_stream(44100L, 16L, 1L))
-}
+init_audio_device()
+stream <- load_audio_stream(22050L, 16L, 1L)
+play_audio_stream(stream)
+is_audio_stream_playing(stream)
+#> [1] FALSE
+is_audio_stream_processed(stream)
+#> [1] FALSE
+stop_audio_stream(stream)
+unload_audio_stream(stream)
+close_audio_device()
 ```

@@ -20,7 +20,8 @@ export_wave_as_code(wave, file_name)
 
 ## Value
 
-A logical
+`TRUE` if `wave` sample data was exported successfully as a C code
+header file to `file_name`, otherwise `FALSE`.
 
 ## Note
 
@@ -90,7 +91,15 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
-export_wave_as_code(load_wave("sound.wav"), "file.png")
-}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+wave <- load_wave(beep)
+tmp <- tempfile(fileext = ".h")
+export_wave_as_code(wave, tmp)
+#> [1] TRUE
+file.exists(tmp)
+#> [1] TRUE
+unlink(tmp)
+unload_wave(wave)
+close_audio_device()
 ```

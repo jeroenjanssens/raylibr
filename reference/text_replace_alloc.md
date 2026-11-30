@@ -24,7 +24,8 @@ text_replace_alloc(text, search, replacement)
 
 ## Value
 
-A string
+A single string: a new string with every occurrence of `search` in
+`text` replaced by `replacement`.
 
 ## Note
 
@@ -76,7 +77,7 @@ Other Text & fonts:
 ## Examples
 
 ``` r
-if (FALSE) {
-text_replace_alloc("Hello", "text", "text")
-}
+# Same result as text_replace(); in C, the result is newly allocated memory
+text_replace_alloc("one fish, two fish", "fish", "cat")
+#> [1] "one cat, two cat"
 ```

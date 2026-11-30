@@ -11,7 +11,9 @@ get_char_pressed()
 
 ## Value
 
-An integer
+A single integer: the Unicode codepoint of the next character in the
+pressed-character queue, or 0 if the queue is empty. Call repeatedly to
+drain the queue.
 
 ## Note
 

@@ -20,7 +20,7 @@ matrix_multiply_value(left, value)
 
 ## Value
 
-A 4x4 numeric matrix
+A 4 x 4 numeric matrix: `left` with every element multiplied by `value`.
 
 ## See also
 

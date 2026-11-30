@@ -24,7 +24,8 @@ text_replace(text, search, replacement)
 
 ## Value
 
-A string
+A single string: `text` with the first occurrence of `search` replaced
+by `replacement`.
 
 ## Note
 
@@ -76,7 +77,6 @@ Other Text & fonts:
 ## Examples
 
 ``` r
-if (FALSE) {
-text_replace("Hello", "text", "text")
-}
+text_replace("hello world", "world", "raylib")
+#> [1] "hello raylib"
 ```

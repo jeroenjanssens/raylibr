@@ -10,7 +10,7 @@ gui_text_alignment
 
 ## Format
 
-An object of class `list` of length 3.
+A named list of 3 integers: the raygui values of the names in the table.
 
 ## Details
 

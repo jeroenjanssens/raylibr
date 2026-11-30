@@ -24,7 +24,8 @@ check_collision_point_circle(point, center, radius)
 
 ## Value
 
-A logical
+`TRUE` if `point` is inside the circle defined by `center` and `radius`,
+otherwise `FALSE`.
 
 ## Note
 

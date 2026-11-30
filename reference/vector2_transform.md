@@ -20,7 +20,8 @@ vector2_transform(v, mat)
 
 ## Value
 
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): `v` transformed by 4x4 matrix `mat`
+(applies the full affine transform including translation).
 
 ## See also
 

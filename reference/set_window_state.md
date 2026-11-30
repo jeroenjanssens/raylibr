@@ -14,6 +14,10 @@ set_window_state(flags)
 
   A non-negative integer.
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -71,7 +75,9 @@ Other Window management:
 ## Examples
 
 ``` r
-if (FALSE) {
-set_window_state(0L)
-}
+with_window({
+  set_window_state(flag$window_always_run)
+  is_window_state(flag$window_always_run)
+})
+#> [1] TRUE
 ```

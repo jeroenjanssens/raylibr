@@ -16,7 +16,12 @@ load_sound(file_name)
 
 ## Value
 
-A sound
+An object of class `sound`: the audio data from `file_name` loaded into
+audio memory, ready to be played with
+[`play_sound()`](https://raylibr.jeroenjanssens.com/reference/play_sound.md).
+Free it with
+[`unload_sound()`](https://raylibr.jeroenjanssens.com/reference/unload_sound.md)
+when no longer needed.
 
 ## Note
 
@@ -86,7 +91,11 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
-load_sound("file.png")
-}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+sound <- load_sound(beep)
+is_sound_valid(sound)
+#> [1] FALSE
+unload_sound(sound)
+close_audio_device()
 ```

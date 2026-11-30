@@ -10,7 +10,7 @@ vector3_zero()
 
 ## Value
 
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): the zero vector (0.0, 0.0, 0.0).
 
 ## See also
 

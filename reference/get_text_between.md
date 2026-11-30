@@ -24,7 +24,9 @@ get_text_between(text, begin, end)
 
 ## Value
 
-A string
+A single string: the substring of `text` found between the first
+occurrence of `begin` and the next occurrence of `end`, or an empty
+string if the delimiters are not found.
 
 ## Note
 
@@ -76,7 +78,6 @@ Other Text & fonts:
 ## Examples
 
 ``` r
-if (FALSE) {
-get_text_between("Hello", "text", "text")
-}
+get_text_between("say [hello] world", "[", "]")
+#> [1] "hello"
 ```

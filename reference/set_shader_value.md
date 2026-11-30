@@ -22,6 +22,11 @@ set_shader_value(shader, loc_index, value)
 
   A number or numerical vector of length 2, 3, or 4.
 
+## Value
+
+No return value, called for the side effect of setting the uniform of
+`shader`.
+
 ## See also
 
 Other Shaders:
@@ -39,10 +44,22 @@ Other Shaders:
 ## Examples
 
 ``` r
-if (FALSE) {
-shader <- load_shader("", "shader.fs")
-loc <- get_shader_location(shader, "myUniform")
-set_shader_value(shader, loc, 1.0)
-set_shader_value(shader, loc, c(1.0, 0.0))
-}
+fs <- c(
+  "#version 330",
+  "in vec4 fragColor;",
+  "out vec4 finalColor;",
+  "uniform vec3 tint;",
+  "void main() { finalColor = vec4(fragColor.rgb * tint, fragColor.a); }"
+)
+with_window({
+  shader <- load_shader_from_memory("", paste(fs, collapse = "\n"))
+  set_shader_value(shader, get_shader_location(shader, "tint"), c(1, 0.5, 0))
+  img <- raylibr_screenshot(function() {
+    begin_shader_mode(shader)
+    draw_rectangle(100L, 100L, 200L, 150L, "white")
+    end_shader_mode()
+  })
+  unload_shader(shader)
+  img
+})
 ```

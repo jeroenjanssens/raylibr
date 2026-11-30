@@ -18,6 +18,10 @@ set_mouse_offset(offset_x, offset_y)
 
   An integer.
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -45,7 +49,8 @@ Other Input — Mouse:
 ## Examples
 
 ``` r
-if (FALSE) {
-set_mouse_offset(0L, 0L)
-}
+with_window({
+  set_mouse_offset(10L, 10L)
+  set_mouse_offset(0L, 0L)
+})
 ```

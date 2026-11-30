@@ -16,7 +16,8 @@ is_sound_valid(sound)
 
 ## Value
 
-A logical
+`TRUE` if `sound` has data loaded and buffers initialized, otherwise
+`FALSE`.
 
 ## Note
 
@@ -86,7 +87,11 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
-is_sound_valid(load_sound("sound.wav"))
-}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+sound <- load_sound(beep)
+is_sound_valid(sound)
+#> [1] FALSE
+unload_sound(sound)
+close_audio_device()
 ```

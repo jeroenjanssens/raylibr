@@ -10,12 +10,13 @@ rl_get_point_size()
 
 ## Value
 
-A number
+A single number: the current point drawing size in pixels.
 
 ## Examples
 
 ``` r
-if (FALSE) {
-rl_get_point_size()
-}
+with_window({
+  rl_get_point_size()
+})
+#> [1] 1
 ```

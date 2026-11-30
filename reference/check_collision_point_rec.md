@@ -20,7 +20,7 @@ check_collision_point_rec(point, rec)
 
 ## Value
 
-A logical
+`TRUE` if `point` is inside `rec`, otherwise `FALSE`.
 
 ## Note
 

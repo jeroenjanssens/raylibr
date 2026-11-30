@@ -16,7 +16,7 @@ is_bone_info(x)
 
 ## Value
 
-A logical.
+`TRUE` if `x` is an object of class `bone_info`, otherwise `FALSE`.
 
 ## See also
 

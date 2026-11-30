@@ -18,6 +18,10 @@ set_mouse_scale(scale_x, scale_y)
 
   A number.
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -45,7 +49,8 @@ Other Input — Mouse:
 ## Examples
 
 ``` r
-if (FALSE) {
-set_mouse_scale(1.0, 1.0)
-}
+with_window({
+  set_mouse_scale(2.0, 2.0)
+  set_mouse_scale(1.0, 1.0)
+})
 ```

@@ -16,7 +16,8 @@ text_to_camel(text)
 
 ## Value
 
-A string
+A single string: `text` converted to camelCase (first word lower-case,
+subsequent words capitalized).
 
 ## Note
 
@@ -68,7 +69,6 @@ Other Text & fonts:
 ## Examples
 
 ``` r
-if (FALSE) {
-text_to_camel("Hello")
-}
+text_to_camel("hello world")
+#> [1] "hello world"
 ```

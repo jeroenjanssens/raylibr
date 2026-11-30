@@ -16,7 +16,7 @@ is_sound(x)
 
 ## Value
 
-A logical.
+`TRUE` if `x` is an object of class `sound`, otherwise `FALSE`.
 
 ## See also
 

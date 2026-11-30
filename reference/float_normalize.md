@@ -24,7 +24,8 @@ float_normalize(value, start, end)
 
 ## Value
 
-A number
+A single number: `value` mapped from the range \[`start`, `end`\] to
+\[0.0, 1.0\].
 
 ## See also
 

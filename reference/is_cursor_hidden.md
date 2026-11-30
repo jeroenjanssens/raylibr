@@ -10,7 +10,7 @@ is_cursor_hidden()
 
 ## Value
 
-A logical
+`TRUE` if the cursor is currently hidden, otherwise `FALSE`.
 
 ## Note
 

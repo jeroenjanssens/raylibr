@@ -16,7 +16,7 @@ get_touch_point_id(index)
 
 ## Value
 
-An integer
+A single integer: the identifier of the touch point at `index`.
 
 ## Note
 

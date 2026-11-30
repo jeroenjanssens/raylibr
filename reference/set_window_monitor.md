@@ -14,6 +14,10 @@ set_window_monitor(monitor)
 
   An integer.
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -71,7 +75,10 @@ Other Window management:
 ## Examples
 
 ``` r
-if (FALSE) {
-set_window_monitor(0L)
+if (FALSE) { # interactive() && has_display()
+with_window({
+  m <- get_current_monitor()
+  set_window_monitor(m)
+})
 }
 ```

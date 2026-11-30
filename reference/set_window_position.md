@@ -18,6 +18,10 @@ set_window_position(x, y)
 
   An integer.
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -75,7 +79,7 @@ Other Window management:
 ## Examples
 
 ``` r
-if (FALSE) {
-set_window_position(100L, 100L)
-}
+with_window({
+  set_window_position(100L, 100L)
+})
 ```

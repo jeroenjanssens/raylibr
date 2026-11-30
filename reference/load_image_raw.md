@@ -32,7 +32,11 @@ load_image_raw(file_name, width, height, format, header_size)
 
 ## Value
 
-An image
+An object of class `image`: image data loaded from the raw binary file
+`file_name`, interpreted as `width` x `height` pixels in `format`,
+skipping `header_size` bytes at the start. Free it with
+[`unload_image()`](https://raylibr.jeroenjanssens.com/reference/unload_image.md)
+when no longer needed.
 
 ## Note
 
@@ -89,7 +93,9 @@ Other Textures & images:
 ## Examples
 
 ``` r
-if (FALSE) {
-load_image_raw("file.png", 800L, 450L, 0L, 32L)
-}
+raw_file <- tempfile(fileext = ".raw")
+writeBin(as.raw(rep(c(255L, 0L, 0L, 255L), 4L)), raw_file)  # 4 red RGBA pixels
+img <- load_image_raw(raw_file, 2L, 2L, 7L, 0L)             # 7 = R8G8B8A8
+unlink(raw_file)
+unload_image(img)
 ```

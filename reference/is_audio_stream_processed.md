@@ -16,7 +16,8 @@ is_audio_stream_processed(stream)
 
 ## Value
 
-A logical
+`TRUE` if one or more audio stream buffers need to be refilled,
+otherwise `FALSE`.
 
 ## Note
 
@@ -86,7 +87,14 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
-is_audio_stream_processed(load_audio_stream(44100L, 16L, 1L))
-}
+init_audio_device()
+stream <- load_audio_stream(22050L, 16L, 1L)
+play_audio_stream(stream)
+is_audio_stream_playing(stream)
+#> [1] FALSE
+is_audio_stream_processed(stream)
+#> [1] FALSE
+stop_audio_stream(stream)
+unload_audio_stream(stream)
+close_audio_device()
 ```

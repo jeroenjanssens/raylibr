@@ -8,6 +8,10 @@ Hides cursor.
 hide_cursor()
 ```
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -27,7 +31,8 @@ Other Input — Cursor:
 ## Examples
 
 ``` r
-if (FALSE) {
-hide_cursor()
-}
+with_window({
+  hide_cursor()
+  show_cursor()
+})
 ```

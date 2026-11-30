@@ -14,6 +14,10 @@ gui_set_tooltip(tooltip)
 
   A string.
 
+## Value
+
+No return value, called for side effects.
+
 ## See also
 
 Other raygui — State & style:
@@ -40,7 +44,10 @@ Other raygui — State & style:
 ## Examples
 
 ``` r
-if (FALSE) {
-gui_set_tooltip("text")
-}
+raylibr_screenshot(function() {
+  gui_enable_tooltip()
+  gui_set_tooltip("This button does something useful")
+  gui_button(rectangle(50, 50, 200, 40), "Hover for tip")
+  gui_disable_tooltip()
+})
 ```

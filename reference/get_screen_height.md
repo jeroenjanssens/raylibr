@@ -10,7 +10,7 @@ get_screen_height()
 
 ## Value
 
-An integer
+A single integer: the current screen (window) height in pixels.
 
 ## Note
 

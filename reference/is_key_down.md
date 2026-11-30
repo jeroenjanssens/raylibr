@@ -16,7 +16,7 @@ is_key_down(key)
 
 ## Value
 
-A logical
+`TRUE` if `key` is currently held down, otherwise `FALSE`.
 
 ## Note
 

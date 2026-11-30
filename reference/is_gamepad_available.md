@@ -16,7 +16,8 @@ is_gamepad_available(gamepad)
 
 ## Value
 
-A logical
+`TRUE` if `gamepad` is currently connected and available, otherwise
+`FALSE`.
 
 ## Note
 

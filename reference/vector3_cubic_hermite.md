@@ -32,7 +32,9 @@ vector3_cubic_hermite(v1, tangent1, v2, tangent2, amount)
 
 ## Value
 
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): the cubic Hermite spline
+interpolation between `v1` and `v2` at `amount`, using `tangent1` and
+`tangent2` as tangent vectors.
 
 ## See also
 

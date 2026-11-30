@@ -29,7 +29,8 @@ check_collision_point_line(point, p1, p2, threshold)
 
 ## Value
 
-A logical
+`TRUE` if `point` lies within `threshold` pixels of the line segment
+from `p1` to `p2`, otherwise `FALSE`.
 
 ## Note
 

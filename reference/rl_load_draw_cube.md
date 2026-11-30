@@ -8,10 +8,14 @@ Rl Load Draw Cube
 rl_load_draw_cube()
 ```
 
+## Value
+
+No return value, called for side effects.
+
 ## Examples
 
 ``` r
-if (FALSE) {
-rl_load_draw_cube()
-}
+raylibr_screenshot_3d(function() {
+  rl_load_draw_cube()
+})
 ```

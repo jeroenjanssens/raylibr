@@ -16,7 +16,8 @@ is_key_released(key)
 
 ## Value
 
-A logical
+`TRUE` if `key` was released this frame (transition from down to up),
+otherwise `FALSE`.
 
 ## Note
 

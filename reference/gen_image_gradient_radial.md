@@ -32,7 +32,11 @@ gen_image_gradient_radial(width, height, density, inner, outer)
 
 ## Value
 
-An image
+An object of class `image`: a procedural image with a radial gradient
+from `inner` at the center to `outer` at the edge, controlled by
+`density`. Free it with
+[`unload_image()`](https://raylibr.jeroenjanssens.com/reference/unload_image.md)
+when no longer needed.
 
 ## Note
 

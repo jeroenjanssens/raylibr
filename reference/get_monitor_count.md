@@ -10,7 +10,7 @@ get_monitor_count()
 
 ## Value
 
-An integer
+A single integer: the number of monitors currently connected.
 
 ## Note
 
@@ -69,7 +69,8 @@ Other Window management:
 ## Examples
 
 ``` r
-if (FALSE) {
-get_monitor_count()
-}
+with_window({
+  get_monitor_count()
+})
+#> [1] 1
 ```

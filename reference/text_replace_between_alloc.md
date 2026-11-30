@@ -28,7 +28,9 @@ text_replace_between_alloc(text, begin, end, replacement)
 
 ## Value
 
-A string
+A single string: a new string with the content of `text` between the
+first occurrence of `begin` and the following occurrence of `end`
+replaced by `replacement`.
 
 ## Note
 
@@ -80,7 +82,7 @@ Other Text & fonts:
 ## Examples
 
 ``` r
-if (FALSE) {
-text_replace_between_alloc("Hello", "text", "text", "text")
-}
+# Same result as text_replace_between(); in C, the result is newly allocated memory
+text_replace_between_alloc("say [HELLO] world", "[", "]", "HI")
+#> [1] "say [HI] world"
 ```

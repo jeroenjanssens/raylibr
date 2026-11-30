@@ -32,7 +32,9 @@ get_spline_point_basis(p1, p2, p3, p4, t)
 
 ## Value
 
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the point on the B-Spline at
+parameter `t` (0.0 to 1.0), defined by control points `p1`, `p2`, `p3`,
+and `p4`.
 
 ## Note
 

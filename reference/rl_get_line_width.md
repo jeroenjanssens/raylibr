@@ -10,12 +10,13 @@ rl_get_line_width()
 
 ## Value
 
-A number
+A single number: the current line drawing width in pixels.
 
 ## Examples
 
 ``` r
-if (FALSE) {
-rl_get_line_width()
-}
+with_window({
+  rl_get_line_width()
+})
+#> [1] 1
 ```

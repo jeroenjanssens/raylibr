@@ -22,6 +22,11 @@ set_model_mesh_material(model, mesh_id, material_id)
 
   An integer. Material index.
 
+## Value
+
+`model`, invisibly. The model is modified in place, so the result does
+not need to be assigned.
+
 ## See also
 
 Other 3D models & meshes:
@@ -73,7 +78,6 @@ Other 3D models & meshes:
 [`get_mesh_bounding_box()`](https://raylibr.jeroenjanssens.com/reference/get_mesh_bounding_box.md),
 [`get_model_bounding_box()`](https://raylibr.jeroenjanssens.com/reference/get_model_bounding_box.md),
 [`is_material_valid()`](https://raylibr.jeroenjanssens.com/reference/is_material_valid.md),
-[`is_model_animation_valid()`](https://raylibr.jeroenjanssens.com/reference/is_model_animation_valid.md),
 [`is_model_valid()`](https://raylibr.jeroenjanssens.com/reference/is_model_valid.md),
 [`load_material_default()`](https://raylibr.jeroenjanssens.com/reference/load_material_default.md),
 [`load_model()`](https://raylibr.jeroenjanssens.com/reference/load_model.md),
@@ -83,15 +87,17 @@ Other 3D models & meshes:
 [`unload_material()`](https://raylibr.jeroenjanssens.com/reference/unload_material.md),
 [`unload_mesh()`](https://raylibr.jeroenjanssens.com/reference/unload_mesh.md),
 [`unload_model()`](https://raylibr.jeroenjanssens.com/reference/unload_model.md),
-[`update_model_animation()`](https://raylibr.jeroenjanssens.com/reference/update_model_animation.md),
-[`update_model_animation_ex()`](https://raylibr.jeroenjanssens.com/reference/update_model_animation_ex.md),
 [`upload_mesh()`](https://raylibr.jeroenjanssens.com/reference/upload_mesh.md)
 
 ## Examples
 
 ``` r
-if (FALSE) {
-model <- load_model("model.obj")
-set_model_mesh_material(model, 0L, 0L)
-}
+with_window({
+  # A model made from one mesh has one mesh and one material, both with index 0
+  model <- load_model_from_mesh(gen_mesh_cube(2, 2, 2))
+  set_model_mesh_material(model, 0L, 0L)
+  img <- raylibr_screenshot_3d(function() draw_model(model, c(0, 1, 0), 1, "skyblue"))
+  unload_model(model)
+  img
+})
 ```

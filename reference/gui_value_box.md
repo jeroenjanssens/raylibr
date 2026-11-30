@@ -36,7 +36,9 @@ gui_value_box(bounds, text, value, min_value, max_value, edit_mode)
 
 ## Value
 
-A list with `result` (integer), `value` (integer).
+A list with `result`, a single integer that is 1 when editing is
+confirmed and 0 otherwise, and `value`, the current integer value (a
+single integer between `min_value` and `max_value`).
 
 ## See also
 
@@ -78,7 +80,11 @@ Other raygui — Controls:
 ## Examples
 
 ``` r
-if (FALSE) {
-gui_value_box(rectangle(10, 10, 200, 100), "Hello", 0L, 0L, 0L, TRUE)
-}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$res <- gui_value_box(rectangle(50, 50, 180, 35), "Score:", 42L, 0L, 999L, FALSE)
+})
+state$res$value
+#> [1] 42
+img
 ```

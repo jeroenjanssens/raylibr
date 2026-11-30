@@ -10,7 +10,8 @@ get_mouse_x()
 
 ## Value
 
-An integer
+A single integer: the current X position of the mouse cursor in pixels,
+relative to the left edge of the window.
 
 ## Note
 

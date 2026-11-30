@@ -24,7 +24,9 @@ gui_check_box(bounds, text, checked)
 
 ## Value
 
-A list with `result` (integer), `checked` (logical).
+A list with `result`, a single integer that is 2 if the checkbox state
+changed and 0 otherwise, and `checked`, a logical with the new checked
+state.
 
 ## See also
 
@@ -66,7 +68,11 @@ Other raygui — Controls:
 ## Examples
 
 ``` r
-if (FALSE) {
-gui_check_box(rectangle(10, 10, 200, 100), "Hello", TRUE)
-}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$res <- gui_check_box(rectangle(50, 50, 20, 20), "Enable feature", TRUE)
+})
+state$res$checked  # current checked state
+#> [1] TRUE
+img
 ```

@@ -16,7 +16,8 @@ get_file_name_without_ext(file_path)
 
 ## Value
 
-A string
+A single string: the filename component of `file_path` without its
+extension (uses a static string; value is overwritten by the next call).
 
 ## Note
 
@@ -58,7 +59,8 @@ Other File system:
 ## Examples
 
 ``` r
-if (FALSE) {
-get_file_name_without_ext("file.png")
-}
+get_file_name_without_ext("/path/to/image.png")
+#> [1] "image"
+get_file_name_without_ext("archive.tar.gz")
+#> [1] "archive.tar"
 ```

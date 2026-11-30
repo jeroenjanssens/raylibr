@@ -10,7 +10,8 @@ get_frame_time()
 
 ## Value
 
-A number
+A single number: the duration of the last rendered frame in seconds
+(delta time); useful for frame-rate-independent movement.
 
 ## Note
 
@@ -36,5 +37,5 @@ Other Drawing & timing:
 
 ``` r
 get_frame_time()
-#> [1] 0.000742899
+#> [1] 0.0333335
 ```

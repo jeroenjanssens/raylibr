@@ -16,7 +16,7 @@ is_wave(x)
 
 ## Value
 
-A logical.
+`TRUE` if `x` is an object of class `wave`, otherwise `FALSE`.
 
 ## See also
 

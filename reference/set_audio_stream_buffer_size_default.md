@@ -14,6 +14,10 @@ set_audio_stream_buffer_size_default(size)
 
   An integer.
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -82,7 +86,11 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
-set_audio_stream_buffer_size_default(32L)
-}
+init_audio_device()
+set_audio_stream_buffer_size_default(4096L)
+stream <- load_audio_stream(22050L, 16L, 1L)
+is_audio_stream_valid(stream)
+#> [1] FALSE
+unload_audio_stream(stream)
+close_audio_device()
 ```

@@ -10,7 +10,8 @@ get_master_volume()
 
 ## Value
 
-A number
+A single number: the current master volume level in the range 0.0
+(silent) to 1.0 (full volume).
 
 ## Note
 
@@ -80,7 +81,10 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
+init_audio_device()
+set_master_volume(0.5)
 get_master_volume()
-}
+#> [1] 0.5
+set_master_volume(1)
+close_audio_device()
 ```

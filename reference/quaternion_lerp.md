@@ -24,7 +24,10 @@ quaternion_lerp(q1, q2, amount)
 
 ## Value
 
-A numeric vector of length 4
+A quaternion, as a numeric vector of length 4 (x, y, z, w): the linear
+interpolation between `q1` and `q2` at `amount` (unnormalized; use
+[`quaternion_nlerp()`](https://raylibr.jeroenjanssens.com/reference/quaternion_nlerp.md)
+for a normalized result).
 
 ## See also
 

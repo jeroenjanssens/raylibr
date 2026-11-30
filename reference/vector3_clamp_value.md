@@ -24,7 +24,8 @@ vector3_clamp_value(v, min, max)
 
 ## Value
 
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): `v` with its length clamped to
+\[`min`, `max`\], preserving direction.
 
 ## See also
 

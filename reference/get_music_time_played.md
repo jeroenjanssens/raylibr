@@ -16,7 +16,8 @@ get_music_time_played(music)
 
 ## Value
 
-A number
+A single number: the number of seconds of `music` that have been played
+so far.
 
 ## Note
 
@@ -86,7 +87,13 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
-get_music_time_played(load_music_stream("music.mp3"))
-}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+music <- load_music_stream(beep)
+play_music_stream(music)
+seek_music_stream(music, 0)
+get_music_time_played(music)
+#> [1] 0
+unload_music_stream(music)
+close_audio_device()
 ```

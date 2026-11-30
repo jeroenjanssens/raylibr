@@ -20,7 +20,11 @@ load_shader_from_memory(vs_code, fs_code)
 
 ## Value
 
-A shader
+An object of class `shader`: a shader program compiled from the GLSL
+vertex shader source `vs_code` and fragment shader source `fs_code`,
+with default attribute and uniform locations bound. Free it with
+[`unload_shader()`](https://raylibr.jeroenjanssens.com/reference/unload_shader.md)
+when no longer needed.
 
 ## Note
 
@@ -46,7 +50,15 @@ Other Shaders:
 ## Examples
 
 ``` r
-if (FALSE) {
-load_shader_from_memory("text", "text")
-}
+with_window({
+  shader <- load_shader_from_memory("", "
+    #version 330
+    in vec2 fragTexCoord;
+    in vec4 fragColor;
+    out vec4 finalColor;
+    void main() { finalColor = fragColor; }
+  ")
+  is_shader_valid(shader)
+  unload_shader(shader)
+})
 ```

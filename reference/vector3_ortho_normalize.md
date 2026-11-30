@@ -20,7 +20,8 @@ vector3_ortho_normalize(v1, v2)
 
 ## Value
 
-A list with elements `v1` and `v2`, both numeric vectors of length 3.
+A list with elements `v1` and `v2`, numeric vectors of length 3 (x, y,
+z): `v1` normalized, and `v2` made perpendicular to `v1` and normalized.
 
 ## See also
 

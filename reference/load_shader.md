@@ -20,7 +20,12 @@ load_shader(vs_file_name = "", fs_file_name)
 
 ## Value
 
-A shader
+An object of class `shader`: a shader program loaded from `vs_file_name`
+(vertex) and `fs_file_name` (fragment), with default locations bound;
+pass an empty string for either to use the built-in default. Free it
+with
+[`unload_shader()`](https://raylibr.jeroenjanssens.com/reference/unload_shader.md)
+when no longer needed.
 
 ## Note
 
@@ -46,7 +51,20 @@ Other Shaders:
 ## Examples
 
 ``` r
-if (FALSE) {
-load_shader("file.png", "file.png")
-}
+with_window({
+  fs_code <- paste(
+    "#version 330",
+    "in vec2 fragTexCoord;",
+    "in vec4 fragColor;",
+    "out vec4 finalColor;",
+    "void main() { finalColor = fragColor; }",
+    sep = "\n"
+  )
+  tmp <- tempfile(fileext = ".fs")
+  writeLines(fs_code, tmp)
+  shader <- load_shader("", tmp)
+  is_shader_valid(shader)
+  unload_shader(shader)
+  unlink(tmp)
+})
 ```

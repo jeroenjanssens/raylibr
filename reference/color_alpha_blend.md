@@ -24,7 +24,8 @@ color_alpha_blend(dst, src, tint)
 
 ## Value
 
-A color
+A color (an object of class `color`): `src` alpha-blended into `dst`,
+tinted by `tint`.
 
 ## Note
 

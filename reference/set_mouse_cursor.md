@@ -14,6 +14,10 @@ set_mouse_cursor(cursor)
 
   An integer.
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -41,7 +45,8 @@ Other Input — Mouse:
 ## Examples
 
 ``` r
-if (FALSE) {
-set_mouse_cursor(0L)
-}
+with_window({
+  set_mouse_cursor(mouse_cursor$crosshair)
+  set_mouse_cursor(mouse_cursor$default)
+})
 ```

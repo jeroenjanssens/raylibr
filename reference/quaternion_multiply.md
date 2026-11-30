@@ -20,7 +20,8 @@ quaternion_multiply(q1, q2)
 
 ## Value
 
-A numeric vector of length 4
+A quaternion, as a numeric vector of length 4 (x, y, z, w): the Hamilton
+product of `q1` and `q2`.
 
 ## See also
 

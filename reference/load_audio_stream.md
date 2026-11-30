@@ -24,7 +24,11 @@ load_audio_stream(sample_rate, sample_size, channels)
 
 ## Value
 
-An audio_stream
+An object of class `audio_stream`: an empty audio stream configured for
+`sample_rate` Hz, `sample_size`-bit samples, and `channels` channels,
+ready to receive raw PCM data. Free it with
+[`unload_audio_stream()`](https://raylibr.jeroenjanssens.com/reference/unload_audio_stream.md)
+when no longer needed.
 
 ## Note
 
@@ -94,7 +98,10 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
-load_audio_stream(0L, 32L, 0L)
-}
+init_audio_device()
+stream <- load_audio_stream(22050L, 16L, 1L)
+is_audio_stream_valid(stream)
+#> [1] FALSE
+unload_audio_stream(stream)
+close_audio_device()
 ```

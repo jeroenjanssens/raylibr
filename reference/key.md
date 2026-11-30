@@ -10,7 +10,8 @@ key
 
 ## Format
 
-An object of class `list` of length 109.
+A named list of 109 numbers: the raylib values of the names in the
+table.
 
 ## Details
 

@@ -24,7 +24,8 @@ text_insert_alloc(text, insert, position)
 
 ## Value
 
-A string
+A single string: a new string with `insert` spliced into `text` at byte
+position `position`.
 
 ## Note
 
@@ -76,7 +77,7 @@ Other Text & fonts:
 ## Examples
 
 ``` r
-if (FALSE) {
-text_insert_alloc("Hello", "text", 0L)
-}
+# Same result as text_insert(); in C, the result is newly allocated memory
+text_insert_alloc("hello world", ", dear", 5L)
+#> [1] "hello, dear"
 ```

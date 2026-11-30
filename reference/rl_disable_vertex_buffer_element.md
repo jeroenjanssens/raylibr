@@ -8,10 +8,15 @@ Rl Disable Vertex Buffer Element
 rl_disable_vertex_buffer_element()
 ```
 
+## Value
+
+No return value, called for side effects.
+
 ## Examples
 
 ``` r
-if (FALSE) {
-rl_disable_vertex_buffer_element()
-}
+with_window({
+  rl_enable_vertex_buffer_element(0L)
+  rl_disable_vertex_buffer_element()
+})
 ```

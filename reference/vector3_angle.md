@@ -20,7 +20,8 @@ vector3_angle(v1, v2)
 
 ## Value
 
-A number
+A single number: the angle in radians between `v1` and `v2`, in the
+range \[0, pi\].
 
 ## See also
 

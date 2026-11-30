@@ -32,7 +32,8 @@ float_remap(value, input_start, input_end, output_start, output_end)
 
 ## Value
 
-A number
+A single number: `value` remapped from the input range \[`input_start`,
+`input_end`\] to the output range \[`output_start`, `output_end`\].
 
 ## See also
 

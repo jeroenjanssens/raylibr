@@ -21,7 +21,10 @@ get_glyph_info(font, codepoint)
 
 ## Value
 
-A glyph_info
+An object of class `glyph_info` with fields `value`, `offset_x`,
+`offset_y`, `advance_x`, and `image`: metrics and bitmap for the glyph
+corresponding to `codepoint` in `font`, or the fallback '?' glyph if not
+found.
 
 ## Note
 
@@ -73,7 +76,10 @@ Other Text & fonts:
 ## Examples
 
 ``` r
-if (FALSE) {
-get_glyph_info(get_font_default(), 0L)
-}
+with_window({
+  gi <- get_glyph_info(get_font_default(), 65L)  # codepoint 65 = 'A'
+  c(value = gi$value, advance_x = gi$advance_x)
+})
+#>     value advance_x 
+#>        65         0 
 ```

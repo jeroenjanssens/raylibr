@@ -1,4 +1,4 @@
-# n Patch Info
+# N Patch Info
 
 Create a new n_patch_info object.
 
@@ -36,7 +36,9 @@ n_patch_info(source, left, top, right, bottom, layout)
 
 ## Value
 
-A n_patch_info
+An object of class `n_patch_info`: an external pointer to a raylib
+`NPatchInfo` struct with the given values. Its fields can be read and
+changed with `$`, e.g. `x$source`.
 
 ## Note
 

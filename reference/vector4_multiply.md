@@ -20,7 +20,8 @@ vector4_multiply(v1, v2)
 
 ## Value
 
-A numeric vector of length 4
+A numeric vector of length 4 (x, y, z, w): the component-wise product of
+`v1` and `v2`.
 
 ## See also
 

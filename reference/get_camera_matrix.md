@@ -16,7 +16,8 @@ get_camera_matrix(camera)
 
 ## Value
 
-A 4x4 numeric matrix
+A 4 x 4 numeric matrix: the view transform for `camera`, converting
+world coordinates to eye/camera space.
 
 ## Note
 

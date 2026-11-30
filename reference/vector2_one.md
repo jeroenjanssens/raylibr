@@ -10,7 +10,7 @@ vector2_one()
 
 ## Value
 
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the vector (1.0, 1.0).
 
 ## See also
 

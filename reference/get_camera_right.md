@@ -16,7 +16,8 @@ get_camera_right(camera)
 
 ## Value
 
-A numeric vector of length 3.
+A numeric vector of length 3 (x, y, z): the normalized direction to the
+right of the camera.
 
 ## See also
 

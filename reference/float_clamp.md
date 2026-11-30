@@ -24,7 +24,7 @@ float_clamp(value, min, max)
 
 ## Value
 
-A number
+A single number: `value` clamped to the range \[`min`, `max`\].
 
 ## See also
 

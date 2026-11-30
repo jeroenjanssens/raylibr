@@ -16,12 +16,18 @@ rl_enable_vertex_array(vao_id)
 
 ## Value
 
-A logical
+`TRUE` if the vertex array object (VAO) with ID `vao_id` was
+successfully bound, otherwise `FALSE`.
 
 ## Examples
 
 ``` r
-if (FALSE) {
-rl_enable_vertex_array(0L)
-}
+with_window({
+  vao <- rl_load_vertex_array()
+  bound <- rl_enable_vertex_array(vao)
+  rl_disable_vertex_array()
+  rl_unload_vertex_array(vao)
+  bound
+})
+#> [1] TRUE
 ```

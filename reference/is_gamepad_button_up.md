@@ -20,7 +20,7 @@ is_gamepad_button_up(gamepad, button)
 
 ## Value
 
-A logical
+`TRUE` if `button` on `gamepad` is not being pressed, otherwise `FALSE`.
 
 ## Note
 

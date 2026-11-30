@@ -20,7 +20,8 @@ vector2_divide(v1, v2)
 
 ## Value
 
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the component-wise quotient of `v1`
+by `v2`.
 
 ## See also
 

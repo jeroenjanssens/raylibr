@@ -22,6 +22,10 @@ set_shader_value_matrix(shader, loc_index, mat)
 
   A 4x4 numeric matrix.
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -46,7 +50,17 @@ Other Shaders:
 ## Examples
 
 ``` r
-if (FALSE) {
-set_shader_value_matrix(load_shader("", "shader.fs"), 0L, diag(4))
-}
+with_window({
+  shader <- load_shader_from_memory("", "
+    #version 330
+    uniform mat4 myMatrix;
+    in vec2 fragTexCoord;
+    in vec4 fragColor;
+    out vec4 finalColor;
+    void main() { finalColor = fragColor; }
+  ")
+  loc <- get_shader_location(shader, "myMatrix")
+  set_shader_value_matrix(shader, loc, matrix_identity())
+  unload_shader(shader)
+})
 ```

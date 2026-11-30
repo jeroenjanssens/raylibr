@@ -20,7 +20,8 @@ color_alpha(color, alpha)
 
 ## Value
 
-A color
+A color (an object of class `color`): `color` with its alpha component
+set to `alpha` (0.0 = fully transparent, 1.0 = fully opaque).
 
 ## Note
 

@@ -9,6 +9,10 @@ monitor resolution.
 toggle_borderless_windowed()
 ```
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -66,7 +70,10 @@ Other Window management:
 ## Examples
 
 ``` r
-if (FALSE) {
-toggle_borderless_windowed()
+if (FALSE) { # interactive() && has_display()
+with_window({
+  toggle_borderless_windowed()
+  toggle_borderless_windowed()
+})
 }
 ```

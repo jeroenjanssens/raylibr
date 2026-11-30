@@ -24,7 +24,8 @@ float_lerp(start, end, amount)
 
 ## Value
 
-A number
+A single number: the linear interpolation between `start` and `end` at
+`amount` (0.0 gives `start`, 1.0 gives `end`).
 
 ## See also
 

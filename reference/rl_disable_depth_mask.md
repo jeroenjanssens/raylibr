@@ -8,10 +8,15 @@ Rl Disable Depth Mask
 rl_disable_depth_mask()
 ```
 
+## Value
+
+No return value, called for side effects.
+
 ## Examples
 
 ``` r
-if (FALSE) {
-rl_disable_depth_mask()
-}
+with_window({
+  rl_enable_depth_mask()
+  rl_disable_depth_mask()
+})
 ```

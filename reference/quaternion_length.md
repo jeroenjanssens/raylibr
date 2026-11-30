@@ -16,7 +16,7 @@ quaternion_length(q)
 
 ## Value
 
-A number
+A single number: the magnitude (Euclidean norm) of quaternion `q`.
 
 ## See also
 

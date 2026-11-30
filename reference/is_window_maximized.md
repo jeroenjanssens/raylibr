@@ -10,7 +10,7 @@ is_window_maximized()
 
 ## Value
 
-A logical
+`TRUE` if the window is currently maximized, otherwise `FALSE`.
 
 ## Note
 

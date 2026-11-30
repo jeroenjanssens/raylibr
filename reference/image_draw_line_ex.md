@@ -30,6 +30,11 @@ image_draw_line_ex(dst, start, end, thick, color)
 
   A color.
 
+## Value
+
+`dst`, invisibly. The image is modified in place, so the result does not
+need to be assigned.
+
 ## See also
 
 Other Textures & images:
@@ -78,8 +83,9 @@ Other Textures & images:
 ## Examples
 
 ``` r
-if (FALSE) {
-img <- gen_image_color(100, 100, "white")
-image_draw_line_ex(img, c(0, 0), c(100, 100), 2L, "red")
-}
+img <- gen_image_color(100L, 100L, "white")
+image_draw_line_ex(img, c(10, 10), c(90, 90), 5L, "red")
+img
+
+unload_image(img)
 ```

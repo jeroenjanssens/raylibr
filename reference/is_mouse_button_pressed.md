@@ -16,7 +16,8 @@ is_mouse_button_pressed(button)
 
 ## Value
 
-A logical
+`TRUE` if `button` was pressed this frame (transition from up to down),
+otherwise `FALSE`.
 
 ## Note
 

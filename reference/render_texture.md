@@ -24,7 +24,9 @@ render_texture(id, texture, depth)
 
 ## Value
 
-A render_texture
+An object of class `render_texture`: an external pointer to a raylib
+`RenderTexture` struct with the given values. Its fields can be read and
+changed with `$`, e.g. `x$id`.
 
 ## Note
 

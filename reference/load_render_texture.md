@@ -20,7 +20,11 @@ load_render_texture(width, height)
 
 ## Value
 
-A render texture
+An object of class `render_texture` with fields `id`, `texture`, and
+`depth`: an off-screen render target of `width` x `height` pixels. Free
+it with
+[`unload_render_texture()`](https://raylibr.jeroenjanssens.com/reference/unload_render_texture.md)
+when no longer needed.
 
 ## Note
 
@@ -77,7 +81,11 @@ Other Textures & images:
 ## Examples
 
 ``` r
-if (FALSE) {
-load_render_texture(800L, 450L)
-}
+with_window({
+  rt <- load_render_texture(320L, 240L)
+  id <- rt$id
+  unload_render_texture(rt)
+  id
+})
+#> [1] 1
 ```

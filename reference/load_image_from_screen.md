@@ -10,7 +10,10 @@ load_image_from_screen()
 
 ## Value
 
-An image
+An object of class `image`: a snapshot of the current render framebuffer
+stored in CPU memory. Free it with
+[`unload_image()`](https://raylibr.jeroenjanssens.com/reference/unload_image.md)
+when no longer needed.
 
 ## Note
 
@@ -67,7 +70,11 @@ Other Textures & images:
 ## Examples
 
 ``` r
-if (FALSE) {
-load_image_from_screen()
-}
+with_window({
+  begin_drawing()
+  clear_background("navy")
+  draw_text("Captured!", 60L, 100L, 24L, "white")
+  end_drawing()
+  load_image_from_screen()
+})
 ```

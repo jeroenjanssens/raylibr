@@ -36,7 +36,9 @@ gui_slider(bounds, text_left, text_right, value, min_value, max_value)
 
 ## Value
 
-A list with `result` (integer), `value` (number).
+A list with `result`, a single integer that is 2 if the value changed
+and 0 otherwise, and `value`, the new slider position (a single number
+between `min_value` and `max_value`).
 
 ## See also
 
@@ -78,7 +80,11 @@ Other raygui — Controls:
 ## Examples
 
 ``` r
-if (FALSE) {
-gui_slider(rectangle(10, 10, 200, 100), "Hello", "Hello", 0.0, 0.0, 0.0)
-}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$res <- gui_slider(rectangle(100, 50, 300, 30), "0", "100", 60.0, 0.0, 100.0)
+})
+state$res$value
+#> [1] 60
+img
 ```

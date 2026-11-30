@@ -20,7 +20,7 @@ check_collision_recs(rec1, rec2)
 
 ## Value
 
-A logical
+`TRUE` if `rec1` and `rec2` overlap, otherwise `FALSE`.
 
 ## Note
 

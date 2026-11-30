@@ -20,7 +20,8 @@ get_screen_to_world_2d(position, camera)
 
 ## Value
 
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the world-space position
+corresponding to the 2D camera screen-space position `position`.
 
 ## Note
 

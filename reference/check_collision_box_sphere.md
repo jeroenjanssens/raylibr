@@ -24,7 +24,8 @@ check_collision_box_sphere(box, center, radius)
 
 ## Value
 
-A logical
+`TRUE` if `box` and the sphere defined by `center` and `radius` overlap,
+otherwise `FALSE`.
 
 ## Note
 

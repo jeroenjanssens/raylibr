@@ -10,7 +10,8 @@ vector4_one()
 
 ## Value
 
-A numeric vector of length 4
+A numeric vector of length 4 (x, y, z, w): the vector (1.0, 1.0, 1.0,
+1.0).
 
 ## See also
 

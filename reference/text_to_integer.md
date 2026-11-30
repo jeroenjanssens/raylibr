@@ -16,7 +16,8 @@ text_to_integer(text)
 
 ## Value
 
-An integer
+A single integer: the integer value parsed from `text`, or 0 if `text`
+does not contain a valid integer.
 
 ## Note
 
@@ -68,7 +69,8 @@ Other Text & fonts:
 ## Examples
 
 ``` r
-if (FALSE) {
-text_to_integer("Hello")
-}
+text_to_integer("42")
+#> [1] 42
+text_to_integer("-7")
+#> [1] -7
 ```

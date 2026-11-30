@@ -10,7 +10,8 @@ get_gamepad_button_pressed()
 
 ## Value
 
-An integer
+A single integer: the keycode of the last gamepad button pressed this
+frame, or 0 (`GAMEPAD_BUTTON_UNKNOWN`) if no button was pressed.
 
 ## Note
 

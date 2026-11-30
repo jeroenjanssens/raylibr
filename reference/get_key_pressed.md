@@ -11,7 +11,8 @@ get_key_pressed()
 
 ## Value
 
-An integer
+A single integer: the keycode of the next key in the pressed-key queue,
+or 0 if the queue is empty. Call repeatedly to drain the queue.
 
 ## Note
 

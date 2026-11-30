@@ -24,7 +24,9 @@ quaternion_from_euler(pitch, yaw, roll)
 
 ## Value
 
-A numeric vector of length 4
+A quaternion, as a numeric vector of length 4 (x, y, z, w): the rotation
+equivalent to Euler angles `pitch`, `yaw`, `roll` (all in radians),
+applied in ZYX order.
 
 ## See also
 

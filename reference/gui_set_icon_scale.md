@@ -14,6 +14,10 @@ gui_set_icon_scale(scale)
 
   An integer.
 
+## Value
+
+No return value, called for side effects.
+
 ## See also
 
 Other raygui — State & style:

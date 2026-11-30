@@ -28,7 +28,9 @@ ray_collision(hit, distance, point, normal)
 
 ## Value
 
-A ray_collision
+An object of class `ray_collision`: an external pointer to a raylib
+`RayCollision` struct with the given values. Its fields can be read and
+changed with `$`, e.g. `x$hit`.
 
 ## Note
 

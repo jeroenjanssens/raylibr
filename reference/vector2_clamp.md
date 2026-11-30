@@ -24,7 +24,8 @@ vector2_clamp(v, min, max)
 
 ## Value
 
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): `v` clamped component-wise to the
+box \[`min`, `max`\].
 
 ## See also
 

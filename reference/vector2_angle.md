@@ -20,7 +20,8 @@ vector2_angle(v1, v2)
 
 ## Value
 
-A number
+A single number: the signed angle in radians from `v1` to `v2`, in the
+range (-pi, pi\].
 
 ## See also
 

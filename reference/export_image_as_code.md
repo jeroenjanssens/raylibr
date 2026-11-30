@@ -21,7 +21,8 @@ export_image_as_code(image, file_name)
 
 ## Value
 
-A logical
+`TRUE` if `image` was exported successfully as a C code header file
+(byte array) to `file_name`, otherwise `FALSE`.
 
 ## Note
 
@@ -78,7 +79,12 @@ Other Textures & images:
 ## Examples
 
 ``` r
-if (FALSE) {
-export_image_as_code(gen_image_color(200, 200, "blue"), "file.png")
-}
+img <- gen_image_color(16L, 16L, "navy")
+out <- tempfile(fileext = ".h")
+export_image_as_code(img, out)
+#> [1] TRUE
+file.exists(out)
+#> [1] TRUE
+unlink(out)
+unload_image(img)
 ```

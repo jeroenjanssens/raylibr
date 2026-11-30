@@ -20,7 +20,8 @@ vector3_subtract_value(v, sub)
 
 ## Value
 
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): `v` with `sub` subtracted from
+each component.
 
 ## See also
 

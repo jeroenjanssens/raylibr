@@ -16,7 +16,8 @@ text_to_float(text)
 
 ## Value
 
-A number
+A single number: the floating-point value parsed from `text`, or 0.0 if
+`text` does not contain a valid number.
 
 ## Note
 
@@ -68,7 +69,8 @@ Other Text & fonts:
 ## Examples
 
 ``` r
-if (FALSE) {
-text_to_float("Hello")
-}
+text_to_float("3.14")
+#> [1] 3.14
+text_to_float("-1.5")
+#> [1] -1.5
 ```

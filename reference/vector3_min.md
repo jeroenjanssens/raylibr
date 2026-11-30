@@ -20,7 +20,8 @@ vector3_min(v1, v2)
 
 ## Value
 
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): the component-wise minimum of
+`v1` and `v2`.
 
 ## See also
 

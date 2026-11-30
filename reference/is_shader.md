@@ -16,7 +16,7 @@ is_shader(x)
 
 ## Value
 
-A logical.
+`TRUE` if `x` is an object of class `shader`, otherwise `FALSE`.
 
 ## See also
 

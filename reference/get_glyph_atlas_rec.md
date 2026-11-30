@@ -21,7 +21,10 @@ get_glyph_atlas_rec(font, codepoint)
 
 ## Value
 
-A rectangle
+An object of class `rectangle` with fields `x`, `y`, `width`, and
+`height`: the region in the font atlas texture where the glyph for
+`codepoint` is stored, or the region for '?' if `codepoint` is not in
+the font.
 
 ## Note
 
@@ -73,7 +76,8 @@ Other Text & fonts:
 ## Examples
 
 ``` r
-if (FALSE) {
-get_glyph_atlas_rec(get_font_default(), 0L)
-}
+with_window({
+  get_glyph_atlas_rec(get_font_default(), 65L)  # codepoint 65 = 'A'
+})
+#> rectangle(x = 45, y = 12, width = 6, height = 10) 
 ```

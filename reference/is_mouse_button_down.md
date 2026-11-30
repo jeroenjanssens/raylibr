@@ -16,7 +16,7 @@ is_mouse_button_down(button)
 
 ## Value
 
-A logical
+`TRUE` if `button` is currently held down, otherwise `FALSE`.
 
 ## Note
 

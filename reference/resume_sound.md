@@ -14,6 +14,10 @@ resume_sound(sound)
 
   A sound.
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -82,7 +86,13 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
-resume_sound(load_sound("sound.wav"))
-}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+sound <- load_sound(beep)
+play_sound(sound)
+pause_sound(sound)
+resume_sound(sound)
+stop_sound(sound)
+unload_sound(sound)
+close_audio_device()
 ```

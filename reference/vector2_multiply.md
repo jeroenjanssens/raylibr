@@ -20,7 +20,8 @@ vector2_multiply(v1, v2)
 
 ## Value
 
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the component-wise product of `v1`
+and `v2`.
 
 ## See also
 

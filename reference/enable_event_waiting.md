@@ -8,6 +8,10 @@ Enable waiting for events on EndDrawing(), no automatic event polling.
 enable_event_waiting()
 ```
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function

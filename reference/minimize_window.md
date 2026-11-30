@@ -8,6 +8,10 @@ Set window state: minimized, if resizable.
 minimize_window()
 ```
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -65,7 +69,8 @@ Other Window management:
 ## Examples
 
 ``` r
-if (FALSE) {
-minimize_window()
-}
+with_window({
+  minimize_window()
+  restore_window()
+})
 ```

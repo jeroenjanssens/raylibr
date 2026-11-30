@@ -20,7 +20,7 @@ vector3_dot_product(v1, v2)
 
 ## Value
 
-A number
+A single number: the dot product of `v1` and `v2`.
 
 ## See also
 

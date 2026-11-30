@@ -18,6 +18,10 @@ set_mouse_position(x, y)
 
   An integer.
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -45,7 +49,9 @@ Other Input — Mouse:
 ## Examples
 
 ``` r
-if (FALSE) {
-set_mouse_position(100L, 100L)
+if (FALSE) { # interactive() && has_display()
+with_window({
+  set_mouse_position(100L, 100L)
+})
 }
 ```

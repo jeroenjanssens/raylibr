@@ -20,7 +20,7 @@ matrix_multiply(left, right)
 
 ## Value
 
-A 4x4 numeric matrix
+A 4 x 4 numeric matrix: the product of `left` and `right`.
 
 ## See also
 

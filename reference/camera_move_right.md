@@ -22,6 +22,11 @@ camera_move_right(camera, distance, move_in_world_plane)
 
   A logical.
 
+## Value
+
+`camera`, invisibly. The camera is modified in place, so the result does
+not need to be assigned.
+
 ## See also
 
 Other Camera:

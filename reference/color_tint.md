@@ -20,7 +20,8 @@ color_tint(color, tint)
 
 ## Value
 
-A color
+A color (an object of class `color`): `color` multiplied component-wise
+by `tint`.
 
 ## Note
 

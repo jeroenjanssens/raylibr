@@ -20,7 +20,8 @@ gui_dummy_rec(bounds, text)
 
 ## Value
 
-An integer
+A single integer, always 0 (the control is a placeholder with no
+interaction).
 
 ## See also
 
@@ -62,7 +63,7 @@ Other raygui — Controls:
 ## Examples
 
 ``` r
-if (FALSE) {
-gui_dummy_rec(rectangle(10, 10, 200, 100), "Hello")
-}
+raylibr_screenshot(function() {
+  gui_dummy_rec(rectangle(50, 50, 300, 150), "Placeholder")
+})
 ```

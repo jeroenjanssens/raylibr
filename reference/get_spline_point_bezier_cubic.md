@@ -32,7 +32,9 @@ get_spline_point_bezier_cubic(p1, c2, c3, p4, t)
 
 ## Value
 
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the point on the cubic Bezier curve
+at parameter `t` (0.0 to 1.0), with endpoints `p1` and `p4` and control
+points `c2` and `c3`.
 
 ## Note
 

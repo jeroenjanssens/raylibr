@@ -16,7 +16,7 @@ is_key_up(key)
 
 ## Value
 
-A logical
+`TRUE` if `key` is not currently being pressed, otherwise `FALSE`.
 
 ## Note
 

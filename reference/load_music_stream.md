@@ -16,7 +16,12 @@ load_music_stream(file_name)
 
 ## Value
 
-A music
+An object of class `music`: the music stream opened from `file_name`,
+ready to be played with
+[`play_music_stream()`](https://raylibr.jeroenjanssens.com/reference/play_music_stream.md).
+Free it with
+[`unload_music_stream()`](https://raylibr.jeroenjanssens.com/reference/unload_music_stream.md)
+when no longer needed.
 
 ## Note
 
@@ -86,7 +91,11 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
-load_music_stream("file.png")
-}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+music <- load_music_stream(beep)
+is_music_valid(music)
+#> [1] TRUE
+unload_music_stream(music)
+close_audio_device()
 ```

@@ -14,6 +14,10 @@ gui_set_font(font)
 
   A font.
 
+## Value
+
+No return value, called for side effects.
+
 ## See also
 
 Other raygui — State & style:
@@ -40,7 +44,14 @@ Other raygui — State & style:
 ## Examples
 
 ``` r
-if (FALSE) {
-gui_set_font(get_font_default())
-}
+with_window({
+  font <- get_font_default()
+  gui_set_font(font)
+  img <- raylibr_screenshot(function() {
+    gui_label(rectangle(50, 50, 400, 40), "Text rendered with custom font")
+    gui_button(rectangle(50, 120, 200, 40), "Button")
+  })
+  gui_set_font(get_font_default())
+  img
+})
 ```

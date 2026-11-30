@@ -10,7 +10,7 @@ rl_get_cull_distance_near()
 
 ## Value
 
-A number
+A single number: the near cull plane distance.
 
 ## Examples
 

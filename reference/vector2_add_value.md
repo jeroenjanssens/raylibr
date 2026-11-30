@@ -20,7 +20,8 @@ vector2_add_value(v, add)
 
 ## Value
 
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): `v` with `add` added to each
+component.
 
 ## See also
 

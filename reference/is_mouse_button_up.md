@@ -16,7 +16,7 @@ is_mouse_button_up(button)
 
 ## Value
 
-A logical
+`TRUE` if `button` is not currently being pressed, otherwise `FALSE`.
 
 ## Note
 

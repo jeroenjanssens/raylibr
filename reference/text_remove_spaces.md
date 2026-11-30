@@ -16,7 +16,8 @@ text_remove_spaces(text)
 
 ## Value
 
-A string
+A single string: `text` with all space characters removed and the
+remaining words concatenated.
 
 ## Note
 
@@ -68,7 +69,6 @@ Other Text & fonts:
 ## Examples
 
 ``` r
-if (FALSE) {
-text_remove_spaces("Hello")
-}
+text_remove_spaces("hello world foo")
+#> [1] "helloworldfoo"
 ```

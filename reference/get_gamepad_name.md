@@ -16,7 +16,8 @@ get_gamepad_name(gamepad)
 
 ## Value
 
-A string
+A single string: the internal name of `gamepad` as reported by the
+driver, or an empty string if the gamepad is not available.
 
 ## Note
 

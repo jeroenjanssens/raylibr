@@ -30,6 +30,10 @@ draw_rectangle_gradient_ex(rec, top_left, bottom_left, bottom_right, top_right)
 
   A color.
 
+## Value
+
+No return value, called for the side effect of drawing.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function

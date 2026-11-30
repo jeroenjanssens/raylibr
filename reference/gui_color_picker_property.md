@@ -10,7 +10,7 @@ gui_color_picker_property
 
 ## Format
 
-An object of class `list` of length 5.
+A named list of 5 integers: the raygui values of the names in the table.
 
 ## Details
 

@@ -14,10 +14,16 @@ rl_disable_state_pointer(vertex_attrib_type)
 
   An integer.
 
+## Value
+
+No return value, called for side effects.
+
 ## Examples
 
 ``` r
-if (FALSE) {
-rl_disable_state_pointer(0L)
-}
+with_window({
+  # Disables a fixed-function vertex array pointer (legacy OpenGL 1.x).
+  # In OpenGL 3.3+ core profile this is a no-op.
+  rl_disable_state_pointer(0L)
+})
 ```

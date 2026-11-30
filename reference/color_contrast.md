@@ -21,7 +21,8 @@ color_contrast(color, contrast)
 
 ## Value
 
-A color
+A color (an object of class `color`): `color` with contrast adjusted by
+`contrast` (range -1.0 to 1.0).
 
 ## Note
 

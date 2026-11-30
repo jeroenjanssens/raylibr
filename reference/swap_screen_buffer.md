@@ -8,6 +8,10 @@ Swap back buffer with front buffer (screen drawing).
 swap_screen_buffer()
 ```
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -31,7 +35,7 @@ Other Drawing & timing:
 ## Examples
 
 ``` r
-if (FALSE) {
-swap_screen_buffer()
-}
+with_window({
+  swap_screen_buffer()
+})
 ```

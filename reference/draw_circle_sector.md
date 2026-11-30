@@ -34,6 +34,10 @@ draw_circle_sector(center, radius, start_angle, end_angle, segments, color)
 
   A color.
 
+## Value
+
+No return value, called for the side effect of drawing.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function

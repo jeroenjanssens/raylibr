@@ -24,7 +24,10 @@ gen_image_color(width, height, color)
 
 ## Value
 
-An image
+An object of class `image`: a solid-color image of `width` x `height`
+pixels filled with `color`. Free it with
+[`unload_image()`](https://raylibr.jeroenjanssens.com/reference/unload_image.md)
+when no longer needed.
 
 ## Note
 

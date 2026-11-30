@@ -22,6 +22,10 @@ gui_set_style(control, property, value)
 
   An integer.
 
+## Value
+
+No return value, called for side effects.
+
 ## See also
 
 Other raygui — State & style:

@@ -1,5 +1,87 @@
 # Changelog
 
+## raylibr 6.0.7
+
+- New
+  [`with_window()`](https://raylibr.jeroenjanssens.com/reference/with_window.md)
+  runs code with a hidden window, for functions that need an OpenGL
+  context but don’t draw, such as those that load textures, fonts,
+  shaders and meshes.
+
+- [`has_display()`](https://raylibr.jeroenjanssens.com/reference/has_display.md)
+  is now exported. It reports whether raylibr may open a window, and the
+  examples use it to decide whether to run.
+
+- [`raylibr_screenshot()`](https://raylibr.jeroenjanssens.com/reference/raylibr_screenshot.md)
+  and
+  [`raylibr_screenshot_3d()`](https://raylibr.jeroenjanssens.com/reference/raylibr_screenshot_3d.md)
+  now use the open window if there is one, so resources created in
+  [`with_window()`](https://raylibr.jeroenjanssens.com/reference/with_window.md)
+  can be drawn.
+
+- Every example can now be run. Examples that open a window or an audio
+  device run when
+  [`has_display()`](https://raylibr.jeroenjanssens.com/reference/has_display.md)
+  is `TRUE`; examples that would disturb the desktop (opening a browser,
+  using the clipboard, going fullscreen, moving the mouse pointer) only
+  run in interactive sessions. The examples use generated images and
+  meshes, temporary files, and a short sound in `inst/extdata/beep.wav`
+  instead of placeholder file names.
+
+- Every help page now describes the return value: its type or class and
+  what it means. Functions that return nothing say so.
+
+- [`wait_time()`](https://raylibr.jeroenjanssens.com/reference/wait_time.md)
+  now gives an error without a window. Before, it never returned,
+  because raylib’s timer starts when the window opens.
+
+- [`file_move()`](https://raylibr.jeroenjanssens.com/reference/file_move.md)
+  now removes the source file and returns 0 on success, and
+  [`file_copy()`](https://raylibr.jeroenjanssens.com/reference/file_copy.md)
+  returns 0 on success and -1 on failure. Before, raylib’s `FileCopy()`
+  returned 1 on success, so
+  [`file_move()`](https://raylibr.jeroenjanssens.com/reference/file_move.md)
+  copied the file but kept the source and returned -1.
+
+- [`seek_music_stream()`](https://raylibr.jeroenjanssens.com/reference/seek_music_stream.md)
+  and
+  [`load_sound_alias()`](https://raylibr.jeroenjanssens.com/reference/load_sound_alias.md)
+  no longer crash R on a machine without an audio device. raylib then
+  creates no stream buffer, and these two functions used it without
+  checking.
+
+- On Linux, an R session can now open more than 200 windows. GLFW
+  unloaded and reloaded libGL with every window, and with Mesa, GLX
+  found no framebuffer configurations after 200 of those cycles.
+
+- [`get_fps()`](https://raylibr.jeroenjanssens.com/reference/get_fps.md)
+  and
+  [`get_key_name()`](https://raylibr.jeroenjanssens.com/reference/get_key_name.md)
+  now give an error without a window. Before, they returned meaningless
+  values and GLFW logged an error.
+
+- Removed functions that could not be used from R:
+  `update_model_animation()`, `update_model_animation_ex()` and
+  `is_model_animation_valid()` (there is no way to load model
+  animations), `load_vr_stereo_config()`, `unload_vr_stereo_config()`,
+  `begin_vr_stereo_mode()` and `end_vr_stereo_mode()` (there is no way
+  to create a VR device description), and
+  `start_automation_event_recording()`,
+  `stop_automation_event_recording()` and
+  `set_automation_event_base_frame()` (recording without an event list,
+  which can’t be set from R, crashed R), and `rl_gl_init()` and
+  `rl_gl_close()`
+  ([`init_window()`](https://raylibr.jeroenjanssens.com/reference/init_window.md)
+  and
+  [`close_window()`](https://raylibr.jeroenjanssens.com/reference/close_window.md)
+  call them, and calling them again breaks the window’s OpenGL state).
+
+- The Tetris demo and the music example in the audio guide keep their
+  state in an environment instead of assigning with `<<-`.
+
+- The title in DESCRIPTION no longer starts with “R”, and raylib is
+  spelled in lowercase, as the library spells itself.
+
 ## raylibr 6.0.6
 
 - The “See also” section of each help page now lists the other topics in

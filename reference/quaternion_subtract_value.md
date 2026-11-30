@@ -20,7 +20,8 @@ quaternion_subtract_value(q, sub)
 
 ## Value
 
-A numeric vector of length 4
+A quaternion, as a numeric vector of length 4 (x, y, z, w): `q` with
+`sub` subtracted from each component.
 
 ## See also
 

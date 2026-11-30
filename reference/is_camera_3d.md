@@ -16,7 +16,7 @@ is_camera_3d(x)
 
 ## Value
 
-A logical.
+`TRUE` if `x` is an object of class `camera_3d`, otherwise `FALSE`.
 
 ## See also
 

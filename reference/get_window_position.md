@@ -10,7 +10,8 @@ get_window_position()
 
 ## Value
 
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the position of the window's
+top-left corner on the monitor in pixels.
 
 ## Note
 
@@ -69,7 +70,9 @@ Other Window management:
 ## Examples
 
 ``` r
-if (FALSE) {
-get_window_position()
-}
+with_window({
+  get_window_position()
+})
+#>   x   y 
+#> 192 144 
 ```

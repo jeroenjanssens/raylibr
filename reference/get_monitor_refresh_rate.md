@@ -16,7 +16,7 @@ get_monitor_refresh_rate(monitor)
 
 ## Value
 
-An integer
+A single integer: the refresh rate of `monitor` in hertz.
 
 ## Note
 
@@ -75,7 +75,9 @@ Other Window management:
 ## Examples
 
 ``` r
-if (FALSE) {
-get_monitor_refresh_rate(0L)
-}
+with_window({
+  m <- get_current_monitor()
+  get_monitor_refresh_rate(m)
+})
+#> [1] 0
 ```

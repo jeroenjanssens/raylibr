@@ -16,7 +16,7 @@ text_to_lower(text)
 
 ## Value
 
-A string
+A single string: `text` converted to lower-case.
 
 ## Note
 
@@ -68,7 +68,6 @@ Other Text & fonts:
 ## Examples
 
 ``` r
-if (FALSE) {
-text_to_lower("Hello")
-}
+text_to_lower("Hello World")
+#> [1] "hello world"
 ```

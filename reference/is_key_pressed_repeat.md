@@ -16,7 +16,8 @@ is_key_pressed_repeat(key)
 
 ## Value
 
-A logical
+`TRUE` if `key` was pressed or is being held long enough to auto-repeat
+this frame, otherwise `FALSE`.
 
 ## Note
 

@@ -10,7 +10,7 @@ is_window_fullscreen()
 
 ## Value
 
-A logical
+`TRUE` if the window is in fullscreen mode, otherwise `FALSE`.
 
 ## Note
 

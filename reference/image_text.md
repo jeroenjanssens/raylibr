@@ -24,7 +24,10 @@ image_text(text, font_size, color)
 
 ## Value
 
-An image
+An object of class `image`: a new image with `text` rendered using the
+default font at `font_size` in `color`. Free it with
+[`unload_image()`](https://raylibr.jeroenjanssens.com/reference/unload_image.md)
+when no longer needed.
 
 ## Note
 
@@ -81,7 +84,12 @@ Other Textures & images:
 ## Examples
 
 ``` r
-if (FALSE) {
-image_text("Hello", 20L, "red")
-}
+with_window({
+  img <- image_text("Hello", 20L, "darkblue")
+  tex <- load_texture_from_image(img)
+  unload_image(img)
+  out <- raylibr_screenshot(function() draw_texture(tex, 20L, 20L, "white"))
+  unload_texture(tex)
+  out
+})
 ```

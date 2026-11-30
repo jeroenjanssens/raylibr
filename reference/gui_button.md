@@ -20,7 +20,8 @@ gui_button(bounds, text)
 
 ## Value
 
-An integer
+A single integer: 1 if the button was clicked in this frame, 0
+otherwise.
 
 ## See also
 
@@ -62,7 +63,11 @@ Other raygui — Controls:
 ## Examples
 
 ``` r
-if (FALSE) {
-gui_button(rectangle(10, 10, 200, 100), "Hello")
-}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$res <- gui_button(rectangle(50, 50, 200, 40), "Click Me")
+})
+state$res  # 0 normally; 1 when clicked
+#> [1] 0
+img
 ```

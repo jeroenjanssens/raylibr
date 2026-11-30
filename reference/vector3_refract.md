@@ -24,7 +24,9 @@ vector3_refract(v, n, r)
 
 ## Value
 
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): the refracted direction of `v`
+through a surface with unit normal `n` and index-of-refraction ratio
+`r`, or the zero vector if total internal reflection occurs.
 
 ## See also
 

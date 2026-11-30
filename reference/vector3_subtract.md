@@ -20,7 +20,8 @@ vector3_subtract(v1, v2)
 
 ## Value
 
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): the component-wise difference of
+`v1` minus `v2`.
 
 ## See also
 

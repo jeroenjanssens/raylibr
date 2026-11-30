@@ -14,10 +14,16 @@ rl_set_framebuffer_width(width)
 
   An integer.
 
+## Value
+
+No return value, called for side effects.
+
 ## Examples
 
 ``` r
-if (FALSE) {
-rl_set_framebuffer_width(800L)
-}
+with_window({
+  old <- rl_get_framebuffer_width()
+  rl_set_framebuffer_width(800L)
+  rl_set_framebuffer_width(old)
+})
 ```

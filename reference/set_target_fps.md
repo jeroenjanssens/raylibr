@@ -14,6 +14,10 @@ set_target_fps(fps = 60L)
 
   An integer.
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -37,7 +41,7 @@ Other Drawing & timing:
 ## Examples
 
 ``` r
-if (FALSE) {
-set_target_fps(60L)
-}
+with_window({
+  set_target_fps(30L)
+})
 ```

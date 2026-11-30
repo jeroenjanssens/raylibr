@@ -16,7 +16,8 @@ color_normalize(color)
 
 ## Value
 
-A numeric vector of length 4
+A numeric vector of length 4 (x, y, z, w): the RGBA components of
+`color` normalized to \[0, 1\], in the order red, green, blue, alpha.
 
 ## Note
 

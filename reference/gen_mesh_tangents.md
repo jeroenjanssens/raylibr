@@ -14,6 +14,11 @@ gen_mesh_tangents(mesh)
 
   A mesh.
 
+## Value
+
+`mesh`, invisibly. The mesh is modified in place, so the result does not
+need to be assigned.
+
 ## See also
 
 Other 3D models & meshes:
@@ -64,7 +69,6 @@ Other 3D models & meshes:
 [`get_mesh_bounding_box()`](https://raylibr.jeroenjanssens.com/reference/get_mesh_bounding_box.md),
 [`get_model_bounding_box()`](https://raylibr.jeroenjanssens.com/reference/get_model_bounding_box.md),
 [`is_material_valid()`](https://raylibr.jeroenjanssens.com/reference/is_material_valid.md),
-[`is_model_animation_valid()`](https://raylibr.jeroenjanssens.com/reference/is_model_animation_valid.md),
 [`is_model_valid()`](https://raylibr.jeroenjanssens.com/reference/is_model_valid.md),
 [`load_material_default()`](https://raylibr.jeroenjanssens.com/reference/load_material_default.md),
 [`load_model()`](https://raylibr.jeroenjanssens.com/reference/load_model.md),
@@ -75,15 +79,15 @@ Other 3D models & meshes:
 [`unload_material()`](https://raylibr.jeroenjanssens.com/reference/unload_material.md),
 [`unload_mesh()`](https://raylibr.jeroenjanssens.com/reference/unload_mesh.md),
 [`unload_model()`](https://raylibr.jeroenjanssens.com/reference/unload_model.md),
-[`update_model_animation()`](https://raylibr.jeroenjanssens.com/reference/update_model_animation.md),
-[`update_model_animation_ex()`](https://raylibr.jeroenjanssens.com/reference/update_model_animation_ex.md),
 [`upload_mesh()`](https://raylibr.jeroenjanssens.com/reference/upload_mesh.md)
 
 ## Examples
 
 ``` r
-if (FALSE) {
-mesh <- gen_mesh_cube(1.0, 1.0, 1.0)
-gen_mesh_tangents(mesh)
-}
+with_window({
+  # Tangents are needed by shaders that use normal maps
+  mesh <- gen_mesh_sphere(1, 16L, 16L)
+  gen_mesh_tangents(mesh)
+  unload_mesh(mesh)
+})
 ```

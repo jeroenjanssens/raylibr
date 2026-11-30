@@ -14,6 +14,11 @@ unload_wave(wave)
 
   A wave.
 
+## Value
+
+No return value, called for the side effect of freeing the memory used
+by `wave`.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -82,7 +87,11 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
-unload_wave(load_wave("sound.wav"))
-}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+wave <- load_wave(beep)
+is_wave_valid(wave)
+#> [1] TRUE
+unload_wave(wave)
+close_audio_device()
 ```

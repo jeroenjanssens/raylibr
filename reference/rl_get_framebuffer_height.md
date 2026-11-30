@@ -10,12 +10,13 @@ rl_get_framebuffer_height()
 
 ## Value
 
-An integer
+A single integer: the height of the default framebuffer in pixels.
 
 ## Examples
 
 ``` r
-if (FALSE) {
-rl_get_framebuffer_height()
-}
+with_window({
+  rl_get_framebuffer_height()
+})
+#> [1] 480
 ```

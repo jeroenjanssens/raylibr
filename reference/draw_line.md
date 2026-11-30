@@ -30,6 +30,10 @@ draw_line(start_pos_x, start_pos_y, end_pos_x, end_pos_y, color)
 
   A color.
 
+## Value
+
+No return value, called for the side effect of drawing.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function

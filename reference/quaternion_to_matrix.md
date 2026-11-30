@@ -16,7 +16,8 @@ quaternion_to_matrix(q)
 
 ## Value
 
-A 4x4 numeric matrix
+A 4 x 4 numeric matrix: the rotation matrix equivalent to quaternion
+`q`.
 
 ## See also
 

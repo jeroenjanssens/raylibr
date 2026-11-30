@@ -61,22 +61,26 @@ play_music_stream(music)
 update_music_stream(music)
 ```
 
-A typical game loop with music:
+A typical game loop with music. The functions passed to
+[`run_game_loop()`](https://raylibr.jeroenjanssens.com/reference/run_game_loop.md)
+keep the music stream in an environment, so that all of them can use it:
 
 ``` r
+
+state <- new.env()
 
 run_game_loop(
   init_fn = function() {
     init_window(800L, 600L, "Music Demo")
     set_target_fps(60L)
-    music <<- load_music_stream(raylibr_resource("mini1111.xm"))
-    play_music_stream(music)
+    state$music <- load_music_stream(raylibr_resource("mini1111.xm"))
+    play_music_stream(state$music)
   },
   update_fn = function() {
-    update_music_stream(music)
+    update_music_stream(state$music)
 
-    played <- get_music_time_played(music)
-    total <- get_music_time_length(music)
+    played <- get_music_time_played(state$music)
+    total <- get_music_time_length(state$music)
 
     begin_drawing()
     clear_background("black")
@@ -84,7 +88,7 @@ run_game_loop(
     end_drawing()
   },
   cleanup_fn = function() {
-    unload_music_stream(music)
+    unload_music_stream(state$music)
     close_window()
   }
 )

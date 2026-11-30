@@ -22,6 +22,10 @@ draw_pixel(pos_x, pos_y, color)
 
   A color.
 
+## Value
+
+No return value, called for the side effect of drawing.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function

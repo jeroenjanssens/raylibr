@@ -28,7 +28,8 @@ text_replace_between(text, begin, end, replacement)
 
 ## Value
 
-A string
+A single string: `text` with the content between the first occurrence of
+`begin` and the following occurrence of `end` replaced by `replacement`.
 
 ## Note
 
@@ -80,7 +81,6 @@ Other Text & fonts:
 ## Examples
 
 ``` r
-if (FALSE) {
-text_replace_between("Hello", "text", "text", "text")
-}
+text_replace_between("say [HELLO] world", "[", "]", "HI")
+#> [1] "say [HI] world"
 ```

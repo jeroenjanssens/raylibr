@@ -24,7 +24,11 @@ gen_image_cellular(width, height, tile_size)
 
 ## Value
 
-An image
+An object of class `image`: a procedural image generated using the
+cellular algorithm, with cells of approximately `tile_size` pixels. Free
+it with
+[`unload_image()`](https://raylibr.jeroenjanssens.com/reference/unload_image.md)
+when no longer needed.
 
 ## Note
 

@@ -16,7 +16,8 @@ is_music_valid(music)
 
 ## Value
 
-A logical
+`TRUE` if `music` has an initialized context and buffers, otherwise
+`FALSE`.
 
 ## Note
 
@@ -86,7 +87,11 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
-is_music_valid(load_music_stream("music.mp3"))
-}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+music <- load_music_stream(beep)
+is_music_valid(music)
+#> [1] TRUE
+unload_music_stream(music)
+close_audio_device()
 ```

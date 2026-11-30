@@ -20,7 +20,8 @@ is_gamepad_button_down(gamepad, button)
 
 ## Value
 
-A logical
+`TRUE` if `button` on `gamepad` is currently held down, otherwise
+`FALSE`.
 
 ## Note
 

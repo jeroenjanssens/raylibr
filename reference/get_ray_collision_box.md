@@ -20,7 +20,9 @@ get_ray_collision_box(ray, box)
 
 ## Value
 
-A ray_collision
+An object of class `ray_collision` with fields `hit`, `distance`,
+`point`, and `normal`: intersection data between `ray` and `box`; `hit`
+is `TRUE` if they intersect.
 
 ## Note
 

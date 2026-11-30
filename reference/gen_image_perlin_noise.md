@@ -32,7 +32,11 @@ gen_image_perlin_noise(width, height, offset_x, offset_y, scale)
 
 ## Value
 
-An image
+An object of class `image`: a procedural Perlin noise image; `offset_x`
+and `offset_y` scroll the noise, and `scale` controls the frequency.
+Free it with
+[`unload_image()`](https://raylibr.jeroenjanssens.com/reference/unload_image.md)
+when no longer needed.
 
 ## Note
 

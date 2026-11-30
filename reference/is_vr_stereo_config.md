@@ -16,7 +16,8 @@ is_vr_stereo_config(x)
 
 ## Value
 
-A logical.
+`TRUE` if `x` is an object of class `vr_stereo_config`, otherwise
+`FALSE`.
 
 ## See also
 

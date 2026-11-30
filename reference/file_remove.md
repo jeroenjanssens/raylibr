@@ -16,7 +16,8 @@ file_remove(file_name)
 
 ## Value
 
-An integer
+A single integer: 0 on success, -1 if the file does not exist, or the
+value returned by the system remove() call on failure.
 
 ## Note
 
@@ -58,7 +59,12 @@ Other File system:
 ## Examples
 
 ``` r
-if (FALSE) {
-file_remove("file.png")
-}
+f <- tempfile()
+writeLines("hello", f)
+file_exists(f)
+#> [1] TRUE
+file_remove(f)
+#> [1] 0
+file_exists(f)
+#> [1] FALSE
 ```

@@ -32,8 +32,11 @@ gui_scroll_panel(bounds, text, content, scroll, view)
 
 ## Value
 
-A list with `result` (integer), `scroll` (numeric vector of length 2),
-and `view` (rectangle).
+A list with `result`, a single integer (always 0); `scroll`, the updated
+scroll offset as a numeric vector of length 2 (x, y), in pixels; and
+`view`, the visible part of the panel as a rectangle, to use with
+[`begin_scissor_mode()`](https://raylibr.jeroenjanssens.com/reference/begin_scissor_mode.md)
+when drawing the content.
 
 ## See also
 
@@ -75,11 +78,24 @@ Other raygui — Controls:
 ## Examples
 
 ``` r
-if (FALSE) {
-gui_scroll_panel(
-  rectangle(10, 10, 200, 200), "Panel",
-  rectangle(0, 0, 400, 400), c(0, 0),
-  rectangle(0, 0, 200, 200)
-)
-}
+state <- new.env()
+state$scroll <- c(0, -50)
+img <- raylibr_screenshot(function() {
+  panel <- gui_scroll_panel(rectangle(20, 20, 300, 200), "Scroll panel",
+                            rectangle(0, 0, 500, 400), state$scroll,
+                            rectangle(0, 0, 0, 0))
+  state$scroll <- panel$scroll
+  view <- panel$view
+  begin_scissor_mode(as.integer(view$x), as.integer(view$y),
+                     as.integer(view$width), as.integer(view$height))
+  # Content scrolls with the panel: offset its position by the scroll offset
+  x <- as.integer(view$x + 150 + state$scroll[1])
+  y <- as.integer(view$y + 150 + state$scroll[2])
+  draw_circle(x, y, 80, "orange")
+  end_scissor_mode()
+})
+state$scroll
+#>   x   y 
+#>   0 -50 
+img
 ```

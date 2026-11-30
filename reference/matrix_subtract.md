@@ -20,7 +20,8 @@ matrix_subtract(left, right)
 
 ## Value
 
-A 4x4 numeric matrix
+A 4 x 4 numeric matrix: the element-wise difference `left` minus
+`right`.
 
 ## See also
 

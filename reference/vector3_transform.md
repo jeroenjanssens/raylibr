@@ -20,7 +20,8 @@ vector3_transform(v, mat)
 
 ## Value
 
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): `v` transformed by 4x4 matrix
+`mat` (applies the full affine transform including translation).
 
 ## See also
 

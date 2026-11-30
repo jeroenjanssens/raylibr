@@ -24,7 +24,8 @@ text_subtext(text, position, length)
 
 ## Value
 
-A string
+A single string: the substring of `text` starting at byte `position`
+with `length` bytes.
 
 ## Note
 
@@ -76,7 +77,6 @@ Other Text & fonts:
 ## Examples
 
 ``` r
-if (FALSE) {
-text_subtext("Hello", 0L, 0L)
-}
+text_subtext("hello world", 6L, 5L)
+#> [1] "world"
 ```

@@ -16,7 +16,7 @@ is_color(x)
 
 ## Value
 
-A logical.
+`TRUE` if `x` is an object of class `color`, otherwise `FALSE`.
 
 ## See also
 

@@ -16,7 +16,8 @@ matrix_trace(mat)
 
 ## Value
 
-A number
+A single number: the trace of `mat` (the sum of its main diagonal
+elements).
 
 ## See also
 

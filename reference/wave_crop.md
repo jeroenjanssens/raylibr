@@ -22,6 +22,11 @@ wave_crop(wave, init_frame, final_frame)
 
   An integer. Final frame.
 
+## Value
+
+`wave`, invisibly. The wave is modified in place, so the result does not
+need to be assigned.
+
 ## See also
 
 Other Audio:
@@ -83,8 +88,14 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
-w <- load_wave("sound.wav")
-wave_crop(w, 0L, 44100L)
-}
+wave <- load_wave(system.file("extdata", "beep.wav", package = "raylibr"))
+# Keep the first 0.1 seconds (the beep has 22050 frames per second)
+wave_crop(wave, 0L, 2205L)
+path <- tempfile(fileext = ".wav")
+export_wave(wave, path)
+#> [1] TRUE
+file.size(path)
+#> [1] 4454
+unlink(path)
+unload_wave(wave)
 ```

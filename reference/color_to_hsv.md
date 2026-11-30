@@ -16,7 +16,8 @@ color_to_hsv(color)
 
 ## Value
 
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): the hue (0 to 360 degrees),
+saturation (0 to 1), and value (0 to 1) of `color`.
 
 ## Note
 

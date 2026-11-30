@@ -20,7 +20,8 @@ gui_label_button(bounds, text)
 
 ## Value
 
-An integer
+A single integer: 1 if the label button was clicked in this frame, 0
+otherwise.
 
 ## See also
 
@@ -62,7 +63,11 @@ Other raygui — Controls:
 ## Examples
 
 ``` r
-if (FALSE) {
-gui_label_button(rectangle(10, 10, 200, 100), "Hello")
-}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$res <- gui_label_button(rectangle(50, 50, 200, 30), "Click this link")
+})
+state$res
+#> [1] 0
+img
 ```

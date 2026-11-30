@@ -16,7 +16,8 @@ is_image_valid(image)
 
 ## Value
 
-A logical
+`TRUE` if `image` has valid pixel data and parameters, otherwise
+`FALSE`.
 
 ## Note
 

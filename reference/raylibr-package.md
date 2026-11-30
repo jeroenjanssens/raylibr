@@ -1,6 +1,6 @@
-# raylibr: R Wrapper for 'Raylib'
+# raylibr: Wrapper for 'raylib', a Simple Library for Video Game Programming
 
-Wraps 'Raylib' (<https://www.raylib.com/>), a simple and easy-to-use C
+Wraps 'raylib' (<https://www.raylib.com/>), a simple and easy-to-use C
 library for video game programming. Provides R functions for 2D/3D
 rendering, audio, input handling, and GUI via 'raygui'.
 

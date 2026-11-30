@@ -16,7 +16,8 @@ is_window_state(flag)
 
 ## Value
 
-A logical
+`TRUE` if the window flag `flag` is currently enabled, otherwise
+`FALSE`.
 
 ## Note
 

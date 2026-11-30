@@ -10,7 +10,7 @@ is_window_focused()
 
 ## Value
 
-A logical
+`TRUE` if the window currently has input focus, otherwise `FALSE`.
 
 ## Note
 

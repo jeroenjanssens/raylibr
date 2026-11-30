@@ -32,8 +32,10 @@ gui_value_box_float(bounds, text, text_value, value, edit_mode)
 
 ## Value
 
-A list with `result` (integer), `text_value` (string), and `value`
-(number).
+A list with `result`, a single integer that is 1 when the user clicked
+the box or pressed Enter (to toggle `edit_mode`) and 0 otherwise;
+`text_value`, the text shown in the box as a single string; and `value`,
+the number parsed from it.
 
 ## See also
 
@@ -75,7 +77,11 @@ Other raygui — Controls:
 ## Examples
 
 ``` r
-if (FALSE) {
-gui_value_box_float(rectangle(10, 10, 100, 30), "Value:", "0.0", 0.0, FALSE)
-}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$box <- gui_value_box_float(rectangle(120, 20, 120, 30), "Speed ", "2.5", 2.5, FALSE)
+})
+state$box$value
+#> [1] 2.5
+img
 ```

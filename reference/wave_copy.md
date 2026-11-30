@@ -16,7 +16,10 @@ wave_copy(wave)
 
 ## Value
 
-A wave
+An object of class `wave`: an independent copy of `wave` stored in CPU
+memory. Free it with
+[`unload_wave()`](https://raylibr.jeroenjanssens.com/reference/unload_wave.md)
+when no longer needed.
 
 ## Note
 
@@ -86,7 +89,13 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
-wave_copy(load_wave("sound.wav"))
-}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+wave <- load_wave(beep)
+wave2 <- wave_copy(wave)
+is_wave_valid(wave2)
+#> [1] TRUE
+unload_wave(wave)
+unload_wave(wave2)
+close_audio_device()
 ```

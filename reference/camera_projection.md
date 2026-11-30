@@ -10,7 +10,7 @@ camera_projection
 
 ## Format
 
-An object of class `list` of length 2.
+A named list of 2 numbers: the raylib values of the names in the table.
 
 ## Details
 

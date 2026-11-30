@@ -16,7 +16,8 @@ is_mouse_button_released(button)
 
 ## Value
 
-A logical
+`TRUE` if `button` was released this frame (transition from down to up),
+otherwise `FALSE`.
 
 ## Note
 

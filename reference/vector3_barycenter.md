@@ -28,7 +28,8 @@ vector3_barycenter(p, a, b, c)
 
 ## Value
 
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): the barycentric coordinates of
+point `p` with respect to triangle (`a`, `b`, `c`).
 
 ## See also
 

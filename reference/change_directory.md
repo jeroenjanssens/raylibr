@@ -16,7 +16,8 @@ change_directory(dir_path)
 
 ## Value
 
-A logical
+`TRUE` if the working directory was changed to `dir_path`, otherwise
+`FALSE`.
 
 ## Note
 
@@ -58,7 +59,11 @@ Other File system:
 ## Examples
 
 ``` r
-if (FALSE) {
-change_directory("file.png")
-}
+old <- getwd()
+change_directory(tempdir())
+#> [1] TRUE
+getwd()
+#> [1] "/tmp/RtmpLqsIKR"
+change_directory(old)
+#> [1] TRUE
 ```

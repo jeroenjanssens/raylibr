@@ -16,7 +16,8 @@ get_camera_up(camera)
 
 ## Value
 
-A numeric vector of length 3.
+A numeric vector of length 3 (x, y, z): the normalized up direction of
+the camera.
 
 ## See also
 

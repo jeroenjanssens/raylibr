@@ -16,7 +16,7 @@ get_monitor_name(monitor)
 
 ## Value
 
-A string
+A single string: the human-readable name of `monitor` (UTF-8 encoded).
 
 ## Note
 
@@ -75,7 +75,9 @@ Other Window management:
 ## Examples
 
 ``` r
-if (FALSE) {
-get_monitor_name(0L)
-}
+with_window({
+  m <- get_current_monitor()
+  get_monitor_name(m)
+})
+#> [1] "screen"
 ```

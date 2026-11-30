@@ -16,7 +16,8 @@ text_length(text)
 
 ## Value
 
-An integer
+A single integer: the number of bytes in `text` up to (but not
+including) the null terminator.
 
 ## Note
 
@@ -68,7 +69,8 @@ Other Text & fonts:
 ## Examples
 
 ``` r
-if (FALSE) {
-text_length("Hello")
-}
+text_length("hello")
+#> [1] 5
+text_length("")
+#> [1] 0
 ```

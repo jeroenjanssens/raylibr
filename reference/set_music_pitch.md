@@ -18,6 +18,10 @@ set_music_pitch(music, pitch)
 
   A number.
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -86,7 +90,15 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
-set_music_pitch(load_music_stream("music.mp3"), 1.0)
-}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+music <- load_music_stream(beep)
+set_music_volume(music, 0.5)
+set_music_pitch(music, 1.0)
+set_music_pan(music, 0.5)
+play_music_stream(music)
+for (i in seq_len(3)) update_music_stream(music)
+stop_music_stream(music)
+unload_music_stream(music)
+close_audio_device()
 ```

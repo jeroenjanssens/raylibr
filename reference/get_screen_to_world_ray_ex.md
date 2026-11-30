@@ -28,7 +28,9 @@ get_screen_to_world_ray_ex(position, camera, width, height)
 
 ## Value
 
-A ray
+An object of class `ray` with fields `position` and `direction`: a ray
+from screen position `position` into the 3D scene, computed with
+`camera` over a viewport of `width` x `height` pixels.
 
 ## Note
 

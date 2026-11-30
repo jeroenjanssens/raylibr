@@ -10,7 +10,8 @@ get_gesture_drag_angle()
 
 ## Value
 
-A number
+A single number: the angle of the last drag gesture in degrees (0 =
+right, counterclockwise).
 
 ## Note
 

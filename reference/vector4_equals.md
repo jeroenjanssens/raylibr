@@ -20,7 +20,8 @@ vector4_equals(p, q)
 
 ## Value
 
-An integer
+A single integer: 1 if `p` and `q` are approximately equal
+component-wise (within a relative tolerance of 1e-6), 0 otherwise.
 
 ## See also
 

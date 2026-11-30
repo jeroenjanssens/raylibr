@@ -20,7 +20,8 @@ gui_get_style(control, property)
 
 ## Value
 
-An integer
+A single integer: the value of the requested style property for
+`control`.
 
 ## See also
 

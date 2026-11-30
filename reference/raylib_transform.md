@@ -24,7 +24,9 @@ raylib_transform(translation, rotation, scale)
 
 ## Value
 
-A raylib_transform
+An object of class `raylib_transform`: an external pointer to a raylib
+`Transform` struct with the given values. Its fields can be read and
+changed with `$`, e.g. `x$translation`.
 
 ## Details
 

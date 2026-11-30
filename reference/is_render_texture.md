@@ -16,7 +16,7 @@ is_render_texture(x)
 
 ## Value
 
-A logical.
+`TRUE` if `x` is an object of class `render_texture`, otherwise `FALSE`.
 
 ## See also
 

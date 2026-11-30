@@ -17,9 +17,10 @@ matrix_decompose(mat)
 
 ## Value
 
-A list with elements `translation` (numeric vector of length 3),
-`rotation` (numeric vector of length 4, quaternion), and `scale`
-(numeric vector of length 3).
+A list with elements `translation`, a numeric vector of length 3 (x, y,
+z); `rotation`, a quaternion as a numeric vector of length 4 (x, y, z,
+w); and `scale`, a numeric vector of length 3 with the scale factor
+along each axis.
 
 ## See also
 

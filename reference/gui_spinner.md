@@ -36,7 +36,10 @@ gui_spinner(bounds, text, value, min_value, max_value, edit_mode)
 
 ## Value
 
-A list with `result` (integer), `value` (integer).
+A list with `result`, a single integer that is 1 when the user confirms
+an edit (presses Enter or clicks outside) and 0 otherwise, and `value`,
+the current integer value (a single integer between `min_value` and
+`max_value`).
 
 ## See also
 
@@ -78,7 +81,11 @@ Other raygui — Controls:
 ## Examples
 
 ``` r
-if (FALSE) {
-gui_spinner(rectangle(10, 10, 200, 100), "Hello", 0L, 0L, 0L, TRUE)
-}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$res <- gui_spinner(rectangle(50, 50, 180, 35), "Count:", 5L, 0L, 100L, FALSE)
+})
+state$res$value
+#> [1] 5
+img
 ```

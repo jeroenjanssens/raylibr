@@ -22,6 +22,11 @@ camera_yaw(camera, angle, rotate_around_target)
 
   A logical.
 
+## Value
+
+`camera`, invisibly. The camera is modified in place, so the result does
+not need to be assigned.
+
 ## See also
 
 Other Camera:

@@ -32,7 +32,9 @@ quaternion_cubic_hermite_spline(q1, out_tangent1, q2, in_tangent2, t)
 
 ## Value
 
-A numeric vector of length 4
+A quaternion, as a numeric vector of length 4 (x, y, z, w): the cubic
+Hermite spline interpolation between `q1` and `q2` at `t`, using
+`out_tangent1` and `in_tangent2` as tangent quaternions.
 
 ## See also
 

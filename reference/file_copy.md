@@ -20,7 +20,8 @@ file_copy(src_path, dst_path)
 
 ## Value
 
-An integer
+A single integer: 0 on success, or -1 if `src_path` could not be read or
+`dst_path` could not be written.
 
 ## Note
 
@@ -62,7 +63,12 @@ Other File system:
 ## Examples
 
 ``` r
-if (FALSE) {
-file_copy("file.png", "file.png")
-}
+src <- tempfile()
+dst <- tempfile()
+writeLines("hello", src)
+file_copy(src, dst)
+#> [1] 0
+file_exists(dst)
+#> [1] TRUE
+unlink(c(src, dst))
 ```

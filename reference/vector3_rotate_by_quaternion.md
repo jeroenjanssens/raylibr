@@ -20,7 +20,7 @@ vector3_rotate_by_quaternion(v, q)
 
 ## Value
 
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): `v` rotated by quaternion `q`.
 
 ## See also
 

@@ -17,7 +17,8 @@ is_font_valid(font)
 
 ## Value
 
-A logical
+`TRUE` if `font` has glyph data loaded (note: the GPU texture is not
+checked), otherwise `FALSE`.
 
 ## Note
 

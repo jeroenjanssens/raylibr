@@ -16,7 +16,7 @@ is_model(x)
 
 ## Value
 
-A logical.
+`TRUE` if `x` is an object of class `model`, otherwise `FALSE`.
 
 ## See also
 

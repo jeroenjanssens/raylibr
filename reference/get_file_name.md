@@ -16,7 +16,8 @@ get_file_name(file_path)
 
 ## Value
 
-A string
+A single string: the filename component of `file_path`, including the
+extension (uses a static string; value is overwritten by the next call).
 
 ## Note
 
@@ -58,7 +59,8 @@ Other File system:
 ## Examples
 
 ``` r
-if (FALSE) {
-get_file_name("file.png")
-}
+get_file_name("/path/to/image.png")
+#> [1] "image.png"
+get_file_name("archive.tar.gz")
+#> [1] "archive.tar.gz"
 ```

@@ -16,7 +16,8 @@ get_touch_position(index)
 
 ## Value
 
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the position of touch point `index`
+in pixels, relative to the top-left of the window.
 
 ## Note
 

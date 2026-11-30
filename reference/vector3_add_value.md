@@ -20,7 +20,8 @@ vector3_add_value(v, add)
 
 ## Value
 
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): `v` with `add` added to each
+component.
 
 ## See also
 

@@ -14,6 +14,10 @@ set_window_title(title)
 
   A string.
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -71,7 +75,7 @@ Other Window management:
 ## Examples
 
 ``` r
-if (FALSE) {
-set_window_title("My Window")
-}
+with_window({
+  set_window_title("My Raylib Window")
+})
 ```

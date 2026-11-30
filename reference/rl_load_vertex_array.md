@@ -10,12 +10,14 @@ rl_load_vertex_array()
 
 ## Value
 
-An integer
+A single integer: the OpenGL ID of the newly created vertex array object
+(VAO), or 0 if VAOs are not supported.
 
 ## Examples
 
 ``` r
-if (FALSE) {
-rl_load_vertex_array()
-}
+with_window({
+  vao <- rl_load_vertex_array()
+  rl_unload_vertex_array(vao)
+})
 ```

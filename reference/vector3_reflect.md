@@ -20,7 +20,8 @@ vector3_reflect(v, normal)
 
 ## Value
 
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): `v` reflected about a surface
+with the given unit `normal`.
 
 ## See also
 

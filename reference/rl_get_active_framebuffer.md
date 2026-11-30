@@ -10,12 +10,14 @@ rl_get_active_framebuffer()
 
 ## Value
 
-An integer
+A single integer: the OpenGL ID of the currently active framebuffer
+object, or 0 if the default framebuffer is active.
 
 ## Examples
 
 ``` r
-if (FALSE) {
-rl_get_active_framebuffer()
-}
+with_window({
+  rl_get_active_framebuffer()  # 0 = default framebuffer
+})
+#> [1] 0
 ```

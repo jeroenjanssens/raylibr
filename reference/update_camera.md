@@ -18,6 +18,11 @@ update_camera(camera, mode)
 
   An integer. Camera mode (use camera_mode enum).
 
+## Value
+
+`camera`, invisibly. The camera is modified in place, so the result does
+not need to be assigned.
+
 ## See also
 
 Other Camera:
@@ -50,8 +55,17 @@ Other Camera:
 ## Examples
 
 ``` r
-if (FALSE) {
 cam <- camera_3d(c(0, 10, 10))
-update_camera(cam, camera_mode$orbital)
-}
+with_window({
+  # The orbital mode rotates the camera around its target, by an angle that
+  # depends on the time since the previous frame
+  for (i in 1:3) {
+    begin_drawing()
+    end_drawing()
+    update_camera(cam, camera_mode$orbital)
+  }
+})
+cam$position
+#>          x          y          z 
+#>  0.4997959 10.0000010  9.9875031 
 ```

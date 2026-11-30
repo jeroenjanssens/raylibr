@@ -10,7 +10,8 @@ is_audio_device_ready()
 
 ## Value
 
-A logical
+`TRUE` if the audio device has been initialized successfully, otherwise
+`FALSE`.
 
 ## Note
 
@@ -80,7 +81,8 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
+init_audio_device()
 is_audio_device_ready()
-}
+#> [1] FALSE
+close_audio_device()
 ```

@@ -16,7 +16,8 @@ matrix_rotate_zyx(angle)
 
 ## Value
 
-A 4x4 numeric matrix
+A 4 x 4 numeric matrix: the combined rotation matrix for Euler angles
+`angle` (x, y, z components in radians), applied in ZYX order.
 
 ## See also
 

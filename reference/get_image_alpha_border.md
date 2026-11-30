@@ -20,7 +20,9 @@ get_image_alpha_border(image, threshold)
 
 ## Value
 
-A rectangle
+An object of class `rectangle` with fields `x`, `y`, `width`, and
+`height`: the smallest rectangle containing all pixels with alpha above
+`threshold` (range 0.0 to 1.0).
 
 ## Note
 

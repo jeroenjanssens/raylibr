@@ -10,7 +10,8 @@ is_window_resized()
 
 ## Value
 
-A logical
+`TRUE` if the window was resized during the previous frame, otherwise
+`FALSE`.
 
 ## Note
 

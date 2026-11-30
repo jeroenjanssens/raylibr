@@ -30,10 +30,16 @@ rl_copy_shader_buffer(dest_id, src_id, dest_offset, src_offset, count)
 
   A non-negative integer.
 
+## Value
+
+No return value, called for side effects.
+
 ## Examples
 
 ``` r
-if (FALSE) {
-rl_copy_shader_buffer(0L, 0L, 0L, 0L, 10L)
-}
+with_window({
+  # SSBOs require OpenGL 4.3 (not available on macOS).
+  # This call is guarded and a no-op on unsupported platforms.
+  rl_copy_shader_buffer(0L, 0L, 0L, 0L, 0L)
+})
 ```

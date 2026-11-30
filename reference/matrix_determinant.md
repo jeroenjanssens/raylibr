@@ -16,7 +16,7 @@ matrix_determinant(mat)
 
 ## Value
 
-A number
+A single number: the determinant of `mat`.
 
 ## See also
 

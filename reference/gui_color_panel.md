@@ -24,7 +24,9 @@ gui_color_panel(bounds, text, color)
 
 ## Value
 
-A list with `result` (integer), `color` (color).
+A list with `result`, a single integer that is 2 if the color changed
+and 0 otherwise, and `color`, the new selected color (an object of class
+`color`).
 
 ## See also
 
@@ -66,7 +68,12 @@ Other raygui — Controls:
 ## Examples
 
 ``` r
-if (FALSE) {
-gui_color_panel(rectangle(10, 10, 200, 100), "Hello", "red")
-}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$res <- gui_color_panel(rectangle(50, 20, 300, 250), "", "royalblue")
+})
+state$res$color
+#>   r   g   b   a 
+#>  65 105 225 255 
+img
 ```

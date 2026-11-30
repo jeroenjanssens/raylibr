@@ -16,7 +16,8 @@ is_model_animation(x)
 
 ## Value
 
-A logical.
+`TRUE` if `x` is an object of class `model_animation`, otherwise
+`FALSE`.
 
 ## See also
 

@@ -8,6 +8,10 @@ Ends 3D mode and returns to default 2D orthographic mode.
 end_mode_3d()
 ```
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -47,7 +51,11 @@ Other Camera:
 ## Examples
 
 ``` r
-if (FALSE) {
-end_mode_3d()
-}
+cam <- camera_3d(c(4, 4, 4))
+raylibr_screenshot(function() {
+  begin_mode_3d(cam)
+  draw_grid(10L, 1.0)
+  draw_sphere(c(0, 1, 0), 0.5, "red")
+  end_mode_3d()
+})
 ```

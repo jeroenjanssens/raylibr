@@ -16,12 +16,14 @@ rl_check_render_batch_limit(v_count)
 
 ## Value
 
-A logical
+`TRUE` if the internal render batch was flushed because adding `v_count`
+more vertices would overflow the buffer, otherwise `FALSE`.
 
 ## Examples
 
 ``` r
-if (FALSE) {
-rl_check_render_batch_limit(10L)
-}
+with_window({
+  rl_check_render_batch_limit(3L)  # FALSE: 3 vertices well within batch
+})
+#> [1] FALSE
 ```

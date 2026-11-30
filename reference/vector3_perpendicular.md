@@ -16,7 +16,7 @@ vector3_perpendicular(v)
 
 ## Value
 
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): a vector perpendicular to `v`.
 
 ## See also
 

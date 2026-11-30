@@ -24,7 +24,9 @@ material_map(texture, color, value)
 
 ## Value
 
-A material_map
+An object of class `material_map`: an external pointer to a raylib
+`MaterialMap` struct with the given values. Its fields can be read and
+changed with `$`, e.g. `x$texture`.
 
 ## Note
 

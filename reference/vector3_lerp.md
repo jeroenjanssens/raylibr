@@ -24,7 +24,8 @@ vector3_lerp(v1, v2, amount)
 
 ## Value
 
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): the linear interpolation between
+`v1` and `v2` at `amount` (0.0 gives `v1`, 1.0 gives `v2`).
 
 ## See also
 

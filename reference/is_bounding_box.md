@@ -16,7 +16,7 @@ is_bounding_box(x)
 
 ## Value
 
-A logical.
+`TRUE` if `x` is an object of class `bounding_box`, otherwise `FALSE`.
 
 ## See also
 

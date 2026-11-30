@@ -10,7 +10,7 @@ is_window_hidden()
 
 ## Value
 
-A logical
+`TRUE` if the window is currently hidden, otherwise `FALSE`.
 
 ## Note
 

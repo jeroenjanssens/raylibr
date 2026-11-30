@@ -10,7 +10,8 @@ get_render_height()
 
 ## Value
 
-An integer
+A single integer: the current render surface height in pixels,
+accounting for HiDPI scaling.
 
 ## Note
 

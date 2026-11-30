@@ -20,7 +20,9 @@ get_collision_rec(rec1, rec2)
 
 ## Value
 
-A rectangle
+An object of class `rectangle` with fields `x`, `y`, `width`, and
+`height`: the intersection of `rec1` and `rec2`, or a zero-size
+rectangle if they do not overlap.
 
 ## Note
 

@@ -20,7 +20,8 @@ vector2_line_angle(start, end)
 
 ## Value
 
-A number
+A single number: the angle in radians of the directed line from `start`
+to `end`, measured clockwise from the positive x-axis.
 
 ## See also
 

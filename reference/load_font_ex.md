@@ -20,7 +20,11 @@ load_font_ex(file_name, font_size)
 
 ## Value
 
-A font
+An object of class `font` with the glyphs of the default character set
+rendered at `font_size` pixels, or the default font if the file could
+not be loaded. Free it with
+[`unload_font()`](https://raylibr.jeroenjanssens.com/reference/unload_font.md)
+when it is no longer needed.
 
 ## Note
 
@@ -72,7 +76,17 @@ Other Text & fonts:
 ## Examples
 
 ``` r
-if (FALSE) {
-font <- load_font_ex("myfont.ttf", 32L)
-}
+# \donttest{
+# Downloads a font file from the raylibr repository the first time
+font_file <- raylibr_resource("ShareTechMono-Regular.ttf")
+with_window({
+  font <- load_font_ex(font_file, 48L)
+  img <- raylibr_screenshot(function() {
+    draw_text_ex(font, "Share Tech Mono", c(40, 200), 48, 1, "white")
+  })
+  unload_font(font)
+  img
+})
+
+# }
 ```

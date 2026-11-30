@@ -24,7 +24,9 @@ color_lerp(color1, color2, factor)
 
 ## Value
 
-A color
+A color (an object of class `color`): the linear interpolation between
+`color1` and `color2`, where `factor` = 0.0 gives `color1` and `factor`
+= 1.0 gives `color2`.
 
 ## Note
 

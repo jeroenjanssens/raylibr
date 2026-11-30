@@ -1,4 +1,4 @@
-# log Level
+# Log Level
 
 Enum values for `log_level`.
 
@@ -10,7 +10,7 @@ log_level
 
 ## Format
 
-An object of class `list` of length 8.
+A named list of 8 numbers: the raylib values of the names in the table.
 
 ## Details
 

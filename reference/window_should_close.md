@@ -11,7 +11,8 @@ window_should_close()
 
 ## Value
 
-A logical
+`TRUE` if the application should exit (the user closed the window or
+pressed KEY_ESCAPE), otherwise `FALSE`.
 
 ## Note
 

@@ -10,7 +10,7 @@ get_touch_point_count()
 
 ## Value
 
-An integer
+A single integer: the number of active touch points.
 
 ## Note
 

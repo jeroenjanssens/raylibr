@@ -10,7 +10,7 @@ is_web()
 
 ## Value
 
-Logical
+`TRUE` if R runs in the browser (webR), otherwise `FALSE`.
 
 ## See also
 

@@ -31,7 +31,9 @@ camera_2d(offset, target, rotation = 0, zoom = 1)
 
 ## Value
 
-A camera_2d
+An object of class `camera_2d`: an external pointer to a raylib
+`Camera2D` struct with the given values. Its fields can be read and
+changed with `$`, e.g. `x$offset`.
 
 ## Note
 

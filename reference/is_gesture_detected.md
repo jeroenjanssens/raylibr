@@ -16,7 +16,8 @@ is_gesture_detected(gesture)
 
 ## Value
 
-A logical
+`TRUE` if the gesture identified by `gesture` was detected this frame,
+otherwise `FALSE`.
 
 ## Note
 

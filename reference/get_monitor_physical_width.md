@@ -16,7 +16,7 @@ get_monitor_physical_width(monitor)
 
 ## Value
 
-An integer
+A single integer: the physical width of `monitor` in millimetres.
 
 ## Note
 
@@ -75,7 +75,9 @@ Other Window management:
 ## Examples
 
 ``` r
-if (FALSE) {
-get_monitor_physical_width(0L)
-}
+with_window({
+  m <- get_current_monitor()
+  get_monitor_physical_width(m)
+})
+#> [1] 270
 ```

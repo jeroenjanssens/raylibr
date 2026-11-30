@@ -20,7 +20,7 @@ check_collision_boxes(box1, box2)
 
 ## Value
 
-A logical
+`TRUE` if `box1` and `box2` overlap, otherwise `FALSE`.
 
 ## Note
 

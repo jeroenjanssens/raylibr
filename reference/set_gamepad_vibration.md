@@ -26,6 +26,10 @@ set_gamepad_vibration(gamepad, left_motor, right_motor, duration)
 
   A number.
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -50,7 +54,7 @@ Other Input — Gamepad:
 ## Examples
 
 ``` r
-if (FALSE) {
-set_gamepad_vibration(0L, 0.0, 0.0, 0.0)
-}
+with_window({
+  set_gamepad_vibration(0L, 0.5, 0.5, 0.1)
+})
 ```

@@ -16,7 +16,8 @@ get_monitor_position(monitor)
 
 ## Value
 
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the position of `monitor`'s
+top-left corner on the virtual desktop in pixels.
 
 ## Note
 
@@ -75,7 +76,10 @@ Other Window management:
 ## Examples
 
 ``` r
-if (FALSE) {
-get_monitor_position(0L)
-}
+with_window({
+  m <- get_current_monitor()
+  get_monitor_position(m)
+})
+#> x y 
+#> 0 0 
 ```

@@ -20,7 +20,8 @@ file_text_find_index(file_name, search)
 
 ## Value
 
-An integer
+A single integer: the byte offset of the first occurrence of `search` in
+the file at `file_name`, or -1 if not found or the file does not exist.
 
 ## Note
 
@@ -62,7 +63,11 @@ Other File system:
 ## Examples
 
 ``` r
-if (FALSE) {
-file_text_find_index("file.png", "text")
-}
+f <- tempfile()
+writeLines("hello world", f)
+file_text_find_index(f, "world")
+#> [1] 6
+file_text_find_index(f, "xyz")
+#> [1] -1
+unlink(f)
 ```

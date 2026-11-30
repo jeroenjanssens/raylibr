@@ -20,7 +20,8 @@ vector2_rotate(v, angle)
 
 ## Value
 
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): `v` rotated counter-clockwise by
+`angle` radians.
 
 ## See also
 

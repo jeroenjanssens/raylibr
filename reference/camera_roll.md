@@ -18,6 +18,11 @@ camera_roll(camera, angle)
 
   A number. Rotation angle in radians.
 
+## Value
+
+`camera`, invisibly. The camera is modified in place, so the result does
+not need to be assigned.
+
 ## See also
 
 Other Camera:

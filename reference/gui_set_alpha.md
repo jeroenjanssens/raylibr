@@ -14,6 +14,10 @@ gui_set_alpha(alpha)
 
   A number.
 
+## Value
+
+No return value, called for side effects.
+
 ## See also
 
 Other raygui — State & style:
@@ -40,7 +44,10 @@ Other raygui — State & style:
 ## Examples
 
 ``` r
-if (FALSE) {
-gui_set_alpha(0.0)
-}
+raylibr_screenshot(function() {
+  gui_set_alpha(0.4)
+  gui_button(rectangle(50, 50, 200, 40), "Faded out")
+  gui_set_alpha(1)
+  gui_button(rectangle(50, 120, 200, 40), "Full opacity")
+})
 ```

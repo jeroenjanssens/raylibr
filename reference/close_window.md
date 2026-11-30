@@ -8,6 +8,10 @@ Close window and unload OpenGL context.
 close_window()
 ```
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -65,7 +69,9 @@ Other Window management:
 ## Examples
 
 ``` r
-if (FALSE) {
+set_config_flags(flag$window_hidden)
+init_window(640L, 480L, "raylibr")
+is_window_ready()
+#> [1] TRUE
 close_window()
-}
 ```

@@ -16,7 +16,7 @@ vector2_negate(v)
 
 ## Value
 
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): `v` with each component negated.
 
 ## See also
 

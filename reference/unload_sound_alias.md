@@ -14,6 +14,11 @@ unload_sound_alias(alias)
 
   A sound.
 
+## Value
+
+No return value, called for the side effect of freeing the memory used
+by `alias`.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -82,7 +87,13 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
-unload_sound_alias(load_sound("sound.wav"))
-}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+sound <- load_sound(beep)
+alias <- load_sound_alias(sound)
+is_sound_valid(alias)
+#> [1] FALSE
+unload_sound_alias(alias)
+unload_sound(sound)
+close_audio_device()
 ```

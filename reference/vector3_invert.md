@@ -16,7 +16,8 @@ vector3_invert(v)
 
 ## Value
 
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): the component-wise reciprocal of
+`v` (1/x, 1/y, 1/z).
 
 ## See also
 

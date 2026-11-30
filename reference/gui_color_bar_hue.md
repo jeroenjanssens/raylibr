@@ -24,7 +24,9 @@ gui_color_bar_hue(bounds, text, value)
 
 ## Value
 
-A list with `result` (integer), `value` (number).
+A list with `result`, a single integer that is 2 if the hue changed and
+0 otherwise, and `value`, the new hue angle in degrees (a single number
+in \[0.0, 359.0\]).
 
 ## See also
 
@@ -66,7 +68,11 @@ Other raygui — Controls:
 ## Examples
 
 ``` r
-if (FALSE) {
-gui_color_bar_hue(rectangle(10, 10, 200, 100), "Hello", 0.0)
-}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$res <- gui_color_bar_hue(rectangle(50, 50, 30, 300), "", 180.0)
+})
+state$res$value  # hue angle in [0, 360]
+#> [1] 180
+img
 ```

@@ -20,7 +20,8 @@ get_gamepad_axis_movement(gamepad, axis)
 
 ## Value
 
-A number
+A single number: the current position of `axis` on `gamepad`, in the
+range -1.0 (fully negative) to 1.0 (fully positive).
 
 ## Note
 

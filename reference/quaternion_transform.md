@@ -20,7 +20,8 @@ quaternion_transform(q, mat)
 
 ## Value
 
-A numeric vector of length 4
+A quaternion, as a numeric vector of length 4 (x, y, z, w): `q`
+transformed by matrix `mat`.
 
 ## See also
 

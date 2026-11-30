@@ -10,7 +10,8 @@ get_current_monitor()
 
 ## Value
 
-An integer
+A single integer: the index of the monitor on which the current window
+is placed.
 
 ## Note
 
@@ -69,7 +70,8 @@ Other Window management:
 ## Examples
 
 ``` r
-if (FALSE) {
-get_current_monitor()
-}
+with_window({
+  get_current_monitor()
+})
+#> [1] 0
 ```

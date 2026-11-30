@@ -20,7 +20,8 @@ quaternion_from_axis_angle(axis, angle)
 
 ## Value
 
-A numeric vector of length 4
+A quaternion, as a numeric vector of length 4 (x, y, z, w): the unit
+quaternion representing a rotation of `angle` radians around `axis`.
 
 ## See also
 

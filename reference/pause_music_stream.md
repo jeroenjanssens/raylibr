@@ -14,6 +14,10 @@ pause_music_stream(music)
 
   A music.
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -82,7 +86,15 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
-pause_music_stream(load_music_stream("music.mp3"))
-}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+music <- load_music_stream(beep)
+play_music_stream(music)
+pause_music_stream(music)
+is_music_stream_playing(music)
+#> [1] FALSE
+resume_music_stream(music)
+stop_music_stream(music)
+unload_music_stream(music)
+close_audio_device()
 ```

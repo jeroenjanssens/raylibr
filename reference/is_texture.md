@@ -16,7 +16,7 @@ is_texture(x)
 
 ## Value
 
-A logical.
+`TRUE` if `x` is an object of class `texture`, otherwise `FALSE`.
 
 ## See also
 

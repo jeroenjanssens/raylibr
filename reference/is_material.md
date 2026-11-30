@@ -16,7 +16,7 @@ is_material(x)
 
 ## Value
 
-A logical.
+`TRUE` if `x` is an object of class `material`, otherwise `FALSE`.
 
 ## See also
 

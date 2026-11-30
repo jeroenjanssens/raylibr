@@ -24,7 +24,9 @@ vector3_unproject(source, projection, view)
 
 ## Value
 
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): `source` (a point in normalized
+device coordinates) unprojected back into world space using the given
+`projection` and `view` matrices.
 
 ## See also
 

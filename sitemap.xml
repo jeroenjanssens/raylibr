@@ -40,7 +40,6 @@
 <url><loc>https://raylibr.jeroenjanssens.com/reference/begin_scissor_mode.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/begin_shader_mode.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/begin_texture_mode.html</loc></url>
-<url><loc>https://raylibr.jeroenjanssens.com/reference/begin_vr_stereo_mode.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/bounding_box.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/camera_2d.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/camera_3d.html</loc></url>
@@ -186,7 +185,6 @@
 <url><loc>https://raylibr.jeroenjanssens.com/reference/end_scissor_mode.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/end_shader_mode.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/end_texture_mode.html</loc></url>
-<url><loc>https://raylibr.jeroenjanssens.com/reference/end_vr_stereo_mode.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/eval_js.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/export_font_as_code.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/export_html.html</loc></url>
@@ -407,6 +405,7 @@
 <url><loc>https://raylibr.jeroenjanssens.com/reference/gui_value_box_float.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/gui_value_box_property.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/gui_window_box.html</loc></url>
+<url><loc>https://raylibr.jeroenjanssens.com/reference/has_display.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/hide_cursor.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/image_copy.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/image_draw_line_ex.html</loc></url>
@@ -455,7 +454,6 @@
 <url><loc>https://raylibr.jeroenjanssens.com/reference/is_mesh.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/is_model.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/is_model_animation.html</loc></url>
-<url><loc>https://raylibr.jeroenjanssens.com/reference/is_model_animation_valid.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/is_model_valid.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/is_mouse_button_down.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/is_mouse_button_pressed.html</loc></url>
@@ -518,7 +516,6 @@
 <url><loc>https://raylibr.jeroenjanssens.com/reference/load_sound_from_wave.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/load_texture.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/load_texture_from_image.html</loc></url>
-<url><loc>https://raylibr.jeroenjanssens.com/reference/load_vr_stereo_config.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/load_wave.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/log_level.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/make_directory.html</loc></url>
@@ -679,8 +676,6 @@
 <url><loc>https://raylibr.jeroenjanssens.com/reference/rl_get_shader_id_default.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/rl_get_texture_id_default.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/rl_get_version.html</loc></url>
-<url><loc>https://raylibr.jeroenjanssens.com/reference/rl_gl_close.html</loc></url>
-<url><loc>https://raylibr.jeroenjanssens.com/reference/rl_gl_init.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/rl_is_stereo_render_enabled.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/rl_load_draw_cube.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/rl_load_draw_quad.html</loc></url>
@@ -740,7 +735,6 @@
 <url><loc>https://raylibr.jeroenjanssens.com/reference/set_audio_stream_pan.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/set_audio_stream_pitch.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/set_audio_stream_volume.html</loc></url>
-<url><loc>https://raylibr.jeroenjanssens.com/reference/set_automation_event_base_frame.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/set_clipboard_text.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/set_config_flags.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/set_exit_key.html</loc></url>
@@ -783,9 +777,7 @@
 <url><loc>https://raylibr.jeroenjanssens.com/reference/set_window_title.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/shader_uniform.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/show_cursor.html</loc></url>
-<url><loc>https://raylibr.jeroenjanssens.com/reference/start_automation_event_recording.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/stop_audio_stream.html</loc></url>
-<url><loc>https://raylibr.jeroenjanssens.com/reference/stop_automation_event_recording.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/stop_music_stream.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/stop_sound.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/swap_screen_buffer.html</loc></url>
@@ -823,12 +815,9 @@
 <url><loc>https://raylibr.jeroenjanssens.com/reference/unload_sound.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/unload_sound_alias.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/unload_texture.html</loc></url>
-<url><loc>https://raylibr.jeroenjanssens.com/reference/unload_vr_stereo_config.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/unload_wave.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/update_camera.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/update_camera_pro.html</loc></url>
-<url><loc>https://raylibr.jeroenjanssens.com/reference/update_model_animation.html</loc></url>
-<url><loc>https://raylibr.jeroenjanssens.com/reference/update_model_animation_ex.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/update_music_stream.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/upload_mesh.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/vector2_add.html</loc></url>
@@ -927,6 +916,7 @@
 <url><loc>https://raylibr.jeroenjanssens.com/reference/wave_crop.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/wave_format.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/window_should_close.html</loc></url>
+<url><loc>https://raylibr.jeroenjanssens.com/reference/with_window.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/wasm/balls.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/wasm/beatbox.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/wasm/cubes.html</loc></url>

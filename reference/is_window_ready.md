@@ -10,7 +10,8 @@ is_window_ready()
 
 ## Value
 
-A logical
+`TRUE` if the window has been initialized successfully, otherwise
+`FALSE`.
 
 ## Note
 

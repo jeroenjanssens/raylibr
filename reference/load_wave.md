@@ -16,7 +16,10 @@ load_wave(file_name)
 
 ## Value
 
-A wave
+An object of class `wave`: the audio data from `file_name` loaded into
+CPU memory. Free it with
+[`unload_wave()`](https://raylibr.jeroenjanssens.com/reference/unload_wave.md)
+when no longer needed.
 
 ## Note
 
@@ -86,7 +89,11 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
-load_wave("file.png")
-}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+wave <- load_wave(beep)
+is_wave_valid(wave)
+#> [1] TRUE
+unload_wave(wave)
+close_audio_device()
 ```

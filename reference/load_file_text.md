@@ -16,7 +16,8 @@ load_file_text(file_name)
 
 ## Value
 
-A string
+A single string: the entire text content of `file_name`, or an empty
+string if the file could not be read.
 
 ## Note
 
@@ -58,7 +59,9 @@ Other File system:
 ## Examples
 
 ``` r
-if (FALSE) {
-load_file_text("file.png")
-}
+f <- tempfile()
+writeLines("hello raylib", f)
+load_file_text(f)
+#> [1] "hello raylib\n"
+unlink(f)
 ```

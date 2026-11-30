@@ -20,7 +20,8 @@ vector2_scale(v, scale)
 
 ## Value
 
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): `v` with each component multiplied
+by `scale`.
 
 ## See also
 

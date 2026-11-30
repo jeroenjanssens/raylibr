@@ -16,7 +16,7 @@ vector2_normalize(v)
 
 ## Value
 
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): `v` scaled to unit length.
 
 ## See also
 

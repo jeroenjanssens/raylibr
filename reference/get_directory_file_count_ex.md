@@ -26,7 +26,9 @@ get_directory_file_count_ex(base_path, filter, scan_subdirs)
 
 ## Value
 
-An integer
+A single integer: the number of files in `base_path` matching `filter`
+(use 'DIR' in `filter` to include subdirectories), optionally recursing
+into subdirectories if `scan_subdirs` is `TRUE`.
 
 ## Note
 
@@ -68,7 +70,11 @@ Other File system:
 ## Examples
 
 ``` r
-if (FALSE) {
-get_directory_file_count_ex("file.png", "text", TRUE)
-}
+d <- file.path(tempdir(), "count_ex_test")
+dir.create(d)
+writeLines("a", file.path(d, "file1.txt"))
+writeLines("b", file.path(d, "file2.R"))
+get_directory_file_count_ex(d, ".txt", FALSE)
+#> [1] 1
+unlink(d, recursive = TRUE)
 ```

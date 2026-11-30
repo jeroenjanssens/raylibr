@@ -24,7 +24,9 @@ gui_combo_box(bounds, text, active)
 
 ## Value
 
-A list with `result` (integer), `active` (integer).
+A list with `result`, a single integer that is 2 if the selection
+changed and 0 otherwise, and `active`, the 0-based index of the
+currently selected item (a single integer).
 
 ## See also
 
@@ -66,7 +68,11 @@ Other raygui — Controls:
 ## Examples
 
 ``` r
-if (FALSE) {
-gui_combo_box(rectangle(10, 10, 200, 100), "Hello", 0L)
-}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$res <- gui_combo_box(rectangle(50, 50, 200, 35), "Option A;Option B;Option C", 0L)
+})
+state$res$active  # index of selected item
+#> [1] 0
+img
 ```

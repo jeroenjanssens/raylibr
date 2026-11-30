@@ -32,8 +32,10 @@ gui_grid(bounds, text, spacing, subdivs, mouse_cell)
 
 ## Value
 
-A list with `result` (integer), `mouse_cell` (numeric vector of length
-2).
+A list with `result`, a single integer that is 1 if the mouse is over a
+cell and 0 otherwise, and `mouse_cell`, a numeric vector of length 2
+giving the (column, row) indices of the cell under the mouse (or (-1,
+-1) when the mouse is outside the grid).
 
 ## See also
 
@@ -75,7 +77,12 @@ Other raygui — Controls:
 ## Examples
 
 ``` r
-if (FALSE) {
-gui_grid(rectangle(10, 10, 200, 100), "Hello", 1.0, 0L, c(100, 100))
-}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$res <- gui_grid(rectangle(20, 20, 400, 300), "", 30.0, 3L, c(0, 0))
+})
+state$res$mouse_cell  # grid cell under the mouse pointer
+#>  x  y 
+#> -1 -1 
+img
 ```

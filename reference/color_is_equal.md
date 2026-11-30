@@ -20,7 +20,8 @@ color_is_equal(col1, col2)
 
 ## Value
 
-A logical
+`TRUE` if `col1` and `col2` have identical RGBA components, otherwise
+`FALSE`.
 
 ## Note
 

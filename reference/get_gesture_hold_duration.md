@@ -10,7 +10,7 @@ get_gesture_hold_duration()
 
 ## Value
 
-A number
+A single number: the duration of the current hold gesture in seconds.
 
 ## Note
 

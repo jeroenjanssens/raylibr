@@ -16,7 +16,7 @@ is_rectangle(x)
 
 ## Value
 
-A logical.
+`TRUE` if `x` is an object of class `rectangle`, otherwise `FALSE`.
 
 ## See also
 

@@ -20,7 +20,9 @@ quaternion_equals(p, q)
 
 ## Value
 
-An integer
+A single integer: 1 if `p` and `q` represent approximately the same
+rotation (component-wise within a relative tolerance of 1e-6, treating
+`q` and `-q` as equivalent), 0 otherwise.
 
 ## See also
 

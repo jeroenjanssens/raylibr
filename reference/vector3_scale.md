@@ -20,7 +20,8 @@ vector3_scale(v, scalar)
 
 ## Value
 
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): `v` with each component
+multiplied by `scalar`.
 
 ## See also
 

@@ -18,6 +18,10 @@ draw_triangle_strip(points, color)
 
   A color.
 
+## Value
+
+No return value, called for the side effect of drawing.
+
 ## See also
 
 Other Shapes (2D):

@@ -26,6 +26,10 @@ draw_texture(texture, pos_x, pos_y, tint)
 
   A color.
 
+## Value
+
+No return value, called for the side effect of drawing.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -81,7 +85,12 @@ Other Textures & images:
 ## Examples
 
 ``` r
-if (FALSE) {
-draw_texture(texture(0L, 64L, 64L, 1L, 7L), 100L, 100L, "red")
-}
+with_window({
+  img <- gen_image_checked(64L, 64L, 8L, 8L, "white", "lightgray")
+  tex <- load_texture_from_image(img)
+  unload_image(img)
+  out <- raylibr_screenshot(function() draw_texture(tex, 50L, 50L, "white"))
+  unload_texture(tex)
+  out
+})
 ```

@@ -28,7 +28,8 @@ check_collision_point_triangle(point, p1, p2, p3)
 
 ## Value
 
-A logical
+`TRUE` if `point` is inside the triangle defined by `p1`, `p2`, and
+`p3`, otherwise `FALSE`.
 
 ## Note
 

@@ -20,7 +20,8 @@ quaternion_from_vector3_to_vector3(from, to)
 
 ## Value
 
-A numeric vector of length 4
+A quaternion, as a numeric vector of length 4 (x, y, z, w): the
+shortest-arc rotation from `from` to `to`.
 
 ## See also
 

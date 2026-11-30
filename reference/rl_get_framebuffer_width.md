@@ -10,12 +10,13 @@ rl_get_framebuffer_width()
 
 ## Value
 
-An integer
+A single integer: the width of the default framebuffer in pixels.
 
 ## Examples
 
 ``` r
-if (FALSE) {
-rl_get_framebuffer_width()
-}
+with_window({
+  rl_get_framebuffer_width()
+})
+#> [1] 640
 ```

@@ -16,7 +16,7 @@ file_exists(file_name)
 
 ## Value
 
-A logical
+`TRUE` if a file exists at `file_name`, otherwise `FALSE`.
 
 ## Note
 
@@ -58,7 +58,11 @@ Other File system:
 ## Examples
 
 ``` r
-if (FALSE) {
-file_exists("file.png")
-}
+f <- tempfile()
+writeLines("test", f)
+file_exists(f)
+#> [1] TRUE
+file_exists(paste0(f, "_no_such"))
+#> [1] FALSE
+unlink(f)
 ```

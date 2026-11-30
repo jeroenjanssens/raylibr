@@ -8,6 +8,10 @@ Enable gui tooltips (global state).
 gui_enable_tooltip()
 ```
 
+## Value
+
+No return value, called for side effects.
+
 ## See also
 
 Other raygui — State & style:
@@ -34,7 +38,10 @@ Other raygui — State & style:
 ## Examples
 
 ``` r
-if (FALSE) {
-gui_enable_tooltip()
-}
+raylibr_screenshot(function() {
+  gui_enable_tooltip()
+  gui_set_tooltip("Hover tooltip text")
+  gui_button(rectangle(50, 50, 200, 40), "Hover me")
+  gui_disable_tooltip()
+})
 ```

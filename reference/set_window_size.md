@@ -18,6 +18,10 @@ set_window_size(width, height)
 
   An integer.
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -75,7 +79,9 @@ Other Window management:
 ## Examples
 
 ``` r
-if (FALSE) {
-set_window_size(800L, 450L)
-}
+with_window({
+  set_window_size(800L, 600L)
+  c(get_screen_width(), get_screen_height())
+})
+#> [1] 800 600
 ```

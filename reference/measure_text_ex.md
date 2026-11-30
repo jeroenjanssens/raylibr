@@ -28,7 +28,9 @@ measure_text_ex(font, text, font_size, spacing)
 
 ## Value
 
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the width and height in pixels of
+the bounding box of `text` rendered with `font` at `font_size` and
+character `spacing`.
 
 ## Note
 
@@ -80,7 +82,9 @@ Other Text & fonts:
 ## Examples
 
 ``` r
-if (FALSE) {
-measure_text_ex(get_font_default(), "Hello", 1.0, 1.0)
-}
+with_window({
+  measure_text_ex(get_font_default(), "Hello, raylibr!", 20.0, 1.0)
+})
+#>   x   y 
+#> 122  20 
 ```

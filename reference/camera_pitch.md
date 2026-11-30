@@ -30,6 +30,11 @@ camera_pitch(camera, angle, lock_view, rotate_around_target, rotate_up)
 
   A logical.
 
+## Value
+
+`camera`, invisibly. The camera is modified in place, so the result does
+not need to be assigned.
+
 ## See also
 
 Other Camera:

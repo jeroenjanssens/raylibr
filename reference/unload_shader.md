@@ -14,6 +14,11 @@ unload_shader(shader)
 
   A shader.
 
+## Value
+
+No return value, called for the side effect of freeing the memory used
+by `shader`.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -38,7 +43,15 @@ Other Shaders:
 ## Examples
 
 ``` r
-if (FALSE) {
-unload_shader(load_shader("", "shader.fs"))
-}
+with_window({
+  shader <- load_shader_from_memory("", "
+    #version 330
+    in vec2 fragTexCoord;
+    in vec4 fragColor;
+    out vec4 finalColor;
+    void main() { finalColor = fragColor; }
+  ")
+  is_shader_valid(shader)
+  unload_shader(shader)
+})
 ```

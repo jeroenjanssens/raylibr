@@ -16,7 +16,7 @@ get_file_length(file_name)
 
 ## Value
 
-An integer
+A single integer: the size of `file_name` in bytes.
 
 ## Note
 
@@ -58,7 +58,9 @@ Other File system:
 ## Examples
 
 ``` r
-if (FALSE) {
-get_file_length("file.png")
-}
+f <- tempfile()
+writeLines("hello", f)
+get_file_length(f)
+#> [1] 6
+unlink(f)
 ```

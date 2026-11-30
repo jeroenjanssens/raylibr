@@ -10,7 +10,8 @@ get_render_width()
 
 ## Value
 
-An integer
+A single integer: the current render surface width in pixels, accounting
+for HiDPI scaling.
 
 ## Note
 

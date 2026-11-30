@@ -18,10 +18,17 @@ rl_resize_framebuffer(width, height)
 
   An integer.
 
+## Value
+
+No return value, called for side effects.
+
 ## Examples
 
 ``` r
-if (FALSE) {
-rl_resize_framebuffer(800L, 450L)
-}
+with_window({
+  old_w <- rl_get_framebuffer_width()
+  old_h <- rl_get_framebuffer_height()
+  rl_resize_framebuffer(800L, 600L)
+  rl_resize_framebuffer(old_w, old_h)
+})
 ```

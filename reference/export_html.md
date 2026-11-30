@@ -58,9 +58,10 @@ export_html(
 
 ## Value
 
-The output file path (invisibly). Also copies required JavaScript helper
-files (`coi-serviceworker.js`, `raylibr-host.js`, `raylibr-audio.js`) to
-the output directory if they are not already present.
+A single string, invisibly: the path of the HTML file that was written.
+Also copies required JavaScript helper files (`coi-serviceworker.js`,
+`raylibr-host.js`, `raylibr-audio.js`) to the output directory if they
+are not already present.
 
 ## Details
 
@@ -108,8 +109,25 @@ Other webR / Emscripten:
 ## Examples
 
 ``` r
-if (FALSE) {
-export_html("game.R")
-export_html("game.R", "output/game.html", title = "My Game")
-}
+script <- tempfile(fileext = ".R")
+writeLines(c(
+  'library(raylibr)',
+  'init_window(400L, 300L, "Hello")',
+  'while (!window_should_close()) {',
+  '  begin_drawing()',
+  '  clear_background("white")',
+  '  draw_text("Hello, browser!", 100L, 140L, 20L, "black")',
+  '  end_drawing()',
+  '}',
+  'close_window()'
+), script)
+out_dir <- file.path(tempdir(), "game")
+dir.create(out_dir)
+export_html(script, file.path(out_dir, "index.html"))
+#> Wrote /tmp/RtmpLqsIKR/game/index.html
+#> Serve with a local web server. A 'repo/' subdirectory with the raylibr webR package is required.
+list.files(out_dir)
+#> [1] "coi-serviceworker.js" "index.html"           "raylibr-audio.js"    
+#> [4] "raylibr-host.js"     
+unlink(c(script, out_dir), recursive = TRUE)
 ```

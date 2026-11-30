@@ -16,7 +16,7 @@ get_directory_file_count(dir_path)
 
 ## Value
 
-An integer
+A single integer: the number of files in the directory at `dir_path`.
 
 ## Note
 
@@ -58,7 +58,11 @@ Other File system:
 ## Examples
 
 ``` r
-if (FALSE) {
-get_directory_file_count("file.png")
-}
+d <- file.path(tempdir(), "count_test")
+dir.create(d)
+writeLines("a", file.path(d, "file1.txt"))
+writeLines("b", file.path(d, "file2.txt"))
+get_directory_file_count(d)
+#> [1] 2
+unlink(d, recursive = TRUE)
 ```

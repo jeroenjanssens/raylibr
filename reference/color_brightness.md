@@ -21,7 +21,8 @@ color_brightness(color, factor)
 
 ## Value
 
-A color
+A color (an object of class `color`): `color` with brightness adjusted
+by `factor` (-1.0 = fully dark, 1.0 = fully bright).
 
 ## Note
 

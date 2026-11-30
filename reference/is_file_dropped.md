@@ -10,7 +10,8 @@ is_file_dropped()
 
 ## Value
 
-A logical
+`TRUE` if one or more files were dropped onto the window this frame,
+otherwise `FALSE`.
 
 ## Note
 
@@ -52,7 +53,8 @@ Other File system:
 ## Examples
 
 ``` r
-if (FALSE) {
-is_file_dropped()
-}
+with_window({
+  is_file_dropped()
+})
+#> [1] FALSE
 ```

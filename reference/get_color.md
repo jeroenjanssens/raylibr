@@ -16,7 +16,8 @@ get_color(hex_value)
 
 ## Value
 
-A color
+A color (an object of class `color`): the RGBA color corresponding to
+the hexadecimal value `hex_value` (format 0xRRGGBBAA).
 
 ## Note
 

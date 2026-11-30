@@ -28,7 +28,10 @@ gui_dropdown_box(bounds, text, active, edit_mode)
 
 ## Value
 
-A list with `result` (integer), `active` (integer).
+A list with `result`, a single integer that is 1 when the user interacts
+(opens or closes the dropdown, or selects an item) and 0 otherwise, and
+`active`, the 0-based index of the currently selected item (a single
+integer).
 
 ## See also
 
@@ -70,7 +73,11 @@ Other raygui — Controls:
 ## Examples
 
 ``` r
-if (FALSE) {
-gui_dropdown_box(rectangle(10, 10, 200, 100), "Hello", 0L, TRUE)
-}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$res <- gui_dropdown_box(rectangle(50, 50, 200, 35), "Red;Green;Blue", 1L, FALSE)
+})
+state$res$active  # index of selected item
+#> [1] 1
+img
 ```

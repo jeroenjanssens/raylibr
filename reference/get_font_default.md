@@ -10,7 +10,8 @@ get_font_default()
 
 ## Value
 
-A font
+An object of class `font`: the built-in default raylib font (8 x 8 pixel
+bitmap); no need to unload it.
 
 ## Note
 
@@ -63,7 +64,7 @@ Other Text & fonts:
 
 ``` r
 get_font_default()
-#> <pointer: 0x56189e9d55e0>
+#> <pointer: 0x5d2e8eb8b250>
 #> attr(,"class")
 #> [1] "font"
 ```

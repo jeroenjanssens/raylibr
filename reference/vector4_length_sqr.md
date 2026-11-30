@@ -16,7 +16,7 @@ vector4_length_sqr(v)
 
 ## Value
 
-A number
+A single number: the squared length (squared Euclidean norm) of `v`.
 
 ## See also
 

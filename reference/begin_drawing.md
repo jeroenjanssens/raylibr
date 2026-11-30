@@ -8,6 +8,10 @@ Setup canvas (framebuffer) to start drawing.
 begin_drawing()
 ```
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -31,7 +35,11 @@ Other Drawing & timing:
 ## Examples
 
 ``` r
-if (FALSE) {
-begin_drawing()
-}
+with_window({
+  begin_drawing()
+  clear_background("navy")
+  draw_text("One frame rendered", 40L, 80L, 20L, "white")
+  end_drawing()
+  load_image_from_screen()
+})
 ```

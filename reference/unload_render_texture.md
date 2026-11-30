@@ -14,6 +14,11 @@ unload_render_texture(target)
 
   A render texture.
 
+## Value
+
+No return value, called for the side effect of freeing the memory used
+by `target`.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -69,7 +74,8 @@ Other Textures & images:
 ## Examples
 
 ``` r
-if (FALSE) {
-unload_render_texture(load_render_texture(800, 450))
-}
+with_window({
+  rt <- load_render_texture(100L, 100L)
+  unload_render_texture(rt)
+})
 ```

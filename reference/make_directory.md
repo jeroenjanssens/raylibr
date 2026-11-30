@@ -17,7 +17,8 @@ make_directory(dir_path)
 
 ## Value
 
-An integer
+A single integer: 0 if the directory (and any needed parent directories)
+was created successfully, or a non-zero value on failure.
 
 ## Note
 
@@ -59,7 +60,10 @@ Other File system:
 ## Examples
 
 ``` r
-if (FALSE) {
-make_directory("file.png")
-}
+d <- file.path(tempdir(), "my_new_dir")
+make_directory(d)
+#> [1] 0
+directory_exists(d)
+#> [1] TRUE
+unlink(d, recursive = TRUE)
 ```

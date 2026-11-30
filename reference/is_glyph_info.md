@@ -16,7 +16,7 @@ is_glyph_info(x)
 
 ## Value
 
-A logical.
+`TRUE` if `x` is an object of class `glyph_info`, otherwise `FALSE`.
 
 ## See also
 

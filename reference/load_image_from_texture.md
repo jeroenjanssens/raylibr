@@ -16,7 +16,10 @@ load_image_from_texture(texture)
 
 ## Value
 
-An image
+An object of class `image`: the pixel data of `texture` downloaded from
+GPU memory into CPU memory. Free it with
+[`unload_image()`](https://raylibr.jeroenjanssens.com/reference/unload_image.md)
+when no longer needed.
 
 ## Note
 
@@ -73,7 +76,12 @@ Other Textures & images:
 ## Examples
 
 ``` r
-if (FALSE) {
-load_image_from_texture(texture(0L, 64L, 64L, 1L, 7L))
-}
+with_window({
+  img <- gen_image_checked(32L, 32L, 8L, 8L, "white", "gray")
+  tex <- load_texture_from_image(img)
+  unload_image(img)
+  img2 <- load_image_from_texture(tex)
+  unload_texture(tex)
+  unload_image(img2)
+})
 ```

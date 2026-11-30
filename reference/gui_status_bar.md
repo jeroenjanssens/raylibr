@@ -20,7 +20,8 @@ gui_status_bar(bounds, text)
 
 ## Value
 
-An integer
+A single integer, always 0 (the control is display-only and has no
+interaction).
 
 ## See also
 
@@ -62,7 +63,7 @@ Other raygui — Controls:
 ## Examples
 
 ``` r
-if (FALSE) {
-gui_status_bar(rectangle(10, 10, 200, 100), "Hello")
-}
+raylibr_screenshot(function() {
+  gui_status_bar(rectangle(0, 450, 640, 30), "Ready  |  FPS: 60")
+})
 ```

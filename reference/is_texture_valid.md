@@ -16,7 +16,7 @@ is_texture_valid(texture)
 
 ## Value
 
-A logical
+`TRUE` if `texture` is loaded on the GPU, otherwise `FALSE`.
 
 ## Note
 

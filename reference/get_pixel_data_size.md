@@ -24,7 +24,8 @@ get_pixel_data_size(width, height, format)
 
 ## Value
 
-An integer
+A single integer: the number of bytes required to store a `width` x
+`height` pixel image in `format`.
 
 ## Note
 

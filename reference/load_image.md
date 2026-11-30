@@ -16,7 +16,11 @@ load_image(file_name)
 
 ## Value
 
-An image
+An object of class `image`: the image data from `file_name` loaded into
+CPU memory, or an image with no data if the file could not be loaded.
+Free it with
+[`unload_image()`](https://raylibr.jeroenjanssens.com/reference/unload_image.md)
+when no longer needed.
 
 ## Note
 
@@ -73,7 +77,12 @@ Other Textures & images:
 ## Examples
 
 ``` r
-if (FALSE) {
-load_image("file.png")
-}
+img <- gen_image_color(64L, 64L, "coral")
+png_file <- tempfile(fileext = ".png")
+export_image(img, png_file)
+#> [1] TRUE
+unload_image(img)
+img2 <- load_image(png_file)
+unlink(png_file)
+unload_image(img2)
 ```

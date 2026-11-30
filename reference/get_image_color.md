@@ -24,7 +24,8 @@ get_image_color(image, x, y)
 
 ## Value
 
-A color
+A color (an object of class `color`): the RGBA color of the pixel at
+column `x` and row `y` of `image`.
 
 ## Note
 

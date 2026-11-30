@@ -17,7 +17,10 @@ load_sound_alias(source)
 
 ## Value
 
-A sound
+An object of class `sound`: a new sound that shares the sample data of
+`source` without copying it; use
+[`unload_sound_alias()`](https://raylibr.jeroenjanssens.com/reference/unload_sound_alias.md)
+to free the alias without releasing the underlying data.
 
 ## Note
 
@@ -87,7 +90,13 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
-load_sound_alias(load_sound("sound.wav"))
-}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+sound <- load_sound(beep)
+alias <- load_sound_alias(sound)
+is_sound_valid(alias)
+#> [1] FALSE
+unload_sound_alias(alias)
+unload_sound(sound)
+close_audio_device()
 ```

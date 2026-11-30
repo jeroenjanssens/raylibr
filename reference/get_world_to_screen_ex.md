@@ -28,7 +28,9 @@ get_world_to_screen_ex(position, camera, width, height)
 
 ## Value
 
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the screen-space position
+corresponding to the 3D world-space position `position`, using `camera`
+and a viewport of `width` x `height` pixels.
 
 ## Note
 

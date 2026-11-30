@@ -20,7 +20,8 @@ quaternion_scale(q, mul)
 
 ## Value
 
-A numeric vector of length 4
+A quaternion, as a numeric vector of length 4 (x, y, z, w): `q` with
+each component multiplied by `mul`.
 
 ## See also
 

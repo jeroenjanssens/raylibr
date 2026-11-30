@@ -10,7 +10,8 @@ get_application_directory()
 
 ## Value
 
-A string
+A single string: the directory path of the running application
+executable (uses a static string).
 
 ## Note
 
@@ -52,7 +53,6 @@ Other File system:
 ## Examples
 
 ``` r
-if (FALSE) {
 get_application_directory()
-}
+#> [1] "/opt/R/4.6.2/lib/R/bin/exec/"
 ```

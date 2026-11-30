@@ -32,7 +32,9 @@ glyph_info(value, offset_x, offset_y, advance_x, image)
 
 ## Value
 
-A glyph_info
+An object of class `glyph_info`: an external pointer to a raylib
+`GlyphInfo` struct with the given values. Its fields can be read and
+changed with `$`, e.g. `x$value`.
 
 ## Note
 

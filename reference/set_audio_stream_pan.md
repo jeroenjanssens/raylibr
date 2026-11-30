@@ -18,6 +18,10 @@ set_audio_stream_pan(stream, pan)
 
   A number.
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -86,7 +90,11 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
-set_audio_stream_pan(load_audio_stream(44100L, 16L, 1L), 0.5)
-}
+init_audio_device()
+stream <- load_audio_stream(22050L, 16L, 1L)
+set_audio_stream_volume(stream, 0.5)
+set_audio_stream_pitch(stream, 1.0)
+set_audio_stream_pan(stream, 0.5)
+unload_audio_stream(stream)
+close_audio_device()
 ```

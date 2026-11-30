@@ -10,7 +10,8 @@ get_touch_y()
 
 ## Value
 
-An integer
+A single integer: the Y position of touch point 0 in pixels, relative to
+the top edge of the window.
 
 ## Note
 

@@ -16,7 +16,8 @@ matrix_rotate_z(angle)
 
 ## Value
 
-A 4x4 numeric matrix
+A 4 x 4 numeric matrix: the rotation matrix for `angle` radians around
+the z-axis.
 
 ## See also
 

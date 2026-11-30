@@ -10,7 +10,7 @@ flag
 
 ## Format
 
-An object of class `list` of length 16.
+A named list of 16 numbers: the raylib values of the names in the table.
 
 ## Details
 

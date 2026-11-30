@@ -18,6 +18,10 @@ set_sound_pan(sound, pan)
 
   A number.
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -86,7 +90,14 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
-set_sound_pan(load_sound("sound.wav"), 0.5)
-}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+sound <- load_sound(beep)
+set_sound_volume(sound, 0.5)
+set_sound_pitch(sound, 1.2)
+set_sound_pan(sound, 0.5)
+play_sound(sound)
+stop_sound(sound)
+unload_sound(sound)
+close_audio_device()
 ```

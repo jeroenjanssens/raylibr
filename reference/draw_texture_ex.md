@@ -30,6 +30,10 @@ draw_texture_ex(texture, position, rotation, scale, tint)
 
   A color.
 
+## Value
+
+No return value, called for the side effect of drawing.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -85,7 +89,12 @@ Other Textures & images:
 ## Examples
 
 ``` r
-if (FALSE) {
-draw_texture_ex(texture(0L, 64L, 64L, 1L, 7L), c(100, 100), 0.0, 1.0, "red")
-}
+with_window({
+  img <- gen_image_checked(64L, 64L, 8L, 8L, "coral", "white")
+  tex <- load_texture_from_image(img)
+  unload_image(img)
+  out <- raylibr_screenshot(function() draw_texture_ex(tex, c(100, 50), 30.0, 1.5, "white"))
+  unload_texture(tex)
+  out
+})
 ```

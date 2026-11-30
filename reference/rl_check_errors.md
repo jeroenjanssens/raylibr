@@ -8,10 +8,14 @@ Rl Check Errors
 rl_check_errors()
 ```
 
+## Value
+
+No return value, called for side effects.
+
 ## Examples
 
 ``` r
-if (FALSE) {
-rl_check_errors()
-}
+with_window({
+  rl_check_errors()  # logs any pending GL errors; none expected here
+})
 ```

@@ -28,7 +28,9 @@ gui_text_box(bounds, text, text_size, edit_mode)
 
 ## Value
 
-A list with `result` (integer) and `text` (string).
+A list with `result`, a single integer that is 1 when the user clicked
+the box or pressed Enter (to toggle `edit_mode`) and 0 otherwise, and
+`text`, the (edited) text as a single string.
 
 ## See also
 
@@ -70,7 +72,16 @@ Other raygui — Controls:
 ## Examples
 
 ``` r
-if (FALSE) {
-gui_text_box(rectangle(10, 10, 200, 30), "Hello", 64L, FALSE)
-}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$box <- gui_text_box(rectangle(20, 20, 250, 40), "Hello, raygui!", 64L, FALSE)
+})
+state$box
+#> $result
+#> [1] 0
+#> 
+#> $text
+#> [1] "Hello, raygui!"
+#> 
+img
 ```

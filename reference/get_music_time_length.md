@@ -16,7 +16,7 @@ get_music_time_length(music)
 
 ## Value
 
-A number
+A single number: the total duration of `music` in seconds.
 
 ## Note
 
@@ -86,7 +86,11 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
-get_music_time_length(load_music_stream("music.mp3"))
-}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+music <- load_music_stream(beep)
+get_music_time_length(music)
+#> [1] 0.2500227
+unload_music_stream(music)
+close_audio_device()
 ```

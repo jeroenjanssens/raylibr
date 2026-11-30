@@ -32,7 +32,9 @@ texture(id, width, height, mipmaps, format)
 
 ## Value
 
-A texture
+An object of class `texture`: an external pointer to a raylib `Texture`
+struct with the given values. Its fields can be read and changed with
+`$`, e.g. `x$id`.
 
 ## Note
 

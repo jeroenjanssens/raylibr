@@ -20,7 +20,8 @@ vector2_subtract(v1, v2)
 
 ## Value
 
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the component-wise difference of
+`v1` minus `v2`.
 
 ## See also
 

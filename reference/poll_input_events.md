@@ -8,6 +8,10 @@ Register all input events.
 poll_input_events()
 ```
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -31,7 +35,7 @@ Other Drawing & timing:
 ## Examples
 
 ``` r
-if (FALSE) {
-poll_input_events()
-}
+with_window({
+  poll_input_events()
+})
 ```

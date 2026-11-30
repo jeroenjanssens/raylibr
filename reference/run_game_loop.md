@@ -28,6 +28,17 @@ run_game_loop(update_fn, init_fn = NULL, cleanup_fn = NULL)
   Optional function called after the loop ends (e.g., to call
   [`close_window()`](https://raylibr.jeroenjanssens.com/reference/close_window.md)).
 
+## Value
+
+No return value, called for the side effect of running the game loop. On
+the desktop it returns when the window is closed; on the web it returns
+immediately and the browser calls `update_fn` once per frame.
+
+## Details
+
+To keep state between frames, store it in an environment, as in the
+example, rather than assigning to variables outside the functions.
+
 ## See also
 
 Other webR / Emscripten:
@@ -38,15 +49,22 @@ Other webR / Emscripten:
 ## Examples
 
 ``` r
-if (FALSE) {
+if (FALSE) { # interactive() && has_display()
+# Opens a window; close it to end the loop
+state <- new.env()
+state$x <- 0
 run_game_loop(
+  init_fn = function() {
+    init_window(800L, 450L, "Game")
+    set_target_fps(60L)
+  },
   update_fn = function() {
+    state$x <- (state$x + 4) %% 800
     begin_drawing()
     clear_background("white")
-    draw_text("Hello!", 100L, 100L, 20L, "black")
+    draw_circle(as.integer(state$x), 225L, 40, "red")
     end_drawing()
   },
-  init_fn = function() init_window(800L, 450L, "Game"),
   cleanup_fn = function() close_window()
 )
 }

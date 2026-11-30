@@ -14,6 +14,11 @@ unload_music_stream(music)
 
   A music.
 
+## Value
+
+No return value, called for the side effect of freeing the memory used
+by `music`.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -82,7 +87,11 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
-unload_music_stream(load_music_stream("music.mp3"))
-}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+music <- load_music_stream(beep)
+is_music_valid(music)
+#> [1] TRUE
+unload_music_stream(music)
+close_audio_device()
 ```

@@ -20,7 +20,8 @@ vector2_subtract_value(v, sub)
 
 ## Value
 
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): `v` with `sub` subtracted from each
+component.
 
 ## See also
 

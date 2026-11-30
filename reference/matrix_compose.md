@@ -24,7 +24,8 @@ matrix_compose(translation, rotation, scale)
 
 ## Value
 
-A 4x4 numeric matrix
+A 4 x 4 numeric matrix: the transformation matrix built from
+`translation`, `rotation`, and `scale`.
 
 ## See also
 

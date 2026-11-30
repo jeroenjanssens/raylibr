@@ -20,7 +20,11 @@ gen_mesh_cubicmap(cubicmap, cube_size)
 
 ## Value
 
-A mesh
+An object of class `mesh`: a voxel-style mesh built from `cubicmap`,
+where each non-black pixel generates a cube of size `cube_size`. Free it
+with
+[`unload_mesh()`](https://raylibr.jeroenjanssens.com/reference/unload_mesh.md)
+when no longer needed.
 
 ## Note
 
@@ -79,7 +83,6 @@ Other 3D models & meshes:
 [`get_mesh_bounding_box()`](https://raylibr.jeroenjanssens.com/reference/get_mesh_bounding_box.md),
 [`get_model_bounding_box()`](https://raylibr.jeroenjanssens.com/reference/get_model_bounding_box.md),
 [`is_material_valid()`](https://raylibr.jeroenjanssens.com/reference/is_material_valid.md),
-[`is_model_animation_valid()`](https://raylibr.jeroenjanssens.com/reference/is_model_animation_valid.md),
 [`is_model_valid()`](https://raylibr.jeroenjanssens.com/reference/is_model_valid.md),
 [`load_material_default()`](https://raylibr.jeroenjanssens.com/reference/load_material_default.md),
 [`load_model()`](https://raylibr.jeroenjanssens.com/reference/load_model.md),
@@ -90,14 +93,18 @@ Other 3D models & meshes:
 [`unload_material()`](https://raylibr.jeroenjanssens.com/reference/unload_material.md),
 [`unload_mesh()`](https://raylibr.jeroenjanssens.com/reference/unload_mesh.md),
 [`unload_model()`](https://raylibr.jeroenjanssens.com/reference/unload_model.md),
-[`update_model_animation()`](https://raylibr.jeroenjanssens.com/reference/update_model_animation.md),
-[`update_model_animation_ex()`](https://raylibr.jeroenjanssens.com/reference/update_model_animation_ex.md),
 [`upload_mesh()`](https://raylibr.jeroenjanssens.com/reference/upload_mesh.md)
 
 ## Examples
 
 ``` r
-if (FALSE) {
-gen_mesh_cubicmap(gen_image_color(200, 200, "blue"), c(1, 1, 1))
-}
+with_window({
+  map <- gen_image_checked(8L, 8L, 1L, 1L, "white", "black")
+  mesh <- gen_mesh_cubicmap(map, c(1, 1, 1))
+  unload_image(map)
+  bb <- get_mesh_bounding_box(mesh)
+  unload_mesh(mesh)
+  bb
+})
+#> bounding_box(min = -0.5, 0, -0.5, max = 7.5, 1, 7.5) 
 ```

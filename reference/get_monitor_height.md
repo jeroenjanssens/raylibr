@@ -16,7 +16,8 @@ get_monitor_height(monitor)
 
 ## Value
 
-An integer
+A single integer: the height of `monitor` in pixels (current video
+mode).
 
 ## Note
 
@@ -75,7 +76,9 @@ Other Window management:
 ## Examples
 
 ``` r
-if (FALSE) {
-get_monitor_height(0L)
-}
+with_window({
+  m <- get_current_monitor()
+  get_monitor_height(m)
+})
+#> [1] 768
 ```

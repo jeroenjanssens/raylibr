@@ -14,6 +14,11 @@ unload_audio_stream(stream)
 
   An audio_stream.
 
+## Value
+
+No return value, called for the side effect of freeing the memory used
+by `stream`.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -82,7 +87,10 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
-unload_audio_stream(load_audio_stream(44100L, 16L, 1L))
-}
+init_audio_device()
+stream <- load_audio_stream(22050L, 16L, 1L)
+is_audio_stream_valid(stream)
+#> [1] FALSE
+unload_audio_stream(stream)
+close_audio_device()
 ```

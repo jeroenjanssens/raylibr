@@ -28,7 +28,8 @@ check_collision_spheres(center1, radius1, center2, radius2)
 
 ## Value
 
-A logical
+`TRUE` if the two spheres (defined by `center1`/`radius1` and
+`center2`/`radius2`) overlap, otherwise `FALSE`.
 
 ## Note
 

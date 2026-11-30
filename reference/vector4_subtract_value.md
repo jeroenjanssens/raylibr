@@ -20,7 +20,8 @@ vector4_subtract_value(v, add)
 
 ## Value
 
-A numeric vector of length 4
+A numeric vector of length 4 (x, y, z, w): `v` with `add` subtracted
+from each component.
 
 ## See also
 

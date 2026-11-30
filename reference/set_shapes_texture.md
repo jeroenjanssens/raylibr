@@ -18,6 +18,10 @@ set_shapes_texture(texture, source)
 
   A rectangle.
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -89,7 +93,13 @@ Other Shapes (2D):
 ## Examples
 
 ``` r
-if (FALSE) {
-set_shapes_texture(texture(0L, 64L, 64L, 1L, 7L), rectangle(10, 10, 200, 100))
-}
+with_window({
+  img <- gen_image_checked(32L, 32L, 8L, 8L, "white", "lightgray")
+  tex <- load_texture_from_image(img)
+  unload_image(img)
+  set_shapes_texture(tex, rectangle(0, 0, 32, 32))
+  out <- raylibr_screenshot(function() draw_rectangle(50L, 50L, 150L, 150L, "white"))
+  unload_texture(tex)
+  out
+})
 ```

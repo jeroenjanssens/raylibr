@@ -20,7 +20,8 @@ file_rename(file_name, file_rename)
 
 ## Value
 
-An integer
+A single integer: 0 on success, -1 if the file does not exist, or the
+value returned by the system rename() call on failure.
 
 ## Note
 
@@ -62,7 +63,12 @@ Other File system:
 ## Examples
 
 ``` r
-if (FALSE) {
-file_rename("file.png", "text")
-}
+old <- tempfile()
+new <- paste0(old, "_renamed")
+writeLines("hello", old)
+file_rename(old, new)
+#> [1] 0
+c(file_exists(old), file_exists(new))
+#> [1] FALSE  TRUE
+unlink(new)
 ```

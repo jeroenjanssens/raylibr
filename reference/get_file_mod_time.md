@@ -16,7 +16,9 @@ get_file_mod_time(file_name)
 
 ## Value
 
-A number
+A single integer: the last-modification time of `file_name` as a Unix
+timestamp (seconds since 1970-01-01 UTC), or 0 if the file does not
+exist.
 
 ## Note
 
@@ -58,7 +60,10 @@ Other File system:
 ## Examples
 
 ``` r
-if (FALSE) {
-get_file_mod_time("file.png")
-}
+f <- tempfile()
+writeLines("hello", f)
+t <- get_file_mod_time(f)
+t > 0L
+#> [1] TRUE
+unlink(f)
 ```

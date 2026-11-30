@@ -18,10 +18,18 @@ rl_set_matrix_projection_stereo(right, left)
 
   A 4x4 numeric matrix.
 
+## Value
+
+No return value, called for side effects.
+
 ## Examples
 
 ``` r
-if (FALSE) {
-rl_set_matrix_projection_stereo(diag(4), diag(4))
-}
+with_window({
+  rl_enable_stereo_render()
+  right_proj <- matrix_identity()
+  left_proj  <- matrix_identity()
+  rl_set_matrix_projection_stereo(right_proj, left_proj)
+  rl_disable_stereo_render()
+})
 ```

@@ -24,7 +24,9 @@ text_insert(text, insert, position)
 
 ## Value
 
-A string
+A single string: a new string with `insert` spliced into `text` at byte
+position `position` (uses an internal static buffer; overwritten by
+subsequent calls).
 
 ## Note
 
@@ -76,7 +78,6 @@ Other Text & fonts:
 ## Examples
 
 ``` r
-if (FALSE) {
-text_insert("Hello", "text", 0L)
-}
+text_insert("hello world", ", dear", 5L)
+#> [1] "hello, dear"
 ```

@@ -22,10 +22,18 @@ rl_scalef(x, y, z)
 
   A number.
 
+## Value
+
+No return value, called for side effects.
+
 ## Examples
 
 ``` r
-if (FALSE) {
-rl_scalef(0.0, 0.0, 0.0)
-}
+raylibr_screenshot(function() {
+  clear_background("darkgray")
+  rl_push_matrix()
+  rl_scalef(1.5, 1.5, 1.0)
+  draw_circle(130L, 100L, 50.0, "orange")
+  rl_pop_matrix()
+})
 ```

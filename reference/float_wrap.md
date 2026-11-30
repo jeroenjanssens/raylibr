@@ -24,7 +24,8 @@ float_wrap(value, min, max)
 
 ## Value
 
-A number
+A single number: `value` wrapped cyclically to stay within \[`min`,
+`max`\].
 
 ## See also
 

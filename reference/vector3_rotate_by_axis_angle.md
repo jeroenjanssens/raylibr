@@ -24,7 +24,8 @@ vector3_rotate_by_axis_angle(v, axis, angle)
 
 ## Value
 
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): `v` rotated by `angle` radians
+around `axis` using the Rodrigues formula.
 
 ## See also
 

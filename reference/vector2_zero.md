@@ -10,7 +10,7 @@ vector2_zero()
 
 ## Value
 
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the zero vector (0.0, 0.0).
 
 ## See also
 

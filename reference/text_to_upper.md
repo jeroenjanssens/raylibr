@@ -16,7 +16,7 @@ text_to_upper(text)
 
 ## Value
 
-A string
+A single string: `text` converted to upper-case.
 
 ## Note
 
@@ -68,7 +68,6 @@ Other Text & fonts:
 ## Examples
 
 ``` r
-if (FALSE) {
-text_to_upper("Hello")
-}
+text_to_upper("hello world")
+#> [1] "HELLO WORLD"
 ```

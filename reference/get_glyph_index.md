@@ -21,7 +21,8 @@ get_glyph_index(font, codepoint)
 
 ## Value
 
-An integer
+A single integer: the index of `codepoint` in `font`'s glyph array, or
+the index of the fallback '?' glyph if `codepoint` is not in the font.
 
 ## Note
 
@@ -73,7 +74,8 @@ Other Text & fonts:
 ## Examples
 
 ``` r
-if (FALSE) {
-get_glyph_index(get_font_default(), 0L)
-}
+with_window({
+  get_glyph_index(get_font_default(), 65L)  # codepoint 65 = 'A'
+})
+#> [1] 33
 ```

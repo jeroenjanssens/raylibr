@@ -20,7 +20,8 @@ vector2_reflect(v, normal)
 
 ## Value
 
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): `v` reflected about a surface with
+the given unit `normal`.
 
 ## See also
 

@@ -16,7 +16,7 @@ is_mesh(x)
 
 ## Value
 
-A logical.
+`TRUE` if `x` is an object of class `mesh`, otherwise `FALSE`.
 
 ## See also
 

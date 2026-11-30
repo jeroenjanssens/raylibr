@@ -20,7 +20,8 @@ export_image(image, file_name)
 
 ## Value
 
-A logical
+`TRUE` if `image` data was written successfully to `file_name`,
+otherwise `FALSE`.
 
 ## Note
 
@@ -77,7 +78,12 @@ Other Textures & images:
 ## Examples
 
 ``` r
-if (FALSE) {
-export_image(gen_image_color(200, 200, "blue"), "file.png")
-}
+img <- gen_image_checked(64L, 64L, 8L, 8L, "white", "lightgray")
+out <- tempfile(fileext = ".png")
+export_image(img, out)
+#> [1] TRUE
+file.exists(out)
+#> [1] TRUE
+unlink(out)
+unload_image(img)
 ```

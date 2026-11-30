@@ -18,6 +18,10 @@ seek_music_stream(music, position)
 
   A number.
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -86,7 +90,13 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
-seek_music_stream(load_music_stream("music.mp3"), 0.0)
-}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+music <- load_music_stream(beep)
+play_music_stream(music)
+seek_music_stream(music, 0)
+get_music_time_played(music)
+#> [1] 0
+unload_music_stream(music)
+close_audio_device()
 ```

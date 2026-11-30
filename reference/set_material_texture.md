@@ -22,6 +22,11 @@ set_material_texture(material, map_type, texture)
 
   A texture.
 
+## Value
+
+`material`, invisibly. The material is modified in place, so the result
+does not need to be assigned.
+
 ## See also
 
 Other 3D models & meshes:
@@ -73,7 +78,6 @@ Other 3D models & meshes:
 [`get_mesh_bounding_box()`](https://raylibr.jeroenjanssens.com/reference/get_mesh_bounding_box.md),
 [`get_model_bounding_box()`](https://raylibr.jeroenjanssens.com/reference/get_model_bounding_box.md),
 [`is_material_valid()`](https://raylibr.jeroenjanssens.com/reference/is_material_valid.md),
-[`is_model_animation_valid()`](https://raylibr.jeroenjanssens.com/reference/is_model_animation_valid.md),
 [`is_model_valid()`](https://raylibr.jeroenjanssens.com/reference/is_model_valid.md),
 [`load_material_default()`](https://raylibr.jeroenjanssens.com/reference/load_material_default.md),
 [`load_model()`](https://raylibr.jeroenjanssens.com/reference/load_model.md),
@@ -83,16 +87,19 @@ Other 3D models & meshes:
 [`unload_material()`](https://raylibr.jeroenjanssens.com/reference/unload_material.md),
 [`unload_mesh()`](https://raylibr.jeroenjanssens.com/reference/unload_mesh.md),
 [`unload_model()`](https://raylibr.jeroenjanssens.com/reference/unload_model.md),
-[`update_model_animation()`](https://raylibr.jeroenjanssens.com/reference/update_model_animation.md),
-[`update_model_animation_ex()`](https://raylibr.jeroenjanssens.com/reference/update_model_animation_ex.md),
 [`upload_mesh()`](https://raylibr.jeroenjanssens.com/reference/upload_mesh.md)
 
 ## Examples
 
 ``` r
-if (FALSE) {
-mat <- load_material_default()
-tex <- load_texture("texture.png")
-set_material_texture(mat, material_map_index$albedo, tex)
-}
+with_window({
+  mesh <- gen_mesh_sphere(1.5, 16L, 16L)
+  material <- load_material_default()
+  texture <- load_texture_from_image(gen_image_checked(64L, 64L, 8L, 8L, "purple", "white"))
+  set_material_texture(material, material_map_index$albedo, texture)
+  img <- raylibr_screenshot_3d(function() draw_mesh(mesh, material, matrix_translate(0, 1.5, 0)))
+  unload_mesh(mesh)
+  unload_texture(texture)
+  img
+})
 ```

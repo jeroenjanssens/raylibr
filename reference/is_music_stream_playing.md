@@ -16,7 +16,7 @@ is_music_stream_playing(music)
 
 ## Value
 
-A logical
+`TRUE` if `music` is currently playing, otherwise `FALSE`.
 
 ## Note
 
@@ -86,7 +86,14 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
-is_music_stream_playing(load_music_stream("music.mp3"))
-}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+music <- load_music_stream(beep)
+play_music_stream(music)
+is_music_stream_playing(music)
+#> [1] FALSE
+for (i in seq_len(3)) update_music_stream(music)
+stop_music_stream(music)
+unload_music_stream(music)
+close_audio_device()
 ```

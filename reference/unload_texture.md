@@ -14,6 +14,11 @@ unload_texture(texture)
 
   A texture.
 
+## Value
+
+No return value, called for the side effect of freeing the memory used
+by `texture`.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -69,7 +74,10 @@ Other Textures & images:
 ## Examples
 
 ``` r
-if (FALSE) {
-unload_texture(texture(0L, 64L, 64L, 1L, 7L))
-}
+with_window({
+  img <- gen_image_color(32L, 32L, "navy")
+  tex <- load_texture_from_image(img)
+  unload_image(img)
+  unload_texture(tex)
+})
 ```

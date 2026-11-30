@@ -33,7 +33,11 @@ gen_image_gradient_linear(width, height, direction, start, end)
 
 ## Value
 
-An image
+An object of class `image`: a procedural image with a linear gradient
+from `start` to `end`, in the direction given by `direction` in degrees
+(0 = vertical). Free it with
+[`unload_image()`](https://raylibr.jeroenjanssens.com/reference/unload_image.md)
+when no longer needed.
 
 ## Note
 

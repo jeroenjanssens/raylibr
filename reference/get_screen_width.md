@@ -10,7 +10,7 @@ get_screen_width()
 
 ## Value
 
-An integer
+A single integer: the current screen (window) width in pixels.
 
 ## Note
 

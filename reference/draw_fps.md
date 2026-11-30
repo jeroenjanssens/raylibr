@@ -18,6 +18,10 @@ draw_fps(pos_x = 10L, pos_y = 10L)
 
   An integer.
 
+## Value
+
+No return value, called for the side effect of drawing.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function

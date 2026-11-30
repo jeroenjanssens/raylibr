@@ -16,7 +16,7 @@ is_material_map(x)
 
 ## Value
 
-A logical.
+`TRUE` if `x` is an object of class `material_map`, otherwise `FALSE`.
 
 ## See also
 

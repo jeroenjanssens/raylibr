@@ -24,7 +24,9 @@ gui_toggle(bounds, text, active)
 
 ## Value
 
-A list with `result` (integer), `active` (logical).
+A list with `result`, a single integer that is 2 if the toggle state
+changed and 0 otherwise, and `active`, a logical with the new toggle
+state.
 
 ## See also
 
@@ -66,7 +68,11 @@ Other raygui — Controls:
 ## Examples
 
 ``` r
-if (FALSE) {
-gui_toggle(rectangle(10, 10, 200, 100), "Hello", TRUE)
-}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$res <- gui_toggle(rectangle(50, 50, 120, 35), "Active", TRUE)
+})
+state$res$active  # current toggle state
+#> [1] TRUE
+img
 ```

@@ -16,7 +16,10 @@ image_copy(image)
 
 ## Value
 
-An image
+An object of class `image`: an independent copy of `image` stored in CPU
+memory. Free it with
+[`unload_image()`](https://raylibr.jeroenjanssens.com/reference/unload_image.md)
+when no longer needed.
 
 ## Note
 

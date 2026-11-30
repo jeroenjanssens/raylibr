@@ -16,8 +16,9 @@ quaternion_to_axis_angle(q)
 
 ## Value
 
-A list with elements `axis` (numeric vector of length 3) and `angle`
-(number).
+A list with elements `axis`, the rotation axis as a numeric vector of
+length 3 (x, y, z), and `angle`, the rotation angle in radians (a single
+number).
 
 ## See also
 

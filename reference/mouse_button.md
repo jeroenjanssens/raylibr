@@ -10,7 +10,7 @@ mouse_button
 
 ## Format
 
-An object of class `list` of length 7.
+A named list of 7 numbers: the raylib values of the names in the table.
 
 ## Details
 

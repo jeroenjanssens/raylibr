@@ -10,7 +10,7 @@ mouse_cursor
 
 ## Format
 
-An object of class `list` of length 11.
+A named list of 11 numbers: the raylib values of the names in the table.
 
 ## Details
 

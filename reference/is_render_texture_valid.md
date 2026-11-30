@@ -16,7 +16,8 @@ is_render_texture_valid(target)
 
 ## Value
 
-A logical
+`TRUE` if `target` is a valid render texture loaded on the GPU,
+otherwise `FALSE`.
 
 ## Note
 
@@ -73,7 +74,11 @@ Other Textures & images:
 ## Examples
 
 ``` r
-if (FALSE) {
-is_render_texture_valid(load_render_texture(800, 450))
-}
+with_window({
+  rt <- load_render_texture(100L, 100L)
+  valid <- is_render_texture_valid(rt)
+  unload_render_texture(rt)
+  valid
+})
+#> [1] TRUE
 ```

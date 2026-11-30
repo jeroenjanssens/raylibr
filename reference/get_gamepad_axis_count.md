@@ -16,7 +16,8 @@ get_gamepad_axis_count(gamepad)
 
 ## Value
 
-An integer
+A single integer: the number of axes available on `gamepad`, or 0 if the
+gamepad is not available.
 
 ## Note
 

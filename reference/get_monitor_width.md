@@ -16,7 +16,7 @@ get_monitor_width(monitor)
 
 ## Value
 
-An integer
+A single integer: the width of `monitor` in pixels (current video mode).
 
 ## Note
 
@@ -75,7 +75,9 @@ Other Window management:
 ## Examples
 
 ``` r
-if (FALSE) {
-get_monitor_width(0L)
-}
+with_window({
+  m <- get_current_monitor()
+  get_monitor_width(m)
+})
+#> [1] 1024
 ```

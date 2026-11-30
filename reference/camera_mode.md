@@ -10,7 +10,7 @@ camera_mode
 
 ## Format
 
-An object of class `list` of length 5.
+A named list of 5 numbers: the raylib values of the names in the table.
 
 ## Details
 

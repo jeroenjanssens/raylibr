@@ -18,6 +18,10 @@ set_window_min_size(width, height)
 
   An integer.
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -75,7 +79,8 @@ Other Window management:
 ## Examples
 
 ``` r
-if (FALSE) {
-set_window_min_size(800L, 450L)
-}
+with_window({
+  set_window_state(flag$window_resizable)
+  set_window_min_size(320L, 240L)
+})
 ```

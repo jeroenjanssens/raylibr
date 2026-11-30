@@ -20,7 +20,8 @@ is_gamepad_button_pressed(gamepad, button)
 
 ## Value
 
-A logical
+`TRUE` if `button` on `gamepad` was pressed this frame (transition from
+up to down), otherwise `FALSE`.
 
 ## Note
 

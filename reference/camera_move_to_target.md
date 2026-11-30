@@ -18,6 +18,11 @@ camera_move_to_target(camera, delta)
 
   A number.
 
+## Value
+
+`camera`, invisibly. The camera is modified in place, so the result does
+not need to be assigned.
+
 ## See also
 
 Other Camera:

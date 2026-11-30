@@ -513,14 +513,8 @@
   : Set model mesh material
 - [`set_model_texture()`](https://raylibr.jeroenjanssens.com/reference/set_model_texture.md)
   : Set model texture
-- [`update_model_animation()`](https://raylibr.jeroenjanssens.com/reference/update_model_animation.md)
-  : Update Model Animation
-- [`update_model_animation_ex()`](https://raylibr.jeroenjanssens.com/reference/update_model_animation_ex.md)
-  : Update Model Animation Ex
 - [`is_model_valid()`](https://raylibr.jeroenjanssens.com/reference/is_model_valid.md)
   : Is Model Valid
-- [`is_model_animation_valid()`](https://raylibr.jeroenjanssens.com/reference/is_model_animation_valid.md)
-  : Is Model Animation Valid
 - [`is_material_valid()`](https://raylibr.jeroenjanssens.com/reference/is_material_valid.md)
   : Is Material Valid
 
@@ -850,14 +844,6 @@
   : Begin Texture Mode
 - [`end_texture_mode()`](https://raylibr.jeroenjanssens.com/reference/end_texture_mode.md)
   : End Texture Mode
-- [`begin_vr_stereo_mode()`](https://raylibr.jeroenjanssens.com/reference/begin_vr_stereo_mode.md)
-  : Begin Vr Stereo Mode
-- [`end_vr_stereo_mode()`](https://raylibr.jeroenjanssens.com/reference/end_vr_stereo_mode.md)
-  : End Vr Stereo Mode
-- [`load_vr_stereo_config()`](https://raylibr.jeroenjanssens.com/reference/load_vr_stereo_config.md)
-  : Load Vr Stereo Config
-- [`unload_vr_stereo_config()`](https://raylibr.jeroenjanssens.com/reference/unload_vr_stereo_config.md)
-  : Unload Vr Stereo Config
 
 ## Collision detection
 
@@ -988,15 +974,6 @@
 - [`make_directory()`](https://raylibr.jeroenjanssens.com/reference/make_directory.md)
   : Make Directory
 
-## Automation events
-
-- [`set_automation_event_base_frame()`](https://raylibr.jeroenjanssens.com/reference/set_automation_event_base_frame.md)
-  : Set Automation Event Base Frame
-- [`start_automation_event_recording()`](https://raylibr.jeroenjanssens.com/reference/start_automation_event_recording.md)
-  : Start Automation Event Recording
-- [`stop_automation_event_recording()`](https://raylibr.jeroenjanssens.com/reference/stop_automation_event_recording.md)
-  : Stop Automation Event Recording
-
 ## Utility
 
 - [`raylib_version()`](https://raylibr.jeroenjanssens.com/reference/raylib_version.md)
@@ -1015,6 +992,10 @@
   : Render a 2D scene to an image
 - [`raylibr_screenshot_3d()`](https://raylibr.jeroenjanssens.com/reference/raylibr_screenshot_3d.md)
   : Render a 3D scene to an image
+- [`with_window()`](https://raylibr.jeroenjanssens.com/reference/with_window.md)
+  : Run code with a hidden window
+- [`has_display()`](https://raylibr.jeroenjanssens.com/reference/has_display.md)
+  : Check whether raylibr may open a window
 - [`open_url()`](https://raylibr.jeroenjanssens.com/reference/open_url.md)
   : Open Url
 - [`set_random_seed()`](https://raylibr.jeroenjanssens.com/reference/set_random_seed.md)
@@ -1059,7 +1040,7 @@
 - [`material_map()`](https://raylibr.jeroenjanssens.com/reference/material_map.md)
   : Material Map
 - [`n_patch_info()`](https://raylibr.jeroenjanssens.com/reference/n_patch_info.md)
-  : n Patch Info
+  : N Patch Info
 - [`raylib_transform()`](https://raylibr.jeroenjanssens.com/reference/raylib_transform.md)
   : Raylib Transform
 - [`texture()`](https://raylibr.jeroenjanssens.com/reference/texture.md)
@@ -1137,7 +1118,7 @@
 - [`flag`](https://raylibr.jeroenjanssens.com/reference/flag.md) : Flag
 - [`key`](https://raylibr.jeroenjanssens.com/reference/key.md) : Key
 - [`log_level`](https://raylibr.jeroenjanssens.com/reference/log_level.md)
-  : log Level
+  : Log Level
 - [`mouse_button`](https://raylibr.jeroenjanssens.com/reference/mouse_button.md)
   : Mouse Button
 - [`mouse_cursor`](https://raylibr.jeroenjanssens.com/reference/mouse_cursor.md)
@@ -1776,10 +1757,6 @@
   : Rl Get Texture Id Default
 - [`rl_get_version()`](https://raylibr.jeroenjanssens.com/reference/rl_get_version.md)
   : Rl Get Version
-- [`rl_gl_close()`](https://raylibr.jeroenjanssens.com/reference/rl_gl_close.md)
-  : Rl Gl Close
-- [`rl_gl_init()`](https://raylibr.jeroenjanssens.com/reference/rl_gl_init.md)
-  : Rl Gl Init
 - [`rl_is_stereo_render_enabled()`](https://raylibr.jeroenjanssens.com/reference/rl_is_stereo_render_enabled.md)
   : Rl Is Stereo Render Enabled
 - [`rl_load_draw_cube()`](https://raylibr.jeroenjanssens.com/reference/rl_load_draw_cube.md)

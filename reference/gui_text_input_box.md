@@ -53,8 +53,12 @@ gui_text_input_box(
 
 ## Value
 
-A list with `result` (integer), `text` (string), `btn_active` (integer),
-and `secret_view_active` (logical).
+A list with `result`, a single integer that is 1 if one of the buttons
+or the close button was clicked and 0 otherwise; `text`, the (edited)
+text as a single string; `btn_active`, a single integer: the number of
+the button that was clicked (1 for the first button), or 0 for the close
+button; and `secret_view_active`, a single logical that is `TRUE` if a
+secret text is shown as plain text.
 
 ## See also
 
@@ -96,10 +100,13 @@ Other raygui — Controls:
 ## Examples
 
 ``` r
-if (FALSE) {
-gui_text_input_box(
-  rectangle(100, 100, 400, 200), "Title", "Enter text:",
-  "", 256L, "Ok;Cancel", 0L, FALSE
-)
-}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$input <- gui_text_input_box(rectangle(100, 100, 400, 200), "Name",
+                                    "What is your name?", "Ada", 64L,
+                                    "Ok;Cancel", 0L, FALSE)
+})
+state$input$btn_active
+#> [1] 0
+img
 ```

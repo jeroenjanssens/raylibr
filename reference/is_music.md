@@ -16,7 +16,7 @@ is_music(x)
 
 ## Value
 
-A logical.
+`TRUE` if `x` is an object of class `music`, otherwise `FALSE`.
 
 ## See also
 

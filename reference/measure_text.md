@@ -20,7 +20,8 @@ measure_text(text, font_size)
 
 ## Value
 
-An integer
+A single integer: the width in pixels of `text` when rendered with the
+default font at `font_size`.
 
 ## Note
 
@@ -72,7 +73,8 @@ Other Text & fonts:
 ## Examples
 
 ``` r
-if (FALSE) {
-measure_text("Hello", 20L)
-}
+with_window({
+  measure_text("Hello, raylibr!", 20L)
+})
+#> [1] 136
 ```

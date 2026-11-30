@@ -28,7 +28,9 @@ color(r, g, b, a = 255)
 
 ## Value
 
-A color
+An object of class `color`: an external pointer to a raylib `Color`
+struct with the given values. Its fields can be read and changed with
+`$`, e.g. `x$r`.
 
 ## Note
 

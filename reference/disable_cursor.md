@@ -8,6 +8,10 @@ Disables cursor (lock cursor).
 disable_cursor()
 ```
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -27,7 +31,8 @@ Other Input — Cursor:
 ## Examples
 
 ``` r
-if (FALSE) {
-disable_cursor()
-}
+with_window({
+  disable_cursor()
+  enable_cursor()
+})
 ```

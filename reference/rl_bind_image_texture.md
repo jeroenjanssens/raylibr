@@ -26,10 +26,17 @@ rl_bind_image_texture(id, index, format, readonly)
 
   A logical.
 
+## Value
+
+No return value, called for side effects.
+
 ## Examples
 
 ``` r
-if (FALSE) {
-rl_bind_image_texture(0L, 0L, 0L, TRUE)
-}
+with_window({
+  # Image textures require OpenGL 4.3 (not available on macOS).
+  # This call is a no-op on unsupported platforms.
+  id <- rl_get_texture_id_default()
+  rl_bind_image_texture(id, 0L, 7L, TRUE)  # format 7 = PIXELFORMAT_UNCOMPRESSED_R8G8B8A8
+})
 ```

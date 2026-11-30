@@ -14,6 +14,10 @@ set_master_volume(volume)
 
   A number.
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -82,7 +86,10 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
+init_audio_device()
 set_master_volume(0.5)
-}
+get_master_volume()
+#> [1] 0.5
+set_master_volume(1)
+close_audio_device()
 ```

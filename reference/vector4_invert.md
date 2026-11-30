@@ -16,7 +16,8 @@ vector4_invert(v)
 
 ## Value
 
-A numeric vector of length 4
+A numeric vector of length 4 (x, y, z, w): the component-wise reciprocal
+of `v` (1/x, 1/y, 1/z, 1/w).
 
 ## See also
 

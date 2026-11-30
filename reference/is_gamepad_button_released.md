@@ -20,7 +20,8 @@ is_gamepad_button_released(gamepad, button)
 
 ## Value
 
-A logical
+`TRUE` if `button` on `gamepad` was released this frame (transition from
+down to up), otherwise `FALSE`.
 
 ## Note
 

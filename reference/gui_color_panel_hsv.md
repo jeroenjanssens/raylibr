@@ -24,8 +24,10 @@ gui_color_panel_hsv(bounds, text, color_hsv)
 
 ## Value
 
-A list with `result` (integer), `color_hsv` (numeric vector of length
-3).
+A list with `result`, a single integer that is 2 if the color changed
+and 0 otherwise, and `color_hsv`, the updated HSV color as a numeric
+vector of length 3 (hue in degrees \[0, 360\], saturation and value each
+in \[0, 1\]).
 
 ## See also
 
@@ -67,7 +69,12 @@ Other raygui — Controls:
 ## Examples
 
 ``` r
-if (FALSE) {
-gui_color_panel_hsv(rectangle(10, 10, 200, 100), "Hello", c(0, 0, 0))
-}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$res <- gui_color_panel_hsv(rectangle(50, 20, 300, 250), "", c(200.0, 0.6, 0.9))
+})
+state$res$color_hsv  # hue, saturation, value
+#>     x     y     z 
+#> 200.0   0.6   0.9 
+img
 ```

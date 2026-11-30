@@ -20,7 +20,8 @@ gui_group_box(bounds, text)
 
 ## Value
 
-An integer
+A single integer, always 0 (the control is decorative and has no
+interaction).
 
 ## See also
 
@@ -62,7 +63,8 @@ Other raygui — Controls:
 ## Examples
 
 ``` r
-if (FALSE) {
-gui_group_box(rectangle(10, 10, 200, 100), "Hello")
-}
+raylibr_screenshot(function() {
+  gui_group_box(rectangle(20, 20, 300, 150), "Settings")
+  gui_label(rectangle(40, 60, 200, 25), "Some option")
+})
 ```

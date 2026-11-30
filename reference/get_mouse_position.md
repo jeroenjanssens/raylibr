@@ -10,7 +10,8 @@ get_mouse_position()
 
 ## Value
 
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the current position of the mouse
+cursor in pixels, relative to the top-left of the window.
 
 ## Note
 

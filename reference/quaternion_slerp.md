@@ -24,7 +24,9 @@ quaternion_slerp(q1, q2, amount)
 
 ## Value
 
-A numeric vector of length 4
+A quaternion, as a numeric vector of length 4 (x, y, z, w): the
+spherical linear interpolation between `q1` and `q2` at `amount` (0.0
+gives `q1`, 1.0 gives `q2`).
 
 ## See also
 

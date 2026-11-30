@@ -16,7 +16,8 @@ is_path_file(path)
 
 ## Value
 
-A logical
+`TRUE` if `path` refers to a file, `FALSE` if it refers to a directory
+or does not exist.
 
 ## Note
 
@@ -58,7 +59,11 @@ Other File system:
 ## Examples
 
 ``` r
-if (FALSE) {
-is_path_file("file.png")
-}
+f <- tempfile()
+writeLines("hello", f)
+is_path_file(f)
+#> [1] TRUE
+is_path_file(tempdir())
+#> [1] FALSE
+unlink(f)
 ```

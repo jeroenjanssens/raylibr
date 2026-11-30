@@ -10,7 +10,8 @@ get_mouse_y()
 
 ## Value
 
-An integer
+A single integer: the current Y position of the mouse cursor in pixels,
+relative to the top edge of the window.
 
 ## Note
 

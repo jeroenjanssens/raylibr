@@ -28,7 +28,9 @@ get_spline_point_bezier_quad(p1, c2, p3, t)
 
 ## Value
 
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the point on the quadratic Bezier
+curve at parameter `t` (0.0 to 1.0), with endpoints `p1` and `p3` and
+control point `c2`.
 
 ## Note
 

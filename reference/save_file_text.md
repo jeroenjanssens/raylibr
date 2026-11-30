@@ -21,7 +21,8 @@ save_file_text(file_name, text)
 
 ## Value
 
-A logical
+`TRUE` if `text` was written successfully to `file_name`, otherwise
+`FALSE`.
 
 ## Note
 
@@ -63,7 +64,11 @@ Other File system:
 ## Examples
 
 ``` r
-if (FALSE) {
-save_file_text("file.png", "Hello")
-}
+f <- tempfile()
+save_file_text(f, "hello raylib")
+#> [1] TRUE
+readLines(f)
+#> Warning: incomplete final line found on '/tmp/RtmpLqsIKR/file1dcf63823299'
+#> [1] "hello raylib"
+unlink(f)
 ```

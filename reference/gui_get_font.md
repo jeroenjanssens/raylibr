@@ -10,7 +10,9 @@ gui_get_font()
 
 ## Value
 
-A font
+An object of class `font`: the current raygui custom font (the raylib
+default font if none has been set with
+[`gui_set_font()`](https://raylibr.jeroenjanssens.com/reference/gui_set_font.md)).
 
 ## See also
 
@@ -39,7 +41,7 @@ Other raygui — State & style:
 
 ``` r
 gui_get_font()
-#> <pointer: 0x5618a16b4320>
+#> <pointer: 0x5d2e840d9d60>
 #> attr(,"class")
 #> [1] "font"
 ```

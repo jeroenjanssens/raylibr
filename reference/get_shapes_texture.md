@@ -10,7 +10,9 @@ get_shapes_texture()
 
 ## Value
 
-A texture
+An object of class `texture` with fields `id`, `width`, `height`,
+`mipmaps`, and `format`: the texture currently used as the source for
+drawing shapes.
 
 ## Note
 

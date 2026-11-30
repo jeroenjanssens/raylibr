@@ -20,7 +20,8 @@ vector3_reject(v1, v2)
 
 ## Value
 
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): the rejection of `v1` from `v2`
+(the component of `v1` perpendicular to `v2`).
 
 ## See also
 

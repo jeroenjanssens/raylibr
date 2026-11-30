@@ -24,7 +24,8 @@ vector3_clamp(v, min, max)
 
 ## Value
 
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): `v` clamped component-wise to
+the box \[`min`, `max`\].
 
 ## See also
 

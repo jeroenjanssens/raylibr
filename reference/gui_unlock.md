@@ -8,6 +8,10 @@ Unlock gui controls (global state).
 gui_unlock()
 ```
 
+## Value
+
+No return value, called for side effects.
+
 ## See also
 
 Other raygui — State & style:
@@ -34,7 +38,9 @@ Other raygui — State & style:
 ## Examples
 
 ``` r
-if (FALSE) {
-gui_unlock()
-}
+raylibr_screenshot(function() {
+  gui_lock()
+  gui_button(rectangle(50, 50, 200, 40), "Locked (disabled)")
+  gui_unlock()
+})
 ```

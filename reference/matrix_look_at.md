@@ -24,7 +24,8 @@ matrix_look_at(eye, target, up)
 
 ## Value
 
-A 4x4 numeric matrix
+A 4 x 4 numeric matrix: the view matrix placing the camera at `eye`,
+looking toward `target`, with `up` as the up direction.
 
 ## See also
 

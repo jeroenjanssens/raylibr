@@ -24,7 +24,9 @@ vector2_refract(v, n, r)
 
 ## Value
 
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the refracted direction of `v`
+through a surface with unit normal `n` and index-of-refraction ratio
+`r`.
 
 ## See also
 

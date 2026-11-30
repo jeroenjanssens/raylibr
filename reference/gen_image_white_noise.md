@@ -24,7 +24,11 @@ gen_image_white_noise(width, height, factor)
 
 ## Value
 
-An image
+An object of class `image`: a procedural white noise image of `width` x
+`height` pixels; `factor` (0.0 to 1.0) controls the threshold between
+white and black pixels. Free it with
+[`unload_image()`](https://raylibr.jeroenjanssens.com/reference/unload_image.md)
+when no longer needed.
 
 ## Note
 

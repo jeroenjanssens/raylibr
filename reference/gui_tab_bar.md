@@ -28,7 +28,10 @@ gui_tab_bar(bounds, text, hscroll, active)
 
 ## Value
 
-A list with `result` (integer), `hscroll` (integer), `active` (integer).
+A list with `result`, a single integer that is 2 if the active tab
+changed, 4 if a tab-close was requested, and 0 otherwise, `hscroll`, the
+horizontal scroll offset (a single integer), and `active`, the 0-based
+index of the active tab (a single integer).
 
 ## See also
 
@@ -70,7 +73,11 @@ Other raygui — Controls:
 ## Examples
 
 ``` r
-if (FALSE) {
-gui_tab_bar(rectangle(10, 10, 200, 100), "Hello", 0L, 0L)
-}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$res <- gui_tab_bar(rectangle(20, 20, 500, 35), "Overview;Details;Settings", 0L, 0L)
+})
+state$res$active  # index of active tab
+#> [1] 0
+img
 ```

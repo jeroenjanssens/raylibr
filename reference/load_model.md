@@ -16,7 +16,11 @@ load_model(file_name)
 
 ## Value
 
-A model
+An object of class `model`: the model loaded from `file_name` including
+all meshes and materials, or a model with no meshes if the file could
+not be loaded. Free it with
+[`unload_model()`](https://raylibr.jeroenjanssens.com/reference/unload_model.md)
+when no longer needed.
 
 ## Note
 
@@ -76,7 +80,6 @@ Other 3D models & meshes:
 [`get_mesh_bounding_box()`](https://raylibr.jeroenjanssens.com/reference/get_mesh_bounding_box.md),
 [`get_model_bounding_box()`](https://raylibr.jeroenjanssens.com/reference/get_model_bounding_box.md),
 [`is_material_valid()`](https://raylibr.jeroenjanssens.com/reference/is_material_valid.md),
-[`is_model_animation_valid()`](https://raylibr.jeroenjanssens.com/reference/is_model_animation_valid.md),
 [`is_model_valid()`](https://raylibr.jeroenjanssens.com/reference/is_model_valid.md),
 [`load_material_default()`](https://raylibr.jeroenjanssens.com/reference/load_material_default.md),
 [`load_model_from_mesh()`](https://raylibr.jeroenjanssens.com/reference/load_model_from_mesh.md),
@@ -86,14 +89,19 @@ Other 3D models & meshes:
 [`unload_material()`](https://raylibr.jeroenjanssens.com/reference/unload_material.md),
 [`unload_mesh()`](https://raylibr.jeroenjanssens.com/reference/unload_mesh.md),
 [`unload_model()`](https://raylibr.jeroenjanssens.com/reference/unload_model.md),
-[`update_model_animation()`](https://raylibr.jeroenjanssens.com/reference/update_model_animation.md),
-[`update_model_animation_ex()`](https://raylibr.jeroenjanssens.com/reference/update_model_animation_ex.md),
 [`upload_mesh()`](https://raylibr.jeroenjanssens.com/reference/upload_mesh.md)
 
 ## Examples
 
 ``` r
-if (FALSE) {
-load_model("file.png")
-}
+with_window({
+  mesh <- gen_mesh_cube(1.0, 1.0, 1.0)
+  tmp <- tempfile(fileext = ".obj")
+  export_mesh(mesh, tmp)
+  unload_mesh(mesh)
+  model <- load_model(tmp)
+  is_model_valid(model)
+  unload_model(model)
+  unlink(tmp)
+})
 ```

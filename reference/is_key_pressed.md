@@ -16,7 +16,8 @@ is_key_pressed(key)
 
 ## Value
 
-A logical
+`TRUE` if `key` was pressed this frame (transition from up to down),
+otherwise `FALSE`.
 
 ## Note
 

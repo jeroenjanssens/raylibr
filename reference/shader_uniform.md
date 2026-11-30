@@ -10,7 +10,7 @@ shader_uniform
 
 ## Format
 
-An object of class `list` of length 13.
+A named list of 13 numbers: the raylib values of the names in the table.
 
 ## Details
 

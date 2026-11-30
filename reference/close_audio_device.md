@@ -8,6 +8,10 @@ Close the audio device and context.
 close_audio_device()
 ```
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -76,7 +80,8 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
+init_audio_device()
+is_audio_device_ready()
+#> [1] FALSE
 close_audio_device()
-}
 ```

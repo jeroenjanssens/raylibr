@@ -10,7 +10,9 @@ get_shapes_texture_rectangle()
 
 ## Value
 
-A rectangle
+An object of class `rectangle` with fields `x`, `y`, `width`, and
+`height`: the source region within the shapes texture used for drawing
+shapes.
 
 ## Note
 

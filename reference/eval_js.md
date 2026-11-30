@@ -1,6 +1,7 @@
 # Evaluate JavaScript
 
-Evaluate JavaScript
+Evaluates JavaScript in the browser page when R runs in webR. On the
+desktop it gives an error.
 
 ## Usage
 
@@ -16,7 +17,8 @@ eval_js(script)
 
 ## Value
 
-Character string result.
+A single string: the result of the JavaScript expression, converted to a
+string.
 
 ## See also
 
@@ -28,7 +30,7 @@ Other webR / Emscripten:
 ## Examples
 
 ``` r
-if (FALSE) {
+if (FALSE) { # is_web()
 eval_js("document.title")
 }
 ```

@@ -28,7 +28,10 @@ gen_mesh_torus(radius, size, rad_seg, sides)
 
 ## Value
 
-A mesh
+An object of class `mesh`: a torus mesh with the given `radius`, tube
+`size`, radial segments `rad_seg`, and tube `sides`. Free it with
+[`unload_mesh()`](https://raylibr.jeroenjanssens.com/reference/unload_mesh.md)
+when no longer needed.
 
 ## Note
 
@@ -87,7 +90,6 @@ Other 3D models & meshes:
 [`get_mesh_bounding_box()`](https://raylibr.jeroenjanssens.com/reference/get_mesh_bounding_box.md),
 [`get_model_bounding_box()`](https://raylibr.jeroenjanssens.com/reference/get_model_bounding_box.md),
 [`is_material_valid()`](https://raylibr.jeroenjanssens.com/reference/is_material_valid.md),
-[`is_model_animation_valid()`](https://raylibr.jeroenjanssens.com/reference/is_model_animation_valid.md),
 [`is_model_valid()`](https://raylibr.jeroenjanssens.com/reference/is_model_valid.md),
 [`load_material_default()`](https://raylibr.jeroenjanssens.com/reference/load_material_default.md),
 [`load_model()`](https://raylibr.jeroenjanssens.com/reference/load_model.md),
@@ -98,14 +100,14 @@ Other 3D models & meshes:
 [`unload_material()`](https://raylibr.jeroenjanssens.com/reference/unload_material.md),
 [`unload_mesh()`](https://raylibr.jeroenjanssens.com/reference/unload_mesh.md),
 [`unload_model()`](https://raylibr.jeroenjanssens.com/reference/unload_model.md),
-[`update_model_animation()`](https://raylibr.jeroenjanssens.com/reference/update_model_animation.md),
-[`update_model_animation_ex()`](https://raylibr.jeroenjanssens.com/reference/update_model_animation_ex.md),
 [`upload_mesh()`](https://raylibr.jeroenjanssens.com/reference/upload_mesh.md)
 
 ## Examples
 
 ``` r
-if (FALSE) {
-gen_mesh_torus(50.0, 1.0, 0L, 0L)
-}
+with_window({
+  mesh <- gen_mesh_torus(0.3, 1.0, 8L, 8L)
+  get_mesh_bounding_box(mesh)
+  unload_mesh(mesh)
+})
 ```

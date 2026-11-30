@@ -14,10 +14,15 @@ rl_enable_vertex_attribute(index)
 
   A non-negative integer.
 
+## Value
+
+No return value, called for side effects.
+
 ## Examples
 
 ``` r
-if (FALSE) {
-rl_enable_vertex_attribute(0L)
-}
+with_window({
+  rl_enable_vertex_attribute(0L)   # position attribute
+  rl_disable_vertex_attribute(0L)
+})
 ```

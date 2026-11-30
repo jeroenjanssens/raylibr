@@ -10,7 +10,7 @@ gui_default_property
 
 ## Format
 
-An object of class `list` of length 8.
+A named list of 8 integers: the raygui values of the names in the table.
 
 ## Details
 

@@ -14,10 +14,16 @@ rl_set_framebuffer_height(height)
 
   An integer.
 
+## Value
+
+No return value, called for side effects.
+
 ## Examples
 
 ``` r
-if (FALSE) {
-rl_set_framebuffer_height(450L)
-}
+with_window({
+  old <- rl_get_framebuffer_height()
+  rl_set_framebuffer_height(600L)
+  rl_set_framebuffer_height(old)
+})
 ```

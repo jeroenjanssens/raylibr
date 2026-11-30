@@ -10,7 +10,8 @@ get_fps()
 
 ## Value
 
-An integer
+A single integer: the number of frames rendered in the last second
+(frames per second).
 
 ## Note
 
@@ -35,6 +36,14 @@ Other Drawing & timing:
 ## Examples
 
 ``` r
-get_fps()
-#> [1] 47965
+with_window({
+  set_target_fps(30L)
+  # The frame rate is averaged over the last frames
+  for (i in 1:30) {
+    begin_drawing()
+    end_drawing()
+  }
+  get_fps()
+})
+#> [1] 757
 ```

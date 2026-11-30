@@ -20,7 +20,10 @@ image_from_channel(image, selected_channel)
 
 ## Value
 
-An image
+An object of class `image`: a new GRAYSCALE image containing only the
+channel selected by `selected_channel` from `image`. Free it with
+[`unload_image()`](https://raylibr.jeroenjanssens.com/reference/unload_image.md)
+when no longer needed.
 
 ## Note
 

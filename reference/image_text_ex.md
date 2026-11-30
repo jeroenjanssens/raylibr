@@ -32,7 +32,10 @@ image_text_ex(font, text, font_size, spacing, tint)
 
 ## Value
 
-An image
+An object of class `image`: a new image with `text` rendered using
+`font` at `font_size` and `spacing`, tinted by `tint`. Free it with
+[`unload_image()`](https://raylibr.jeroenjanssens.com/reference/unload_image.md)
+when no longer needed.
 
 ## Note
 
@@ -89,7 +92,12 @@ Other Textures & images:
 ## Examples
 
 ``` r
-if (FALSE) {
-image_text_ex(get_font_default(), "Hello", 1.0, 1.0, "red")
-}
+with_window({
+  img <- image_text_ex(get_font_default(), "Hello!", 24.0, 1.0, "darkblue")
+  tex <- load_texture_from_image(img)
+  unload_image(img)
+  out <- raylibr_screenshot(function() draw_texture(tex, 20L, 20L, "white"))
+  unload_texture(tex)
+  out
+})
 ```

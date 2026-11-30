@@ -14,6 +14,10 @@ clear_window_state(flags)
 
   A non-negative integer.
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function

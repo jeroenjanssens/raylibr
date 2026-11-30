@@ -24,7 +24,8 @@ color_from_hsv(hue, saturation, value)
 
 ## Value
 
-A color
+A color (an object of class `color`): the RGBA color for the given `hue`
+(0 to 360 degrees), `saturation` (0 to 1), and `value` (0 to 1).
 
 ## Note
 

@@ -10,7 +10,8 @@ gui_get_state()
 
 ## Value
 
-An integer
+A single integer: the current raygui interaction state (0 = normal, 1 =
+focused, 2 = pressed, 3 = disabled).
 
 ## See also
 

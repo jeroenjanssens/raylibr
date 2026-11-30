@@ -14,6 +14,11 @@ unload_image(image)
 
   An image.
 
+## Value
+
+No return value, called for the side effect of freeing the memory used
+by `image`.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -69,7 +74,6 @@ Other Textures & images:
 ## Examples
 
 ``` r
-if (FALSE) {
-unload_image(gen_image_color(200, 200, "blue"))
-}
+img <- gen_image_color(64L, 64L, "coral")
+unload_image(img)
 ```

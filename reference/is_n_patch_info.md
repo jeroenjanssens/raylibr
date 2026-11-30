@@ -16,7 +16,7 @@ is_n_patch_info(x)
 
 ## Value
 
-A logical.
+`TRUE` if `x` is an object of class `n_patch_info`, otherwise `FALSE`.
 
 ## See also
 

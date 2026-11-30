@@ -26,6 +26,11 @@ wave_format(wave, sample_rate, sample_size, channels)
 
   An integer.
 
+## Value
+
+`wave`, invisibly. The wave is modified in place, so the result does not
+need to be assigned.
+
 ## See also
 
 Other Audio:
@@ -87,8 +92,14 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
-w <- load_wave("sound.wav")
-wave_format(w, 44100L, 16L, 1L)
-}
+wave <- load_wave(system.file("extdata", "beep.wav", package = "raylibr"))
+# Convert from 22050 Hz, 16-bit to 11025 Hz, 8-bit, which halves the size twice
+wave_format(wave, 11025L, 8L, 1L)
+path <- tempfile(fileext = ".wav")
+export_wave(wave, path)
+#> [1] TRUE
+file.size(path)
+#> [1] 2802
+unlink(path)
+unload_wave(wave)
 ```

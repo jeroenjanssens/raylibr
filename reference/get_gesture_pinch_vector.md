@@ -10,7 +10,8 @@ get_gesture_pinch_vector()
 
 ## Value
 
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the difference vector between the
+two pinch touch points in pixels.
 
 ## Note
 

@@ -10,7 +10,8 @@ get_mouse_wheel_move_v()
 
 ## Value
 
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the mouse wheel movement along the
+X and Y axes since the previous frame.
 
 ## Note
 

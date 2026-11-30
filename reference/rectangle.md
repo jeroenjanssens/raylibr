@@ -28,7 +28,9 @@ rectangle(x, y, width, height)
 
 ## Value
 
-A rectangle
+An object of class `rectangle`: an external pointer to a raylib
+`Rectangle` struct with the given values. Its fields can be read and
+changed with `$`, e.g. `x$x`.
 
 ## Note
 

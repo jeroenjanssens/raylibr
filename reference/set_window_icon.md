@@ -14,6 +14,10 @@ set_window_icon(image)
 
   An image.
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -71,7 +75,9 @@ Other Window management:
 ## Examples
 
 ``` r
-if (FALSE) {
-set_window_icon(gen_image_color(200, 200, "blue"))
-}
+with_window({
+  img <- gen_image_color(32L, 32L, "blue")
+  set_window_icon(img)
+  unload_image(img)
+})
 ```

@@ -20,7 +20,8 @@ float_equals(x, y)
 
 ## Value
 
-An integer
+A single integer: 1 if `x` and `y` are approximately equal (within a
+relative tolerance of 1e-6), 0 otherwise.
 
 ## See also
 

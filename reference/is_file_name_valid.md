@@ -16,7 +16,8 @@ is_file_name_valid(file_name)
 
 ## Value
 
-A logical
+`TRUE` if `file_name` is a valid filename for the current platform/OS,
+otherwise `FALSE`.
 
 ## Note
 
@@ -58,7 +59,8 @@ Other File system:
 ## Examples
 
 ``` r
-if (FALSE) {
-is_file_name_valid("file.png")
-}
+is_file_name_valid("image.png")
+#> [1] TRUE
+is_file_name_valid("my file.txt")
+#> [1] TRUE
 ```

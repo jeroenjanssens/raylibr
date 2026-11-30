@@ -24,7 +24,9 @@ get_spline_point_linear(start_pos, end_pos, t)
 
 ## Value
 
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the linearly interpolated point
+between `start_pos` and `end_pos` at parameter `t` (0.0 = `start_pos`,
+1.0 = `end_pos`).
 
 ## Note
 

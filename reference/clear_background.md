@@ -14,6 +14,10 @@ clear_background(color = "white")
 
   A color.
 
+## Value
+
+No return value, called for the side effect of drawing.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -37,7 +41,8 @@ Other Drawing & timing:
 ## Examples
 
 ``` r
-if (FALSE) {
-clear_background("red")
-}
+raylibr_screenshot(function() {
+  clear_background("skyblue")
+  draw_text("clear_background()", 60L, 100L, 20L, "white")
+})
 ```

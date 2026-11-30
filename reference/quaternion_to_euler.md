@@ -16,7 +16,8 @@ quaternion_to_euler(q)
 
 ## Value
 
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): the Euler angles equivalent to
+`q` in radians, as roll (x-axis), pitch (y-axis), and yaw (z-axis).
 
 ## See also
 

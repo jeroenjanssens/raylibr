@@ -20,7 +20,8 @@ vector2_cross_product(v1, v2)
 
 ## Value
 
-A number
+A single number: the z-component of the cross product of `v1` and `v2`
+(v1.x \* v2.y - v1.y \* v2.x).
 
 ## See also
 

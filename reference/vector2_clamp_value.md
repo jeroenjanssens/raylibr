@@ -24,7 +24,8 @@ vector2_clamp_value(v, min, max)
 
 ## Value
 
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): `v` with its length clamped to
+\[`min`, `max`\], preserving direction.
 
 ## See also
 

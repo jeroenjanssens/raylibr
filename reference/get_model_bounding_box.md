@@ -16,7 +16,9 @@ get_model_bounding_box(model)
 
 ## Value
 
-A bounding_box
+An object of class `bounding_box` with fields `min` and `max`: the
+axis-aligned bounding box covering all meshes in `model`, in model
+space.
 
 ## Note
 
@@ -75,7 +77,6 @@ Other 3D models & meshes:
 [`gen_mesh_torus()`](https://raylibr.jeroenjanssens.com/reference/gen_mesh_torus.md),
 [`get_mesh_bounding_box()`](https://raylibr.jeroenjanssens.com/reference/get_mesh_bounding_box.md),
 [`is_material_valid()`](https://raylibr.jeroenjanssens.com/reference/is_material_valid.md),
-[`is_model_animation_valid()`](https://raylibr.jeroenjanssens.com/reference/is_model_animation_valid.md),
 [`is_model_valid()`](https://raylibr.jeroenjanssens.com/reference/is_model_valid.md),
 [`load_material_default()`](https://raylibr.jeroenjanssens.com/reference/load_material_default.md),
 [`load_model()`](https://raylibr.jeroenjanssens.com/reference/load_model.md),
@@ -86,14 +87,17 @@ Other 3D models & meshes:
 [`unload_material()`](https://raylibr.jeroenjanssens.com/reference/unload_material.md),
 [`unload_mesh()`](https://raylibr.jeroenjanssens.com/reference/unload_mesh.md),
 [`unload_model()`](https://raylibr.jeroenjanssens.com/reference/unload_model.md),
-[`update_model_animation()`](https://raylibr.jeroenjanssens.com/reference/update_model_animation.md),
-[`update_model_animation_ex()`](https://raylibr.jeroenjanssens.com/reference/update_model_animation_ex.md),
 [`upload_mesh()`](https://raylibr.jeroenjanssens.com/reference/upload_mesh.md)
 
 ## Examples
 
 ``` r
-if (FALSE) {
-get_model_bounding_box(load_model("model.obj"))
-}
+with_window({
+  mesh <- gen_mesh_sphere(0.5, 8L, 8L)
+  model <- load_model_from_mesh(mesh)
+  bb <- get_model_bounding_box(model)
+  unload_model(model)
+  bb
+})
+#> bounding_box(min = -0.5, -0.5, -0.5, max = 0.5, 0.5, 0.5) 
 ```

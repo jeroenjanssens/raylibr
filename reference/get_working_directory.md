@@ -10,7 +10,8 @@ get_working_directory()
 
 ## Value
 
-A string
+A single string: the current working directory path (uses a static
+string; value is overwritten by the next call).
 
 ## Note
 
@@ -52,7 +53,6 @@ Other File system:
 ## Examples
 
 ``` r
-if (FALSE) {
 get_working_directory()
-}
+#> [1] "/home/runner/work/raylibr/raylibr/docs/reference"
 ```

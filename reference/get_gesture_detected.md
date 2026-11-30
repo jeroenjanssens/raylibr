@@ -10,7 +10,8 @@ get_gesture_detected()
 
 ## Value
 
-An integer
+A single integer: a bitmask of the currently active gesture flags (see
+the `gesture` enum); 0 if no gesture is active.
 
 ## Note
 

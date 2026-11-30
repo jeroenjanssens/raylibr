@@ -16,7 +16,7 @@ is_image(x)
 
 ## Value
 
-A logical.
+`TRUE` if `x` is an object of class `image`, otherwise `FALSE`.
 
 ## See also
 

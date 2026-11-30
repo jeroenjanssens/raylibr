@@ -20,7 +20,9 @@ ray(position, direction)
 
 ## Value
 
-A ray
+An object of class `ray`: an external pointer to a raylib `Ray` struct
+with the given values. Its fields can be read and changed with `$`, e.g.
+`x$position`.
 
 ## Note
 

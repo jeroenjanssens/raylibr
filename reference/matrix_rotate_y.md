@@ -16,7 +16,8 @@ matrix_rotate_y(angle)
 
 ## Value
 
-A 4x4 numeric matrix
+A 4 x 4 numeric matrix: the rotation matrix for `angle` radians around
+the y-axis.
 
 ## See also
 

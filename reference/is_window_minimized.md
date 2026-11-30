@@ -10,7 +10,8 @@ is_window_minimized()
 
 ## Value
 
-A logical
+`TRUE` if the window is currently minimized (iconified), otherwise
+`FALSE`.
 
 ## Note
 

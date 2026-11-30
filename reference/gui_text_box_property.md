@@ -10,7 +10,7 @@ gui_text_box_property
 
 ## Format
 
-An object of class `list` of length 1.
+A named list of 1 integers: the raygui values of the names in the table.
 
 ## Details
 

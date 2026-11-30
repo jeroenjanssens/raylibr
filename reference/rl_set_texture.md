@@ -14,10 +14,16 @@ rl_set_texture(id)
 
   A non-negative integer.
 
+## Value
+
+No return value, called for side effects.
+
 ## Examples
 
 ``` r
-if (FALSE) {
-rl_set_texture(0L)
-}
+with_window({
+  id <- rl_get_texture_id_default()
+  rl_set_texture(id)
+  rl_set_texture(0L)  # reset to no texture
+})
 ```

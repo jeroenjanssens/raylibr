@@ -16,7 +16,8 @@ get_directory_path(file_path)
 
 ## Value
 
-A string
+A single string: the directory component of `file_path` (uses a static
+string; value is overwritten by the next call).
 
 ## Note
 
@@ -58,7 +59,8 @@ Other File system:
 ## Examples
 
 ``` r
-if (FALSE) {
-get_directory_path("file.png")
-}
+get_directory_path("/usr/local/bin/Rscript")
+#> [1] "/usr/local/bin"
+get_directory_path(tempfile("test.txt"))
+#> [1] "/tmp/RtmpLqsIKR"
 ```

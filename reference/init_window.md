@@ -22,6 +22,10 @@ init_window(width = 640L, height = 480L, title = "raylibr")
 
   A string.
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -79,7 +83,9 @@ Other Window management:
 ## Examples
 
 ``` r
-if (FALSE) {
-init_window(800L, 450L, "My Window")
-}
+set_config_flags(flag$window_hidden)
+init_window(640L, 480L, "raylibr")
+is_window_ready()
+#> [1] TRUE
+close_window()
 ```

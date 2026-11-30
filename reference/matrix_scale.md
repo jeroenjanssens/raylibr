@@ -24,7 +24,8 @@ matrix_scale(x, y, z)
 
 ## Value
 
-A 4x4 numeric matrix
+A 4 x 4 numeric matrix: the scaling matrix that scales by (`x`, `y`,
+`z`) along each axis.
 
 ## See also
 

@@ -17,7 +17,8 @@ as_color(x)
 
 ## Value
 
-A color object.
+A color: an object of class `color` with the red, green, blue and alpha
+components (integers from 0 to 255) as fields `r`, `g`, `b` and `a`.
 
 ## See also
 

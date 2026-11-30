@@ -28,7 +28,9 @@ matrix_perspective(fov_y, aspect, near_plane, far_plane)
 
 ## Value
 
-A 4x4 numeric matrix
+A 4 x 4 numeric matrix: the perspective projection matrix for the given
+vertical field of view `fov_y` (in radians), aspect ratio, and near/far
+clip planes.
 
 ## See also
 

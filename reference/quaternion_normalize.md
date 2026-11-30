@@ -16,7 +16,8 @@ quaternion_normalize(q)
 
 ## Value
 
-A numeric vector of length 4
+A quaternion, as a numeric vector of length 4 (x, y, z, w): `q` scaled
+to unit length.
 
 ## See also
 

@@ -16,7 +16,8 @@ get_file_extension(file_name)
 
 ## Value
 
-A string
+A single string: the extension of `file_name` including the leading dot
+(e.g. ".png"), or an empty string if there is no extension.
 
 ## Note
 
@@ -58,7 +59,10 @@ Other File system:
 ## Examples
 
 ``` r
-if (FALSE) {
-get_file_extension("file.png")
-}
+get_file_extension("image.png")
+#> [1] ".png"
+get_file_extension("archive.tar.gz")
+#> [1] ".gz"
+get_file_extension("no_extension")
+#> NULL
 ```

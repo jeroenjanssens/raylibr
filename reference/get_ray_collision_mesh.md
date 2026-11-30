@@ -24,7 +24,9 @@ get_ray_collision_mesh(ray, mesh, transform)
 
 ## Value
 
-A ray_collision
+An object of class `ray_collision` with fields `hit`, `distance`,
+`point`, and `normal`: intersection data between `ray` and `mesh`
+transformed by `transform`; `hit` is `TRUE` if they intersect.
 
 ## Note
 
@@ -56,7 +58,11 @@ Other Collision detection:
 ## Examples
 
 ``` r
-if (FALSE) {
-get_ray_collision_mesh(ray(c(0, 0, 0), c(0, 0, 1)), gen_mesh_cube(1.0, 1.0, 1.0), diag(4))
-}
+with_window({
+  mesh <- gen_mesh_sphere(0.5, 8L, 8L)
+  r <- ray(c(0, 0, -5), c(0, 0, 1))
+  col <- get_ray_collision_mesh(r, mesh, matrix_identity())
+  col$hit
+  unload_mesh(mesh)
+})
 ```

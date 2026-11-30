@@ -20,7 +20,8 @@ export_font_as_code(font, file_name)
 
 ## Value
 
-A logical
+`TRUE` if `font` was exported successfully as a C code header file to
+`file_name`, otherwise `FALSE`.
 
 ## Note
 
@@ -72,7 +73,36 @@ Other Text & fonts:
 ## Examples
 
 ``` r
-if (FALSE) {
-export_font_as_code(get_font_default(), "file.png")
-}
+with_window({
+  # A sprite font with the letters A to Z (see load_font_from_image())
+  sheet <- raylibr_screenshot(function() {
+    clear_background("magenta")
+    for (i in 1:26) {
+      x <- 4L + (i - 1L) * 22L
+      draw_rectangle(x, 4L, 18L, 24L, "black")
+      draw_text(LETTERS[i], x + 3L, 6L, 20L, "yellow")
+    }
+  })
+  font <- load_font_from_image(sheet, "magenta", 65L)
+  # Write the font as C code, to embed it in a C program
+  header <- tempfile(fileext = ".h")
+  export_font_as_code(font, header)
+  code <- readLines(header)
+  unload_font(font)
+  unload_image(sheet)
+  unlink(header)
+  head(code, 12)
+})
+#>  [1] "////////////////////////////////////////////////////////////////////////////////////////"
+#>  [2] "//                                                                                    //"
+#>  [3] "// FontAsCode exporter v1.0 - Font data exported as an array of bytes                 //"
+#>  [4] "//                                                                                    //"
+#>  [5] "// more info and bugs-report:  github.com/raysan5/raylib                              //"
+#>  [6] "// feedback and support:       ray[at]raylib.com                                      //"
+#>  [7] "//                                                                                    //"
+#>  [8] "// Copyright (c) 2018-2026 Ramon Santamaria (@raysan5)                                //"
+#>  [9] "//                                                                                    //"
+#> [10] "// ---------------------------------------------------------------------------------- //"
+#> [11] "//                                                                                    //"
+#> [12] "// TODO: Fill the information and license of the exported font here:                  //"
 ```

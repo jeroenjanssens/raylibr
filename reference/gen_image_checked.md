@@ -36,7 +36,11 @@ gen_image_checked(width, height, checks_x, checks_y, col1, col2)
 
 ## Value
 
-An image
+An object of class `image`: a procedural checkerboard image with
+`checks_x` x `checks_y` squares alternating between `col1` and `col2`.
+Free it with
+[`unload_image()`](https://raylibr.jeroenjanssens.com/reference/unload_image.md)
+when no longer needed.
 
 ## Note
 

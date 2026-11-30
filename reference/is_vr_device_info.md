@@ -16,7 +16,7 @@ is_vr_device_info(x)
 
 ## Value
 
-A logical.
+`TRUE` if `x` is an object of class `vr_device_info`, otherwise `FALSE`.
 
 ## See also
 

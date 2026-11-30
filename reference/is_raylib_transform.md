@@ -16,7 +16,8 @@ is_raylib_transform(x)
 
 ## Value
 
-A logical.
+`TRUE` if `x` is an object of class `raylib_transform`, otherwise
+`FALSE`.
 
 ## See also
 

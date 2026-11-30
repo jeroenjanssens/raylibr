@@ -20,7 +20,8 @@ is_file_extension(file_name, ext)
 
 ## Value
 
-A logical
+`TRUE` if `file_name` has the extension `ext` (case-insensitive; `ext`
+may include a leading dot), otherwise `FALSE`.
 
 ## Note
 
@@ -62,7 +63,10 @@ Other File system:
 ## Examples
 
 ``` r
-if (FALSE) {
-is_file_extension("file.png", ".png")
-}
+is_file_extension("image.png", ".png")
+#> [1] TRUE
+is_file_extension("image.png", ".jpg")
+#> [1] FALSE
+is_file_extension("archive.tar.gz", ".gz")
+#> [1] TRUE
 ```

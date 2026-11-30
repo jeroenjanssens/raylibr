@@ -10,7 +10,8 @@ gui_is_locked()
 
 ## Value
 
-A logical
+`TRUE` if the raygui state is locked (inputs are ignored across all
+controls), otherwise `FALSE`.
 
 ## See also
 

@@ -16,7 +16,8 @@ get_codepoint_count(text)
 
 ## Value
 
-An integer
+A single integer: the number of Unicode codepoints (characters) in the
+UTF-8 encoded string `text`.
 
 ## Note
 
@@ -68,7 +69,8 @@ Other Text & fonts:
 ## Examples
 
 ``` r
-if (FALSE) {
-get_codepoint_count("Hello")
-}
+get_codepoint_count("hello")
+#> [1] 5
+get_codepoint_count("café")
+#> [1] 4
 ```

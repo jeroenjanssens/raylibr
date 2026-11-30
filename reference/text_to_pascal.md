@@ -16,7 +16,7 @@ text_to_pascal(text)
 
 ## Value
 
-A string
+A single string: `text` converted to PascalCase (each word capitalized).
 
 ## Note
 
@@ -68,7 +68,6 @@ Other Text & fonts:
 ## Examples
 
 ``` r
-if (FALSE) {
-text_to_pascal("Hello")
-}
+text_to_pascal("hello world")
+#> [1] "Hello world"
 ```

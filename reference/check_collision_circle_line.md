@@ -29,7 +29,8 @@ check_collision_circle_line(center, radius, p1, p2)
 
 ## Value
 
-A logical
+`TRUE` if the circle defined by `center` and `radius` intersects the
+line segment from `p1` to `p2`, otherwise `FALSE`.
 
 ## Note
 

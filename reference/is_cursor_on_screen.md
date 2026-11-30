@@ -10,7 +10,8 @@ is_cursor_on_screen()
 
 ## Value
 
-A logical
+`TRUE` if the cursor is currently over the window area, otherwise
+`FALSE`.
 
 ## Note
 

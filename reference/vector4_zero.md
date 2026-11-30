@@ -10,7 +10,8 @@ vector4_zero()
 
 ## Value
 
-A numeric vector of length 4
+A numeric vector of length 4 (x, y, z, w): the zero vector (0.0, 0.0,
+0.0, 0.0).
 
 ## See also
 

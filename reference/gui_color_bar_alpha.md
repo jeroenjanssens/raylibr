@@ -24,7 +24,9 @@ gui_color_bar_alpha(bounds, text, alpha)
 
 ## Value
 
-A list with `result` (integer), `alpha` (number).
+A list with `result`, a single integer that is 2 if the alpha changed
+and 0 otherwise, and `alpha`, the new alpha value (a single number in
+\[0.0, 1.0\]).
 
 ## See also
 
@@ -66,7 +68,11 @@ Other raygui — Controls:
 ## Examples
 
 ``` r
-if (FALSE) {
-gui_color_bar_alpha(rectangle(10, 10, 200, 100), "Hello", 0.0)
-}
+state <- new.env()
+img <- raylibr_screenshot(function() {
+  state$res <- gui_color_bar_alpha(rectangle(50, 50, 400, 30), "", 0.75)
+})
+state$res$alpha
+#> [1] 0.75
+img
 ```

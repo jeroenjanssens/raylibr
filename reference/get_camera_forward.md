@@ -16,7 +16,8 @@ get_camera_forward(camera)
 
 ## Value
 
-A numeric vector of length 3.
+A numeric vector of length 3 (x, y, z): the normalized direction the
+camera looks in, from its position to its target.
 
 ## See also
 

@@ -20,7 +20,8 @@ vector3_cross_product(v1, v2)
 
 ## Value
 
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): the cross product of `v1` and
+`v2`.
 
 ## See also
 

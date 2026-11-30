@@ -16,7 +16,7 @@ vector3_length(v)
 
 ## Value
 
-A number
+A single number: the length (Euclidean norm) of `v`.
 
 ## See also
 

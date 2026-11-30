@@ -24,7 +24,8 @@ vector3_move_towards(v, target, max_distance)
 
 ## Value
 
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): `v` moved toward `target` by at
+most `max_distance`.
 
 ## See also
 

@@ -20,7 +20,8 @@ text_is_equal(text1, text2)
 
 ## Value
 
-A logical
+`TRUE` if `text1` and `text2` are identical (case-sensitive), otherwise
+`FALSE`.
 
 ## Note
 
@@ -72,7 +73,8 @@ Other Text & fonts:
 ## Examples
 
 ``` r
-if (FALSE) {
-text_is_equal("Hello", "Hello")
-}
+text_is_equal("raylib", "raylib")
+#> [1] TRUE
+text_is_equal("raylib", "Raylib")
+#> [1] FALSE
 ```

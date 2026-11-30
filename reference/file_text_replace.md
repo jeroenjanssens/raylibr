@@ -24,7 +24,8 @@ file_text_replace(file_name, search, replacement)
 
 ## Value
 
-An integer
+A single integer: 0 on success (text replaced and file saved), or a
+non-zero value on failure.
 
 ## Note
 
@@ -66,7 +67,11 @@ Other File system:
 ## Examples
 
 ``` r
-if (FALSE) {
-file_text_replace("file.png", "text", "text")
-}
+f <- tempfile()
+writeLines("hello world", f)
+file_text_replace(f, "world", "raylib")
+#> [1] 1
+readLines(f)
+#> [1] "hello raylib"
+unlink(f)
 ```

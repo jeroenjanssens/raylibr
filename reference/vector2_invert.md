@@ -16,7 +16,8 @@ vector2_invert(v)
 
 ## Value
 
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the component-wise reciprocal of
+`v` (1/x, 1/y).
 
 ## See also
 

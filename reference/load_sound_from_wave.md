@@ -16,7 +16,12 @@ load_sound_from_wave(wave)
 
 ## Value
 
-A sound
+An object of class `sound`: the sample data from `wave` loaded into
+audio memory, ready to be played with
+[`play_sound()`](https://raylibr.jeroenjanssens.com/reference/play_sound.md).
+Free it with
+[`unload_sound()`](https://raylibr.jeroenjanssens.com/reference/unload_sound.md)
+when no longer needed.
 
 ## Note
 
@@ -86,7 +91,13 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
-load_sound_from_wave(load_wave("sound.wav"))
-}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+wave <- load_wave(beep)
+sound <- load_sound_from_wave(wave)
+is_sound_valid(sound)
+#> [1] FALSE
+unload_sound(sound)
+unload_wave(wave)
+close_audio_device()
 ```

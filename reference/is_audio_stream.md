@@ -16,7 +16,7 @@ is_audio_stream(x)
 
 ## Value
 
-A logical.
+`TRUE` if `x` is an object of class `audio_stream`, otherwise `FALSE`.
 
 ## See also
 

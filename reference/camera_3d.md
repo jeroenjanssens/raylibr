@@ -41,7 +41,9 @@ camera_3d(
 
 ## Value
 
-A camera_3d
+An object of class `camera_3d`: an external pointer to a raylib
+`Camera3D` struct with the given values. Its fields can be read and
+changed with `$`, e.g. `x$position`.
 
 ## Note
 

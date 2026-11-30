@@ -10,7 +10,9 @@ get_time()
 
 ## Value
 
-A number
+A single number: the elapsed time in seconds since
+[`init_window()`](https://raylibr.jeroenjanssens.com/reference/init_window.md)
+was called.
 
 ## Note
 
@@ -35,7 +37,9 @@ Other Drawing & timing:
 ## Examples
 
 ``` r
-if (FALSE) {
-get_time()
-}
+with_window({
+  t <- get_time()
+  t >= 0
+})
+#> [1] TRUE
 ```

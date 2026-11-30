@@ -30,6 +30,10 @@ gui_draw_icon(icon_id, pos_x, pos_y, pixel_size, color)
 
   A color.
 
+## Value
+
+No return value, called for the side effect of drawing.
+
 ## See also
 
 Other raygui — State & style:
@@ -56,7 +60,9 @@ Other raygui — State & style:
 ## Examples
 
 ``` r
-if (FALSE) {
-gui_draw_icon(0L, 100L, 100L, 32L, "red")
-}
+raylibr_screenshot(function() {
+  gui_draw_icon(gui_icon$heart, 50L, 50L, 4L, "red")
+  gui_draw_icon(gui_icon$star, 150L, 50L, 4L, "yellow")
+  gui_draw_icon(gui_icon$gear, 250L, 50L, 4L, "white")
+})
 ```

@@ -10,7 +10,8 @@ get_window_scale_dpi()
 
 ## Value
 
-A numeric vector of length 2
+A numeric vector of length 2 (x, y): the DPI scaling factor of the
+window in the X and Y directions (e.g., 2.0 on a Retina display).
 
 ## Note
 
@@ -69,7 +70,9 @@ Other Window management:
 ## Examples
 
 ``` r
-if (FALSE) {
-get_window_scale_dpi()
-}
+with_window({
+  get_window_scale_dpi()
+})
+#> x y 
+#> 1 1 
 ```

@@ -14,6 +14,11 @@ unload_sound(sound)
 
   A sound.
 
+## Value
+
+No return value, called for the side effect of freeing the memory used
+by `sound`.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -82,7 +87,11 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
-unload_sound(load_sound("sound.wav"))
-}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+sound <- load_sound(beep)
+is_sound_valid(sound)
+#> [1] FALSE
+unload_sound(sound)
+close_audio_device()
 ```

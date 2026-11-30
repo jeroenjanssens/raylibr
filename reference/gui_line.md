@@ -20,7 +20,8 @@ gui_line(bounds, text)
 
 ## Value
 
-An integer
+A single integer, always 0 (the control is decorative and has no
+interaction).
 
 ## See also
 
@@ -62,7 +63,9 @@ Other raygui — Controls:
 ## Examples
 
 ``` r
-if (FALSE) {
-gui_line(rectangle(10, 10, 200, 100), "Hello")
-}
+raylibr_screenshot(function() {
+  gui_label(rectangle(50, 50, 200, 25), "Above the line")
+  gui_line(rectangle(20, 90, 400, 10), "")
+  gui_label(rectangle(50, 110, 200, 25), "Below the line")
+})
 ```

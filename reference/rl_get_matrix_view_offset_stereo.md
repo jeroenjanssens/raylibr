@@ -16,12 +16,21 @@ rl_get_matrix_view_offset_stereo(eye)
 
 ## Value
 
-A 4x4 numeric matrix
+A 4 x 4 numeric matrix: the view offset matrix for stereo eye `eye` (0 =
+left, 1 = right).
 
 ## Examples
 
 ``` r
-if (FALSE) {
-rl_get_matrix_view_offset_stereo(0L)
-}
+with_window({
+  rl_enable_stereo_render()
+  offset <- rl_get_matrix_view_offset_stereo(1L)  # right eye
+  rl_disable_stereo_render()
+  offset
+})
+#>      [,1] [,2] [,3] [,4]
+#> [1,]    0    0    0    0
+#> [2,]    0    0    0    0
+#> [3,]    0    0    0    0
+#> [4,]    0    0    0    0
 ```

@@ -10,7 +10,8 @@ get_touch_x()
 
 ## Value
 
-An integer
+A single integer: the X position of touch point 0 in pixels, relative to
+the left edge of the window.
 
 ## Note
 

@@ -20,7 +20,7 @@ vector4_distance(v1, v2)
 
 ## Value
 
-A number
+A single number: the Euclidean distance between `v1` and `v2`.
 
 ## See also
 

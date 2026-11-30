@@ -22,10 +22,18 @@ rl_translatef(x, y, z)
 
   A number.
 
+## Value
+
+No return value, called for side effects.
+
 ## Examples
 
 ``` r
-if (FALSE) {
-rl_translatef(0.0, 0.0, 0.0)
-}
+raylibr_screenshot(function() {
+  clear_background("darkgray")
+  rl_push_matrix()
+  rl_translatef(130.0, 100.0, 0.0)
+  draw_rectangle(-40L, -25L, 80L, 50L, "violet")
+  rl_pop_matrix()
+})
 ```

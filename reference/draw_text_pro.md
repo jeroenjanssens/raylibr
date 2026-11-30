@@ -42,6 +42,10 @@ draw_text_pro(font, text, position, origin, rotation, font_size, spacing, tint)
 
   A color.
 
+## Value
+
+No return value, called for the side effect of drawing.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -92,7 +96,7 @@ Other Text & fonts:
 ## Examples
 
 ``` r
-if (FALSE) {
-draw_text_pro(get_font_default(), "Hello", c(100, 100), c(100, 100), 0.0, 1.0, 1.0, "red")
-}
+raylibr_screenshot(function() {
+  draw_text_pro(get_font_default(), "Rotated text", c(320, 240), c(60, 12), 45.0, 24.0, 1.0, "navy")
+})
 ```

@@ -20,7 +20,8 @@ vector4_scale(v, scale)
 
 ## Value
 
-A numeric vector of length 4
+A numeric vector of length 4 (x, y, z, w): `v` with each component
+multiplied by `scale`.
 
 ## See also
 

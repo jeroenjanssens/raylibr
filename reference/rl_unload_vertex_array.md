@@ -14,10 +14,16 @@ rl_unload_vertex_array(vao_id)
 
   A non-negative integer.
 
+## Value
+
+No return value, called for the side effect of freeing the memory used
+by `vao_id`.
+
 ## Examples
 
 ``` r
-if (FALSE) {
-rl_unload_vertex_array(0L)
-}
+with_window({
+  vao <- rl_load_vertex_array()
+  rl_unload_vertex_array(vao)
+})
 ```

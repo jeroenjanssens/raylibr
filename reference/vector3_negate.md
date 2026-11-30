@@ -16,7 +16,7 @@ vector3_negate(v)
 
 ## Value
 
-A numeric vector of length 3
+A numeric vector of length 3 (x, y, z): `v` with each component negated.
 
 ## See also
 

@@ -10,7 +10,8 @@ get_mouse_wheel_move()
 
 ## Value
 
-A number
+A single number: the mouse wheel movement since the previous frame
+(positive = up/forward), taking the axis with the larger absolute value.
 
 ## Note
 

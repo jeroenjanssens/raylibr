@@ -16,7 +16,9 @@ color_from_normalized(normalized)
 
 ## Value
 
-A color
+A color (an object of class `color`): the RGBA color corresponding to
+the normalized float components in `normalized` (each component in \[0,
+1\]).
 
 ## Note
 

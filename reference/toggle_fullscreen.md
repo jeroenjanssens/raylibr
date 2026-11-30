@@ -9,6 +9,10 @@ window resolution.
 toggle_fullscreen()
 ```
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -66,7 +70,10 @@ Other Window management:
 ## Examples
 
 ``` r
-if (FALSE) {
-toggle_fullscreen()
+if (FALSE) { # interactive() && has_display()
+with_window({
+  toggle_fullscreen()
+  toggle_fullscreen()
+})
 }
 ```

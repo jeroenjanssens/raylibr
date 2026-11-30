@@ -14,6 +14,10 @@ set_gestures_enabled(flags)
 
   A non-negative integer.
 
+## Value
+
+No return value, called for side effects.
+
 ## Note
 
 This function has been auto-generated from the following Raylib function
@@ -40,7 +44,7 @@ Other Input — Touch & gestures:
 ## Examples
 
 ``` r
-if (FALSE) {
-set_gestures_enabled(0L)
-}
+with_window({
+  set_gestures_enabled(1L)   # tap gesture
+})
 ```

@@ -20,7 +20,8 @@ text_find_index(text, search)
 
 ## Value
 
-An integer
+A single integer: the byte offset of the first occurrence of `search` in
+`text`, or -1 if not found.
 
 ## Note
 
@@ -72,7 +73,8 @@ Other Text & fonts:
 ## Examples
 
 ``` r
-if (FALSE) {
-text_find_index("Hello", "text")
-}
+text_find_index("hello world", "world")
+#> [1] 6
+text_find_index("hello world", "xyz")
+#> [1] -1
 ```

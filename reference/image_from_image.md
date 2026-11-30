@@ -20,7 +20,10 @@ image_from_image(image, rec)
 
 ## Value
 
-An image
+An object of class `image`: a new image containing the rectangular
+region `rec` of `image`. Free it with
+[`unload_image()`](https://raylibr.jeroenjanssens.com/reference/unload_image.md)
+when no longer needed.
 
 ## Note
 

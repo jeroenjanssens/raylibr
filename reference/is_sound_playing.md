@@ -16,7 +16,7 @@ is_sound_playing(sound)
 
 ## Value
 
-A logical
+`TRUE` if `sound` is currently playing, otherwise `FALSE`.
 
 ## Note
 
@@ -86,7 +86,13 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
-is_sound_playing(load_sound("sound.wav"))
-}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+sound <- load_sound(beep)
+play_sound(sound)
+is_sound_playing(sound)
+#> [1] FALSE
+stop_sound(sound)
+unload_sound(sound)
+close_audio_device()
 ```

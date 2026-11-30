@@ -16,7 +16,12 @@ load_texture(file_name)
 
 ## Value
 
-A texture
+An object of class `texture` with fields `id`, `width`, `height`,
+`mipmaps`, and `format`: the image from `file_name` loaded into GPU
+memory, or a texture with `id` 0 if the file could not be loaded. Free
+it with
+[`unload_texture()`](https://raylibr.jeroenjanssens.com/reference/unload_texture.md)
+when no longer needed.
 
 ## Note
 
@@ -73,7 +78,17 @@ Other Textures & images:
 ## Examples
 
 ``` r
-if (FALSE) {
-load_texture("file.png")
-}
+img <- gen_image_checked(64L, 64L, 8L, 8L, "white", "lightgray")
+png_file <- tempfile(fileext = ".png")
+export_image(img, png_file)
+#> [1] TRUE
+unload_image(img)
+with_window({
+  tex <- load_texture(png_file)
+  out <- raylibr_screenshot(function() draw_texture(tex, 50L, 50L, "white"))
+  unload_texture(tex)
+  out
+})
+
+unlink(png_file)
 ```

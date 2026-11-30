@@ -32,7 +32,9 @@ get_ray_collision_quad(ray, p1, p2, p3, p4)
 
 ## Value
 
-A ray_collision
+An object of class `ray_collision` with fields `hit`, `distance`,
+`point`, and `normal`: intersection data between `ray` and the quad
+defined by `p1`, `p2`, `p3`, `p4`; `hit` is `TRUE` if they intersect.
 
 ## Note
 

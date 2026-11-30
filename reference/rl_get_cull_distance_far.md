@@ -10,7 +10,7 @@ rl_get_cull_distance_far()
 
 ## Value
 
-A number
+A single number: the far cull plane distance.
 
 ## Examples
 

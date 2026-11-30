@@ -24,7 +24,8 @@ check_collision_circle_rec(center, radius, rec)
 
 ## Value
 
-A logical
+`TRUE` if the circle defined by `center` and `radius` overlaps `rec`,
+otherwise `FALSE`.
 
 ## Note
 

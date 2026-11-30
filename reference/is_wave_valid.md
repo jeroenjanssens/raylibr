@@ -16,7 +16,8 @@ is_wave_valid(wave)
 
 ## Value
 
-A logical
+`TRUE` if `wave` has data loaded and valid parameters, otherwise
+`FALSE`.
 
 ## Note
 
@@ -86,7 +87,11 @@ Other Audio:
 ## Examples
 
 ``` r
-if (FALSE) {
-is_wave_valid(load_wave("sound.wav"))
-}
+init_audio_device()
+beep <- system.file("extdata", "beep.wav", package = "raylibr")
+wave <- load_wave(beep)
+is_wave_valid(wave)
+#> [1] TRUE
+unload_wave(wave)
+close_audio_device()
 ```
