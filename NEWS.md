@@ -1,3 +1,8 @@
+# raylibr (development version)
+
+* The package's compiled routines can now only be called through their
+  registered symbols (`R_forceSymbols()`), as CRAN's checks ask for.
+
 # raylibr 6.0.7
 
 * New `with_window()` runs code with a hidden window, for functions that
