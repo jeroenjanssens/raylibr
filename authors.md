@@ -59,7 +59,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/jeroenjanssens/raylibr/blob/main/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/jeroenjanssens/raylibr/blob/v6.0.7/DESCRIPTION)
 
 Janssens J (2026). *raylibr: Wrapper for 'raylib', a Simple Library for
 Video Game Programming*. R package version 6.0.7,
