@@ -2,7 +2,14 @@
 
 ## Installation
 
-raylibr is not yet on CRAN. Install the development version from GitHub:
+Install raylibr from [CRAN](https://CRAN.R-project.org/package=raylibr):
+
+``` r
+
+install.packages("raylibr")
+```
+
+Or install the development version from GitHub:
 
 ``` r
 
@@ -26,7 +33,7 @@ raylibr_screenshot(function() {
 })
 ```
 
-![Image rendered by raylibr](file69a71b3243ca.png)
+![Image rendered by raylibr](file69812cc225a9.png)
 
 The default canvas is 640x480 pixels with a black background. Everything
 you draw appears on top.
@@ -46,7 +53,7 @@ draw_triangle(
 draw_text("raylibr", 235L, 345L, 50L, "white")
 ```
 
-![Image rendered by raylibr](file69a74963ada1.png)
+![Image rendered by raylibr](file698114546adb.png)
 
 ## The game loop
 

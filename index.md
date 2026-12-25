@@ -6,7 +6,15 @@ webR/WASM support for running Raylib games in the browser.
 
 ## Installation
 
-You can install the development version of `raylibr` from
+You can install `raylibr` from
+[CRAN](https://CRAN.R-project.org/package=raylibr) with:
+
+``` r
+
+install.packages("raylibr")
+```
+
+Or install the development version of `raylibr` from
 [GitHub](https://github.com/) with:
 
 ``` r
@@ -157,6 +165,11 @@ the cacophony by pressing Space. Source:
 - [`raylibr`’s
   contributors](https://github.com/jeroenjanssens/raylibr/graphs/contributors)
   for improving `raylibr` by submitting issues and pull requests.
+
+## Citation
+
+To cite `raylibr`, run `citation("raylibr")` or link to its CRAN page:
+<https://CRAN.R-project.org/package=raylibr>.
 
 ## License
 

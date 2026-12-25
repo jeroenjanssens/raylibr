@@ -68,7 +68,7 @@ f <- tempfile()
 save_file_text(f, "hello raylib")
 #> [1] TRUE
 readLines(f)
-#> Warning: incomplete final line found on '/tmp/Rtmpb1RWX0/file1d236891dbf6'
+#> Warning: incomplete final line found on '/tmp/RtmpVPiGhQ/file1d08724ffc57'
 #> [1] "hello raylib"
 unlink(f)
 ```

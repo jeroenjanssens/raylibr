@@ -102,7 +102,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Getting Started</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/jeroenjanssens/raylibr/blob/v6.0.7/vignettes/articles/guide-getting-started.Rmd" class="external-link"><code>vignettes/articles/guide-getting-started.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/jeroenjanssens/raylibr/blob/main/vignettes/articles/guide-getting-started.Rmd" class="external-link"><code>vignettes/articles/guide-getting-started.Rmd</code></a></small>
       <div class="d-none name"><code>guide-getting-started.Rmd</code></div>
     </div>
 
@@ -111,9 +111,11 @@
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<p>raylibr is not yet on CRAN. Install the development version from
-GitHub:</p>
+<p>Install raylibr from <a href="https://CRAN.R-project.org/package=raylibr" class="external-link">CRAN</a>:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"raylibr"</span><span class="op">)</span></span></code></pre></div>
+<p>Or install the development version from GitHub:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"jeroenjanssens/raylibr"</span><span class="op">)</span></span></code></pre></div>
 <p>raylibr works on macOS, Linux, and Windows. It also runs in the
 browser via <a href="guide-webr.html">webR</a>.</p>
@@ -124,16 +126,16 @@ browser via <a href="guide-webr.html">webR</a>.</p>
 <p>The quickest way to see raylibr in action is
 <code><a href="../reference/raylibr_screenshot.html">raylibr_screenshot()</a></code>. It creates a hidden window, runs your
 drawing code, and returns the result as an image:</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/raylibr_screenshot.html">raylibr_screenshot</a></span><span class="op">(</span><span class="kw">function</span><span class="op">(</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="../reference/draw_circle.html">draw_circle</a></span><span class="op">(</span><span class="fl">320L</span>, <span class="fl">240L</span>, <span class="fl">130.0</span>, <span class="st">"yellow"</span><span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span></span></code></pre></div>
-<p><img src="file69a71b3243ca.png" class="raylibr-image" alt="Image rendered by raylibr" width="640" height="480"></p>
+<p><img src="file69812cc225a9.png" class="raylibr-image" alt="Image rendered by raylibr" width="640" height="480"></p>
 <p>The default canvas is 640x480 pixels with a black background.
 Everything you draw appears on top.</p>
 <p>From here on, snippets show only the drawing code — each one runs
 inside <code><a href="../reference/raylibr_screenshot.html">raylibr_screenshot()</a></code> automatically:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/draw_rectangle.html">draw_rectangle</a></span><span class="op">(</span><span class="fl">80L</span>, <span class="fl">80L</span>, <span class="fl">480L</span>, <span class="fl">320L</span>, <span class="st">"midnightblue"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/draw_circle.html">draw_circle</a></span><span class="op">(</span><span class="fl">320L</span>, <span class="fl">240L</span>, <span class="fl">95.0</span>, <span class="st">"gold"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/draw_triangle.html">draw_triangle</a></span><span class="op">(</span></span>
@@ -141,7 +143,7 @@ inside <code><a href="../reference/raylibr_screenshot.html">raylibr_screenshot()
 <span>  <span class="fu"><a href="../reference/color_alpha.html">color_alpha</a></span><span class="op">(</span><span class="st">"white"</span>, <span class="fl">0.5</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/draw_text.html">draw_text</a></span><span class="op">(</span><span class="st">"raylibr"</span>, <span class="fl">235L</span>, <span class="fl">345L</span>, <span class="fl">50L</span>, <span class="st">"white"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="file69a74963ada1.png" class="raylibr-image" alt="Image rendered by raylibr" width="640" height="480"></p>
+<p><img src="file698114546adb.png" class="raylibr-image" alt="Image rendered by raylibr" width="640" height="480"></p>
 </div>
 <div class="section level2">
 <h2 id="the-game-loop">The game loop<a class="anchor" aria-label="anchor" href="#the-game-loop"></a>
@@ -150,7 +152,7 @@ inside <code><a href="../reference/raylibr_screenshot.html">raylibr_screenshot()
 frame to the screen. This is different from R’s typical batch execution
 model.</p>
 <p>The classic pattern looks like this:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/init_window.html">init_window</a></span><span class="op">(</span><span class="fl">800L</span>, <span class="fl">600L</span>, <span class="st">"My Game"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/set_target_fps.html">set_target_fps</a></span><span class="op">(</span><span class="fl">60L</span><span class="op">)</span></span>
 <span></span>
@@ -165,7 +167,7 @@ model.</p>
 <p>For code that needs to work both on desktop and in the browser (via
 webR), use <code><a href="../reference/run_game_loop.html">run_game_loop()</a></code> instead of a <code>while</code>
 loop:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/run_game_loop.html">run_game_loop</a></span><span class="op">(</span></span>
 <span>  init_fn <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="op">)</span> <span class="op">{</span></span>
 <span>    <span class="fu"><a href="../reference/init_window.html">init_window</a></span><span class="op">(</span><span class="fl">800L</span>, <span class="fl">600L</span>, <span class="st">"My Game"</span><span class="op">)</span></span>
@@ -202,7 +204,7 @@ matrix.</p>
 <h2 id="structs">Structs<a class="anchor" aria-label="anchor" href="#structs"></a>
 </h2>
 <p>Some Raylib types have dedicated constructors:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">rec</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/rectangle.html">rectangle</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">20</span>, <span class="fl">300</span>, <span class="fl">200</span><span class="op">)</span></span>
 <span><span class="va">rec</span><span class="op">$</span><span class="va">width</span></span>
 <span><span class="co">#&gt; [1] 300</span></span>
@@ -220,7 +222,7 @@ matrix.</p>
 <code><a href="../reference/raylib_transform.html">raylib_transform()</a></code> (named this way so it does not mask
 <code><a href="https://rdrr.io/r/base/transform.html" class="external-link">base::transform()</a></code>).</p>
 <p>Check types with predicates:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/is_rectangle.html">is_rectangle</a></span><span class="op">(</span><span class="va">rec</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span>
 <span><span class="fu"><a href="../reference/is_color.html">is_color</a></span><span class="op">(</span><span class="st">"red"</span><span class="op">)</span></span>
@@ -230,7 +232,7 @@ matrix.</p>
 <h2 id="enums">Enums<a class="anchor" aria-label="anchor" href="#enums"></a>
 </h2>
 <p>Raylib enums are available as named lists:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">flag</span><span class="op">$</span><span class="va">window_resizable</span></span>
 <span><span class="co">#&gt; [1] 4</span></span>
 <span><span class="va">key</span><span class="op">$</span><span class="va">space</span></span>
