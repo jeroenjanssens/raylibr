@@ -11,7 +11,13 @@ source("_setup.R")
 
 ## Installation
 
-raylibr is not yet on CRAN. Install the development version from GitHub:
+Install raylibr from [CRAN](https://CRAN.R-project.org/package=raylibr):
+
+```r
+install.packages("raylibr")
+```
+
+Or install the development version from GitHub:
 
 ```r
 pak::pak("jeroenjanssens/raylibr")

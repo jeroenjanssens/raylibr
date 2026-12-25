@@ -16,6 +16,7 @@ knitr::opts_chunk$set(
 # raylibr <img src="man/figures/logo.png" align="right" height="139"/>
 
 <!-- badges: start -->
+[![CRAN status](https://www.r-pkg.org/badges/version/raylibr)](https://CRAN.R-project.org/package=raylibr)
 [![R-CMD-check](https://github.com/jeroenjanssens/raylibr/actions/workflows/check.yaml/badge.svg)](https://github.com/jeroenjanssens/raylibr/actions/workflows/check.yaml)
 <!-- badges: end -->
 
@@ -25,7 +26,13 @@ This R package wraps [Raylib 6.0](https://www.raylib.com/), a simple and easy-to
 
 ## Installation
 
-You can install the development version of `raylibr` from [GitHub](https://github.com/) with:
+You can install `raylibr` from [CRAN](https://CRAN.R-project.org/package=raylibr) with:
+
+```{r, eval = FALSE}
+install.packages("raylibr")
+```
+
+Or install the development version of `raylibr` from [GitHub](https://github.com/) with:
 
 ```{r, eval = FALSE}
 remotes::install_github("jeroenjanssens/raylibr")
@@ -144,6 +151,11 @@ Run `demo("beatbox", package = "raylibr")` to drop some beats. Press the `[a-zA-
 * [Jared Lander](https://twitter.com/jaredlander) and team for allowing me to [present about R & Raylib](https://www.youtube.com/watch?v=Mudz-ykLKbo) at the NYR Conference 2022.  
 * [David Robinson](https://twitter.com/drob) for encouraging me to put `raylibr` on GitHub.
 * [`raylibr`'s contributors](https://github.com/jeroenjanssens/raylibr/graphs/contributors) for improving `raylibr` by submitting issues and pull requests.
+
+
+## Citation
+
+To cite `raylibr`, run `citation("raylibr")` or link to its CRAN page: <https://CRAN.R-project.org/package=raylibr>.
 
 
 ## License
