@@ -1,6 +1,6 @@
 Package: raylibr
 Title: Wrapper for 'raylib', a Simple Library for Video Game Programming
-Version: 6.0.7
+Version: 6.0.7.9000
 Authors@R: c(
     person("Jeroen", "Janssens", email = "jeroen@jeroenjanssens.com", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-5878-8924")),
