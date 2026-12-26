@@ -12859,7 +12859,9 @@ static const R_CallMethodDef CallEntries[] = {
     {NULL, NULL, 0}
 };
 
+void raylibr_force_symbols(DllInfo *dll);
 RcppExport void R_init_raylibr(DllInfo *dll) {
     R_registerRoutines(dll, NULL, CallEntries, NULL, NULL);
     R_useDynamicSymbols(dll, FALSE);
+    raylibr_force_symbols(dll);
 }
