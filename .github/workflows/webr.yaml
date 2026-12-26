@@ -51,6 +51,15 @@ jobs:
       - name: Build WASM package
         run: bash inst/wasm/build-webr.sh
 
+      # Before deploying: a package with a missing function builds fine, but
+      # breaks the demos on the website
+      - name: Check that the package works in webR
+        timeout-minutes: 5
+        run: |
+          mkdir "$RUNNER_TEMP/webr" && cd "$RUNNER_TEMP/webr"
+          npm install --no-audit --no-fund webr@0.6.0
+          node "$GITHUB_WORKSPACE/inst/wasm/check-webr.mjs" "$GITHUB_WORKSPACE"/pkgdown/assets/wasm/repo/bin/emscripten/contrib/4.6/raylibr_*.tgz
+
       # The pkgdown workflow pushes to gh-pages too; if both push at the same
       # time one is rejected, so retry once after a short wait
       - name: Deploy WASM repo to gh-pages
