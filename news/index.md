@@ -1,6 +1,13 @@
 # Changelog
 
+## raylibr (development version)
+
+- The package’s compiled routines can now only be called through their
+  registered symbols (`R_forceSymbols()`), as CRAN’s checks ask for.
+
 ## raylibr 6.0.7
+
+CRAN release: 2026-12-25
 
 - New
   [`with_window()`](https://raylibr.jeroenjanssens.com/reference/with_window.md)

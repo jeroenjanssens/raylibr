@@ -15,7 +15,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">raylibr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">6.0.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">6.0.7.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -72,7 +72,11 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="6.0.7" id="raylibr-607">raylibr 6.0.7<a class="anchor" aria-label="anchor" href="#raylibr-607"></a></h2>
+<h2 class="pkg-version" data-toc-text="development version" id="raylibr-development-version">raylibr (development version)<a class="anchor" aria-label="anchor" href="#raylibr-development-version"></a></h2>
+<ul><li>The package’s compiled routines can now only be called through their registered symbols (<code>R_forceSymbols()</code>), as CRAN’s checks ask for.</li>
+</ul></div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="6.0.7" id="raylibr-607">raylibr 6.0.7<a class="anchor" aria-label="anchor" href="#raylibr-607"></a></h2><p class="text-muted">CRAN release: 2026-12-25</p>
 <ul><li><p>New <code><a href="../reference/with_window.html">with_window()</a></code> runs code with a hidden window, for functions that need an OpenGL context but don’t draw, such as those that load textures, fonts, shaders and meshes.</p></li>
 <li><p><code><a href="../reference/has_display.html">has_display()</a></code> is now exported. It reports whether raylibr may open a window, and the examples use it to decide whether to run.</p></li>
 <li><p><code><a href="../reference/raylibr_screenshot.html">raylibr_screenshot()</a></code> and <code><a href="../reference/raylibr_screenshot_3d.html">raylibr_screenshot_3d()</a></code> now use the open window if there is one, so resources created in <code><a href="../reference/with_window.html">with_window()</a></code> can be drawn.</p></li>
