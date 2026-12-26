@@ -168,8 +168,8 @@ the cacophony by pressing Space. Source:
 
 ## Citation
 
-To cite `raylibr`, run `citation("raylibr")` or link to its CRAN page:
-<https://CRAN.R-project.org/package=raylibr>.
+To cite `raylibr`, run `citation("raylibr")` or use its DOI:
+<https://doi.org/10.32614/CRAN.package.raylibr>.
 
 ## License
 
