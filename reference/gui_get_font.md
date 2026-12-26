@@ -41,7 +41,7 @@ Other raygui — State & style:
 
 ``` r
 gui_get_font()
-#> <pointer: 0x5652e0d45ff0>
+#> <pointer: 0x560b6123c130>
 #> attr(,"class")
 #> [1] "font"
 ```

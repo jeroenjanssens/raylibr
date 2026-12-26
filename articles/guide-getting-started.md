@@ -33,7 +33,7 @@ raylibr_screenshot(function() {
 })
 ```
 
-![Image rendered by raylibr](file69d81cea7f78.png)
+![Image rendered by raylibr](file69901b7ff88.png)
 
 The default canvas is 640x480 pixels with a black background. Everything
 you draw appears on top.
@@ -53,7 +53,7 @@ draw_triangle(
 draw_text("raylibr", 235L, 345L, 50L, "white")
 ```
 
-![Image rendered by raylibr](file69d87ba4aab.png)
+![Image rendered by raylibr](file6990475db5a9.png)
 
 ## The game loop
 
