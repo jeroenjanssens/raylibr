@@ -1,8 +1,8 @@
 Package: raylibr
-Version: 6.0.7
+Version: 6.0.7.9000
 Imports: grDevices, grid, Rcpp, utils
 LinkingTo: Rcpp
 Suggests: knitr, rlang, testthat (>= 3.0.0)
 License: MIT + file LICENSE
-MD5sum: 67199a14dbeef50772098fc55a3f7025
-File: raylibr_6.0.7.tgz
+MD5sum: 4213b2965bffe619cd6d9a08e010f7b4
+File: raylibr_6.0.7.9000.tgz
