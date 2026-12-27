@@ -12,6 +12,7 @@ template:
         document.head.appendChild(s);
       })();
       </script>
+      <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd1db00dcad3481a9186ee5748cbbcb4"}'></script>
 
 figures:
   dpi: 100
