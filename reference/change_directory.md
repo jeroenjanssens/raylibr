@@ -63,7 +63,7 @@ old <- getwd()
 change_directory(tempdir())
 #> [1] TRUE
 getwd()
-#> [1] "/tmp/Rtmp8nevgV"
+#> [1] "/tmp/RtmpWqy2Ds"
 change_directory(old)
 #> [1] TRUE
 ```
