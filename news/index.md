@@ -5,6 +5,10 @@
 - The package’s compiled routines can now only be called through their
   registered symbols (`R_forceSymbols()`), as CRAN’s checks ask for.
 
+- [`raylibr_resource()`](https://raylibr.jeroenjanssens.com/reference/raylibr_resource.md)
+  now tries a download three times before it gives up, and its error
+  message says why the download failed.
+
 ## raylibr 6.0.7
 
 CRAN release: 2026-12-25
