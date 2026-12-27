@@ -279,16 +279,26 @@ raylibr_resource <- function(name) {
     for (f in missing) {
       dest <- file.path(cache, f)
       dir.create(dirname(dest), recursive = TRUE, showWarnings = FALSE)
+      # Try every URL, and retry a few times with a growing pause: downloads
+      # from GitHub fail now and then, for example when it limits requests
       ok <- FALSE
-      for (base_url in base_urls) {
-        ok <- tryCatch(utils::download.file(paste0(base_url, f), dest, mode = "wb", quiet = TRUE) == 0,
-                       error = function(e) FALSE, warning = function(w) FALSE)
+      problem <- NULL
+      for (attempt in 1:3) {
+        if (attempt > 1) Sys.sleep(2^(attempt - 1))
+        for (base_url in base_urls) {
+          ok <- tryCatch(utils::download.file(paste0(base_url, f), dest, mode = "wb", quiet = TRUE) == 0,
+                         error = function(e) { problem <<- conditionMessage(e); FALSE },
+                         warning = function(w) { problem <<- conditionMessage(w); FALSE })
+          if (ok) break
+        }
         if (ok) break
       }
       if (!ok) {
         unlink(dest)
         abort(paste0('Could not download raylibr resource "', f, '" from ', base_urls[1],
-                     '. Check your internet connection.'), call = NULL)
+                     ' after 3 attempts', if (!is.null(problem)) paste0(" (", problem, ")"),
+                     '. Check your internet connection, or set RAYLIBR_ASSETS to a ',
+                     'folder with the resource files.'), call = NULL)
       }
     }
   }

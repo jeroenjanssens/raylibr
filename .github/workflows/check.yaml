@@ -26,6 +26,8 @@ jobs:
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       R_KEEP_PKG_SOURCE: yes
+      # Use the resource files in this checkout, so examples don't download them
+      RAYLIBR_ASSETS: ${{ github.workspace }}/assets
 
     steps:
       - uses: actions/checkout@v4

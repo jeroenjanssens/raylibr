@@ -20,6 +20,8 @@ jobs:
       group: pkgdown-${{ github.event_name != 'pull_request' || github.run_id }}
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      # Use the resource files in this checkout, so examples don't download them
+      RAYLIBR_ASSETS: ${{ github.workspace }}/assets
     steps:
       - uses: actions/checkout@v3
 

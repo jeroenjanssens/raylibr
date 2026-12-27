@@ -45,6 +45,23 @@ test_that("raylibr_resource downloads files and folders into the cache", {
   expect_setequal(list.files(dir), sub("^model/", "", grep("^model/", manifest, value = TRUE)))
 })
 
+test_that("raylibr_resource retries and explains a failed download", {
+  skip_on_cran()  # waits a few seconds between attempts
+  cache <- tempfile()
+  old <- Sys.getenv(c("RAYLIBR_ASSETS", "R_USER_CACHE_DIR"))
+  Sys.unsetenv("RAYLIBR_ASSETS")
+  Sys.setenv(R_USER_CACHE_DIR = cache)
+  old_opt <- options(raylibr.assets_url = paste0("file://", tempfile(), "/"))
+  on.exit({ do.call(Sys.setenv, as.list(old)); options(old_opt); unlink(cache, recursive = TRUE) })
+
+  expect_error(
+    suppressMessages(raylibr_resource("space.png")),
+    "after 3 attempts.*RAYLIBR_ASSETS"
+  )
+  # No partial file is left behind in the cache
+  expect_length(list.files(cache, recursive = TRUE), 0)
+})
+
 test_that("assets.txt lists exactly the files in assets/", {
   assets <- test_path("..", "..", "assets")
   skip_if_not(dir.exists(assets), "Not in a source checkout")
