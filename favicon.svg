@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-58.5 0 852 852">
+  <!-- The hexagon and the blue "r" of man/figures/raylibr.svg, enlarged and bolder to stay readable in a browser tab -->
+  <polygon points="367.5,1 734.9,213.1 734.9,637.4 367.5,849.5 0.1,637.4 0.1,213.1"/>
+  <polygon fill="#F7F7F7" points="367.5,70.3 674.9,247.8 674.9,602.7 367.5,780.2 60.1,602.7 60.1,247.8"/>
+  <path fill="#277CC5" d="M207.75,266.25H527.25V346.125H287.625V585.75H207.75Z"/>
+</svg>
