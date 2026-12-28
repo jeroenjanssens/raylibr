@@ -15,7 +15,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">raylibr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">6.0.7.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">6.0.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -72,9 +72,11 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="raylibr-development-version">raylibr (development version)<a class="anchor" aria-label="anchor" href="#raylibr-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="6.0.8" id="raylibr-608">raylibr 6.0.8<a class="anchor" aria-label="anchor" href="#raylibr-608"></a></h2>
 <ul><li><p>The package’s compiled routines can now only be called through their registered symbols (<code>R_forceSymbols()</code>), as CRAN’s checks ask for.</p></li>
 <li><p><code><a href="../reference/raylibr_resource.html">raylibr_resource()</a></code> now tries a download three times before it gives up, and its error message says why the download failed.</p></li>
+<li><p><code><a href="../reference/text_insert.html">text_insert()</a></code> and <code><a href="../reference/text_insert_alloc.html">text_insert_alloc()</a></code> no longer lose the text after <code>position</code> and read outside the text (found by CRAN’s valgrind check). <code><a href="../reference/text_subtext.html">text_subtext()</a></code>, <code><a href="../reference/text_remove_spaces.html">text_remove_spaces()</a></code>, <code><a href="../reference/text_replace_between.html">text_replace_between()</a></code>, <code><a href="../reference/text_to_pascal.html">text_to_pascal()</a></code> and <code><a href="../reference/text_to_camel.html">text_to_camel()</a></code> no longer access memory outside the text or their buffer. These are bugs in Raylib 6.0 that have been fixed in its development version.</p></li>
+<li><p><code><a href="../reference/load_file_text.html">load_file_text()</a></code>, <code><a href="../reference/text_insert_alloc.html">text_insert_alloc()</a></code>, <code><a href="../reference/text_replace_alloc.html">text_replace_alloc()</a></code> and <code><a href="../reference/text_replace_between_alloc.html">text_replace_between_alloc()</a></code> no longer leak memory, and the examples unload the images they create.</p></li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="6.0.7" id="raylibr-607">raylibr 6.0.7<a class="anchor" aria-label="anchor" href="#raylibr-607"></a></h2><p class="text-muted">CRAN release: 2026-12-25</p>

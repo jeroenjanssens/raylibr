@@ -82,6 +82,8 @@ Other Textures & images:
 ## Examples
 
 ``` r
-get_image_color(gen_image_color(200, 200, "blue"), 100L, 100L)
+img <- gen_image_color(200, 200, "blue")
+get_image_color(img, 100L, 100L)
 #> color(r = 0, g = 0, b = 255, a = 255) 
+unload_image(img)
 ```

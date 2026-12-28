@@ -74,6 +74,8 @@ Other Textures & images:
 ## Examples
 
 ``` r
-is_image_valid(gen_image_color(200, 200, "blue"))
+img <- gen_image_color(200, 200, "blue")
+is_image_valid(img)
 #> [1] TRUE
+unload_image(img)
 ```

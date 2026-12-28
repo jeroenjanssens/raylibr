@@ -79,6 +79,8 @@ Other Textures & images:
 ## Examples
 
 ``` r
-get_image_alpha_border(gen_image_color(200, 200, "blue"), 0.0)
+img <- gen_image_color(200, 200, "blue")
+get_image_alpha_border(img, 0.0)
 #> rectangle(x = 0, y = 0, width = 200, height = 200) 
+unload_image(img)
 ```

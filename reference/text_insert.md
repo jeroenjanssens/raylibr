@@ -79,5 +79,5 @@ Other Text & fonts:
 
 ``` r
 text_insert("hello world", ", dear", 5L)
-#> [1] "hello, dear"
+#> [1] "hello, dear world"
 ```

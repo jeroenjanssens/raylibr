@@ -80,6 +80,10 @@ Other Textures & images:
 ## Examples
 
 ``` r
-image_from_image(gen_image_color(200, 200, "blue"), rectangle(10, 10, 200, 100))
+img <- gen_image_color(200, 200, "blue")
+new <- image_from_image(img, rectangle(10, 10, 100, 50))
+new
 
+unload_image(new)
+unload_image(img)
 ```

@@ -1,6 +1,6 @@
 # Changelog
 
-## raylibr (development version)
+## raylibr 6.0.8
 
 - The package’s compiled routines can now only be called through their
   registered symbols (`R_forceSymbols()`), as CRAN’s checks ask for.
@@ -8,6 +8,27 @@
 - [`raylibr_resource()`](https://raylibr.jeroenjanssens.com/reference/raylibr_resource.md)
   now tries a download three times before it gives up, and its error
   message says why the download failed.
+
+- [`text_insert()`](https://raylibr.jeroenjanssens.com/reference/text_insert.md)
+  and
+  [`text_insert_alloc()`](https://raylibr.jeroenjanssens.com/reference/text_insert_alloc.md)
+  no longer lose the text after `position` and read outside the text
+  (found by CRAN’s valgrind check).
+  [`text_subtext()`](https://raylibr.jeroenjanssens.com/reference/text_subtext.md),
+  [`text_remove_spaces()`](https://raylibr.jeroenjanssens.com/reference/text_remove_spaces.md),
+  [`text_replace_between()`](https://raylibr.jeroenjanssens.com/reference/text_replace_between.md),
+  [`text_to_pascal()`](https://raylibr.jeroenjanssens.com/reference/text_to_pascal.md)
+  and
+  [`text_to_camel()`](https://raylibr.jeroenjanssens.com/reference/text_to_camel.md)
+  no longer access memory outside the text or their buffer. These are
+  bugs in Raylib 6.0 that have been fixed in its development version.
+
+- [`load_file_text()`](https://raylibr.jeroenjanssens.com/reference/load_file_text.md),
+  [`text_insert_alloc()`](https://raylibr.jeroenjanssens.com/reference/text_insert_alloc.md),
+  [`text_replace_alloc()`](https://raylibr.jeroenjanssens.com/reference/text_replace_alloc.md)
+  and
+  [`text_replace_between_alloc()`](https://raylibr.jeroenjanssens.com/reference/text_replace_between_alloc.md)
+  no longer leak memory, and the examples unload the images they create.
 
 ## raylibr 6.0.7
 

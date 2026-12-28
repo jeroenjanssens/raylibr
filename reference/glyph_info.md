@@ -67,9 +67,11 @@ Other Structs:
 ## Examples
 
 ``` r
-gly <- glyph_info(0L, 0L, 0L, 0L, gen_image_color(200, 200, "blue"))
+img <- gen_image_color(200, 200, "blue")
+gly <- glyph_info(0L, 0L, 0L, 0L, img)
 gly$value
 #> [1] 0
 gly$offset_x
 #> [1] 0
+unload_image(img)
 ```
