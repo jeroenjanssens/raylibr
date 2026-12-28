@@ -95,6 +95,222 @@ patches <- list(
       "    // and glfwInit() makes GLX fail after 200 windows with Mesa [raylibr]\n",
       "    _glfw.glx.handle = NULL;\n"
     )
+  ),
+  # The text functions below read or write outside the text or their buffer.
+  # These are the fixes from Raylib's master branch (after 6.0), so they can be
+  # removed once the bundled Raylib includes them.
+  #
+  # TextSubtext(): a negative position or length.
+  list(
+    file = "rtext.c",
+    old = paste0(
+      "const char *TextSubtext(const char *text, int position, int length)\n",
+      "{\n",
+      "    static char buffer[MAX_TEXT_BUFFER_LENGTH] = { 0 };\n",
+      "    memset(buffer, 0, MAX_TEXT_BUFFER_LENGTH);\n",
+      "\n",
+      "    if (text != NULL)\n"
+    ),
+    new = paste0(
+      "const char *TextSubtext(const char *text, int position, int length)\n",
+      "{\n",
+      "    static char buffer[MAX_TEXT_BUFFER_LENGTH] = { 0 };\n",
+      "    memset(buffer, 0, MAX_TEXT_BUFFER_LENGTH);\n",
+      "\n",
+      "    if ((text != NULL) && (position >= 0) && (length > 0)) // [raylibr]\n"
+    )
+  ),
+  # TextRemoveSpaces(): a text with several spaces.
+  list(
+    file = "rtext.c",
+    old = paste0(
+      "        for (int i = 0, j = 0; (i < MAX_TEXT_BUFFER_LENGTH - 1) && (text[j] != '\\0'); i++)\n",
+      "        {\n",
+      "            if (text[i] != ' ') { buffer[j] = text[i]; j++; }\n"
+    ),
+    new = paste0(
+      "        for (int i = 0, j = 0; (i < MAX_TEXT_BUFFER_LENGTH - 1) && (text[i] != '\\0'); i++) // [raylibr]\n",
+      "        {\n",
+      "            if (text[i] != ' ') { buffer[j] = text[i]; j++; }\n"
+    )
+  ),
+  # TextReplaceBetween(): a result that doesn't fit in the buffer.
+  list(
+    file = "rtext.c",
+    old = paste0(
+      "                strncpy(buffer, text, beginIndex + beginLen); // Copy first text part\n",
+      "                if (replacement != NULL) strncpy(buffer + beginIndex + beginLen, replacement, replaceLen); // Copy replacement (if provided)\n",
+      "                strncpy(buffer + beginIndex + beginLen + replaceLen, text + endIndex, textLen - endIndex); // Copy end text part\n"
+    ),
+    new = paste0(
+      "                if ((beginIndex + beginLen + replaceLen + (textLen - endIndex)) < (MAX_TEXT_BUFFER_LENGTH - 1)) // [raylibr]\n",
+      "                {\n",
+      "                    strncpy(buffer, text, beginIndex + beginLen); // Copy first text part\n",
+      "                    if (replacement != NULL) strncpy(buffer + beginIndex + beginLen, replacement, replaceLen); // Copy replacement (if provided)\n",
+      "                    strncpy(buffer + beginIndex + beginLen + replaceLen, text + endIndex, textLen - endIndex); // Copy end text part\n",
+      "                }\n",
+      "                else TRACELOG(LOG_WARNING, \"Text with replacement is longer than internal buffer, use TextReplaceBetweenAlloc()\");\n"
+    )
+  ),
+  # TextInsert(): a negative position.
+  list(
+    file = "rtext.c",
+    old = paste0(
+      "char *TextInsert(const char *text, const char *insert, int position)\n",
+      "{\n",
+      "    static char buffer[MAX_TEXT_BUFFER_LENGTH] = { 0 };\n",
+      "    memset(buffer, 0, MAX_TEXT_BUFFER_LENGTH);\n",
+      "\n",
+      "    if ((text != NULL) && (insert != NULL))\n"
+    ),
+    new = paste0(
+      "char *TextInsert(const char *text, const char *insert, int position)\n",
+      "{\n",
+      "    static char buffer[MAX_TEXT_BUFFER_LENGTH] = { 0 };\n",
+      "    memset(buffer, 0, MAX_TEXT_BUFFER_LENGTH);\n",
+      "\n",
+      "    if ((text != NULL) && (insert != NULL) && (position >= 0)) // [raylibr]\n"
+    )
+  ),
+  # TextInsert(): a position past the end of the text, or before its end, which also
+  # dropped the rest of the text.
+  list(
+    file = "rtext.c",
+    old = paste0(
+      "            for (int i = 0; i < position; i++) buffer[i] = text[i];\n",
+      "            for (int i = position; i < insertLen + position; i++) buffer[i] = insert[i - position];\n",
+      "            for (int i = (insertLen + position); i < (textLen + insertLen); i++) buffer[i] = text[i];\n"
+    ),
+    new = paste0(
+      "            if (position > textLen) position = textLen; // [raylibr]\n",
+      "            for (int i = 0; i < position; i++) buffer[i] = text[i];\n",
+      "            for (int i = 0; i < insertLen; i++) buffer[i + position] = insert[i];\n",
+      "            for (int i = position; i < textLen; i++) buffer[i + insertLen] = text[i];\n"
+    )
+  ),
+  # TextInsertAlloc(): a negative position.
+  list(
+    file = "rtext.c",
+    old = paste0(
+      "char *TextInsertAlloc(const char *text, const char *insert, int position)\n",
+      "{\n",
+      "    char *result = NULL;\n",
+      "\n",
+      "    if ((text != NULL) && (insert != NULL))\n"
+    ),
+    new = paste0(
+      "char *TextInsertAlloc(const char *text, const char *insert, int position)\n",
+      "{\n",
+      "    char *result = NULL;\n",
+      "\n",
+      "    if ((text != NULL) && (insert != NULL) && (position >= 0)) // [raylibr]\n"
+    )
+  ),
+  # TextInsertAlloc(): a position past the end of the text, or before its end, which also
+  # dropped the rest of the text.
+  list(
+    file = "rtext.c",
+    old = paste0(
+      "        for (int i = 0; i < position; i++) result[i] = text[i];\n",
+      "        for (int i = position; i < insertLen + position; i++) result[i] = insert[i - position];\n",
+      "        for (int i = (insertLen + position); i < (textLen + insertLen); i++) result[i] = text[i];\n"
+    ),
+    new = paste0(
+      "        if (position > textLen) position = textLen; // [raylibr]\n",
+      "        for (int i = 0; i < position; i++) result[i] = text[i];\n",
+      "        for (int i = 0; i < insertLen; i++) result[i + position] = insert[i];\n",
+      "        for (int i = position; i < textLen; i++) result[i + insertLen] = text[i];\n"
+    )
+  ),
+  # TextToPascal(): an empty text, or one that ends with an underscore.
+  list(
+    file = "rtext.c",
+    old = paste0(
+      "char *TextToPascal(const char *text)\n",
+      "{\n",
+      "    static char buffer[MAX_TEXT_BUFFER_LENGTH] = { 0 };\n",
+      "    memset(buffer, 0, MAX_TEXT_BUFFER_LENGTH);\n",
+      "\n",
+      "    if (text != NULL)\n",
+      "    {\n",
+      "        // Upper case first character\n",
+      "        if ((text[0] >= 'a') && (text[0] <= 'z')) buffer[0] = text[0] - 32;\n",
+      "        else buffer[0] = text[0];\n",
+      "\n",
+      "        // Check for next separator to upper case another character\n",
+      "        for (int i = 1, j = 1; (i < MAX_TEXT_BUFFER_LENGTH - 1) && (text[j] != '\\0'); i++, j++)\n",
+      "        {\n",
+      "            if (text[j] != '_') buffer[i] = text[j];\n",
+      "            else\n",
+      "            {\n",
+      "                j++;\n"
+    ),
+    new = paste0(
+      "char *TextToPascal(const char *text)\n",
+      "{\n",
+      "    static char buffer[MAX_TEXT_BUFFER_LENGTH] = { 0 };\n",
+      "    memset(buffer, 0, MAX_TEXT_BUFFER_LENGTH);\n",
+      "\n",
+      "    if ((text != NULL) && (text[0] != '\\0')) // [raylibr]\n",
+      "    {\n",
+      "        // Upper case first character\n",
+      "        if ((text[0] >= 'a') && (text[0] <= 'z')) buffer[0] = text[0] - 32;\n",
+      "        else buffer[0] = text[0];\n",
+      "\n",
+      "        // Check for next separator to upper case another character\n",
+      "        for (int i = 1, j = 1; (i < MAX_TEXT_BUFFER_LENGTH - 1) && (text[j] != '\\0'); i++, j++)\n",
+      "        {\n",
+      "            if (text[j] != '_') buffer[i] = text[j];\n",
+      "            else\n",
+      "            {\n",
+      "                while (text[j] == '_') j++;     // [raylibr]\n",
+      "                if (text[j] == '\\0') break;\n"
+    )
+  ),
+  # TextToCamel(): an empty text, or one that ends with an underscore.
+  list(
+    file = "rtext.c",
+    old = paste0(
+      "char *TextToCamel(const char *text)\n",
+      "{\n",
+      "    static char buffer[MAX_TEXT_BUFFER_LENGTH] = { 0 };\n",
+      "    memset(buffer, 0, MAX_TEXT_BUFFER_LENGTH);\n",
+      "\n",
+      "    if (text != NULL)\n",
+      "    {\n",
+      "        // Lower case first character\n",
+      "        if ((text[0] >= 'A') && (text[0] <= 'Z')) buffer[0] = text[0] + 32;\n",
+      "        else buffer[0] = text[0];\n",
+      "\n",
+      "        // Check for next separator to upper case another character\n",
+      "        for (int i = 1, j = 1; (i < MAX_TEXT_BUFFER_LENGTH - 1) && (text[j] != '\\0'); i++, j++)\n",
+      "        {\n",
+      "            if (text[j] != '_') buffer[i] = text[j];\n",
+      "            else\n",
+      "            {\n",
+      "                j++;\n"
+    ),
+    new = paste0(
+      "char *TextToCamel(const char *text)\n",
+      "{\n",
+      "    static char buffer[MAX_TEXT_BUFFER_LENGTH] = { 0 };\n",
+      "    memset(buffer, 0, MAX_TEXT_BUFFER_LENGTH);\n",
+      "\n",
+      "    if ((text != NULL) && (text[0] != '\\0')) // [raylibr]\n",
+      "    {\n",
+      "        // Lower case first character\n",
+      "        if ((text[0] >= 'A') && (text[0] <= 'Z')) buffer[0] = text[0] + 32;\n",
+      "        else buffer[0] = text[0];\n",
+      "\n",
+      "        // Check for next separator to upper case another character\n",
+      "        for (int i = 1, j = 1; (i < MAX_TEXT_BUFFER_LENGTH - 1) && (text[j] != '\\0'); i++, j++)\n",
+      "        {\n",
+      "            if (text[j] != '_') buffer[i] = text[j];\n",
+      "            else\n",
+      "            {\n",
+      "                while (text[j] == '_') j++;     // [raylibr]\n",
+      "                if (text[j] == '\\0') break;\n"
+    )
   )
 )
 

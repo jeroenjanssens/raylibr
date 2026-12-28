@@ -46,9 +46,11 @@ is_glyph_info <- function(x) {
 #' @eval .family_seealso("glyph_info")
 #'
 #' @examples
-#' gly <- glyph_info(0L, 0L, 0L, 0L, gen_image_color(200, 200, "blue"))
+#' img <- gen_image_color(200, 200, "blue")
+#' gly <- glyph_info(0L, 0L, 0L, 0L, img)
 #' gly$value
 #' gly$offset_x
+#' unload_image(img)
 #'
 #' @export
 glyph_info <- function(value, offset_x, offset_y, advance_x, image) {

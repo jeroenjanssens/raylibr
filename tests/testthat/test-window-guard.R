@@ -25,6 +25,7 @@ test_that("functions that don't need a window still work without one", {
   skip_if(is_window_ready())
   img <- gen_image_color(4L, 4L, "red")
   expect_true(is_image(img))
+  unload_image(img)
   expect_true(check_collision_recs(rectangle(0, 0, 10, 10), rectangle(5, 5, 10, 10)))
   expect_type(rl_get_version(), "integer")
   expect_type(rl_get_cull_distance_near(), "double")

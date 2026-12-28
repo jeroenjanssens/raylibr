@@ -7161,7 +7161,9 @@ load_image_from_screen <- function() {
 #' @eval .family_seealso("is_image_valid")
 #'
 #' @examples
-#' is_image_valid(gen_image_color(200, 200, "blue"))
+#' img <- gen_image_color(200, 200, "blue")
+#' is_image_valid(img)
+#' unload_image(img)
 #'
 #' @export
 is_image_valid <- function(image) {
@@ -7278,7 +7280,9 @@ export_image_as_code <- function(image, file_name) {
 #' @eval .family_seealso("gen_image_color")
 #'
 #' @examples
-#' gen_image_color(800L, 450L, "red")
+#' img <- gen_image_color(800L, 450L, "red")
+#' img
+#' unload_image(img)
 #'
 #' @export
 gen_image_color <- function(width, height, color) {
@@ -7309,7 +7313,9 @@ gen_image_color <- function(width, height, color) {
 #' @eval .family_seealso("gen_image_gradient_linear")
 #'
 #' @examples
-#' gen_image_gradient_linear(800L, 450L, 0L, "red", "red")
+#' img <- gen_image_gradient_linear(800L, 450L, 0L, "red", "blue")
+#' img
+#' unload_image(img)
 #'
 #' @export
 gen_image_gradient_linear <- function(width, height, direction, start, end) {
@@ -7342,7 +7348,9 @@ gen_image_gradient_linear <- function(width, height, direction, start, end) {
 #' @eval .family_seealso("gen_image_gradient_radial")
 #'
 #' @examples
-#' gen_image_gradient_radial(800L, 450L, 0.0, "red", "red")
+#' img <- gen_image_gradient_radial(800L, 450L, 0.0, "red", "blue")
+#' img
+#' unload_image(img)
 #'
 #' @export
 gen_image_gradient_radial <- function(width, height, density, inner, outer) {
@@ -7375,7 +7383,9 @@ gen_image_gradient_radial <- function(width, height, density, inner, outer) {
 #' @eval .family_seealso("gen_image_gradient_square")
 #'
 #' @examples
-#' gen_image_gradient_square(800L, 450L, 0.0, "red", "red")
+#' img <- gen_image_gradient_square(800L, 450L, 0.0, "red", "blue")
+#' img
+#' unload_image(img)
 #'
 #' @export
 gen_image_gradient_square <- function(width, height, density, inner, outer) {
@@ -7409,7 +7419,9 @@ gen_image_gradient_square <- function(width, height, density, inner, outer) {
 #' @eval .family_seealso("gen_image_checked")
 #'
 #' @examples
-#' gen_image_checked(800L, 450L, 40L, 40L, "red", "red")
+#' img <- gen_image_checked(800L, 450L, 40L, 40L, "red", "white")
+#' img
+#' unload_image(img)
 #'
 #' @export
 gen_image_checked <- function(width, height, checks_x, checks_y, col1, col2) {
@@ -7443,7 +7455,9 @@ gen_image_checked <- function(width, height, checks_x, checks_y, col1, col2) {
 #' @eval .family_seealso("gen_image_white_noise")
 #'
 #' @examples
-#' gen_image_white_noise(800L, 450L, 0.0)
+#' img <- gen_image_white_noise(800L, 450L, 0.5)
+#' img
+#' unload_image(img)
 #'
 #' @export
 gen_image_white_noise <- function(width, height, factor) {
@@ -7474,7 +7488,9 @@ gen_image_white_noise <- function(width, height, factor) {
 #' @eval .family_seealso("gen_image_perlin_noise")
 #'
 #' @examples
-#' gen_image_perlin_noise(800L, 450L, 0L, 0L, 1.0)
+#' img <- gen_image_perlin_noise(800L, 450L, 0L, 0L, 1.0)
+#' img
+#' unload_image(img)
 #'
 #' @export
 gen_image_perlin_noise <- function(width, height, offset_x, offset_y, scale) {
@@ -7505,7 +7521,9 @@ gen_image_perlin_noise <- function(width, height, offset_x, offset_y, scale) {
 #' @eval .family_seealso("gen_image_cellular")
 #'
 #' @examples
-#' gen_image_cellular(800L, 450L, 32L)
+#' img <- gen_image_cellular(800L, 450L, 32L)
+#' img
+#' unload_image(img)
 #'
 #' @export
 gen_image_cellular <- function(width, height, tile_size) {
@@ -7568,7 +7586,11 @@ gen_image_text <- function(width, height, text) {
 #' @eval .family_seealso("image_copy")
 #'
 #' @examples
-#' image_copy(gen_image_color(200, 200, "blue"))
+#' img <- gen_image_color(200, 200, "blue")
+#' new <- image_copy(img)
+#' new
+#' unload_image(new)
+#' unload_image(img)
 #'
 #' @export
 image_copy <- function(image) {
@@ -7594,7 +7616,11 @@ image_copy <- function(image) {
 #' @eval .family_seealso("image_from_image")
 #'
 #' @examples
-#' image_from_image(gen_image_color(200, 200, "blue"), rectangle(10, 10, 200, 100))
+#' img <- gen_image_color(200, 200, "blue")
+#' new <- image_from_image(img, rectangle(10, 10, 100, 50))
+#' new
+#' unload_image(new)
+#' unload_image(img)
 #'
 #' @export
 image_from_image <- function(image, rec) {
@@ -7621,7 +7647,11 @@ image_from_image <- function(image, rec) {
 #' @eval .family_seealso("image_from_channel")
 #'
 #' @examples
-#' image_from_channel(gen_image_color(200, 200, "blue"), 0L)
+#' img <- gen_image_color(200, 200, "blue")
+#' new <- image_from_channel(img, 0L)
+#' new
+#' unload_image(new)
+#' unload_image(img)
 #'
 #' @export
 image_from_channel <- function(image, selected_channel) {
@@ -7724,7 +7754,9 @@ image_text_ex <- function(font, text, font_size, spacing, tint) {
 #' @eval .family_seealso("get_image_alpha_border")
 #'
 #' @examples
-#' get_image_alpha_border(gen_image_color(200, 200, "blue"), 0.0)
+#' img <- gen_image_color(200, 200, "blue")
+#' get_image_alpha_border(img, 0.0)
+#' unload_image(img)
 #'
 #' @export
 get_image_alpha_border <- function(image, threshold) {
@@ -7752,7 +7784,9 @@ get_image_alpha_border <- function(image, threshold) {
 #' @eval .family_seealso("get_image_color")
 #'
 #' @examples
-#' get_image_color(gen_image_color(200, 200, "blue"), 100L, 100L)
+#' img <- gen_image_color(200, 200, "blue")
+#' get_image_color(img, 100L, 100L)
+#' unload_image(img)
 #'
 #' @export
 get_image_color <- function(image, x, y) {

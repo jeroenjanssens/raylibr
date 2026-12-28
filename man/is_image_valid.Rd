@@ -22,7 +22,9 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-is_image_valid(gen_image_color(200, 200, "blue"))
+img <- gen_image_color(200, 200, "blue")
+is_image_valid(img)
+unload_image(img)
 
 }
 \seealso{

@@ -26,7 +26,9 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-gen_image_white_noise(800L, 450L, 0.0)
+img <- gen_image_white_noise(800L, 450L, 0.5)
+img
+unload_image(img)
 
 }
 \seealso{

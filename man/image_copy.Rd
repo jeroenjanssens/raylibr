@@ -22,7 +22,11 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-image_copy(gen_image_color(200, 200, "blue"))
+img <- gen_image_color(200, 200, "blue")
+new <- image_copy(img)
+new
+unload_image(new)
+unload_image(img)
 
 }
 \seealso{

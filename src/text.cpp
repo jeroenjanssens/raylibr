@@ -157,8 +157,12 @@ const char * text_replace_(const char * text, const char * search, const char * 
 }
 
 // [[Rcpp::export]]
-const char * text_replace_alloc_(const char * text, const char * search, const char * replacement) {
-  return TextReplaceAlloc(text, search, replacement);
+SEXP text_replace_alloc_(const char * text, const char * search, const char * replacement) {
+  char *text_ptr = TextReplaceAlloc(text, search, replacement);
+  SEXP result = PROTECT(Rcpp::wrap((const char *)text_ptr));  // NULL if there is no text
+  MemFree(text_ptr);
+  UNPROTECT(1);
+  return result;
 }
 
 // [[Rcpp::export]]
@@ -167,8 +171,12 @@ const char * text_replace_between_(const char * text, const char * begin, const 
 }
 
 // [[Rcpp::export]]
-const char * text_replace_between_alloc_(const char * text, const char * begin, const char * end, const char * replacement) {
-  return TextReplaceBetweenAlloc(text, begin, end, replacement);
+SEXP text_replace_between_alloc_(const char * text, const char * begin, const char * end, const char * replacement) {
+  char *text_ptr = TextReplaceBetweenAlloc(text, begin, end, replacement);
+  SEXP result = PROTECT(Rcpp::wrap((const char *)text_ptr));  // NULL if there is no text
+  MemFree(text_ptr);
+  UNPROTECT(1);
+  return result;
 }
 
 // [[Rcpp::export]]
@@ -177,8 +185,12 @@ const char * text_insert_(const char * text, const char * insert, int position) 
 }
 
 // [[Rcpp::export]]
-const char * text_insert_alloc_(const char * text, const char * insert, int position) {
-  return TextInsertAlloc(text, insert, position);
+SEXP text_insert_alloc_(const char * text, const char * insert, int position) {
+  char *text_ptr = TextInsertAlloc(text, insert, position);
+  SEXP result = PROTECT(Rcpp::wrap((const char *)text_ptr));  // NULL if there is no text
+  MemFree(text_ptr);
+  UNPROTECT(1);
+  return result;
 }
 
 // [[Rcpp::export]]
