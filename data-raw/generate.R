@@ -662,6 +662,12 @@ post_call_cpp <- list(
   InitWindow = "  GuiSetFont(GetFontDefault());"
 )
 
+# Raylib functions that return a newly allocated string. Rcpp copies it into an
+# R string, so the wrapper frees the original.
+returns_allocated_string <- c(
+  "LoadFileText", "TextReplaceAlloc", "TextReplaceBetweenAlloc", "TextInsertAlloc"
+)
+
 # Whether a function's generated example can run anywhere, including on CRAN:
 # it needs no window, has no side effects (files, audio devices, global
 # settings that would affect later examples, network, clipboard), and its
@@ -1016,11 +1022,22 @@ generate_function_cpp <- function(func_row) {
     call_str <- paste(call_args, collapse = ", ")
   }
 
+  allocated_string <- name %in% returns_allocated_string
+  if (allocated_string) cpp_ret <- "SEXP"
+
   lines <- c(
     "// [[Rcpp::export]]",
     paste0(cpp_ret, " ", snake, "_(", param_str, ") {"),
     window_guard(name, snake),
-    if (is.null(post_call_cpp[[name]])) {
+    if (allocated_string) {
+      c(
+        paste0("  char *text_ptr = ", name, "(", call_str, ");"),
+        "  SEXP result = PROTECT(Rcpp::wrap((const char *)text_ptr));  // NULL if there is no text",
+        "  MemFree(text_ptr);",
+        "  UNPROTECT(1);",
+        "  return result;"
+      )
+    } else if (is.null(post_call_cpp[[name]])) {
       paste0("  return ", name, "(", call_str, ");")
     } else {
       c(paste0("  ", name, "(", call_str, ");"), post_call_cpp[[name]])
@@ -1365,10 +1382,18 @@ generate_struct_r <- function(struct_row) {
   show_fields <- field_snakes[c(1, min(2, length(field_snakes)))]
   show_fields <- unique(show_fields)
   lines <- c(lines, "#' @examples")
+  # Images have to be unloaded, so create them separately
+  image_value <- get_example_value("Image")
+  has_image <- grepl(image_value, ctor_call, fixed = TRUE)
+  if (has_image) {
+    lines <- c(lines, paste0("#' img <- ", image_value))
+    ctor_call <- sub(image_value, "img", ctor_call, fixed = TRUE)
+  }
   lines <- c(lines, paste0("#' ", var_name, " <- ", ctor_call))
   for (sf in show_fields) {
     lines <- c(lines, paste0("#' ", var_name, "$", sf))
   }
+  if (has_image) lines <- c(lines, "#' unload_image(img)")
   lines <- c(lines, "#'")
   lines <- c(lines, "#' @export")
 

@@ -24,7 +24,9 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-get_image_alpha_border(gen_image_color(200, 200, "blue"), 0.0)
+img <- gen_image_color(200, 200, "blue")
+get_image_alpha_border(img, 0.0)
+unload_image(img)
 
 }
 \seealso{

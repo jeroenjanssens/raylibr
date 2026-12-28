@@ -24,7 +24,11 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-image_from_channel(gen_image_color(200, 200, "blue"), 0L)
+img <- gen_image_color(200, 200, "blue")
+new <- image_from_channel(img, 0L)
+new
+unload_image(new)
+unload_image(img)
 
 }
 \seealso{

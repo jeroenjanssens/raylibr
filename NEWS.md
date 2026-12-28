@@ -1,10 +1,21 @@
-# raylibr (development version)
+# raylibr 6.0.8
 
 * The package's compiled routines can now only be called through their
   registered symbols (`R_forceSymbols()`), as CRAN's checks ask for.
 
 * `raylibr_resource()` now tries a download three times before it gives up,
   and its error message says why the download failed.
+
+* `text_insert()` and `text_insert_alloc()` no longer lose the text after
+  `position` and read outside the text (found by CRAN's valgrind check).
+  `text_subtext()`, `text_remove_spaces()`, `text_replace_between()`,
+  `text_to_pascal()` and `text_to_camel()` no longer access memory outside
+  the text or their buffer. These are bugs in Raylib 6.0 that have been fixed
+  in its development version.
+
+* `load_file_text()`, `text_insert_alloc()`, `text_replace_alloc()` and
+  `text_replace_between_alloc()` no longer leak memory, and the examples
+  unload the images they create.
 
 # raylibr 6.0.7
 

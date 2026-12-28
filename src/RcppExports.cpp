@@ -1522,7 +1522,7 @@ BEGIN_RCPP
 END_RCPP
 }
 // load_file_text_
-const char * load_file_text_(const char * file_name);
+SEXP load_file_text_(const char * file_name);
 RcppExport SEXP _raylibr_load_file_text_(SEXP file_nameSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -10892,7 +10892,7 @@ BEGIN_RCPP
 END_RCPP
 }
 // text_replace_alloc_
-const char * text_replace_alloc_(const char * text, const char * search, const char * replacement);
+SEXP text_replace_alloc_(const char * text, const char * search, const char * replacement);
 RcppExport SEXP _raylibr_text_replace_alloc_(SEXP textSEXP, SEXP searchSEXP, SEXP replacementSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -10919,7 +10919,7 @@ BEGIN_RCPP
 END_RCPP
 }
 // text_replace_between_alloc_
-const char * text_replace_between_alloc_(const char * text, const char * begin, const char * end, const char * replacement);
+SEXP text_replace_between_alloc_(const char * text, const char * begin, const char * end, const char * replacement);
 RcppExport SEXP _raylibr_text_replace_between_alloc_(SEXP textSEXP, SEXP beginSEXP, SEXP endSEXP, SEXP replacementSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
@@ -10946,7 +10946,7 @@ BEGIN_RCPP
 END_RCPP
 }
 // text_insert_alloc_
-const char * text_insert_alloc_(const char * text, const char * insert, int position);
+SEXP text_insert_alloc_(const char * text, const char * insert, int position);
 RcppExport SEXP _raylibr_text_insert_alloc_(SEXP textSEXP, SEXP insertSEXP, SEXP positionSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;

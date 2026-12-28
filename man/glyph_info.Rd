@@ -36,9 +36,11 @@ This class has been auto-generated from the following Raylib struct definition:
 }\if{html}{\out{</div>}}
 }
 \examples{
-gly <- glyph_info(0L, 0L, 0L, 0L, gen_image_color(200, 200, "blue"))
+img <- gen_image_color(200, 200, "blue")
+gly <- glyph_info(0L, 0L, 0L, 0L, img)
 gly$value
 gly$offset_x
+unload_image(img)
 
 }
 \seealso{

@@ -525,8 +525,12 @@ void set_trace_log_level_(int log_level) {
 }
 
 // [[Rcpp::export]]
-const char * load_file_text_(const char * file_name) {
-  return LoadFileText(file_name);
+SEXP load_file_text_(const char * file_name) {
+  char *text_ptr = LoadFileText(file_name);
+  SEXP result = PROTECT(Rcpp::wrap((const char *)text_ptr));  // NULL if there is no text
+  MemFree(text_ptr);
+  UNPROTECT(1);
+  return result;
 }
 
 // [[Rcpp::export]]

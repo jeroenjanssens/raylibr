@@ -26,7 +26,9 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-get_image_color(gen_image_color(200, 200, "blue"), 100L, 100L)
+img <- gen_image_color(200, 200, "blue")
+get_image_color(img, 100L, 100L)
+unload_image(img)
 
 }
 \seealso{

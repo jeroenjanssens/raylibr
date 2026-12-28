@@ -30,7 +30,9 @@ This function has been auto-generated from the following Raylib function definit
 }\if{html}{\out{</div>}}
 }
 \examples{
-gen_image_perlin_noise(800L, 450L, 0L, 0L, 1.0)
+img <- gen_image_perlin_noise(800L, 450L, 0L, 0L, 1.0)
+img
+unload_image(img)
 
 }
 \seealso{
