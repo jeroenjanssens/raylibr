@@ -485,6 +485,58 @@ raylibr_screenshot_3d <- function(draw, width = 640L, height = 480L) {
   img
 }
 
+#' Image properties
+#'
+#' Get the width and height of an image in pixels, its number of mipmaps, or its
+#' pixel format. They can't be set: use functions such as [image_resize()],
+#' [image_mipmaps()] and [image_format()] instead.
+#'
+#' @param x An image.
+#' @param name,i The name of the property: `"width"`, `"height"`, `"mipmaps"` or
+#'   `"format"`.
+#'
+#' @return An integer. See [image_format()] for the meaning of the formats.
+#'
+#' @examples
+#' img <- gen_image_color(200L, 100L, "steelblue")
+#' img$width
+#' image_rotate_cw(img)
+#' img$width
+#' unload_image(img)
+#'
+#' @name image_properties
+NULL
+
+#' @rdname image_properties
+#' @export
+`$.image` <- function(x, name) {
+  if (typeof(x) != "externalptr") return(NextMethod())
+  image_property(x, name)
+}
+
+#' @rdname image_properties
+#' @export
+`[[.image` <- function(x, i) {
+  if (typeof(x) != "externalptr") return(NextMethod())
+  image_property(x, i)
+}
+
+#' @export
+`$<-.image` <- function(x, name, value) {
+  if (typeof(x) != "externalptr") return(NextMethod())
+  abort("The properties of an image can't be set. Use a function such as `image_resize()`.", call = NULL)
+}
+
+image_property <- function(x, name) {
+  switch(as.character(name)[1],
+    width = image_get_width_(x),
+    height = image_get_height_(x),
+    mipmaps = image_get_mipmaps_(x),
+    format = image_get_format_(x),
+    abort(paste0("`image` has no property ", name, "."), call = NULL)
+  )
+}
+
 #' @importFrom grDevices as.raster
 #' @export
 print.image <- function(x, ...) {
@@ -1000,68 +1052,125 @@ upload_mesh <- function(mesh, dynamic) {
   invisible(mesh)
 }
 
-# --- Image drawing with mutation ----------------------------------------------
+# --- Changing images in place -------------------------------------------------
 
-#' Image draw line ex
+#' Image Draw Line Strip
 #'
-#' Draw line within an image (Vector version). Modifies the image in place.
+#' Draw connected lines within an image. Changes the image in place.
 #'
 #' @param dst An image.
-#' @param start A numeric vector of length 2.
-#' @param end A numeric vector of length 2.
-#' @param thick An integer. Line thickness.
+#' @param points A numeric matrix with 2 columns (x, y): one row per point.
 #' @param color A color.
 #'
-#' @return `dst`, invisibly. The image is modified in place, so the result
-#'   does not need to be assigned.
+#' @return `dst`, invisibly. The image is changed in place, so the result
+#'   doesn't need to be assigned. Use [image_copy()] first to keep the original.
 #'
-#' @eval .family_seealso("image_draw_line_ex")
-#'
-#' @examples
-#' img <- gen_image_color(100L, 100L, "white")
-#' image_draw_line_ex(img, c(10, 10), c(90, 90), 5L, "red")
-#' img
-#' unload_image(img)
-#'
-#' @export
-image_draw_line_ex <- function(dst, start, end, thick, color) {
-  if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
-  if (!is_vector_2(start)) abort(paste0('`start` must be a numeric vector of length 2, not ', friendly_typeof(start), '.'), call = NULL)
-  if (!is_vector_2(end)) abort(paste0('`end` must be a numeric vector of length 2, not ', friendly_typeof(end), '.'), call = NULL)
-  image_draw_line_ex_(dst, start, end, thick, as_color(color))
-  invisible(dst)
-}
-
-#' Image draw triangle
-#'
-#' Draw triangle within an image. Modifies the image in place.
-#'
-#' @param dst An image.
-#' @param v1 A numeric vector of length 2.
-#' @param v2 A numeric vector of length 2.
-#' @param v3 A numeric vector of length 2.
-#' @param color A color.
-#'
-#' @return `dst`, invisibly. The image is modified in place, so the result
-#'   does not need to be assigned.
-#'
-#' @eval .family_seealso("image_draw_triangle")
+#' @eval .family_seealso("image_draw_line_strip")
 #'
 #' @examples
 #' img <- gen_image_color(200L, 200L, "white")
-#' # Vertices in counter-clockwise order
-#' image_draw_triangle(img, c(100, 10), c(10, 190), c(190, 190), "blue")
+#' image_draw_line_strip(img, rbind(c(10, 190), c(70, 40), c(130, 150), c(190, 10)), "red")
 #' img
 #' unload_image(img)
 #'
 #' @export
-image_draw_triangle <- function(dst, v1, v2, v3, color) {
+image_draw_line_strip <- function(dst, points, color) {
   if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
-  if (!is_vector_2(v1)) abort(paste0('`v1` must be a numeric vector of length 2, not ', friendly_typeof(v1), '.'), call = NULL)
-  if (!is_vector_2(v2)) abort(paste0('`v2` must be a numeric vector of length 2, not ', friendly_typeof(v2), '.'), call = NULL)
-  if (!is_vector_2(v3)) abort(paste0('`v3` must be a numeric vector of length 2, not ', friendly_typeof(v3), '.'), call = NULL)
-  image_draw_triangle_(dst, v1, v2, v3, as_color(color))
+  if (!is.matrix(points) || !is.numeric(points) || ncol(points) != 2) {
+    abort("`points` must be a numeric matrix with 2 columns (x, y).", call = NULL)
+  }
+  image_draw_line_strip_(dst, points, as_color(color))
   invisible(dst)
+}
+
+#' Image Draw Triangle Fan
+#'
+#' Draw a triangle fan within an image. The first point is shared by all triangles. Changes the image in place.
+#'
+#' @param dst An image.
+#' @param points A numeric matrix with 2 columns (x, y): one row per point.
+#' @param color A color.
+#'
+#' @return `dst`, invisibly. The image is changed in place, so the result
+#'   doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @eval .family_seealso("image_draw_triangle_fan")
+#'
+#' @examples
+#' img <- gen_image_color(200L, 200L, "white")
+#' image_draw_triangle_fan(img, rbind(c(100, 180), c(180, 100), c(100, 20), c(20, 100)), "blue")
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_draw_triangle_fan <- function(dst, points, color) {
+  if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+  if (!is.matrix(points) || !is.numeric(points) || ncol(points) != 2) {
+    abort("`points` must be a numeric matrix with 2 columns (x, y).", call = NULL)
+  }
+  image_draw_triangle_fan_(dst, points, as_color(color))
+  invisible(dst)
+}
+
+#' Image Draw Triangle Strip
+#'
+#' Draw a triangle strip within an image. Each point after the second adds a
+#' triangle. Changes the image in place.
+#'
+#' @param dst An image.
+#' @param points A numeric matrix with 2 columns (x, y): one row per point.
+#' @param color A color.
+#'
+#' @return `dst`, invisibly. The image is changed in place, so the result
+#'   doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @eval .family_seealso("image_draw_triangle_strip")
+#'
+#' @examples
+#' img <- gen_image_color(200L, 200L, "white")
+#' image_draw_triangle_strip(img, rbind(c(20, 20), c(20, 180), c(100, 20), c(180, 180)), "blue")
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_draw_triangle_strip <- function(dst, points, color) {
+  if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+  if (!is.matrix(points) || !is.numeric(points) || ncol(points) != 2) {
+    abort("`points` must be a numeric matrix with 2 columns (x, y).", call = NULL)
+  }
+  image_draw_triangle_strip_(dst, points, as_color(color))
+  invisible(dst)
+}
+
+#' Image Kernel Convolution
+#'
+#' Apply a square convolution kernel to an image, for example to sharpen it or to
+#' find edges. Changes the image in place.
+#'
+#' @param image An image.
+#' @param kernel A square numeric matrix. Raylib also applies it to the alpha
+#'   channel, so use a kernel whose values add up to 1 to keep an image opaque.
+#'
+#' @return `image`, invisibly. The image is changed in place, so the result
+#'   doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @eval .family_seealso("image_kernel_convolution")
+#'
+#' @examples
+#' img <- gen_image_checked(200L, 200L, 50L, 50L, "steelblue", "white")
+#' sharpen <- rbind(c(0, -1, 0), c(-1, 5, -1), c(0, -1, 0))
+#' image_kernel_convolution(img, sharpen)
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_kernel_convolution <- function(image, kernel) {
+  if (!is_image(image)) abort(paste0('`image` must be an image, not ', friendly_typeof(image), '.'), call = NULL)
+  if (!is.matrix(kernel) || !is.numeric(kernel) || nrow(kernel) != ncol(kernel) || nrow(kernel) < 1) {
+    abort("`kernel` must be a square numeric matrix.", call = NULL)
+  }
+  image_kernel_convolution_(image, kernel)
+  invisible(image)
 }
 
 # --- Matrix array function ----------------------------------------------------

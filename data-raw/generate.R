@@ -96,6 +96,8 @@ type_map <- list(
   "Matrix"         = list(cpp = "RaylibMatrix",  check = "is_raylib_matrix",     label = "A 4x4 numeric matrix"),
   "Rectangle"      = list(cpp = "Rectangle",     check = "is_rectangle",         label = "A rectangle"),
   "Image"          = list(cpp = "Image",         check = "is_image",             label = "An image"),
+  # The image itself, which the function changes in place; see image_checks
+  "Image *"        = list(cpp = "SEXP",          check = "is_image",             label = "An image"),
   "Texture2D"      = list(cpp = "Texture2D",     check = "is_texture",           label = "A texture"),
   "Texture"        = list(cpp = "Texture2D",     check = "is_texture",           label = "A texture"),
   "RenderTexture2D"= list(cpp = "RenderTexture2D", check = "is_render_texture",  label = "A render texture"),
@@ -203,11 +205,14 @@ void_return_text <- function(cname, param_names) {
   }
 }
 
-return_lines <- function(snake, cname, ret_type, param_names = character(0)) {
+return_lines <- function(snake, cname, ret_type, param_names = character(0), image_param = NULL) {
   i <- match(snake, return_values$name)
   if (!is.na(i)) {
     assign(snake, TRUE, envir = values_used)
     text <- return_values$value[i]
+  } else if (!is.null(image_param)) {
+    text <- paste0("`", image_param, "`, invisibly. The image is changed in place, so the result ",
+                   "doesn't need to be assigned. Use [image_copy()] first to keep the original.")
   } else if (ret_type == "void") {
     text <- void_return_text(cname, param_names)
   } else {
@@ -473,7 +478,6 @@ skip_functions <- c(
   "WaveCrop", "WaveFormat",
   "SetMaterialTexture", "SetModelMeshMaterial",
   "GenMeshTangents", "UploadMesh",
-  "ImageDrawLineEx", "ImageDrawTriangle",
   "DrawMeshInstanced",
   # Callback / function pointer params (can't wrap)
   "SetTraceLogCallback", "SetLoadFileDataCallback", "SetSaveFileDataCallback",
@@ -507,9 +511,11 @@ skip_functions <- c(
   "UpdateMeshBuffer",
   "LoadModelAnimations", "UnloadModelAnimations",
   "UpdateModelAnimationBones",
+  # Manually handled in R/extra.R: arguments that are lists of points or a kernel
   "ImageKernelConvolution",
-  "ImageDrawTriangleGradient", "ImageDrawTriangleLines",
-  "ImageDrawTriangleLinesEx", "ImageDrawTriangleFan", "ImageDrawTriangleStrip",
+  "ImageDrawLineStrip", "ImageDrawTriangleFan", "ImageDrawTriangleStrip",
+  # Does nothing yet in Raylib 6.2 (its body is only a TODO)
+  "ImageDrawTextPro",
   "LoadWaveSamples", "UnloadWaveSamples",
   "GetWindowHandle",
   "DrawModelPoints",
@@ -581,7 +587,7 @@ module_map <- list(
               "CheckCollision", "GetCollision"),
   textures= c("LoadImage", "UnloadImage", "ExportImage", "IsImage",
               "GenImage", "ImageCopy", "ImageFrom", "ImageTo",
-              "ImageFormat", "ImageAlpha", "ImageResize", "ImageFlip",
+              "ImageFormat", "ImageCrop", "ImageBlur", "ImageAlpha", "ImageResize", "ImageFlip",
               "ImageRotate", "ImageColor", "ImageMipmaps", "ImageDither",
               "ImageClear", "ImageDraw", "GetImage", "ImageBorder",
               "LoadTexture", "UnloadTexture", "IsTexture", "UpdateTexture",
@@ -709,7 +715,7 @@ needs_window <- function(cname) {
     "^GenTextureMipmaps$", "^LoadImageFrom(Screen|Texture)$",
     "^(Load|Unload)Shader", "^SetShaderValue", "^GetShaderLocation",
     "^GenMesh", "^UploadMesh$", "^UnloadMesh$", "^(Load|Unload)Model", "^LoadMaterialDefault$",
-    "^UnloadMaterial$", "^(Load|Unload)Font", "^ExportFontAsCode$", "^GetGlyph", "^ImageText",
+    "^UnloadMaterial$", "^(Load|Unload)Font", "^ExportFontAsCode$", "^GetGlyph", "^ImageText", "^ImageDrawText",
     "^(Load|Unload)VrStereoConfig$",
     "^rl(?!(GetVersion|GetPixelFormatName|GetCullDistanceNear|GetCullDistanceFar)$)",
     "^Gui(?!(Enable|Disable|Lock|Unlock|IsLocked|SetAlpha|SetState|GetState|SetFont|GetFont|SetStyle|GetStyle|LoadStyle|EnableTooltip|DisableTooltip|SetTooltip|IconText|SetIconScale|GetIcons|LoadIcons))"
@@ -722,6 +728,81 @@ post_call_cpp <- list(
   # raygui keeps the font of the previous window, whose texture and glyph
   # data are freed by CloseWindow(), so text disappears or R crashes
   InitWindow = "  GuiSetFont(GetFontDefault());"
+)
+
+# Functions that change an image in place take an `Image *`. Their wrappers get
+# the image with raylibr_image_ptr(), check that the numbers are in range, and run
+# the C++ below, because Raylib doesn't check everything that would make it
+# access memory outside the image. The checks are in src/image_checks.cpp.
+image_checks <- list(
+  ImageFormat       = "  raylibr_check_format(image_ptr, new_format);",
+  ImageCrop         = "  crop = raylibr_check_crop(image_ptr, crop);",
+  ImageBlurGaussian = "  raylibr_check_blur(image_ptr, blur_size);",
+  ImageDither       = "  raylibr_check_dither(r_bpp, g_bpp, b_bpp, a_bpp);",
+  ImageToPOT        = "  raylibr_check_pot(image_ptr);",
+  ImageRotate       = "  raylibr_check_rotate(image_ptr);",
+  ImageMipmaps      = "  raylibr_check_mipmaps(image_ptr);",
+  ImageResize       = "  raylibr_check_size(image_ptr, new_width, new_height);",
+  ImageResizeNN     = "  raylibr_check_size(image_ptr, new_width, new_height);",
+  ImageResizeCanvas = "  raylibr_check_canvas(image_ptr, new_width, new_height, offset_x, offset_y);",
+  ImageDrawText     = "  if (font_size < 1) stop(\"`font_size` must be at least 1.\");",
+  ImageDrawTextEx   = "  raylibr_check_text(font, text, font_size, spacing);",
+  # Doesn't change an image, but draws the text the same way
+  ImageTextEx       = "  raylibr_check_text(font, text, font_size, spacing);",
+  ImageDrawImage    = c(
+    "  Rectangle src_rec = {0, 0, (float)src.width, (float)src.height};",
+    "  Rectangle dst_rec = {(float)pos_x, (float)pos_y, src_rec.width, src_rec.height};",
+    "  if (!raylibr_image_visible(dst_ptr, src, src_rec, dst_rec)) return;"
+  ),
+  ImageDrawImageRec = c(
+    "  Rectangle dst_rec = {position.x, position.y, src_rec.width, src_rec.height};",
+    "  if (!raylibr_image_visible(dst_ptr, src, src_rec, dst_rec)) return;"
+  ),
+  ImageDrawImagePro = "  if (!raylibr_image_visible(dst_ptr, src, src_rec, dst_rec)) return;"
+)
+keeps_mipmaps <- c("ImageFormat", "ImageMipmaps")
+changes_size <- c("ImageToPOT", "ImageCrop", "ImageAlphaCrop", "ImageResize", "ImageResizeNN",
+                  "ImageResizeCanvas", "ImageRotate", "ImageRotateCW", "ImageRotateCCW")
+
+changes_image <- function(params) {
+  !is.null(params) && "Image *" %in% params$type
+}
+
+image_check_lines <- function(name, params) {
+  if (!changes_image(params)) return(image_checks[[name]])
+  arg <- field_to_snake(params$name)
+  is_ptr <- params$type == "Image *"
+  is_image <- params$type == "Image"
+  is_num <- params$type %in% c("int", "float", "Vector2", "Rectangle")
+  c(
+    paste0("  Image *", arg[is_ptr], "_ptr = raylibr_image_ptr(", arg[is_ptr], ', "', arg[is_ptr], '"',
+           if (name %in% keeps_mipmaps) ", true", ");"),
+    if (any(is_image)) c(
+      paste0("  raylibr_check_image(", arg[is_image], ', "', arg[is_image], '");'),
+      paste0("  ", arg[is_image], ".mipmaps = 1;")
+    ),
+    if (any(is_num)) paste0("  raylibr_check_number(", arg[is_num], ', "', arg[is_num], '");'),
+    image_checks[[name]],
+    if (name %in% changes_size) paste0("  raylibr_drop_display_size(", arg[is_ptr], ");")
+  )
+}
+
+# Extra information for the help pages of some functions
+function_details <- list(
+  ImageFormat = paste(
+    "The formats are: 1 (gray), 2 (gray and alpha), 3 (R5G6B5), 4 (R8G8B8),",
+    "5 (R5G5B5A1), 6 (R4G4B4A4), 7 (R8G8B8A8, the format of generated images),",
+    "8 (R32), 9 (R32G32B32), 10 (R32G32B32A32), 11 (R16), 12 (R16G16B16) and",
+    "13 (R16G16B16A16)."
+  ),
+  ImageDither = paste(
+    "The numbers of bits per channel must be 5, 6, 5 and 0, or 5, 5, 5 and 1,",
+    "or 4, 4, 4 and 4."
+  ),
+  ImageDrawImagePro = paste(
+    "Raylib 6.2 ignores `origin` and `rotation`. Use [image_draw_image_ex()] to",
+    "draw a rotated image."
+  )
 )
 
 # Raylib functions that return a newly allocated string. Rcpp copies it into an
@@ -1078,6 +1159,8 @@ generate_function_cpp <- function(func_row) {
     param_str <- paste(cpp_types, param_names, collapse = ", ")
     call_args <- param_names
     nullable <- params$name %in% null_if_empty_params[[name]]
+    is_ptr <- params$type == "Image *"
+    call_args[is_ptr] <- paste0(param_names[is_ptr], "_ptr")
     call_args[nullable] <- sprintf("(%s[0] ? %s : nullptr)", param_names[nullable], param_names[nullable])
     call_str <- paste(in_c_order(call_args, params), collapse = ", ")
   }
@@ -1091,6 +1174,7 @@ generate_function_cpp <- function(func_row) {
     "// [[Rcpp::export]]",
     paste0(cpp_ret, " ", snake, "_(", param_str, ") {"),
     window_guard(name, snake),
+    image_check_lines(name, params),
     if (allocated_string) {
       c(
         paste0("  char *text_ptr = ", name, "(", call_str, ");"),
@@ -1126,24 +1210,38 @@ generate_function_cpp_vectorized <- function(func_row) {
   vec_types <- sapply(params$type, get_vec_cpp_type)
   param_str <- paste(vec_types, param_names, collapse = ", ")
 
-  first_type <- params$type[1]
+  # The functions that draw on an image draw everything on the same one
+  is_ptr <- params$type == "Image *"
+  vec_types[is_ptr] <- "SEXP"
+  param_str <- paste(vec_types, param_names, collapse = ", ")
+  first <- which(!is_ptr & params$type != "Image")[1]
+  first_type <- params$type[first]
   if (first_type %in% c("Vector2", "Vector3", "Vector4", "Quaternion")) {
-    loop_bound <- paste0(param_names[1], ".nrow()")
+    loop_bound <- paste0(param_names[first], ".nrow()")
   } else {
-    loop_bound <- paste0(param_names[1], ".length()")
+    loop_bound <- paste0(param_names[first], ".length()")
   }
 
   call_args <- sapply(seq_len(nrow(params)), function(i) {
-    get_vec_index_expr(params$type[i], param_names[i])
+    if (is_ptr[i]) {
+      param_names[i]
+    } else if (any(is_ptr) && params$type[i] == "int") {
+      paste0("raylibr_as_int(", param_names[i], '[i], "', param_names[i], '")')
+    } else {
+      get_vec_index_expr(params$type[i], param_names[i])
+    }
   })
-  call_str <- paste(in_c_order(call_args, params), collapse = ", ")
+  # For an image, call the wrapper, which has the checks
+  call_name <- if (any(is_ptr)) paste0(snake, "_") else name
+  if (!any(is_ptr)) call_args <- in_c_order(call_args, params)
+  call_str <- paste(call_args, collapse = ", ")
 
   lines <- c(
     "// [[Rcpp::export]]",
     paste0("void ", snake, "_vectorized_(", param_str, ") {"),
     window_guard(name, snake),
     paste0("  for (int i = 0; i < ", loop_bound, "; i++) {"),
-    paste0("    ", name, "(", call_str, ");"),
+    paste0("    ", call_name, "(", call_str, ");"),
     "  }",
     "}"
   )
@@ -1153,6 +1251,13 @@ generate_function_cpp_vectorized <- function(func_row) {
 
 
 # --- Generate R function wrappers --------------------------------------------
+
+# The check of the image in the vectorized part of a function that draws on it
+image_param_check <- function(params, param_names) {
+  p <- param_names[params$type == "Image *"]
+  paste0("    if (!is_image(", p, ")) abort(paste0('`", p, "` must be an image, not ', friendly_typeof(", p,
+         "), '.'), call = NULL)")
+}
 
 generate_function_r <- function(func_row) {
   name <- func_row$name
@@ -1195,7 +1300,12 @@ generate_function_r <- function(func_row) {
 
   # Return
   lines <- c(lines, return_lines(snake, name, ret_type,
-                                 if (is.null(params) || nrow(params) == 0) character(0) else field_to_snake(params$name)))
+                                 if (is.null(params) || nrow(params) == 0) character(0) else field_to_snake(params$name),
+                                 if (changes_image(params)) field_to_snake(params$name[params$type == "Image *"])))
+
+  if (!is.null(function_details[[name]])) {
+    lines <- c(lines, paste0("#' @details ", function_details[[name]]), "#'")
+  }
 
   # Note with original C signature
   lines <- c(lines, "#' @note This function has been auto-generated from the following Raylib function definition:")
@@ -1268,18 +1378,24 @@ generate_function_r <- function(func_row) {
 
     # Vectorized dispatch
     if (vectorized) {
-      len_exprs <- sapply(seq_len(nrow(params)), function(i) {
+      vec_i <- which(params$type != "Image *")
+      len_exprs <- sapply(vec_i, function(i) {
         get_r_len_expr(params$type[i], param_names[i])
       })
       lines <- c(lines, paste0("  lens <- c(", paste(len_exprs, collapse = ", "), ")"))
       lines <- c(lines, "  if (any(lens > 1)) {")
       lines <- c(lines, "    n <- max(lens)")
-      for (i in seq_len(nrow(params))) {
+      if (changes_image(params)) lines <- c(lines, image_param_check(params, param_names))
+      for (i in vec_i) {
         recycle <- get_r_recycle_expr(params$type[i], param_names[i])
         lines <- c(lines, paste0("    ", param_names[i], " <- ", recycle))
       }
-      lines <- c(lines, paste0("    return(", snake, "_vectorized_(",
-                                paste(param_names, collapse = ", "), "))"))
+      call <- paste0(snake, "_vectorized_(", paste(param_names, collapse = ", "), ")")
+      lines <- c(lines, if (changes_image(params)) {
+        c(paste0("    ", call), paste0("    return(invisible(", param_names[params$type == "Image *"], "))"))
+      } else {
+        paste0("    return(", call, ")")
+      })
       lines <- c(lines, "  }")
     }
 
@@ -1301,6 +1417,9 @@ generate_function_r <- function(func_row) {
     }
 
     lines <- c(lines, paste0("  ", snake, "_(", paste(param_names, collapse = ", "), ")"))
+    if (changes_image(params)) {
+      lines <- c(lines, paste0("  invisible(", param_names[params$type == "Image *"], ")"))
+    }
   }
 
   lines <- c(lines, "}")

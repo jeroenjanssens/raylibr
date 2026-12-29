@@ -2761,31 +2761,50 @@ BEGIN_RCPP
     return R_NilValue;
 END_RCPP
 }
-// image_draw_line_ex_
-void image_draw_line_ex_(SEXP dst_ptr, Vector2 start, Vector2 end, int thick, Color color);
-RcppExport SEXP _raylibr_image_draw_line_ex_(SEXP dst_ptrSEXP, SEXP startSEXP, SEXP endSEXP, SEXP thickSEXP, SEXP colorSEXP) {
+// image_draw_line_strip_
+void image_draw_line_strip_(SEXP dst, Rcpp::NumericMatrix points, Color color);
+RcppExport SEXP _raylibr_image_draw_line_strip_(SEXP dstSEXP, SEXP pointsSEXP, SEXP colorSEXP) {
 BEGIN_RCPP
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< SEXP >::type dst_ptr(dst_ptrSEXP);
-    Rcpp::traits::input_parameter< Vector2 >::type start(startSEXP);
-    Rcpp::traits::input_parameter< Vector2 >::type end(endSEXP);
-    Rcpp::traits::input_parameter< int >::type thick(thickSEXP);
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type points(pointsSEXP);
     Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
-    image_draw_line_ex_(dst_ptr, start, end, thick, color);
+    image_draw_line_strip_(dst, points, color);
     return R_NilValue;
 END_RCPP
 }
-// image_draw_triangle_
-void image_draw_triangle_(SEXP dst_ptr, Vector2 v1, Vector2 v2, Vector2 v3, Color color);
-RcppExport SEXP _raylibr_image_draw_triangle_(SEXP dst_ptrSEXP, SEXP v1SEXP, SEXP v2SEXP, SEXP v3SEXP, SEXP colorSEXP) {
+// image_draw_triangle_fan_
+void image_draw_triangle_fan_(SEXP dst, Rcpp::NumericMatrix points, Color color);
+RcppExport SEXP _raylibr_image_draw_triangle_fan_(SEXP dstSEXP, SEXP pointsSEXP, SEXP colorSEXP) {
 BEGIN_RCPP
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< SEXP >::type dst_ptr(dst_ptrSEXP);
-    Rcpp::traits::input_parameter< Vector2 >::type v1(v1SEXP);
-    Rcpp::traits::input_parameter< Vector2 >::type v2(v2SEXP);
-    Rcpp::traits::input_parameter< Vector2 >::type v3(v3SEXP);
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type points(pointsSEXP);
     Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
-    image_draw_triangle_(dst_ptr, v1, v2, v3, color);
+    image_draw_triangle_fan_(dst, points, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_triangle_strip_
+void image_draw_triangle_strip_(SEXP dst, Rcpp::NumericMatrix points, Color color);
+RcppExport SEXP _raylibr_image_draw_triangle_strip_(SEXP dstSEXP, SEXP pointsSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type points(pointsSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    image_draw_triangle_strip_(dst, points, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_kernel_convolution_
+void image_kernel_convolution_(SEXP image, Rcpp::NumericMatrix kernel);
+RcppExport SEXP _raylibr_image_kernel_convolution_(SEXP imageSEXP, SEXP kernelSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type image(imageSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type kernel(kernelSEXP);
+    image_kernel_convolution_(image, kernel);
     return R_NilValue;
 END_RCPP
 }
@@ -11685,6 +11704,273 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// image_format_
+void image_format_(SEXP image, int new_format);
+RcppExport SEXP _raylibr_image_format_(SEXP imageSEXP, SEXP new_formatSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type image(imageSEXP);
+    Rcpp::traits::input_parameter< int >::type new_format(new_formatSEXP);
+    image_format_(image, new_format);
+    return R_NilValue;
+END_RCPP
+}
+// image_to_pot_
+void image_to_pot_(SEXP image, Color fill);
+RcppExport SEXP _raylibr_image_to_pot_(SEXP imageSEXP, SEXP fillSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type image(imageSEXP);
+    Rcpp::traits::input_parameter< Color >::type fill(fillSEXP);
+    image_to_pot_(image, fill);
+    return R_NilValue;
+END_RCPP
+}
+// image_crop_
+void image_crop_(SEXP image, Rectangle crop);
+RcppExport SEXP _raylibr_image_crop_(SEXP imageSEXP, SEXP cropSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type image(imageSEXP);
+    Rcpp::traits::input_parameter< Rectangle >::type crop(cropSEXP);
+    image_crop_(image, crop);
+    return R_NilValue;
+END_RCPP
+}
+// image_alpha_crop_
+void image_alpha_crop_(SEXP image, float threshold);
+RcppExport SEXP _raylibr_image_alpha_crop_(SEXP imageSEXP, SEXP thresholdSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type image(imageSEXP);
+    Rcpp::traits::input_parameter< float >::type threshold(thresholdSEXP);
+    image_alpha_crop_(image, threshold);
+    return R_NilValue;
+END_RCPP
+}
+// image_alpha_clear_
+void image_alpha_clear_(SEXP image, Color color, float threshold);
+RcppExport SEXP _raylibr_image_alpha_clear_(SEXP imageSEXP, SEXP colorSEXP, SEXP thresholdSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type image(imageSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    Rcpp::traits::input_parameter< float >::type threshold(thresholdSEXP);
+    image_alpha_clear_(image, color, threshold);
+    return R_NilValue;
+END_RCPP
+}
+// image_alpha_mask_
+void image_alpha_mask_(SEXP image, Image alpha_mask);
+RcppExport SEXP _raylibr_image_alpha_mask_(SEXP imageSEXP, SEXP alpha_maskSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type image(imageSEXP);
+    Rcpp::traits::input_parameter< Image >::type alpha_mask(alpha_maskSEXP);
+    image_alpha_mask_(image, alpha_mask);
+    return R_NilValue;
+END_RCPP
+}
+// image_alpha_premultiply_
+void image_alpha_premultiply_(SEXP image);
+RcppExport SEXP _raylibr_image_alpha_premultiply_(SEXP imageSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type image(imageSEXP);
+    image_alpha_premultiply_(image);
+    return R_NilValue;
+END_RCPP
+}
+// image_blur_gaussian_
+void image_blur_gaussian_(SEXP image, int blur_size);
+RcppExport SEXP _raylibr_image_blur_gaussian_(SEXP imageSEXP, SEXP blur_sizeSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type image(imageSEXP);
+    Rcpp::traits::input_parameter< int >::type blur_size(blur_sizeSEXP);
+    image_blur_gaussian_(image, blur_size);
+    return R_NilValue;
+END_RCPP
+}
+// image_resize_
+void image_resize_(SEXP image, int new_width, int new_height);
+RcppExport SEXP _raylibr_image_resize_(SEXP imageSEXP, SEXP new_widthSEXP, SEXP new_heightSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type image(imageSEXP);
+    Rcpp::traits::input_parameter< int >::type new_width(new_widthSEXP);
+    Rcpp::traits::input_parameter< int >::type new_height(new_heightSEXP);
+    image_resize_(image, new_width, new_height);
+    return R_NilValue;
+END_RCPP
+}
+// image_resize_nn_
+void image_resize_nn_(SEXP image, int new_width, int new_height);
+RcppExport SEXP _raylibr_image_resize_nn_(SEXP imageSEXP, SEXP new_widthSEXP, SEXP new_heightSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type image(imageSEXP);
+    Rcpp::traits::input_parameter< int >::type new_width(new_widthSEXP);
+    Rcpp::traits::input_parameter< int >::type new_height(new_heightSEXP);
+    image_resize_nn_(image, new_width, new_height);
+    return R_NilValue;
+END_RCPP
+}
+// image_resize_canvas_
+void image_resize_canvas_(SEXP image, int new_width, int new_height, int offset_x, int offset_y, Color fill);
+RcppExport SEXP _raylibr_image_resize_canvas_(SEXP imageSEXP, SEXP new_widthSEXP, SEXP new_heightSEXP, SEXP offset_xSEXP, SEXP offset_ySEXP, SEXP fillSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type image(imageSEXP);
+    Rcpp::traits::input_parameter< int >::type new_width(new_widthSEXP);
+    Rcpp::traits::input_parameter< int >::type new_height(new_heightSEXP);
+    Rcpp::traits::input_parameter< int >::type offset_x(offset_xSEXP);
+    Rcpp::traits::input_parameter< int >::type offset_y(offset_ySEXP);
+    Rcpp::traits::input_parameter< Color >::type fill(fillSEXP);
+    image_resize_canvas_(image, new_width, new_height, offset_x, offset_y, fill);
+    return R_NilValue;
+END_RCPP
+}
+// image_mipmaps_
+void image_mipmaps_(SEXP image);
+RcppExport SEXP _raylibr_image_mipmaps_(SEXP imageSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type image(imageSEXP);
+    image_mipmaps_(image);
+    return R_NilValue;
+END_RCPP
+}
+// image_dither_
+void image_dither_(SEXP image, int r_bpp, int g_bpp, int b_bpp, int a_bpp);
+RcppExport SEXP _raylibr_image_dither_(SEXP imageSEXP, SEXP r_bppSEXP, SEXP g_bppSEXP, SEXP b_bppSEXP, SEXP a_bppSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type image(imageSEXP);
+    Rcpp::traits::input_parameter< int >::type r_bpp(r_bppSEXP);
+    Rcpp::traits::input_parameter< int >::type g_bpp(g_bppSEXP);
+    Rcpp::traits::input_parameter< int >::type b_bpp(b_bppSEXP);
+    Rcpp::traits::input_parameter< int >::type a_bpp(a_bppSEXP);
+    image_dither_(image, r_bpp, g_bpp, b_bpp, a_bpp);
+    return R_NilValue;
+END_RCPP
+}
+// image_flip_vertical_
+void image_flip_vertical_(SEXP image);
+RcppExport SEXP _raylibr_image_flip_vertical_(SEXP imageSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type image(imageSEXP);
+    image_flip_vertical_(image);
+    return R_NilValue;
+END_RCPP
+}
+// image_flip_horizontal_
+void image_flip_horizontal_(SEXP image);
+RcppExport SEXP _raylibr_image_flip_horizontal_(SEXP imageSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type image(imageSEXP);
+    image_flip_horizontal_(image);
+    return R_NilValue;
+END_RCPP
+}
+// image_rotate_
+void image_rotate_(SEXP image, int degrees);
+RcppExport SEXP _raylibr_image_rotate_(SEXP imageSEXP, SEXP degreesSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type image(imageSEXP);
+    Rcpp::traits::input_parameter< int >::type degrees(degreesSEXP);
+    image_rotate_(image, degrees);
+    return R_NilValue;
+END_RCPP
+}
+// image_rotate_cw_
+void image_rotate_cw_(SEXP image);
+RcppExport SEXP _raylibr_image_rotate_cw_(SEXP imageSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type image(imageSEXP);
+    image_rotate_cw_(image);
+    return R_NilValue;
+END_RCPP
+}
+// image_rotate_ccw_
+void image_rotate_ccw_(SEXP image);
+RcppExport SEXP _raylibr_image_rotate_ccw_(SEXP imageSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type image(imageSEXP);
+    image_rotate_ccw_(image);
+    return R_NilValue;
+END_RCPP
+}
+// image_color_tint_
+void image_color_tint_(SEXP image, Color color);
+RcppExport SEXP _raylibr_image_color_tint_(SEXP imageSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type image(imageSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    image_color_tint_(image, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_color_invert_
+void image_color_invert_(SEXP image);
+RcppExport SEXP _raylibr_image_color_invert_(SEXP imageSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type image(imageSEXP);
+    image_color_invert_(image);
+    return R_NilValue;
+END_RCPP
+}
+// image_color_grayscale_
+void image_color_grayscale_(SEXP image);
+RcppExport SEXP _raylibr_image_color_grayscale_(SEXP imageSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type image(imageSEXP);
+    image_color_grayscale_(image);
+    return R_NilValue;
+END_RCPP
+}
+// image_color_contrast_
+void image_color_contrast_(SEXP image, int contrast);
+RcppExport SEXP _raylibr_image_color_contrast_(SEXP imageSEXP, SEXP contrastSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type image(imageSEXP);
+    Rcpp::traits::input_parameter< int >::type contrast(contrastSEXP);
+    image_color_contrast_(image, contrast);
+    return R_NilValue;
+END_RCPP
+}
+// image_color_brightness_
+void image_color_brightness_(SEXP image, int brightness);
+RcppExport SEXP _raylibr_image_color_brightness_(SEXP imageSEXP, SEXP brightnessSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type image(imageSEXP);
+    Rcpp::traits::input_parameter< int >::type brightness(brightnessSEXP);
+    image_color_brightness_(image, brightness);
+    return R_NilValue;
+END_RCPP
+}
+// image_color_replace_
+void image_color_replace_(SEXP image, Color color, Color replace);
+RcppExport SEXP _raylibr_image_color_replace_(SEXP imageSEXP, SEXP colorSEXP, SEXP replaceSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type image(imageSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    Rcpp::traits::input_parameter< Color >::type replace(replaceSEXP);
+    image_color_replace_(image, color, replace);
+    return R_NilValue;
+END_RCPP
+}
 // get_image_alpha_border_
 Rectangle get_image_alpha_border_(Image image, float threshold);
 RcppExport SEXP _raylibr_get_image_alpha_border_(SEXP imageSEXP, SEXP thresholdSEXP) {
@@ -11708,6 +11994,383 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< int >::type y(ySEXP);
     rcpp_result_gen = Rcpp::wrap(get_image_color_(image, x, y));
     return rcpp_result_gen;
+END_RCPP
+}
+// image_clear_background_
+void image_clear_background_(SEXP dst, Color color);
+RcppExport SEXP _raylibr_image_clear_background_(SEXP dstSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    image_clear_background_(dst, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_pixel_
+void image_draw_pixel_(SEXP dst, int pos_x, int pos_y, Color color);
+RcppExport SEXP _raylibr_image_draw_pixel_(SEXP dstSEXP, SEXP pos_xSEXP, SEXP pos_ySEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< int >::type pos_x(pos_xSEXP);
+    Rcpp::traits::input_parameter< int >::type pos_y(pos_ySEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    image_draw_pixel_(dst, pos_x, pos_y, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_pixel_v_
+void image_draw_pixel_v_(SEXP dst, Vector2 position, Color color);
+RcppExport SEXP _raylibr_image_draw_pixel_v_(SEXP dstSEXP, SEXP positionSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type position(positionSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    image_draw_pixel_v_(dst, position, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_line_
+void image_draw_line_(SEXP dst, int start_pos_x, int start_pos_y, int end_pos_x, int end_pos_y, Color color);
+RcppExport SEXP _raylibr_image_draw_line_(SEXP dstSEXP, SEXP start_pos_xSEXP, SEXP start_pos_ySEXP, SEXP end_pos_xSEXP, SEXP end_pos_ySEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< int >::type start_pos_x(start_pos_xSEXP);
+    Rcpp::traits::input_parameter< int >::type start_pos_y(start_pos_ySEXP);
+    Rcpp::traits::input_parameter< int >::type end_pos_x(end_pos_xSEXP);
+    Rcpp::traits::input_parameter< int >::type end_pos_y(end_pos_ySEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    image_draw_line_(dst, start_pos_x, start_pos_y, end_pos_x, end_pos_y, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_line_v_
+void image_draw_line_v_(SEXP dst, Vector2 start, Vector2 end, Color color);
+RcppExport SEXP _raylibr_image_draw_line_v_(SEXP dstSEXP, SEXP startSEXP, SEXP endSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type start(startSEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type end(endSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    image_draw_line_v_(dst, start, end, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_line_ex_
+void image_draw_line_ex_(SEXP dst, Vector2 start, Vector2 end, int thick, Color color);
+RcppExport SEXP _raylibr_image_draw_line_ex_(SEXP dstSEXP, SEXP startSEXP, SEXP endSEXP, SEXP thickSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type start(startSEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type end(endSEXP);
+    Rcpp::traits::input_parameter< int >::type thick(thickSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    image_draw_line_ex_(dst, start, end, thick, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_triangle_
+void image_draw_triangle_(SEXP dst, Vector2 v1, Vector2 v2, Vector2 v3, Color color);
+RcppExport SEXP _raylibr_image_draw_triangle_(SEXP dstSEXP, SEXP v1SEXP, SEXP v2SEXP, SEXP v3SEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type v1(v1SEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type v2(v2SEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type v3(v3SEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    image_draw_triangle_(dst, v1, v2, v3, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_triangle_gradient_
+void image_draw_triangle_gradient_(SEXP dst, Vector2 v1, Vector2 v2, Vector2 v3, Color c1, Color c2, Color c3);
+RcppExport SEXP _raylibr_image_draw_triangle_gradient_(SEXP dstSEXP, SEXP v1SEXP, SEXP v2SEXP, SEXP v3SEXP, SEXP c1SEXP, SEXP c2SEXP, SEXP c3SEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type v1(v1SEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type v2(v2SEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type v3(v3SEXP);
+    Rcpp::traits::input_parameter< Color >::type c1(c1SEXP);
+    Rcpp::traits::input_parameter< Color >::type c2(c2SEXP);
+    Rcpp::traits::input_parameter< Color >::type c3(c3SEXP);
+    image_draw_triangle_gradient_(dst, v1, v2, v3, c1, c2, c3);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_triangle_lines_
+void image_draw_triangle_lines_(SEXP dst, Vector2 v1, Vector2 v2, Vector2 v3, Color color);
+RcppExport SEXP _raylibr_image_draw_triangle_lines_(SEXP dstSEXP, SEXP v1SEXP, SEXP v2SEXP, SEXP v3SEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type v1(v1SEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type v2(v2SEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type v3(v3SEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    image_draw_triangle_lines_(dst, v1, v2, v3, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_rectangle_
+void image_draw_rectangle_(SEXP dst, int pos_x, int pos_y, int width, int height, Color color);
+RcppExport SEXP _raylibr_image_draw_rectangle_(SEXP dstSEXP, SEXP pos_xSEXP, SEXP pos_ySEXP, SEXP widthSEXP, SEXP heightSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< int >::type pos_x(pos_xSEXP);
+    Rcpp::traits::input_parameter< int >::type pos_y(pos_ySEXP);
+    Rcpp::traits::input_parameter< int >::type width(widthSEXP);
+    Rcpp::traits::input_parameter< int >::type height(heightSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    image_draw_rectangle_(dst, pos_x, pos_y, width, height, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_rectangle_v_
+void image_draw_rectangle_v_(SEXP dst, Vector2 position, Vector2 size, Color color);
+RcppExport SEXP _raylibr_image_draw_rectangle_v_(SEXP dstSEXP, SEXP positionSEXP, SEXP sizeSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type position(positionSEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type size(sizeSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    image_draw_rectangle_v_(dst, position, size, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_rectangle_rec_
+void image_draw_rectangle_rec_(SEXP dst, Rectangle rec, Color color);
+RcppExport SEXP _raylibr_image_draw_rectangle_rec_(SEXP dstSEXP, SEXP recSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< Rectangle >::type rec(recSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    image_draw_rectangle_rec_(dst, rec, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_rectangle_pro_
+void image_draw_rectangle_pro_(SEXP dst, Rectangle rec, Vector2 origin, float rotation, Color color);
+RcppExport SEXP _raylibr_image_draw_rectangle_pro_(SEXP dstSEXP, SEXP recSEXP, SEXP originSEXP, SEXP rotationSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< Rectangle >::type rec(recSEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type origin(originSEXP);
+    Rcpp::traits::input_parameter< float >::type rotation(rotationSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    image_draw_rectangle_pro_(dst, rec, origin, rotation, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_rectangle_lines_
+void image_draw_rectangle_lines_(SEXP dst, int pos_x, int pos_y, int width, int height, Color color);
+RcppExport SEXP _raylibr_image_draw_rectangle_lines_(SEXP dstSEXP, SEXP pos_xSEXP, SEXP pos_ySEXP, SEXP widthSEXP, SEXP heightSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< int >::type pos_x(pos_xSEXP);
+    Rcpp::traits::input_parameter< int >::type pos_y(pos_ySEXP);
+    Rcpp::traits::input_parameter< int >::type width(widthSEXP);
+    Rcpp::traits::input_parameter< int >::type height(heightSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    image_draw_rectangle_lines_(dst, pos_x, pos_y, width, height, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_rectangle_lines_ex_
+void image_draw_rectangle_lines_ex_(SEXP dst, Rectangle rec, int thick, Color color);
+RcppExport SEXP _raylibr_image_draw_rectangle_lines_ex_(SEXP dstSEXP, SEXP recSEXP, SEXP thickSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< Rectangle >::type rec(recSEXP);
+    Rcpp::traits::input_parameter< int >::type thick(thickSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    image_draw_rectangle_lines_ex_(dst, rec, thick, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_rectangle_gradient_ex_
+void image_draw_rectangle_gradient_ex_(SEXP dst, Rectangle rec, Color col1, Color col2, Color col3, Color col4);
+RcppExport SEXP _raylibr_image_draw_rectangle_gradient_ex_(SEXP dstSEXP, SEXP recSEXP, SEXP col1SEXP, SEXP col2SEXP, SEXP col3SEXP, SEXP col4SEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< Rectangle >::type rec(recSEXP);
+    Rcpp::traits::input_parameter< Color >::type col1(col1SEXP);
+    Rcpp::traits::input_parameter< Color >::type col2(col2SEXP);
+    Rcpp::traits::input_parameter< Color >::type col3(col3SEXP);
+    Rcpp::traits::input_parameter< Color >::type col4(col4SEXP);
+    image_draw_rectangle_gradient_ex_(dst, rec, col1, col2, col3, col4);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_circle_
+void image_draw_circle_(SEXP dst, int center_x, int center_y, int radius, Color color);
+RcppExport SEXP _raylibr_image_draw_circle_(SEXP dstSEXP, SEXP center_xSEXP, SEXP center_ySEXP, SEXP radiusSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< int >::type center_x(center_xSEXP);
+    Rcpp::traits::input_parameter< int >::type center_y(center_ySEXP);
+    Rcpp::traits::input_parameter< int >::type radius(radiusSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    image_draw_circle_(dst, center_x, center_y, radius, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_circle_v_
+void image_draw_circle_v_(SEXP dst, Vector2 center, int radius, Color color);
+RcppExport SEXP _raylibr_image_draw_circle_v_(SEXP dstSEXP, SEXP centerSEXP, SEXP radiusSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type center(centerSEXP);
+    Rcpp::traits::input_parameter< int >::type radius(radiusSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    image_draw_circle_v_(dst, center, radius, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_circle_lines_
+void image_draw_circle_lines_(SEXP dst, int center_x, int center_y, int radius, Color color);
+RcppExport SEXP _raylibr_image_draw_circle_lines_(SEXP dstSEXP, SEXP center_xSEXP, SEXP center_ySEXP, SEXP radiusSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< int >::type center_x(center_xSEXP);
+    Rcpp::traits::input_parameter< int >::type center_y(center_ySEXP);
+    Rcpp::traits::input_parameter< int >::type radius(radiusSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    image_draw_circle_lines_(dst, center_x, center_y, radius, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_circle_lines_v_
+void image_draw_circle_lines_v_(SEXP dst, Vector2 center, int radius, Color color);
+RcppExport SEXP _raylibr_image_draw_circle_lines_v_(SEXP dstSEXP, SEXP centerSEXP, SEXP radiusSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type center(centerSEXP);
+    Rcpp::traits::input_parameter< int >::type radius(radiusSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    image_draw_circle_lines_v_(dst, center, radius, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_circle_gradient_
+void image_draw_circle_gradient_(SEXP dst, Vector2 center, float radius, Color inner, Color outer);
+RcppExport SEXP _raylibr_image_draw_circle_gradient_(SEXP dstSEXP, SEXP centerSEXP, SEXP radiusSEXP, SEXP innerSEXP, SEXP outerSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type center(centerSEXP);
+    Rcpp::traits::input_parameter< float >::type radius(radiusSEXP);
+    Rcpp::traits::input_parameter< Color >::type inner(innerSEXP);
+    Rcpp::traits::input_parameter< Color >::type outer(outerSEXP);
+    image_draw_circle_gradient_(dst, center, radius, inner, outer);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_image_
+void image_draw_image_(SEXP dst, Image src, int pos_x, int pos_y, Color tint);
+RcppExport SEXP _raylibr_image_draw_image_(SEXP dstSEXP, SEXP srcSEXP, SEXP pos_xSEXP, SEXP pos_ySEXP, SEXP tintSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< Image >::type src(srcSEXP);
+    Rcpp::traits::input_parameter< int >::type pos_x(pos_xSEXP);
+    Rcpp::traits::input_parameter< int >::type pos_y(pos_ySEXP);
+    Rcpp::traits::input_parameter< Color >::type tint(tintSEXP);
+    image_draw_image_(dst, src, pos_x, pos_y, tint);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_image_ex_
+void image_draw_image_ex_(SEXP dst, Image src, Vector2 position, float rotation, float scale, Color tint);
+RcppExport SEXP _raylibr_image_draw_image_ex_(SEXP dstSEXP, SEXP srcSEXP, SEXP positionSEXP, SEXP rotationSEXP, SEXP scaleSEXP, SEXP tintSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< Image >::type src(srcSEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type position(positionSEXP);
+    Rcpp::traits::input_parameter< float >::type rotation(rotationSEXP);
+    Rcpp::traits::input_parameter< float >::type scale(scaleSEXP);
+    Rcpp::traits::input_parameter< Color >::type tint(tintSEXP);
+    image_draw_image_ex_(dst, src, position, rotation, scale, tint);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_image_rec_
+void image_draw_image_rec_(SEXP dst, Image src, Rectangle src_rec, Vector2 position, Color tint);
+RcppExport SEXP _raylibr_image_draw_image_rec_(SEXP dstSEXP, SEXP srcSEXP, SEXP src_recSEXP, SEXP positionSEXP, SEXP tintSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< Image >::type src(srcSEXP);
+    Rcpp::traits::input_parameter< Rectangle >::type src_rec(src_recSEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type position(positionSEXP);
+    Rcpp::traits::input_parameter< Color >::type tint(tintSEXP);
+    image_draw_image_rec_(dst, src, src_rec, position, tint);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_image_pro_
+void image_draw_image_pro_(SEXP dst, Image src, Rectangle src_rec, Rectangle dst_rec, Vector2 origin, float rotation, Color tint);
+RcppExport SEXP _raylibr_image_draw_image_pro_(SEXP dstSEXP, SEXP srcSEXP, SEXP src_recSEXP, SEXP dst_recSEXP, SEXP originSEXP, SEXP rotationSEXP, SEXP tintSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< Image >::type src(srcSEXP);
+    Rcpp::traits::input_parameter< Rectangle >::type src_rec(src_recSEXP);
+    Rcpp::traits::input_parameter< Rectangle >::type dst_rec(dst_recSEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type origin(originSEXP);
+    Rcpp::traits::input_parameter< float >::type rotation(rotationSEXP);
+    Rcpp::traits::input_parameter< Color >::type tint(tintSEXP);
+    image_draw_image_pro_(dst, src, src_rec, dst_rec, origin, rotation, tint);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_text_
+void image_draw_text_(SEXP dst, const char * text, int pos_x, int pos_y, int font_size, Color color);
+RcppExport SEXP _raylibr_image_draw_text_(SEXP dstSEXP, SEXP textSEXP, SEXP pos_xSEXP, SEXP pos_ySEXP, SEXP font_sizeSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< const char * >::type text(textSEXP);
+    Rcpp::traits::input_parameter< int >::type pos_x(pos_xSEXP);
+    Rcpp::traits::input_parameter< int >::type pos_y(pos_ySEXP);
+    Rcpp::traits::input_parameter< int >::type font_size(font_sizeSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    image_draw_text_(dst, text, pos_x, pos_y, font_size, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_text_ex_
+void image_draw_text_ex_(SEXP dst, Font font, const char * text, Vector2 position, float font_size, float spacing, Color tint);
+RcppExport SEXP _raylibr_image_draw_text_ex_(SEXP dstSEXP, SEXP fontSEXP, SEXP textSEXP, SEXP positionSEXP, SEXP font_sizeSEXP, SEXP spacingSEXP, SEXP tintSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< Font >::type font(fontSEXP);
+    Rcpp::traits::input_parameter< const char * >::type text(textSEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type position(positionSEXP);
+    Rcpp::traits::input_parameter< float >::type font_size(font_sizeSEXP);
+    Rcpp::traits::input_parameter< float >::type spacing(spacingSEXP);
+    Rcpp::traits::input_parameter< Color >::type tint(tintSEXP);
+    image_draw_text_ex_(dst, font, text, position, font_size, spacing, tint);
+    return R_NilValue;
 END_RCPP
 }
 // load_texture_
@@ -11964,6 +12627,372 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// image_draw_pixel_vectorized_
+void image_draw_pixel_vectorized_(SEXP dst, NumericVector pos_x, NumericVector pos_y, List color);
+RcppExport SEXP _raylibr_image_draw_pixel_vectorized_(SEXP dstSEXP, SEXP pos_xSEXP, SEXP pos_ySEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type pos_x(pos_xSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type pos_y(pos_ySEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    image_draw_pixel_vectorized_(dst, pos_x, pos_y, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_pixel_v_vectorized_
+void image_draw_pixel_v_vectorized_(SEXP dst, NumericMatrix position, List color);
+RcppExport SEXP _raylibr_image_draw_pixel_v_vectorized_(SEXP dstSEXP, SEXP positionSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type position(positionSEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    image_draw_pixel_v_vectorized_(dst, position, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_line_vectorized_
+void image_draw_line_vectorized_(SEXP dst, NumericVector start_pos_x, NumericVector start_pos_y, NumericVector end_pos_x, NumericVector end_pos_y, List color);
+RcppExport SEXP _raylibr_image_draw_line_vectorized_(SEXP dstSEXP, SEXP start_pos_xSEXP, SEXP start_pos_ySEXP, SEXP end_pos_xSEXP, SEXP end_pos_ySEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type start_pos_x(start_pos_xSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type start_pos_y(start_pos_ySEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type end_pos_x(end_pos_xSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type end_pos_y(end_pos_ySEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    image_draw_line_vectorized_(dst, start_pos_x, start_pos_y, end_pos_x, end_pos_y, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_line_v_vectorized_
+void image_draw_line_v_vectorized_(SEXP dst, NumericMatrix start, NumericMatrix end, List color);
+RcppExport SEXP _raylibr_image_draw_line_v_vectorized_(SEXP dstSEXP, SEXP startSEXP, SEXP endSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type start(startSEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type end(endSEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    image_draw_line_v_vectorized_(dst, start, end, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_line_ex_vectorized_
+void image_draw_line_ex_vectorized_(SEXP dst, NumericMatrix start, NumericMatrix end, NumericVector thick, List color);
+RcppExport SEXP _raylibr_image_draw_line_ex_vectorized_(SEXP dstSEXP, SEXP startSEXP, SEXP endSEXP, SEXP thickSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type start(startSEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type end(endSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type thick(thickSEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    image_draw_line_ex_vectorized_(dst, start, end, thick, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_triangle_vectorized_
+void image_draw_triangle_vectorized_(SEXP dst, NumericMatrix v1, NumericMatrix v2, NumericMatrix v3, List color);
+RcppExport SEXP _raylibr_image_draw_triangle_vectorized_(SEXP dstSEXP, SEXP v1SEXP, SEXP v2SEXP, SEXP v3SEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type v1(v1SEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type v2(v2SEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type v3(v3SEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    image_draw_triangle_vectorized_(dst, v1, v2, v3, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_triangle_gradient_vectorized_
+void image_draw_triangle_gradient_vectorized_(SEXP dst, NumericMatrix v1, NumericMatrix v2, NumericMatrix v3, List c1, List c2, List c3);
+RcppExport SEXP _raylibr_image_draw_triangle_gradient_vectorized_(SEXP dstSEXP, SEXP v1SEXP, SEXP v2SEXP, SEXP v3SEXP, SEXP c1SEXP, SEXP c2SEXP, SEXP c3SEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type v1(v1SEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type v2(v2SEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type v3(v3SEXP);
+    Rcpp::traits::input_parameter< List >::type c1(c1SEXP);
+    Rcpp::traits::input_parameter< List >::type c2(c2SEXP);
+    Rcpp::traits::input_parameter< List >::type c3(c3SEXP);
+    image_draw_triangle_gradient_vectorized_(dst, v1, v2, v3, c1, c2, c3);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_triangle_lines_vectorized_
+void image_draw_triangle_lines_vectorized_(SEXP dst, NumericMatrix v1, NumericMatrix v2, NumericMatrix v3, List color);
+RcppExport SEXP _raylibr_image_draw_triangle_lines_vectorized_(SEXP dstSEXP, SEXP v1SEXP, SEXP v2SEXP, SEXP v3SEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type v1(v1SEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type v2(v2SEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type v3(v3SEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    image_draw_triangle_lines_vectorized_(dst, v1, v2, v3, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_rectangle_vectorized_
+void image_draw_rectangle_vectorized_(SEXP dst, NumericVector pos_x, NumericVector pos_y, NumericVector width, NumericVector height, List color);
+RcppExport SEXP _raylibr_image_draw_rectangle_vectorized_(SEXP dstSEXP, SEXP pos_xSEXP, SEXP pos_ySEXP, SEXP widthSEXP, SEXP heightSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type pos_x(pos_xSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type pos_y(pos_ySEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type width(widthSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type height(heightSEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    image_draw_rectangle_vectorized_(dst, pos_x, pos_y, width, height, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_rectangle_v_vectorized_
+void image_draw_rectangle_v_vectorized_(SEXP dst, NumericMatrix position, NumericMatrix size, List color);
+RcppExport SEXP _raylibr_image_draw_rectangle_v_vectorized_(SEXP dstSEXP, SEXP positionSEXP, SEXP sizeSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type position(positionSEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type size(sizeSEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    image_draw_rectangle_v_vectorized_(dst, position, size, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_rectangle_rec_vectorized_
+void image_draw_rectangle_rec_vectorized_(SEXP dst, List rec, List color);
+RcppExport SEXP _raylibr_image_draw_rectangle_rec_vectorized_(SEXP dstSEXP, SEXP recSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< List >::type rec(recSEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    image_draw_rectangle_rec_vectorized_(dst, rec, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_rectangle_pro_vectorized_
+void image_draw_rectangle_pro_vectorized_(SEXP dst, List rec, NumericMatrix origin, NumericVector rotation, List color);
+RcppExport SEXP _raylibr_image_draw_rectangle_pro_vectorized_(SEXP dstSEXP, SEXP recSEXP, SEXP originSEXP, SEXP rotationSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< List >::type rec(recSEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type origin(originSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type rotation(rotationSEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    image_draw_rectangle_pro_vectorized_(dst, rec, origin, rotation, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_rectangle_lines_vectorized_
+void image_draw_rectangle_lines_vectorized_(SEXP dst, NumericVector pos_x, NumericVector pos_y, NumericVector width, NumericVector height, List color);
+RcppExport SEXP _raylibr_image_draw_rectangle_lines_vectorized_(SEXP dstSEXP, SEXP pos_xSEXP, SEXP pos_ySEXP, SEXP widthSEXP, SEXP heightSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type pos_x(pos_xSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type pos_y(pos_ySEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type width(widthSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type height(heightSEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    image_draw_rectangle_lines_vectorized_(dst, pos_x, pos_y, width, height, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_rectangle_lines_ex_vectorized_
+void image_draw_rectangle_lines_ex_vectorized_(SEXP dst, List rec, NumericVector thick, List color);
+RcppExport SEXP _raylibr_image_draw_rectangle_lines_ex_vectorized_(SEXP dstSEXP, SEXP recSEXP, SEXP thickSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< List >::type rec(recSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type thick(thickSEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    image_draw_rectangle_lines_ex_vectorized_(dst, rec, thick, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_rectangle_gradient_ex_vectorized_
+void image_draw_rectangle_gradient_ex_vectorized_(SEXP dst, List rec, List col1, List col2, List col3, List col4);
+RcppExport SEXP _raylibr_image_draw_rectangle_gradient_ex_vectorized_(SEXP dstSEXP, SEXP recSEXP, SEXP col1SEXP, SEXP col2SEXP, SEXP col3SEXP, SEXP col4SEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< List >::type rec(recSEXP);
+    Rcpp::traits::input_parameter< List >::type col1(col1SEXP);
+    Rcpp::traits::input_parameter< List >::type col2(col2SEXP);
+    Rcpp::traits::input_parameter< List >::type col3(col3SEXP);
+    Rcpp::traits::input_parameter< List >::type col4(col4SEXP);
+    image_draw_rectangle_gradient_ex_vectorized_(dst, rec, col1, col2, col3, col4);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_circle_vectorized_
+void image_draw_circle_vectorized_(SEXP dst, NumericVector center_x, NumericVector center_y, NumericVector radius, List color);
+RcppExport SEXP _raylibr_image_draw_circle_vectorized_(SEXP dstSEXP, SEXP center_xSEXP, SEXP center_ySEXP, SEXP radiusSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type center_x(center_xSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type center_y(center_ySEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type radius(radiusSEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    image_draw_circle_vectorized_(dst, center_x, center_y, radius, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_circle_v_vectorized_
+void image_draw_circle_v_vectorized_(SEXP dst, NumericMatrix center, NumericVector radius, List color);
+RcppExport SEXP _raylibr_image_draw_circle_v_vectorized_(SEXP dstSEXP, SEXP centerSEXP, SEXP radiusSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type center(centerSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type radius(radiusSEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    image_draw_circle_v_vectorized_(dst, center, radius, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_circle_lines_vectorized_
+void image_draw_circle_lines_vectorized_(SEXP dst, NumericVector center_x, NumericVector center_y, NumericVector radius, List color);
+RcppExport SEXP _raylibr_image_draw_circle_lines_vectorized_(SEXP dstSEXP, SEXP center_xSEXP, SEXP center_ySEXP, SEXP radiusSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type center_x(center_xSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type center_y(center_ySEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type radius(radiusSEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    image_draw_circle_lines_vectorized_(dst, center_x, center_y, radius, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_circle_lines_v_vectorized_
+void image_draw_circle_lines_v_vectorized_(SEXP dst, NumericMatrix center, NumericVector radius, List color);
+RcppExport SEXP _raylibr_image_draw_circle_lines_v_vectorized_(SEXP dstSEXP, SEXP centerSEXP, SEXP radiusSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type center(centerSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type radius(radiusSEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    image_draw_circle_lines_v_vectorized_(dst, center, radius, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_circle_gradient_vectorized_
+void image_draw_circle_gradient_vectorized_(SEXP dst, NumericMatrix center, NumericVector radius, List inner, List outer);
+RcppExport SEXP _raylibr_image_draw_circle_gradient_vectorized_(SEXP dstSEXP, SEXP centerSEXP, SEXP radiusSEXP, SEXP innerSEXP, SEXP outerSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type center(centerSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type radius(radiusSEXP);
+    Rcpp::traits::input_parameter< List >::type inner(innerSEXP);
+    Rcpp::traits::input_parameter< List >::type outer(outerSEXP);
+    image_draw_circle_gradient_vectorized_(dst, center, radius, inner, outer);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_image_vectorized_
+void image_draw_image_vectorized_(SEXP dst, List src, NumericVector pos_x, NumericVector pos_y, List tint);
+RcppExport SEXP _raylibr_image_draw_image_vectorized_(SEXP dstSEXP, SEXP srcSEXP, SEXP pos_xSEXP, SEXP pos_ySEXP, SEXP tintSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< List >::type src(srcSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type pos_x(pos_xSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type pos_y(pos_ySEXP);
+    Rcpp::traits::input_parameter< List >::type tint(tintSEXP);
+    image_draw_image_vectorized_(dst, src, pos_x, pos_y, tint);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_image_ex_vectorized_
+void image_draw_image_ex_vectorized_(SEXP dst, List src, NumericMatrix position, NumericVector rotation, NumericVector scale, List tint);
+RcppExport SEXP _raylibr_image_draw_image_ex_vectorized_(SEXP dstSEXP, SEXP srcSEXP, SEXP positionSEXP, SEXP rotationSEXP, SEXP scaleSEXP, SEXP tintSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< List >::type src(srcSEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type position(positionSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type rotation(rotationSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type scale(scaleSEXP);
+    Rcpp::traits::input_parameter< List >::type tint(tintSEXP);
+    image_draw_image_ex_vectorized_(dst, src, position, rotation, scale, tint);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_image_rec_vectorized_
+void image_draw_image_rec_vectorized_(SEXP dst, List src, List src_rec, NumericMatrix position, List tint);
+RcppExport SEXP _raylibr_image_draw_image_rec_vectorized_(SEXP dstSEXP, SEXP srcSEXP, SEXP src_recSEXP, SEXP positionSEXP, SEXP tintSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< List >::type src(srcSEXP);
+    Rcpp::traits::input_parameter< List >::type src_rec(src_recSEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type position(positionSEXP);
+    Rcpp::traits::input_parameter< List >::type tint(tintSEXP);
+    image_draw_image_rec_vectorized_(dst, src, src_rec, position, tint);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_image_pro_vectorized_
+void image_draw_image_pro_vectorized_(SEXP dst, List src, List src_rec, List dst_rec, NumericMatrix origin, NumericVector rotation, List tint);
+RcppExport SEXP _raylibr_image_draw_image_pro_vectorized_(SEXP dstSEXP, SEXP srcSEXP, SEXP src_recSEXP, SEXP dst_recSEXP, SEXP originSEXP, SEXP rotationSEXP, SEXP tintSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< List >::type src(srcSEXP);
+    Rcpp::traits::input_parameter< List >::type src_rec(src_recSEXP);
+    Rcpp::traits::input_parameter< List >::type dst_rec(dst_recSEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type origin(originSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type rotation(rotationSEXP);
+    Rcpp::traits::input_parameter< List >::type tint(tintSEXP);
+    image_draw_image_pro_vectorized_(dst, src, src_rec, dst_rec, origin, rotation, tint);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_text_vectorized_
+void image_draw_text_vectorized_(SEXP dst, CharacterVector text, NumericVector pos_x, NumericVector pos_y, NumericVector font_size, List color);
+RcppExport SEXP _raylibr_image_draw_text_vectorized_(SEXP dstSEXP, SEXP textSEXP, SEXP pos_xSEXP, SEXP pos_ySEXP, SEXP font_sizeSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< CharacterVector >::type text(textSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type pos_x(pos_xSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type pos_y(pos_ySEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type font_size(font_sizeSEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    image_draw_text_vectorized_(dst, text, pos_x, pos_y, font_size, color);
+    return R_NilValue;
+END_RCPP
+}
+// image_draw_text_ex_vectorized_
+void image_draw_text_ex_vectorized_(SEXP dst, List font, CharacterVector text, NumericMatrix position, NumericVector font_size, NumericVector spacing, List tint);
+RcppExport SEXP _raylibr_image_draw_text_ex_vectorized_(SEXP dstSEXP, SEXP fontSEXP, SEXP textSEXP, SEXP positionSEXP, SEXP font_sizeSEXP, SEXP spacingSEXP, SEXP tintSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type dst(dstSEXP);
+    Rcpp::traits::input_parameter< List >::type font(fontSEXP);
+    Rcpp::traits::input_parameter< CharacterVector >::type text(textSEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type position(positionSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type font_size(font_sizeSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type spacing(spacingSEXP);
+    Rcpp::traits::input_parameter< List >::type tint(tintSEXP);
+    image_draw_text_ex_vectorized_(dst, font, text, position, font_size, spacing, tint);
+    return R_NilValue;
+END_RCPP
+}
 // color_from_
 Color color_from_(SEXP x);
 RcppExport SEXP _raylibr_color_from_(SEXP xSEXP) {
@@ -11994,6 +13023,28 @@ BEGIN_RCPP
     Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< Image >::type img(imgSEXP);
     rcpp_result_gen = Rcpp::wrap(image_get_height_(img));
+    return rcpp_result_gen;
+END_RCPP
+}
+// image_get_mipmaps_
+int image_get_mipmaps_(Image img);
+RcppExport SEXP _raylibr_image_get_mipmaps_(SEXP imgSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Image >::type img(imgSEXP);
+    rcpp_result_gen = Rcpp::wrap(image_get_mipmaps_(img));
+    return rcpp_result_gen;
+END_RCPP
+}
+// image_get_format_
+int image_get_format_(Image img);
+RcppExport SEXP _raylibr_image_get_format_(SEXP imgSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Image >::type img(imgSEXP);
+    rcpp_result_gen = Rcpp::wrap(image_get_format_(img));
     return rcpp_result_gen;
 END_RCPP
 }
@@ -12330,8 +13381,10 @@ static const R_CallMethodDef CallEntries[] = {
     {"_raylibr_set_model_mesh_material_", (DL_FUNC) &_raylibr_set_model_mesh_material_, 3},
     {"_raylibr_gen_mesh_tangents_", (DL_FUNC) &_raylibr_gen_mesh_tangents_, 1},
     {"_raylibr_upload_mesh_", (DL_FUNC) &_raylibr_upload_mesh_, 2},
-    {"_raylibr_image_draw_line_ex_", (DL_FUNC) &_raylibr_image_draw_line_ex_, 5},
-    {"_raylibr_image_draw_triangle_", (DL_FUNC) &_raylibr_image_draw_triangle_, 5},
+    {"_raylibr_image_draw_line_strip_", (DL_FUNC) &_raylibr_image_draw_line_strip_, 3},
+    {"_raylibr_image_draw_triangle_fan_", (DL_FUNC) &_raylibr_image_draw_triangle_fan_, 3},
+    {"_raylibr_image_draw_triangle_strip_", (DL_FUNC) &_raylibr_image_draw_triangle_strip_, 3},
+    {"_raylibr_image_kernel_convolution_", (DL_FUNC) &_raylibr_image_kernel_convolution_, 2},
     {"_raylibr_draw_mesh_instanced_", (DL_FUNC) &_raylibr_draw_mesh_instanced_, 3},
     {"_raylibr_vector3_ortho_normalize_", (DL_FUNC) &_raylibr_vector3_ortho_normalize_, 2},
     {"_raylibr_quaternion_to_axis_angle_", (DL_FUNC) &_raylibr_quaternion_to_axis_angle_, 1},
@@ -13062,8 +14115,59 @@ static const R_CallMethodDef CallEntries[] = {
     {"_raylibr_image_copy_", (DL_FUNC) &_raylibr_image_copy_, 1},
     {"_raylibr_image_from_image_", (DL_FUNC) &_raylibr_image_from_image_, 2},
     {"_raylibr_image_from_channel_", (DL_FUNC) &_raylibr_image_from_channel_, 2},
+    {"_raylibr_image_format_", (DL_FUNC) &_raylibr_image_format_, 2},
+    {"_raylibr_image_to_pot_", (DL_FUNC) &_raylibr_image_to_pot_, 2},
+    {"_raylibr_image_crop_", (DL_FUNC) &_raylibr_image_crop_, 2},
+    {"_raylibr_image_alpha_crop_", (DL_FUNC) &_raylibr_image_alpha_crop_, 2},
+    {"_raylibr_image_alpha_clear_", (DL_FUNC) &_raylibr_image_alpha_clear_, 3},
+    {"_raylibr_image_alpha_mask_", (DL_FUNC) &_raylibr_image_alpha_mask_, 2},
+    {"_raylibr_image_alpha_premultiply_", (DL_FUNC) &_raylibr_image_alpha_premultiply_, 1},
+    {"_raylibr_image_blur_gaussian_", (DL_FUNC) &_raylibr_image_blur_gaussian_, 2},
+    {"_raylibr_image_resize_", (DL_FUNC) &_raylibr_image_resize_, 3},
+    {"_raylibr_image_resize_nn_", (DL_FUNC) &_raylibr_image_resize_nn_, 3},
+    {"_raylibr_image_resize_canvas_", (DL_FUNC) &_raylibr_image_resize_canvas_, 6},
+    {"_raylibr_image_mipmaps_", (DL_FUNC) &_raylibr_image_mipmaps_, 1},
+    {"_raylibr_image_dither_", (DL_FUNC) &_raylibr_image_dither_, 5},
+    {"_raylibr_image_flip_vertical_", (DL_FUNC) &_raylibr_image_flip_vertical_, 1},
+    {"_raylibr_image_flip_horizontal_", (DL_FUNC) &_raylibr_image_flip_horizontal_, 1},
+    {"_raylibr_image_rotate_", (DL_FUNC) &_raylibr_image_rotate_, 2},
+    {"_raylibr_image_rotate_cw_", (DL_FUNC) &_raylibr_image_rotate_cw_, 1},
+    {"_raylibr_image_rotate_ccw_", (DL_FUNC) &_raylibr_image_rotate_ccw_, 1},
+    {"_raylibr_image_color_tint_", (DL_FUNC) &_raylibr_image_color_tint_, 2},
+    {"_raylibr_image_color_invert_", (DL_FUNC) &_raylibr_image_color_invert_, 1},
+    {"_raylibr_image_color_grayscale_", (DL_FUNC) &_raylibr_image_color_grayscale_, 1},
+    {"_raylibr_image_color_contrast_", (DL_FUNC) &_raylibr_image_color_contrast_, 2},
+    {"_raylibr_image_color_brightness_", (DL_FUNC) &_raylibr_image_color_brightness_, 2},
+    {"_raylibr_image_color_replace_", (DL_FUNC) &_raylibr_image_color_replace_, 3},
     {"_raylibr_get_image_alpha_border_", (DL_FUNC) &_raylibr_get_image_alpha_border_, 2},
     {"_raylibr_get_image_color_", (DL_FUNC) &_raylibr_get_image_color_, 3},
+    {"_raylibr_image_clear_background_", (DL_FUNC) &_raylibr_image_clear_background_, 2},
+    {"_raylibr_image_draw_pixel_", (DL_FUNC) &_raylibr_image_draw_pixel_, 4},
+    {"_raylibr_image_draw_pixel_v_", (DL_FUNC) &_raylibr_image_draw_pixel_v_, 3},
+    {"_raylibr_image_draw_line_", (DL_FUNC) &_raylibr_image_draw_line_, 6},
+    {"_raylibr_image_draw_line_v_", (DL_FUNC) &_raylibr_image_draw_line_v_, 4},
+    {"_raylibr_image_draw_line_ex_", (DL_FUNC) &_raylibr_image_draw_line_ex_, 5},
+    {"_raylibr_image_draw_triangle_", (DL_FUNC) &_raylibr_image_draw_triangle_, 5},
+    {"_raylibr_image_draw_triangle_gradient_", (DL_FUNC) &_raylibr_image_draw_triangle_gradient_, 7},
+    {"_raylibr_image_draw_triangle_lines_", (DL_FUNC) &_raylibr_image_draw_triangle_lines_, 5},
+    {"_raylibr_image_draw_rectangle_", (DL_FUNC) &_raylibr_image_draw_rectangle_, 6},
+    {"_raylibr_image_draw_rectangle_v_", (DL_FUNC) &_raylibr_image_draw_rectangle_v_, 4},
+    {"_raylibr_image_draw_rectangle_rec_", (DL_FUNC) &_raylibr_image_draw_rectangle_rec_, 3},
+    {"_raylibr_image_draw_rectangle_pro_", (DL_FUNC) &_raylibr_image_draw_rectangle_pro_, 5},
+    {"_raylibr_image_draw_rectangle_lines_", (DL_FUNC) &_raylibr_image_draw_rectangle_lines_, 6},
+    {"_raylibr_image_draw_rectangle_lines_ex_", (DL_FUNC) &_raylibr_image_draw_rectangle_lines_ex_, 4},
+    {"_raylibr_image_draw_rectangle_gradient_ex_", (DL_FUNC) &_raylibr_image_draw_rectangle_gradient_ex_, 6},
+    {"_raylibr_image_draw_circle_", (DL_FUNC) &_raylibr_image_draw_circle_, 5},
+    {"_raylibr_image_draw_circle_v_", (DL_FUNC) &_raylibr_image_draw_circle_v_, 4},
+    {"_raylibr_image_draw_circle_lines_", (DL_FUNC) &_raylibr_image_draw_circle_lines_, 5},
+    {"_raylibr_image_draw_circle_lines_v_", (DL_FUNC) &_raylibr_image_draw_circle_lines_v_, 4},
+    {"_raylibr_image_draw_circle_gradient_", (DL_FUNC) &_raylibr_image_draw_circle_gradient_, 5},
+    {"_raylibr_image_draw_image_", (DL_FUNC) &_raylibr_image_draw_image_, 5},
+    {"_raylibr_image_draw_image_ex_", (DL_FUNC) &_raylibr_image_draw_image_ex_, 6},
+    {"_raylibr_image_draw_image_rec_", (DL_FUNC) &_raylibr_image_draw_image_rec_, 5},
+    {"_raylibr_image_draw_image_pro_", (DL_FUNC) &_raylibr_image_draw_image_pro_, 7},
+    {"_raylibr_image_draw_text_", (DL_FUNC) &_raylibr_image_draw_text_, 6},
+    {"_raylibr_image_draw_text_ex_", (DL_FUNC) &_raylibr_image_draw_text_ex_, 7},
     {"_raylibr_load_texture_", (DL_FUNC) &_raylibr_load_texture_, 1},
     {"_raylibr_load_texture_from_image_", (DL_FUNC) &_raylibr_load_texture_from_image_, 1},
     {"_raylibr_load_render_texture_", (DL_FUNC) &_raylibr_load_render_texture_, 2},
@@ -13086,9 +14190,37 @@ static const R_CallMethodDef CallEntries[] = {
     {"_raylibr_color_alpha_", (DL_FUNC) &_raylibr_color_alpha_, 2},
     {"_raylibr_color_alpha_blend_", (DL_FUNC) &_raylibr_color_alpha_blend_, 3},
     {"_raylibr_color_lerp_", (DL_FUNC) &_raylibr_color_lerp_, 3},
+    {"_raylibr_image_draw_pixel_vectorized_", (DL_FUNC) &_raylibr_image_draw_pixel_vectorized_, 4},
+    {"_raylibr_image_draw_pixel_v_vectorized_", (DL_FUNC) &_raylibr_image_draw_pixel_v_vectorized_, 3},
+    {"_raylibr_image_draw_line_vectorized_", (DL_FUNC) &_raylibr_image_draw_line_vectorized_, 6},
+    {"_raylibr_image_draw_line_v_vectorized_", (DL_FUNC) &_raylibr_image_draw_line_v_vectorized_, 4},
+    {"_raylibr_image_draw_line_ex_vectorized_", (DL_FUNC) &_raylibr_image_draw_line_ex_vectorized_, 5},
+    {"_raylibr_image_draw_triangle_vectorized_", (DL_FUNC) &_raylibr_image_draw_triangle_vectorized_, 5},
+    {"_raylibr_image_draw_triangle_gradient_vectorized_", (DL_FUNC) &_raylibr_image_draw_triangle_gradient_vectorized_, 7},
+    {"_raylibr_image_draw_triangle_lines_vectorized_", (DL_FUNC) &_raylibr_image_draw_triangle_lines_vectorized_, 5},
+    {"_raylibr_image_draw_rectangle_vectorized_", (DL_FUNC) &_raylibr_image_draw_rectangle_vectorized_, 6},
+    {"_raylibr_image_draw_rectangle_v_vectorized_", (DL_FUNC) &_raylibr_image_draw_rectangle_v_vectorized_, 4},
+    {"_raylibr_image_draw_rectangle_rec_vectorized_", (DL_FUNC) &_raylibr_image_draw_rectangle_rec_vectorized_, 3},
+    {"_raylibr_image_draw_rectangle_pro_vectorized_", (DL_FUNC) &_raylibr_image_draw_rectangle_pro_vectorized_, 5},
+    {"_raylibr_image_draw_rectangle_lines_vectorized_", (DL_FUNC) &_raylibr_image_draw_rectangle_lines_vectorized_, 6},
+    {"_raylibr_image_draw_rectangle_lines_ex_vectorized_", (DL_FUNC) &_raylibr_image_draw_rectangle_lines_ex_vectorized_, 4},
+    {"_raylibr_image_draw_rectangle_gradient_ex_vectorized_", (DL_FUNC) &_raylibr_image_draw_rectangle_gradient_ex_vectorized_, 6},
+    {"_raylibr_image_draw_circle_vectorized_", (DL_FUNC) &_raylibr_image_draw_circle_vectorized_, 5},
+    {"_raylibr_image_draw_circle_v_vectorized_", (DL_FUNC) &_raylibr_image_draw_circle_v_vectorized_, 4},
+    {"_raylibr_image_draw_circle_lines_vectorized_", (DL_FUNC) &_raylibr_image_draw_circle_lines_vectorized_, 5},
+    {"_raylibr_image_draw_circle_lines_v_vectorized_", (DL_FUNC) &_raylibr_image_draw_circle_lines_v_vectorized_, 4},
+    {"_raylibr_image_draw_circle_gradient_vectorized_", (DL_FUNC) &_raylibr_image_draw_circle_gradient_vectorized_, 5},
+    {"_raylibr_image_draw_image_vectorized_", (DL_FUNC) &_raylibr_image_draw_image_vectorized_, 5},
+    {"_raylibr_image_draw_image_ex_vectorized_", (DL_FUNC) &_raylibr_image_draw_image_ex_vectorized_, 6},
+    {"_raylibr_image_draw_image_rec_vectorized_", (DL_FUNC) &_raylibr_image_draw_image_rec_vectorized_, 5},
+    {"_raylibr_image_draw_image_pro_vectorized_", (DL_FUNC) &_raylibr_image_draw_image_pro_vectorized_, 7},
+    {"_raylibr_image_draw_text_vectorized_", (DL_FUNC) &_raylibr_image_draw_text_vectorized_, 6},
+    {"_raylibr_image_draw_text_ex_vectorized_", (DL_FUNC) &_raylibr_image_draw_text_ex_vectorized_, 7},
     {"_raylibr_color_from_", (DL_FUNC) &_raylibr_color_from_, 1},
     {"_raylibr_image_get_width_", (DL_FUNC) &_raylibr_image_get_width_, 1},
     {"_raylibr_image_get_height_", (DL_FUNC) &_raylibr_image_get_height_, 1},
+    {"_raylibr_image_get_mipmaps_", (DL_FUNC) &_raylibr_image_get_mipmaps_, 1},
+    {"_raylibr_image_get_format_", (DL_FUNC) &_raylibr_image_get_format_, 1},
     {"_raylibr_image_to_raster_", (DL_FUNC) &_raylibr_image_to_raster_, 1},
     {"_raylibr_set_main_loop_callback", (DL_FUNC) &_raylibr_set_main_loop_callback, 2},
     {"_raylibr_raylib_version_impl", (DL_FUNC) &_raylibr_raylib_version_impl, 0},

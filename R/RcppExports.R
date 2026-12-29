@@ -1029,12 +1029,20 @@ upload_mesh_ <- function(mesh_ptr, dynamic) {
     invisible(.Call(`_raylibr_upload_mesh_`, mesh_ptr, dynamic))
 }
 
-image_draw_line_ex_ <- function(dst_ptr, start, end, thick, color) {
-    invisible(.Call(`_raylibr_image_draw_line_ex_`, dst_ptr, start, end, thick, color))
+image_draw_line_strip_ <- function(dst, points, color) {
+    invisible(.Call(`_raylibr_image_draw_line_strip_`, dst, points, color))
 }
 
-image_draw_triangle_ <- function(dst_ptr, v1, v2, v3, color) {
-    invisible(.Call(`_raylibr_image_draw_triangle_`, dst_ptr, v1, v2, v3, color))
+image_draw_triangle_fan_ <- function(dst, points, color) {
+    invisible(.Call(`_raylibr_image_draw_triangle_fan_`, dst, points, color))
+}
+
+image_draw_triangle_strip_ <- function(dst, points, color) {
+    invisible(.Call(`_raylibr_image_draw_triangle_strip_`, dst, points, color))
+}
+
+image_kernel_convolution_ <- function(image, kernel) {
+    invisible(.Call(`_raylibr_image_kernel_convolution_`, image, kernel))
 }
 
 draw_mesh_instanced_ <- function(mesh, material, transforms) {
@@ -3957,12 +3965,216 @@ image_from_channel_ <- function(image, selected_channel) {
     .Call(`_raylibr_image_from_channel_`, image, selected_channel)
 }
 
+image_format_ <- function(image, new_format) {
+    invisible(.Call(`_raylibr_image_format_`, image, new_format))
+}
+
+image_to_pot_ <- function(image, fill) {
+    invisible(.Call(`_raylibr_image_to_pot_`, image, fill))
+}
+
+image_crop_ <- function(image, crop) {
+    invisible(.Call(`_raylibr_image_crop_`, image, crop))
+}
+
+image_alpha_crop_ <- function(image, threshold) {
+    invisible(.Call(`_raylibr_image_alpha_crop_`, image, threshold))
+}
+
+image_alpha_clear_ <- function(image, color, threshold) {
+    invisible(.Call(`_raylibr_image_alpha_clear_`, image, color, threshold))
+}
+
+image_alpha_mask_ <- function(image, alpha_mask) {
+    invisible(.Call(`_raylibr_image_alpha_mask_`, image, alpha_mask))
+}
+
+image_alpha_premultiply_ <- function(image) {
+    invisible(.Call(`_raylibr_image_alpha_premultiply_`, image))
+}
+
+image_blur_gaussian_ <- function(image, blur_size) {
+    invisible(.Call(`_raylibr_image_blur_gaussian_`, image, blur_size))
+}
+
+image_resize_ <- function(image, new_width, new_height) {
+    invisible(.Call(`_raylibr_image_resize_`, image, new_width, new_height))
+}
+
+image_resize_nn_ <- function(image, new_width, new_height) {
+    invisible(.Call(`_raylibr_image_resize_nn_`, image, new_width, new_height))
+}
+
+image_resize_canvas_ <- function(image, new_width, new_height, offset_x, offset_y, fill) {
+    invisible(.Call(`_raylibr_image_resize_canvas_`, image, new_width, new_height, offset_x, offset_y, fill))
+}
+
+image_mipmaps_ <- function(image) {
+    invisible(.Call(`_raylibr_image_mipmaps_`, image))
+}
+
+image_dither_ <- function(image, r_bpp, g_bpp, b_bpp, a_bpp) {
+    invisible(.Call(`_raylibr_image_dither_`, image, r_bpp, g_bpp, b_bpp, a_bpp))
+}
+
+image_flip_vertical_ <- function(image) {
+    invisible(.Call(`_raylibr_image_flip_vertical_`, image))
+}
+
+image_flip_horizontal_ <- function(image) {
+    invisible(.Call(`_raylibr_image_flip_horizontal_`, image))
+}
+
+image_rotate_ <- function(image, degrees) {
+    invisible(.Call(`_raylibr_image_rotate_`, image, degrees))
+}
+
+image_rotate_cw_ <- function(image) {
+    invisible(.Call(`_raylibr_image_rotate_cw_`, image))
+}
+
+image_rotate_ccw_ <- function(image) {
+    invisible(.Call(`_raylibr_image_rotate_ccw_`, image))
+}
+
+image_color_tint_ <- function(image, color) {
+    invisible(.Call(`_raylibr_image_color_tint_`, image, color))
+}
+
+image_color_invert_ <- function(image) {
+    invisible(.Call(`_raylibr_image_color_invert_`, image))
+}
+
+image_color_grayscale_ <- function(image) {
+    invisible(.Call(`_raylibr_image_color_grayscale_`, image))
+}
+
+image_color_contrast_ <- function(image, contrast) {
+    invisible(.Call(`_raylibr_image_color_contrast_`, image, contrast))
+}
+
+image_color_brightness_ <- function(image, brightness) {
+    invisible(.Call(`_raylibr_image_color_brightness_`, image, brightness))
+}
+
+image_color_replace_ <- function(image, color, replace) {
+    invisible(.Call(`_raylibr_image_color_replace_`, image, color, replace))
+}
+
 get_image_alpha_border_ <- function(image, threshold) {
     .Call(`_raylibr_get_image_alpha_border_`, image, threshold)
 }
 
 get_image_color_ <- function(image, x, y) {
     .Call(`_raylibr_get_image_color_`, image, x, y)
+}
+
+image_clear_background_ <- function(dst, color) {
+    invisible(.Call(`_raylibr_image_clear_background_`, dst, color))
+}
+
+image_draw_pixel_ <- function(dst, pos_x, pos_y, color) {
+    invisible(.Call(`_raylibr_image_draw_pixel_`, dst, pos_x, pos_y, color))
+}
+
+image_draw_pixel_v_ <- function(dst, position, color) {
+    invisible(.Call(`_raylibr_image_draw_pixel_v_`, dst, position, color))
+}
+
+image_draw_line_ <- function(dst, start_pos_x, start_pos_y, end_pos_x, end_pos_y, color) {
+    invisible(.Call(`_raylibr_image_draw_line_`, dst, start_pos_x, start_pos_y, end_pos_x, end_pos_y, color))
+}
+
+image_draw_line_v_ <- function(dst, start, end, color) {
+    invisible(.Call(`_raylibr_image_draw_line_v_`, dst, start, end, color))
+}
+
+image_draw_line_ex_ <- function(dst, start, end, thick, color) {
+    invisible(.Call(`_raylibr_image_draw_line_ex_`, dst, start, end, thick, color))
+}
+
+image_draw_triangle_ <- function(dst, v1, v2, v3, color) {
+    invisible(.Call(`_raylibr_image_draw_triangle_`, dst, v1, v2, v3, color))
+}
+
+image_draw_triangle_gradient_ <- function(dst, v1, v2, v3, c1, c2, c3) {
+    invisible(.Call(`_raylibr_image_draw_triangle_gradient_`, dst, v1, v2, v3, c1, c2, c3))
+}
+
+image_draw_triangle_lines_ <- function(dst, v1, v2, v3, color) {
+    invisible(.Call(`_raylibr_image_draw_triangle_lines_`, dst, v1, v2, v3, color))
+}
+
+image_draw_rectangle_ <- function(dst, pos_x, pos_y, width, height, color) {
+    invisible(.Call(`_raylibr_image_draw_rectangle_`, dst, pos_x, pos_y, width, height, color))
+}
+
+image_draw_rectangle_v_ <- function(dst, position, size, color) {
+    invisible(.Call(`_raylibr_image_draw_rectangle_v_`, dst, position, size, color))
+}
+
+image_draw_rectangle_rec_ <- function(dst, rec, color) {
+    invisible(.Call(`_raylibr_image_draw_rectangle_rec_`, dst, rec, color))
+}
+
+image_draw_rectangle_pro_ <- function(dst, rec, origin, rotation, color) {
+    invisible(.Call(`_raylibr_image_draw_rectangle_pro_`, dst, rec, origin, rotation, color))
+}
+
+image_draw_rectangle_lines_ <- function(dst, pos_x, pos_y, width, height, color) {
+    invisible(.Call(`_raylibr_image_draw_rectangle_lines_`, dst, pos_x, pos_y, width, height, color))
+}
+
+image_draw_rectangle_lines_ex_ <- function(dst, rec, thick, color) {
+    invisible(.Call(`_raylibr_image_draw_rectangle_lines_ex_`, dst, rec, thick, color))
+}
+
+image_draw_rectangle_gradient_ex_ <- function(dst, rec, col1, col2, col3, col4) {
+    invisible(.Call(`_raylibr_image_draw_rectangle_gradient_ex_`, dst, rec, col1, col2, col3, col4))
+}
+
+image_draw_circle_ <- function(dst, center_x, center_y, radius, color) {
+    invisible(.Call(`_raylibr_image_draw_circle_`, dst, center_x, center_y, radius, color))
+}
+
+image_draw_circle_v_ <- function(dst, center, radius, color) {
+    invisible(.Call(`_raylibr_image_draw_circle_v_`, dst, center, radius, color))
+}
+
+image_draw_circle_lines_ <- function(dst, center_x, center_y, radius, color) {
+    invisible(.Call(`_raylibr_image_draw_circle_lines_`, dst, center_x, center_y, radius, color))
+}
+
+image_draw_circle_lines_v_ <- function(dst, center, radius, color) {
+    invisible(.Call(`_raylibr_image_draw_circle_lines_v_`, dst, center, radius, color))
+}
+
+image_draw_circle_gradient_ <- function(dst, center, radius, inner, outer) {
+    invisible(.Call(`_raylibr_image_draw_circle_gradient_`, dst, center, radius, inner, outer))
+}
+
+image_draw_image_ <- function(dst, src, pos_x, pos_y, tint) {
+    invisible(.Call(`_raylibr_image_draw_image_`, dst, src, pos_x, pos_y, tint))
+}
+
+image_draw_image_ex_ <- function(dst, src, position, rotation, scale, tint) {
+    invisible(.Call(`_raylibr_image_draw_image_ex_`, dst, src, position, rotation, scale, tint))
+}
+
+image_draw_image_rec_ <- function(dst, src, src_rec, position, tint) {
+    invisible(.Call(`_raylibr_image_draw_image_rec_`, dst, src, src_rec, position, tint))
+}
+
+image_draw_image_pro_ <- function(dst, src, src_rec, dst_rec, origin, rotation, tint) {
+    invisible(.Call(`_raylibr_image_draw_image_pro_`, dst, src, src_rec, dst_rec, origin, rotation, tint))
+}
+
+image_draw_text_ <- function(dst, text, pos_x, pos_y, font_size, color) {
+    invisible(.Call(`_raylibr_image_draw_text_`, dst, text, pos_x, pos_y, font_size, color))
+}
+
+image_draw_text_ex_ <- function(dst, font, text, position, font_size, spacing, tint) {
+    invisible(.Call(`_raylibr_image_draw_text_ex_`, dst, font, text, position, font_size, spacing, tint))
 }
 
 load_texture_ <- function(file_name) {
@@ -4053,6 +4265,110 @@ color_lerp_ <- function(color1, color2, factor) {
     .Call(`_raylibr_color_lerp_`, color1, color2, factor)
 }
 
+image_draw_pixel_vectorized_ <- function(dst, pos_x, pos_y, color) {
+    invisible(.Call(`_raylibr_image_draw_pixel_vectorized_`, dst, pos_x, pos_y, color))
+}
+
+image_draw_pixel_v_vectorized_ <- function(dst, position, color) {
+    invisible(.Call(`_raylibr_image_draw_pixel_v_vectorized_`, dst, position, color))
+}
+
+image_draw_line_vectorized_ <- function(dst, start_pos_x, start_pos_y, end_pos_x, end_pos_y, color) {
+    invisible(.Call(`_raylibr_image_draw_line_vectorized_`, dst, start_pos_x, start_pos_y, end_pos_x, end_pos_y, color))
+}
+
+image_draw_line_v_vectorized_ <- function(dst, start, end, color) {
+    invisible(.Call(`_raylibr_image_draw_line_v_vectorized_`, dst, start, end, color))
+}
+
+image_draw_line_ex_vectorized_ <- function(dst, start, end, thick, color) {
+    invisible(.Call(`_raylibr_image_draw_line_ex_vectorized_`, dst, start, end, thick, color))
+}
+
+image_draw_triangle_vectorized_ <- function(dst, v1, v2, v3, color) {
+    invisible(.Call(`_raylibr_image_draw_triangle_vectorized_`, dst, v1, v2, v3, color))
+}
+
+image_draw_triangle_gradient_vectorized_ <- function(dst, v1, v2, v3, c1, c2, c3) {
+    invisible(.Call(`_raylibr_image_draw_triangle_gradient_vectorized_`, dst, v1, v2, v3, c1, c2, c3))
+}
+
+image_draw_triangle_lines_vectorized_ <- function(dst, v1, v2, v3, color) {
+    invisible(.Call(`_raylibr_image_draw_triangle_lines_vectorized_`, dst, v1, v2, v3, color))
+}
+
+image_draw_rectangle_vectorized_ <- function(dst, pos_x, pos_y, width, height, color) {
+    invisible(.Call(`_raylibr_image_draw_rectangle_vectorized_`, dst, pos_x, pos_y, width, height, color))
+}
+
+image_draw_rectangle_v_vectorized_ <- function(dst, position, size, color) {
+    invisible(.Call(`_raylibr_image_draw_rectangle_v_vectorized_`, dst, position, size, color))
+}
+
+image_draw_rectangle_rec_vectorized_ <- function(dst, rec, color) {
+    invisible(.Call(`_raylibr_image_draw_rectangle_rec_vectorized_`, dst, rec, color))
+}
+
+image_draw_rectangle_pro_vectorized_ <- function(dst, rec, origin, rotation, color) {
+    invisible(.Call(`_raylibr_image_draw_rectangle_pro_vectorized_`, dst, rec, origin, rotation, color))
+}
+
+image_draw_rectangle_lines_vectorized_ <- function(dst, pos_x, pos_y, width, height, color) {
+    invisible(.Call(`_raylibr_image_draw_rectangle_lines_vectorized_`, dst, pos_x, pos_y, width, height, color))
+}
+
+image_draw_rectangle_lines_ex_vectorized_ <- function(dst, rec, thick, color) {
+    invisible(.Call(`_raylibr_image_draw_rectangle_lines_ex_vectorized_`, dst, rec, thick, color))
+}
+
+image_draw_rectangle_gradient_ex_vectorized_ <- function(dst, rec, col1, col2, col3, col4) {
+    invisible(.Call(`_raylibr_image_draw_rectangle_gradient_ex_vectorized_`, dst, rec, col1, col2, col3, col4))
+}
+
+image_draw_circle_vectorized_ <- function(dst, center_x, center_y, radius, color) {
+    invisible(.Call(`_raylibr_image_draw_circle_vectorized_`, dst, center_x, center_y, radius, color))
+}
+
+image_draw_circle_v_vectorized_ <- function(dst, center, radius, color) {
+    invisible(.Call(`_raylibr_image_draw_circle_v_vectorized_`, dst, center, radius, color))
+}
+
+image_draw_circle_lines_vectorized_ <- function(dst, center_x, center_y, radius, color) {
+    invisible(.Call(`_raylibr_image_draw_circle_lines_vectorized_`, dst, center_x, center_y, radius, color))
+}
+
+image_draw_circle_lines_v_vectorized_ <- function(dst, center, radius, color) {
+    invisible(.Call(`_raylibr_image_draw_circle_lines_v_vectorized_`, dst, center, radius, color))
+}
+
+image_draw_circle_gradient_vectorized_ <- function(dst, center, radius, inner, outer) {
+    invisible(.Call(`_raylibr_image_draw_circle_gradient_vectorized_`, dst, center, radius, inner, outer))
+}
+
+image_draw_image_vectorized_ <- function(dst, src, pos_x, pos_y, tint) {
+    invisible(.Call(`_raylibr_image_draw_image_vectorized_`, dst, src, pos_x, pos_y, tint))
+}
+
+image_draw_image_ex_vectorized_ <- function(dst, src, position, rotation, scale, tint) {
+    invisible(.Call(`_raylibr_image_draw_image_ex_vectorized_`, dst, src, position, rotation, scale, tint))
+}
+
+image_draw_image_rec_vectorized_ <- function(dst, src, src_rec, position, tint) {
+    invisible(.Call(`_raylibr_image_draw_image_rec_vectorized_`, dst, src, src_rec, position, tint))
+}
+
+image_draw_image_pro_vectorized_ <- function(dst, src, src_rec, dst_rec, origin, rotation, tint) {
+    invisible(.Call(`_raylibr_image_draw_image_pro_vectorized_`, dst, src, src_rec, dst_rec, origin, rotation, tint))
+}
+
+image_draw_text_vectorized_ <- function(dst, text, pos_x, pos_y, font_size, color) {
+    invisible(.Call(`_raylibr_image_draw_text_vectorized_`, dst, text, pos_x, pos_y, font_size, color))
+}
+
+image_draw_text_ex_vectorized_ <- function(dst, font, text, position, font_size, spacing, tint) {
+    invisible(.Call(`_raylibr_image_draw_text_ex_vectorized_`, dst, font, text, position, font_size, spacing, tint))
+}
+
 color_from_ <- function(x) {
     .Call(`_raylibr_color_from_`, x)
 }
@@ -4063,6 +4379,14 @@ image_get_width_ <- function(img) {
 
 image_get_height_ <- function(img) {
     .Call(`_raylibr_image_get_height_`, img)
+}
+
+image_get_mipmaps_ <- function(img) {
+    .Call(`_raylibr_image_get_mipmaps_`, img)
+}
+
+image_get_format_ <- function(img) {
+    .Call(`_raylibr_image_get_format_`, img)
 }
 
 image_to_raster_ <- function(img) {
