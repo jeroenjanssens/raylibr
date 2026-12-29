@@ -1,4 +1,4 @@
-# raylibr (development version)
+# raylibr 6.2.0
 
 * raylibr now bundles Raylib 6.2 (it was 6.0).
 
