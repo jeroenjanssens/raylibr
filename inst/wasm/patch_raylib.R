@@ -158,10 +158,21 @@ patch_platform <- function() {
       '    emscripten_run_script(\n',
       '        "if(Module._raylibr_wm&&Module.canvas){"\n',
       '        "var _gl=GL.currentContext?GL.currentContext.GLctx:null;"\n',
-      '        "if(_gl){var _w=Module.canvas.width,_h=Module.canvas.height,"\n',
-      '        "_px=new Uint8Array(_w*_h*4);"\n',
-      '        "_gl.readPixels(0,0,_w,_h,_gl.RGBA,_gl.UNSIGNED_BYTE,_px);"\n',
-      "        \"self.postMessage({type:'__raylibr_frame',w:_w,h:_h,px:_px.buffer},[_px.buffer]);\"\n",
+      # If the page counts frames (input[9]), wait until it has drawn all but one
+      # of them, so that a loop without set_target_fps() doesn't get ahead.
+      # Frames are sent in two shared buffers that take turns: a new buffer for
+      # each frame is never released while R is running, and the browser runs out
+      # of memory after some 16,000 frames.
+      '        "var _in=Module._raylibr_input,_ack=_in&&Atomics.load(_in,9),_n=_ack?Atomics.load(_in,8):0;"\n',
+      '        "if(_n>1){Atomics.wait(_in,8,_n,1000);_n=Atomics.load(_in,8);}"\n',
+      '        "if(_gl&&_n<2){var _w=Module.canvas.width,_h=Module.canvas.height,"\n',
+      '        "_len=_w*_h*4,_fb=Module._raylibr_fb;"\n',
+      '        "if(!_fb||_fb.px.length!==_len)_fb=Module._raylibr_fb={px:new Uint8Array(_len),i:0,"\n',
+      '        "out:[0,1].map(function(){return new Uint8Array(new SharedArrayBuffer(_len));})};"\n',
+      '        "_fb.i=1-_fb.i;var _px=_fb.px,_out=_fb.out[_fb.i];"\n',
+      '        "_gl.readPixels(0,0,_w,_h,_gl.RGBA,_gl.UNSIGNED_BYTE,_px);_out.set(_px);"\n',
+      "        \"self.postMessage({type:'__raylibr_frame',w:_w,h:_h,ack:_ack,px:_out.buffer});\"\n",
+      '        "if(_ack)Atomics.add(_in,8,1);"\n',
       '        "}}"\n',
       '    );'))
   message("SwapScreenBuffer patched")
@@ -173,7 +184,7 @@ patch_platform <- function() {
     "            \"if(!Module.canvas){var _c=new OffscreenCanvas(1,1);_c.id='canvas';Module.canvas=_c;}\"\n",
     '            "if(!Module._raylibr_wm){"\n',
     '            "Module._raylibr_wm=true;"\n',
-    '            "try{Module._raylibr_input=new Int32Array(new SharedArrayBuffer(32));"\n',
+    '            "try{Module._raylibr_input=new Int32Array(new SharedArrayBuffer(40));"\n',
     "            \"self.postMessage({type:'__raylibr_sab',sab:Module._raylibr_input.buffer});}catch(e){}\"\n",
     '            "}"\n',
     '        );\n',
