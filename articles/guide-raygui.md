@@ -23,7 +23,7 @@ gui_check_box(rectangle(65, 235, 30, 30), "Enable sound", TRUE)
 gui_button(rectangle(225, 330, 160, 65), "Apply")
 ```
 
-![Image rendered by raylibr](file6b1e46305b68.png)
+![Image rendered by raylibr](file7235be86d06.png)
 
 ## Buttons and labels
 
@@ -54,7 +54,7 @@ gui_check_box(rectangle(65, 290, 30, 30), "Fullscreen", FALSE)
 gui_check_box(rectangle(65, 340, 30, 30), "VSync", TRUE)
 ```
 
-![Image rendered by raylibr](file6b1efba7acf.png)
+![Image rendered by raylibr](file723533788b0c.png)
 
 [`gui_toggle()`](https://raylibr.jeroenjanssens.com/reference/gui_toggle.md)
 returns the new active state.
@@ -74,7 +74,7 @@ gui_progress_bar(rectangle(65, 195, 480, 30), "", "75%", 0.75, 0, 1)
 gui_spinner(rectangle(65, 260, 240, 50), "", 42L, 0L, 100L, FALSE)
 ```
 
-![Image rendered by raylibr](file6b1ec1c9fed.png)
+![Image rendered by raylibr](file723543a1b669.png)
 
 [`gui_slider()`](https://raylibr.jeroenjanssens.com/reference/gui_slider.md)
 and
@@ -110,7 +110,7 @@ gui_color_bar_hue(rectangle(448, 80, 48, 320), "", 120)
 gui_color_bar_alpha(rectangle(528, 80, 48, 320), "", 0.7)
 ```
 
-![Image rendered by raylibr](file6b1e6429f42d.png)
+![Image rendered by raylibr](file7235492fc18c.png)
 
 [`gui_color_picker()`](https://raylibr.jeroenjanssens.com/reference/gui_color_picker.md)
 returns a color.

@@ -22,6 +22,35 @@
   [`is_path_directory()`](https://raylibr.jeroenjanssens.com/reference/is_path_directory.md)
   test paths.
 
+- 53 new functions change an image in memory, before it becomes a
+  texture. They resize, crop, rotate, flip, blur or recolor it, such as
+  [`image_resize()`](https://raylibr.jeroenjanssens.com/reference/image_resize.md),
+  [`image_crop()`](https://raylibr.jeroenjanssens.com/reference/image_crop.md)
+  and
+  [`image_color_tint()`](https://raylibr.jeroenjanssens.com/reference/image_color_tint.md),
+  or draw shapes, text and other images on it, such as
+  [`image_draw_circle()`](https://raylibr.jeroenjanssens.com/reference/image_draw_circle.md)
+  and
+  [`image_draw_text()`](https://raylibr.jeroenjanssens.com/reference/image_draw_text.md).
+  All of them change the image itself and return it invisibly, so they
+  can be used in a pipe. Use
+  [`image_copy()`](https://raylibr.jeroenjanssens.com/reference/image_copy.md)
+  first to keep the original.
+
+- [`image_draw_line_ex()`](https://raylibr.jeroenjanssens.com/reference/image_draw_line_ex.md)
+  and
+  [`image_draw_triangle()`](https://raylibr.jeroenjanssens.com/reference/image_draw_triangle.md)
+  are now vectorized.
+
+- The size and format of an image can be read with `$`: `img$width`,
+  `img$height`, `img$mipmaps` and `img$format`.
+
+- Printing an image now shows its transparency.
+
+- [`image_text_ex()`](https://raylibr.jeroenjanssens.com/reference/image_text_ex.md)
+  no longer crashes R when the text becomes less than a pixel wide or
+  has a negative width.
+
 - [`get_spline_point_bezier_quad()`](https://raylibr.jeroenjanssens.com/reference/get_spline_point_bezier_quad.md)
   is deprecated, because Raylib renamed it. Use
   [`get_spline_point_bezier_quadratic()`](https://raylibr.jeroenjanssens.com/reference/get_spline_point_bezier_quadratic.md)

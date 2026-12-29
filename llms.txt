@@ -478,20 +478,129 @@ The `raylibr` package is licensed under the MIT License.
   : Gen Image Text
 - [`gen_image_white_noise()`](https://raylibr.jeroenjanssens.com/reference/gen_image_white_noise.md)
   : Gen Image White Noise
+- [`image_alpha_clear()`](https://raylibr.jeroenjanssens.com/reference/image_alpha_clear.md)
+  : Image Alpha Clear
+- [`image_alpha_crop()`](https://raylibr.jeroenjanssens.com/reference/image_alpha_crop.md)
+  : Image Alpha Crop
+- [`image_alpha_mask()`](https://raylibr.jeroenjanssens.com/reference/image_alpha_mask.md)
+  : Image Alpha Mask
+- [`image_alpha_premultiply()`](https://raylibr.jeroenjanssens.com/reference/image_alpha_premultiply.md)
+  : Image Alpha Premultiply
+- [`image_blur_gaussian()`](https://raylibr.jeroenjanssens.com/reference/image_blur_gaussian.md)
+  : Image Blur Gaussian
+- [`image_clear_background()`](https://raylibr.jeroenjanssens.com/reference/image_clear_background.md)
+  : Image Clear Background
+- [`image_color_brightness()`](https://raylibr.jeroenjanssens.com/reference/image_color_brightness.md)
+  : Image Color Brightness
+- [`image_color_contrast()`](https://raylibr.jeroenjanssens.com/reference/image_color_contrast.md)
+  : Image Color Contrast
+- [`image_color_grayscale()`](https://raylibr.jeroenjanssens.com/reference/image_color_grayscale.md)
+  : Image Color Grayscale
+- [`image_color_invert()`](https://raylibr.jeroenjanssens.com/reference/image_color_invert.md)
+  : Image Color Invert
+- [`image_color_replace()`](https://raylibr.jeroenjanssens.com/reference/image_color_replace.md)
+  : Image Color Replace
+- [`image_color_tint()`](https://raylibr.jeroenjanssens.com/reference/image_color_tint.md)
+  : Image Color Tint
 - [`image_copy()`](https://raylibr.jeroenjanssens.com/reference/image_copy.md)
   : Image Copy
+- [`image_crop()`](https://raylibr.jeroenjanssens.com/reference/image_crop.md)
+  : Image Crop
+- [`image_dither()`](https://raylibr.jeroenjanssens.com/reference/image_dither.md)
+  : Image Dither
+- [`image_draw_circle()`](https://raylibr.jeroenjanssens.com/reference/image_draw_circle.md)
+  : Image Draw Circle
+- [`image_draw_circle_gradient()`](https://raylibr.jeroenjanssens.com/reference/image_draw_circle_gradient.md)
+  : Image Draw Circle Gradient
+- [`image_draw_circle_lines()`](https://raylibr.jeroenjanssens.com/reference/image_draw_circle_lines.md)
+  : Image Draw Circle Lines
+- [`image_draw_circle_lines_v()`](https://raylibr.jeroenjanssens.com/reference/image_draw_circle_lines_v.md)
+  : Image Draw Circle Lines V
+- [`image_draw_circle_v()`](https://raylibr.jeroenjanssens.com/reference/image_draw_circle_v.md)
+  : Image Draw Circle V
+- [`image_draw_image()`](https://raylibr.jeroenjanssens.com/reference/image_draw_image.md)
+  : Image Draw Image
+- [`image_draw_image_ex()`](https://raylibr.jeroenjanssens.com/reference/image_draw_image_ex.md)
+  : Image Draw Image Ex
+- [`image_draw_image_pro()`](https://raylibr.jeroenjanssens.com/reference/image_draw_image_pro.md)
+  : Image Draw Image Pro
+- [`image_draw_image_rec()`](https://raylibr.jeroenjanssens.com/reference/image_draw_image_rec.md)
+  : Image Draw Image Rec
+- [`image_draw_line()`](https://raylibr.jeroenjanssens.com/reference/image_draw_line.md)
+  : Image Draw Line
 - [`image_draw_line_ex()`](https://raylibr.jeroenjanssens.com/reference/image_draw_line_ex.md)
-  : Image draw line ex
+  : Image Draw Line Ex
+- [`image_draw_line_strip()`](https://raylibr.jeroenjanssens.com/reference/image_draw_line_strip.md)
+  : Image Draw Line Strip
+- [`image_draw_line_v()`](https://raylibr.jeroenjanssens.com/reference/image_draw_line_v.md)
+  : Image Draw Line V
+- [`image_draw_pixel()`](https://raylibr.jeroenjanssens.com/reference/image_draw_pixel.md)
+  : Image Draw Pixel
+- [`image_draw_pixel_v()`](https://raylibr.jeroenjanssens.com/reference/image_draw_pixel_v.md)
+  : Image Draw Pixel V
+- [`image_draw_rectangle()`](https://raylibr.jeroenjanssens.com/reference/image_draw_rectangle.md)
+  : Image Draw Rectangle
+- [`image_draw_rectangle_gradient_ex()`](https://raylibr.jeroenjanssens.com/reference/image_draw_rectangle_gradient_ex.md)
+  : Image Draw Rectangle Gradient Ex
+- [`image_draw_rectangle_lines()`](https://raylibr.jeroenjanssens.com/reference/image_draw_rectangle_lines.md)
+  : Image Draw Rectangle Lines
+- [`image_draw_rectangle_lines_ex()`](https://raylibr.jeroenjanssens.com/reference/image_draw_rectangle_lines_ex.md)
+  : Image Draw Rectangle Lines Ex
+- [`image_draw_rectangle_pro()`](https://raylibr.jeroenjanssens.com/reference/image_draw_rectangle_pro.md)
+  : Image Draw Rectangle Pro
+- [`image_draw_rectangle_rec()`](https://raylibr.jeroenjanssens.com/reference/image_draw_rectangle_rec.md)
+  : Image Draw Rectangle Rec
+- [`image_draw_rectangle_v()`](https://raylibr.jeroenjanssens.com/reference/image_draw_rectangle_v.md)
+  : Image Draw Rectangle V
+- [`image_draw_text()`](https://raylibr.jeroenjanssens.com/reference/image_draw_text.md)
+  : Image Draw Text
+- [`image_draw_text_ex()`](https://raylibr.jeroenjanssens.com/reference/image_draw_text_ex.md)
+  : Image Draw Text Ex
 - [`image_draw_triangle()`](https://raylibr.jeroenjanssens.com/reference/image_draw_triangle.md)
-  : Image draw triangle
+  : Image Draw Triangle
+- [`image_draw_triangle_fan()`](https://raylibr.jeroenjanssens.com/reference/image_draw_triangle_fan.md)
+  : Image Draw Triangle Fan
+- [`image_draw_triangle_gradient()`](https://raylibr.jeroenjanssens.com/reference/image_draw_triangle_gradient.md)
+  : Image Draw Triangle Gradient
+- [`image_draw_triangle_lines()`](https://raylibr.jeroenjanssens.com/reference/image_draw_triangle_lines.md)
+  : Image Draw Triangle Lines
+- [`image_draw_triangle_strip()`](https://raylibr.jeroenjanssens.com/reference/image_draw_triangle_strip.md)
+  : Image Draw Triangle Strip
+- [`image_flip_horizontal()`](https://raylibr.jeroenjanssens.com/reference/image_flip_horizontal.md)
+  : Image Flip Horizontal
+- [`image_flip_vertical()`](https://raylibr.jeroenjanssens.com/reference/image_flip_vertical.md)
+  : Image Flip Vertical
+- [`image_format()`](https://raylibr.jeroenjanssens.com/reference/image_format.md)
+  : Image Format
 - [`image_from_channel()`](https://raylibr.jeroenjanssens.com/reference/image_from_channel.md)
   : Image From Channel
 - [`image_from_image()`](https://raylibr.jeroenjanssens.com/reference/image_from_image.md)
   : Image From Image
+- [`image_kernel_convolution()`](https://raylibr.jeroenjanssens.com/reference/image_kernel_convolution.md)
+  : Image Kernel Convolution
+- [`image_mipmaps()`](https://raylibr.jeroenjanssens.com/reference/image_mipmaps.md)
+  : Image Mipmaps
+- [`` `$`( ``*`<image>`*`)`](https://raylibr.jeroenjanssens.com/reference/image_properties.md)
+  [`` `[[`( ``*`<image>`*`)`](https://raylibr.jeroenjanssens.com/reference/image_properties.md)
+  : Image properties
+- [`image_resize()`](https://raylibr.jeroenjanssens.com/reference/image_resize.md)
+  : Image Resize
+- [`image_resize_canvas()`](https://raylibr.jeroenjanssens.com/reference/image_resize_canvas.md)
+  : Image Resize Canvas
+- [`image_resize_nn()`](https://raylibr.jeroenjanssens.com/reference/image_resize_nn.md)
+  : Image Resize Nn
+- [`image_rotate()`](https://raylibr.jeroenjanssens.com/reference/image_rotate.md)
+  : Image Rotate
+- [`image_rotate_ccw()`](https://raylibr.jeroenjanssens.com/reference/image_rotate_ccw.md)
+  : Image Rotate Ccw
+- [`image_rotate_cw()`](https://raylibr.jeroenjanssens.com/reference/image_rotate_cw.md)
+  : Image Rotate Cw
 - [`image_text()`](https://raylibr.jeroenjanssens.com/reference/image_text.md)
   : Image Text
 - [`image_text_ex()`](https://raylibr.jeroenjanssens.com/reference/image_text_ex.md)
   : Image Text Ex
+- [`image_to_pot()`](https://raylibr.jeroenjanssens.com/reference/image_to_pot.md)
+  : Image To Pot
 - [`export_image()`](https://raylibr.jeroenjanssens.com/reference/export_image.md)
   : Export Image
 - [`export_image_as_code()`](https://raylibr.jeroenjanssens.com/reference/export_image_as_code.md)

@@ -131,7 +131,7 @@ manipulate it, upload it as a texture, draw the texture.</p>
 <span>  <span class="fu"><a href="../reference/unload_image.html">unload_image</a></span><span class="op">(</span><span class="va">imgs</span><span class="op">[[</span><span class="va">i</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
 <span>  <span class="fu"><a href="../reference/draw_texture.html">draw_texture</a></span><span class="op">(</span><span class="va">tex</span>, <span class="va">positions</span><span class="op">[[</span><span class="va">i</span><span class="op">]</span><span class="op">]</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="va">positions</span><span class="op">[[</span><span class="va">i</span><span class="op">]</span><span class="op">]</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, <span class="st">"white"</span><span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div>
-<p><img src="file6a9835b1475.png" class="raylibr-image" alt="Image rendered by raylibr" width="640" height="480"></p>
+<p><img src="file71a41815f1c6.png" class="raylibr-image" alt="Image rendered by raylibr" width="640" height="480"></p>
 <p>Top-left: checkerboard (<code>gen_image_checked</code>). Top-right:
 linear gradient (<code>gen_image_gradient_linear</code>). Bottom-left:
 Perlin noise (<code>gen_image_perlin_noise</code>). Bottom-right:
@@ -154,14 +154,63 @@ with <code>unload_image(img)</code>.</p>
 <div class="section level2">
 <h2 id="image-manipulation">Image manipulation<a class="anchor" aria-label="anchor" href="#image-manipulation"></a>
 </h2>
-<p>Images live in CPU memory, so you can modify them before uploading to
-the GPU:</p>
+<p>Images live in CPU memory, so you can change them before uploading
+them to the GPU. This doesn’t need a window, except for drawing
+text.</p>
+<p>These functions change the image itself. They also return it, so you
+can use them in a pipe:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">img</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gen_image_checked.html">gen_image_checked</a></span><span class="op">(</span><span class="fl">200L</span>, <span class="fl">200L</span>, <span class="fl">25L</span>, <span class="fl">25L</span>, <span class="st">"steelblue"</span>, <span class="st">"gold"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/image_draw_circle.html">image_draw_circle</a></span><span class="op">(</span><span class="fl">100L</span>, <span class="fl">100L</span>, <span class="fl">60L</span>, <span class="st">"tomato"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/image_draw_text.html">image_draw_text</a></span><span class="op">(</span><span class="st">"raylibr"</span>, <span class="fl">55L</span>, <span class="fl">90L</span>, <span class="fl">24L</span>, <span class="st">"white"</span><span class="op">)</span></span>
+<span><span class="va">tex</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_texture_from_image.html">load_texture_from_image</a></span><span class="op">(</span><span class="va">img</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/image_blur_gaussian.html">image_blur_gaussian</a></span><span class="op">(</span><span class="va">img</span>, <span class="fl">6L</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/image_rotate.html">image_rotate</a></span><span class="op">(</span><span class="va">img</span>, <span class="fl">20L</span><span class="op">)</span></span>
+<span><span class="va">blurred</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_texture_from_image.html">load_texture_from_image</a></span><span class="op">(</span><span class="va">img</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/unload_image.html">unload_image</a></span><span class="op">(</span><span class="va">img</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/draw_texture.html">draw_texture</a></span><span class="op">(</span><span class="va">tex</span>, <span class="fl">40L</span>, <span class="fl">100L</span>, <span class="st">"white"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/draw_texture.html">draw_texture</a></span><span class="op">(</span><span class="va">blurred</span>, <span class="fl">340L</span>, <span class="fl">70L</span>, <span class="st">"white"</span><span class="op">)</span></span></code></pre></div>
+<p><img src="file71a46f7b5292.png" class="raylibr-image" alt="Image rendered by raylibr" width="640" height="480"></p>
+<ul>
+<li>
+<strong>Size and position</strong>: <code><a href="../reference/image_resize.html">image_resize()</a></code>,
+<code><a href="../reference/image_resize_nn.html">image_resize_nn()</a></code> (for pixel art),
+<code><a href="../reference/image_resize_canvas.html">image_resize_canvas()</a></code>, <code><a href="../reference/image_crop.html">image_crop()</a></code>,
+<code><a href="../reference/image_rotate.html">image_rotate()</a></code>, <code><a href="../reference/image_flip_horizontal.html">image_flip_horizontal()</a></code>,
+<code><a href="../reference/image_flip_vertical.html">image_flip_vertical()</a></code>
+</li>
+<li>
+<strong>Color</strong>: <code><a href="../reference/image_color_tint.html">image_color_tint()</a></code>,
+<code><a href="../reference/image_color_invert.html">image_color_invert()</a></code>, <code><a href="../reference/image_color_grayscale.html">image_color_grayscale()</a></code>,
+<code><a href="../reference/image_color_contrast.html">image_color_contrast()</a></code>,
+<code><a href="../reference/image_color_brightness.html">image_color_brightness()</a></code>,
+<code><a href="../reference/image_color_replace.html">image_color_replace()</a></code>
+</li>
+<li>
+<strong>Filters</strong>: <code><a href="../reference/image_blur_gaussian.html">image_blur_gaussian()</a></code>,
+<code><a href="../reference/image_kernel_convolution.html">image_kernel_convolution()</a></code>,
+<code><a href="../reference/image_dither.html">image_dither()</a></code>
+</li>
+<li>
+<strong>Transparency</strong>: <code><a href="../reference/image_alpha_mask.html">image_alpha_mask()</a></code>,
+<code><a href="../reference/image_alpha_crop.html">image_alpha_crop()</a></code>, <code><a href="../reference/image_alpha_clear.html">image_alpha_clear()</a></code>
+</li>
+<li>
+<strong>Drawing</strong>: <code><a href="../reference/image_draw_line.html">image_draw_line()</a></code>,
+<code><a href="../reference/image_draw_rectangle.html">image_draw_rectangle()</a></code>, <code><a href="../reference/image_draw_circle.html">image_draw_circle()</a></code>,
+<code><a href="../reference/image_draw_triangle.html">image_draw_triangle()</a></code>, <code><a href="../reference/image_draw_image.html">image_draw_image()</a></code>,
+<code><a href="../reference/image_draw_text.html">image_draw_text()</a></code>, and more</li>
+</ul>
+<p>The size of an image is in <code>img$width</code> and
+<code>img$height</code>.</p>
+<p>To keep the original, or to use only a part of it, make a new image
+first:</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">copy</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/image_copy.html">image_copy</a></span><span class="op">(</span><span class="va">img</span><span class="op">)</span></span>
 <span><span class="va">sub</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/image_from_image.html">image_from_image</a></span><span class="op">(</span><span class="va">img</span>, <span class="fu"><a href="../reference/rectangle.html">rectangle</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">100</span>, <span class="fl">100</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">channel</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/image_from_channel.html">image_from_channel</a></span><span class="op">(</span><span class="va">img</span>, <span class="fl">0L</span><span class="op">)</span></span></code></pre></div>
-<p>You can also draw onto images with <code><a href="../reference/image_draw_line_ex.html">image_draw_line_ex()</a></code>
-and <code><a href="../reference/image_draw_triangle.html">image_draw_triangle()</a></code>.</p>
 </div>
 <div class="section level2">
 <h2 id="drawing-textures">Drawing textures<a class="anchor" aria-label="anchor" href="#drawing-textures"></a>
@@ -169,7 +218,7 @@ and <code><a href="../reference/image_draw_triangle.html">image_draw_triangle()<
 <p>Convert an image to a texture with
 <code><a href="../reference/load_texture_from_image.html">load_texture_from_image()</a></code>, or load directly with
 <code><a href="../reference/load_texture.html">load_texture()</a></code>:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">img</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gen_image_checked.html">gen_image_checked</a></span><span class="op">(</span><span class="fl">64L</span>, <span class="fl">64L</span>, <span class="fl">8L</span>, <span class="fl">8L</span>, <span class="st">"purple"</span>, <span class="st">"mediumpurple"</span><span class="op">)</span></span>
 <span><span class="va">tex</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_texture_from_image.html">load_texture_from_image</a></span><span class="op">(</span><span class="va">img</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/unload_image.html">unload_image</a></span><span class="op">(</span><span class="va">img</span><span class="op">)</span></span>
@@ -182,7 +231,7 @@ and <code><a href="../reference/image_draw_triangle.html">image_draw_triangle()<
 <span>  <span class="fu"><a href="../reference/rectangle.html">rectangle</a></span><span class="op">(</span><span class="fl">470</span>, <span class="fl">260</span>, <span class="fl">200</span>, <span class="fl">200</span><span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">100</span><span class="op">)</span>, <span class="fl">45.0</span>, <span class="st">"white"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<p><img src="file6a9843f6423.png" class="raylibr-image" alt="Image rendered by raylibr" width="640" height="480"></p>
+<p><img src="file71a44d07afde.png" class="raylibr-image" alt="Image rendered by raylibr" width="640" height="480"></p>
 <ul>
 <li>
 <code><a href="../reference/draw_texture.html">draw_texture()</a></code> draws at a position with a tint
@@ -208,7 +257,7 @@ it.</p>
 <p>A render texture lets you draw to an off-screen buffer, then use the
 result as a regular texture. This is the basis for post-processing
 effects:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">target</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_render_texture.html">load_render_texture</a></span><span class="op">(</span><span class="fl">800L</span>, <span class="fl">600L</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/begin_texture_mode.html">begin_texture_mode</a></span><span class="op">(</span><span class="va">target</span><span class="op">)</span></span>
@@ -232,7 +281,7 @@ are flipped vertically in OpenGL.</p>
 <h2 id="exporting-images">Exporting images<a class="anchor" aria-label="anchor" href="#exporting-images"></a>
 </h2>
 <p>Save an image to disk:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">img</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_image_from_screen.html">load_image_from_screen</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/export_image.html">export_image</a></span><span class="op">(</span><span class="va">img</span>, <span class="st">"screenshot.png"</span><span class="op">)</span></span></code></pre></div>
 <p>Supported export formats: PNG, BMP, TGA, JPG, KTX, RAW.</p>

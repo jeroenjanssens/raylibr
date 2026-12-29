@@ -65,5 +65,5 @@ Other File system:
 get_directory_path("/usr/local/bin/Rscript")
 #> [1] "/usr/local/bin"
 get_directory_path(tempfile("test.txt"))
-#> [1] "/tmp/Rtmp5JXT7g"
+#> [1] "/tmp/RtmpSNMyCy"
 ```

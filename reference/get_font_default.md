@@ -64,7 +64,7 @@ Other Text & fonts:
 
 ``` r
 get_font_default()
-#> <pointer: 0x56063c573810>
+#> <pointer: 0x55f8948d5a00>
 #> attr(,"class")
 #> [1] "font"
 ```

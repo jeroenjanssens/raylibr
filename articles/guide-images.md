@@ -27,7 +27,7 @@ for (i in seq_along(imgs)) {
 }
 ```
 
-![Image rendered by raylibr](file6a9835b1475.png)
+![Image rendered by raylibr](file71a41815f1c6.png)
 
 Top-left: checkerboard (`gen_image_checked`). Top-right: linear gradient
 (`gen_image_gradient_linear`). Bottom-left: Perlin noise
@@ -57,8 +57,67 @@ Check validity with `is_image_valid(img)` and free memory with
 
 ## Image manipulation
 
-Images live in CPU memory, so you can modify them before uploading to
-the GPU:
+Images live in CPU memory, so you can change them before uploading them
+to the GPU. This doesn’t need a window, except for drawing text.
+
+These functions change the image itself. They also return it, so you can
+use them in a pipe:
+
+``` r
+
+img <- gen_image_checked(200L, 200L, 25L, 25L, "steelblue", "gold") |>
+  image_draw_circle(100L, 100L, 60L, "tomato") |>
+  image_draw_text("raylibr", 55L, 90L, 24L, "white")
+tex <- load_texture_from_image(img)
+
+image_blur_gaussian(img, 6L)
+image_rotate(img, 20L)
+blurred <- load_texture_from_image(img)
+unload_image(img)
+
+draw_texture(tex, 40L, 100L, "white")
+draw_texture(blurred, 340L, 70L, "white")
+```
+
+![Image rendered by raylibr](file71a46f7b5292.png)
+
+- **Size and position**:
+  [`image_resize()`](https://raylibr.jeroenjanssens.com/reference/image_resize.md),
+  [`image_resize_nn()`](https://raylibr.jeroenjanssens.com/reference/image_resize_nn.md)
+  (for pixel art),
+  [`image_resize_canvas()`](https://raylibr.jeroenjanssens.com/reference/image_resize_canvas.md),
+  [`image_crop()`](https://raylibr.jeroenjanssens.com/reference/image_crop.md),
+  [`image_rotate()`](https://raylibr.jeroenjanssens.com/reference/image_rotate.md),
+  [`image_flip_horizontal()`](https://raylibr.jeroenjanssens.com/reference/image_flip_horizontal.md),
+  [`image_flip_vertical()`](https://raylibr.jeroenjanssens.com/reference/image_flip_vertical.md)
+- **Color**:
+  [`image_color_tint()`](https://raylibr.jeroenjanssens.com/reference/image_color_tint.md),
+  [`image_color_invert()`](https://raylibr.jeroenjanssens.com/reference/image_color_invert.md),
+  [`image_color_grayscale()`](https://raylibr.jeroenjanssens.com/reference/image_color_grayscale.md),
+  [`image_color_contrast()`](https://raylibr.jeroenjanssens.com/reference/image_color_contrast.md),
+  [`image_color_brightness()`](https://raylibr.jeroenjanssens.com/reference/image_color_brightness.md),
+  [`image_color_replace()`](https://raylibr.jeroenjanssens.com/reference/image_color_replace.md)
+- **Filters**:
+  [`image_blur_gaussian()`](https://raylibr.jeroenjanssens.com/reference/image_blur_gaussian.md),
+  [`image_kernel_convolution()`](https://raylibr.jeroenjanssens.com/reference/image_kernel_convolution.md),
+  [`image_dither()`](https://raylibr.jeroenjanssens.com/reference/image_dither.md)
+- **Transparency**:
+  [`image_alpha_mask()`](https://raylibr.jeroenjanssens.com/reference/image_alpha_mask.md),
+  [`image_alpha_crop()`](https://raylibr.jeroenjanssens.com/reference/image_alpha_crop.md),
+  [`image_alpha_clear()`](https://raylibr.jeroenjanssens.com/reference/image_alpha_clear.md)
+- **Drawing**:
+  [`image_draw_line()`](https://raylibr.jeroenjanssens.com/reference/image_draw_line.md),
+  [`image_draw_rectangle()`](https://raylibr.jeroenjanssens.com/reference/image_draw_rectangle.md),
+  [`image_draw_circle()`](https://raylibr.jeroenjanssens.com/reference/image_draw_circle.md),
+  [`image_draw_triangle()`](https://raylibr.jeroenjanssens.com/reference/image_draw_triangle.md),
+  [`image_draw_image()`](https://raylibr.jeroenjanssens.com/reference/image_draw_image.md),
+  [`image_draw_text()`](https://raylibr.jeroenjanssens.com/reference/image_draw_text.md),
+  and more
+
+The size of an image is in `img$width` and `img$height`.
+
+To keep the original, or to use only a part of it, make a new image
+first:
 
 ``` r
 
@@ -66,11 +125,6 @@ copy <- image_copy(img)
 sub <- image_from_image(img, rectangle(0, 0, 100, 100))
 channel <- image_from_channel(img, 0L)
 ```
-
-You can also draw onto images with
-[`image_draw_line_ex()`](https://raylibr.jeroenjanssens.com/reference/image_draw_line_ex.md)
-and
-[`image_draw_triangle()`](https://raylibr.jeroenjanssens.com/reference/image_draw_triangle.md).
 
 ## Drawing textures
 
@@ -95,7 +149,7 @@ draw_texture_pro(
 )
 ```
 
-![Image rendered by raylibr](file6a9843f6423.png)
+![Image rendered by raylibr](file71a44d07afde.png)
 
 - [`draw_texture()`](https://raylibr.jeroenjanssens.com/reference/draw_texture.md)
   draws at a position with a tint color
