@@ -1,6 +1,6 @@
 # Clear Background
 
-Set background color (framebuffer clear color).
+Clear background (framebuffer) to color.
 
 ## Usage
 

@@ -1,6 +1,6 @@
 # Draw Triangle 3d
 
-Draw a color-filled triangle (vertex in counter-clockwise order!).
+Draw a color-filled triangle, counter-clockwise vertex order.
 
 ## Usage
 

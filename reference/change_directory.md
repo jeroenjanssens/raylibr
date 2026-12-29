@@ -1,6 +1,6 @@
 # Change Directory
 
-Change working directory, return true on success.
+Change working directory.
 
 ## Usage
 
@@ -24,7 +24,7 @@ change_directory(dir_path)
 This function has been auto-generated from the following Raylib function
 definition:
 
-    bool ChangeDirectory(const char * dirPath);
+    int ChangeDirectory(const char * dirPath);
 
 ## See also
 
@@ -50,7 +50,10 @@ Other File system:
 [`get_working_directory()`](https://raylibr.jeroenjanssens.com/reference/get_working_directory.md),
 [`is_file_dropped()`](https://raylibr.jeroenjanssens.com/reference/is_file_dropped.md),
 [`is_file_extension()`](https://raylibr.jeroenjanssens.com/reference/is_file_extension.md),
+[`is_file_hidden()`](https://raylibr.jeroenjanssens.com/reference/is_file_hidden.md),
 [`is_file_name_valid()`](https://raylibr.jeroenjanssens.com/reference/is_file_name_valid.md),
+[`is_path_absolute()`](https://raylibr.jeroenjanssens.com/reference/is_path_absolute.md),
+[`is_path_directory()`](https://raylibr.jeroenjanssens.com/reference/is_path_directory.md),
 [`is_path_file()`](https://raylibr.jeroenjanssens.com/reference/is_path_file.md),
 [`load_file_text()`](https://raylibr.jeroenjanssens.com/reference/load_file_text.md),
 [`make_directory()`](https://raylibr.jeroenjanssens.com/reference/make_directory.md),
@@ -63,7 +66,7 @@ old <- getwd()
 change_directory(tempdir())
 #> [1] TRUE
 getwd()
-#> [1] "/tmp/Rtmpj6iXeb"
+#> [1] "/tmp/Rtmp5JXT7g"
 change_directory(old)
 #> [1] TRUE
 ```

@@ -1,6 +1,6 @@
 # Unload Sound Alias
 
-Unload a sound alias (does not deallocate sample data).
+Unload sound alias (does not deallocate sample data).
 
 ## Usage
 

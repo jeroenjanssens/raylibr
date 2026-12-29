@@ -1,6 +1,6 @@
 # Draw Sphere Ex
 
-Draw sphere with extended parameters.
+Draw sphere with defined rings and slices.
 
 ## Usage
 

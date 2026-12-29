@@ -70,5 +70,5 @@ Other Text & fonts:
 
 ``` r
 text_to_snake("hello world")
-#> [1] "hello world"
+#> [1] "hello_world"
 ```

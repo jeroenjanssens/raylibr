@@ -62,13 +62,13 @@ Source:
 [`DESCRIPTION`](https://github.com/jeroenjanssens/raylibr/blob/main/DESCRIPTION)
 
 Janssens J (2026). *raylibr: Wrapper for 'raylib', a Simple Library for
-Video Game Programming*. R package version 6.0.8,
+Video Game Programming*. R package version 6.0.8.9000,
 <https://github.com/jeroenjanssens/raylibr>.
 
     @Manual{,
       title = {raylibr: Wrapper for 'raylib', a Simple Library for Video Game Programming},
       author = {Jeroen Janssens},
       year = {2026},
-      note = {R package version 6.0.8},
+      note = {R package version 6.0.8.9000},
       url = {https://github.com/jeroenjanssens/raylibr},
     }

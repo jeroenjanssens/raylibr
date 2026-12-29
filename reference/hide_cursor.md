@@ -1,6 +1,6 @@
 # Hide Cursor
 
-Hides cursor.
+Hide cursor.
 
 ## Usage
 

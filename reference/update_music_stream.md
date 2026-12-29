@@ -1,6 +1,6 @@
 # Update Music Stream
 
-Updates buffers for music streaming.
+Update buffers for music streaming.
 
 ## Usage
 

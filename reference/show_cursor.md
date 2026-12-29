@@ -1,6 +1,6 @@
 # Show Cursor
 
-Shows cursor.
+Show cursor.
 
 ## Usage
 

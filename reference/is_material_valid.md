@@ -1,6 +1,6 @@
 # Is Material Valid
 
-Check if a material is valid (shader assigned, map textures loaded in
+Check if material is valid (shader assigned, map textures loaded in
 GPU).
 
 ## Usage

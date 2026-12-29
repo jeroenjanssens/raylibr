@@ -1,6 +1,6 @@
 # Is Sound Playing
 
-Check if a sound is currently playing.
+Check if sound is currently playing.
 
 ## Usage
 

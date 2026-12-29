@@ -1,6 +1,6 @@
 # Set Audio Stream Pan
 
-Set pan for audio stream (-1.0 to 1.0 range, 0.0 is centered).
+Set pan for audio stream (-1.0 left, 0.0 center, 1.0 right).
 
 ## Usage
 

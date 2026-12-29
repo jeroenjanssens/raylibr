@@ -1,7 +1,7 @@
 # Load Sound Alias
 
-Create a new sound that shares the same sample data as the source sound,
-does not own the sound data.
+Load sound alias, new sound that shares the same sample data as the
+source sound, does not own the sound data.
 
 ## Usage
 

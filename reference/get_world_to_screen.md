@@ -1,6 +1,6 @@
 # Get World To Screen
 
-Get the screen space position for a 3d world space position.
+Get screen space position for a 3d world space position.
 
 ## Usage
 

@@ -1,6 +1,6 @@
 # raylibr
 
-This R package wraps [Raylib 6.0](https://www.raylib.com/), a simple and
+This R package wraps [Raylib 6.2](https://www.raylib.com/), a simple and
 easy-to-use library to enjoy video game programming. It includes
 webR/WASM support for running Raylib games in the browser.
 

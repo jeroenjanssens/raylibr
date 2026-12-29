@@ -1,6 +1,6 @@
 # Is Key Pressed Repeat
 
-Check if a key has been pressed again.
+Check if key has been pressed again.
 
 ## Usage
 

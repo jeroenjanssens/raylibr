@@ -1,6 +1,6 @@
 # End Mode 2d
 
-Ends 2D mode with custom camera.
+End 2D mode with custom camera.
 
 ## Usage
 

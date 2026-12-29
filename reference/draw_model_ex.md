@@ -1,6 +1,6 @@
 # Draw Model Ex
 
-Draw a model with extended parameters.
+Draw a model with custom transform.
 
 ## Usage
 

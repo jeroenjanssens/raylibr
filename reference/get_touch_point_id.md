@@ -1,6 +1,6 @@
 # Get Touch Point Id
 
-Get touch point identifier for given index.
+Get touch point identifier for provided index.
 
 ## Usage
 

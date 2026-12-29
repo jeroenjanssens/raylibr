@@ -1,6 +1,7 @@
 # Draw Texture Pro
 
-Draw a part of a texture defined by a rectangle with 'pro' parameters.
+Draw a part of a texture defined by a source rectangle to destination
+rectangle, with scaling and rotation.
 
 ## Usage
 
@@ -43,7 +44,7 @@ No return value, called for the side effect of drawing.
 This function has been auto-generated from the following Raylib function
 definition:
 
-    void DrawTexturePro(Texture2D texture, Rectangle source, Rectangle dest, Vector2 origin, float rotation, Color tint);
+    void DrawTexturePro(Texture2D texture, Rectangle srcrec, Rectangle dstrec, Vector2 origin, float rotation, Color tint);
 
 ## See also
 
@@ -82,6 +83,7 @@ Other Textures & images:
 [`load_image_from_texture()`](https://raylibr.jeroenjanssens.com/reference/load_image_from_texture.md),
 [`load_image_raw()`](https://raylibr.jeroenjanssens.com/reference/load_image_raw.md),
 [`load_render_texture()`](https://raylibr.jeroenjanssens.com/reference/load_render_texture.md),
+[`load_render_texture_ex()`](https://raylibr.jeroenjanssens.com/reference/load_render_texture_ex.md),
 [`load_texture()`](https://raylibr.jeroenjanssens.com/reference/load_texture.md),
 [`load_texture_from_image()`](https://raylibr.jeroenjanssens.com/reference/load_texture_from_image.md),
 [`set_texture_filter()`](https://raylibr.jeroenjanssens.com/reference/set_texture_filter.md),

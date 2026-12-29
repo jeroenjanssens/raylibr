@@ -1,6 +1,6 @@
 # Is Sound Valid
 
-Checks if a sound is valid (data loaded and buffers initialized).
+Check if sound is valid (data loaded and buffers initialized).
 
 ## Usage
 

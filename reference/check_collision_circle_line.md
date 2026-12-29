@@ -1,6 +1,6 @@
 # Check Collision Circle Line
 
-Check if circle collides with a line created betweeen two points \\p1\\
+Check if circle collides with a line created between two points \\p1\\
 and \\p2\\.
 
 ## Usage

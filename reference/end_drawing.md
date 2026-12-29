@@ -1,6 +1,6 @@
 # End Drawing
 
-End canvas drawing and swap buffers (double buffering).
+End canvas (framebuffer) drawing and swap buffers (double buffering).
 
 ## Usage
 

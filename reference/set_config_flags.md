@@ -1,6 +1,6 @@
 # Set Config Flags
 
-Setup init configuration flags (view FLAGS).
+Set init configuration flags (view FLAGS).
 
 ## Usage
 

@@ -1,6 +1,6 @@
 # Is Mouse Button Pressed
 
-Check if a mouse button has been pressed once.
+Check if mouse button has been pressed once.
 
 ## Usage
 

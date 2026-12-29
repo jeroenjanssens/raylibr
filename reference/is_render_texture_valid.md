@@ -1,6 +1,6 @@
 # Is Render Texture Valid
 
-Check if a render texture is valid (loaded in GPU).
+Check if render texture is valid (loaded in GPU).
 
 ## Usage
 
@@ -63,6 +63,7 @@ Other Textures & images:
 [`load_image_from_texture()`](https://raylibr.jeroenjanssens.com/reference/load_image_from_texture.md),
 [`load_image_raw()`](https://raylibr.jeroenjanssens.com/reference/load_image_raw.md),
 [`load_render_texture()`](https://raylibr.jeroenjanssens.com/reference/load_render_texture.md),
+[`load_render_texture_ex()`](https://raylibr.jeroenjanssens.com/reference/load_render_texture_ex.md),
 [`load_texture()`](https://raylibr.jeroenjanssens.com/reference/load_texture.md),
 [`load_texture_from_image()`](https://raylibr.jeroenjanssens.com/reference/load_texture_from_image.md),
 [`set_texture_filter()`](https://raylibr.jeroenjanssens.com/reference/set_texture_filter.md),

@@ -1,6 +1,6 @@
 # Is Gamepad Button Released
 
-Check if a gamepad button has been released once.
+Check if gamepad button has been released once.
 
 ## Usage
 

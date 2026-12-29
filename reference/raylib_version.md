@@ -11,7 +11,7 @@ raylib_version()
 ## Value
 
 A single string: the version of the bundled raylib library, e.g.
-`"6.0"`.
+`"6.2"`.
 
 ## See also
 
@@ -37,5 +37,5 @@ Other Utility:
 
 ``` r
 raylib_version()
-#> [1] "6.0"
+#> [1] "6.2"
 ```

@@ -1,6 +1,6 @@
 # Is Gamepad Button Up
 
-Check if a gamepad button is NOT being pressed.
+Check if gamepad button is NOT being pressed.
 
 ## Usage
 

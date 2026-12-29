@@ -56,7 +56,10 @@ Other File system:
 [`get_working_directory()`](https://raylibr.jeroenjanssens.com/reference/get_working_directory.md),
 [`is_file_dropped()`](https://raylibr.jeroenjanssens.com/reference/is_file_dropped.md),
 [`is_file_extension()`](https://raylibr.jeroenjanssens.com/reference/is_file_extension.md),
+[`is_file_hidden()`](https://raylibr.jeroenjanssens.com/reference/is_file_hidden.md),
 [`is_file_name_valid()`](https://raylibr.jeroenjanssens.com/reference/is_file_name_valid.md),
+[`is_path_absolute()`](https://raylibr.jeroenjanssens.com/reference/is_path_absolute.md),
+[`is_path_directory()`](https://raylibr.jeroenjanssens.com/reference/is_path_directory.md),
 [`is_path_file()`](https://raylibr.jeroenjanssens.com/reference/is_path_file.md),
 [`load_file_text()`](https://raylibr.jeroenjanssens.com/reference/load_file_text.md),
 [`make_directory()`](https://raylibr.jeroenjanssens.com/reference/make_directory.md)
@@ -68,7 +71,7 @@ f <- tempfile()
 save_file_text(f, "hello raylib")
 #> [1] TRUE
 readLines(f)
-#> Warning: incomplete final line found on '/tmp/Rtmpj6iXeb/file1c997ac04b62'
+#> Warning: incomplete final line found on '/tmp/Rtmp5JXT7g/file1ca75dc29f01'
 #> [1] "hello raylib"
 unlink(f)
 ```

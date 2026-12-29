@@ -1,6 +1,6 @@
 # Enable Cursor
 
-Enables cursor (unlock cursor).
+Enable cursor (unlock cursor).
 
 ## Usage
 

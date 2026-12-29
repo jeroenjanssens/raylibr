@@ -1,6 +1,6 @@
 # Draw Model Wires Ex
 
-Draw a model wires (with texture if set) with extended parameters.
+Draw a model wires with custom transform.
 
 ## Usage
 

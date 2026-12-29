@@ -94,9 +94,11 @@
 <url><loc>https://raylibr.jeroenjanssens.com/reference/draw_circle_3d.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/draw_circle_gradient.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/draw_circle_lines.html</loc></url>
+<url><loc>https://raylibr.jeroenjanssens.com/reference/draw_circle_lines_ex.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/draw_circle_lines_v.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/draw_circle_sector.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/draw_circle_sector_lines.html</loc></url>
+<url><loc>https://raylibr.jeroenjanssens.com/reference/draw_circle_sector_lines_ex.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/draw_circle_v.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/draw_cube.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/draw_cube_v.html</loc></url>
@@ -108,6 +110,7 @@
 <url><loc>https://raylibr.jeroenjanssens.com/reference/draw_cylinder_wires_ex.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/draw_ellipse.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/draw_ellipse_lines.html</loc></url>
+<url><loc>https://raylibr.jeroenjanssens.com/reference/draw_ellipse_lines_ex.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/draw_ellipse_lines_v.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/draw_ellipse_v.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/draw_fps.html</loc></url>
@@ -147,6 +150,7 @@
 <url><loc>https://raylibr.jeroenjanssens.com/reference/draw_rectangle_v.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/draw_ring.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/draw_ring_lines.html</loc></url>
+<url><loc>https://raylibr.jeroenjanssens.com/reference/draw_ring_lines_ex.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/draw_sphere.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/draw_sphere_ex.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/draw_sphere_wires.html</loc></url>
@@ -173,7 +177,9 @@
 <url><loc>https://raylibr.jeroenjanssens.com/reference/draw_triangle.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/draw_triangle_3d.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/draw_triangle_fan.html</loc></url>
+<url><loc>https://raylibr.jeroenjanssens.com/reference/draw_triangle_gradient.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/draw_triangle_lines.html</loc></url>
+<url><loc>https://raylibr.jeroenjanssens.com/reference/draw_triangle_lines_ex.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/draw_triangle_strip.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/draw_triangle_strip_3d.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/enable_cursor.html</loc></url>
@@ -314,6 +320,7 @@
 <url><loc>https://raylibr.jeroenjanssens.com/reference/get_spline_point_basis.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/get_spline_point_bezier_cubic.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/get_spline_point_bezier_quad.html</loc></url>
+<url><loc>https://raylibr.jeroenjanssens.com/reference/get_spline_point_bezier_quadratic.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/get_spline_point_catmull_rom.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/get_spline_point_linear.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/get_text_between.html</loc></url>
@@ -431,6 +438,7 @@
 <url><loc>https://raylibr.jeroenjanssens.com/reference/is_cursor_on_screen.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/is_file_dropped.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/is_file_extension.html</loc></url>
+<url><loc>https://raylibr.jeroenjanssens.com/reference/is_file_hidden.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/is_file_name_valid.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/is_font.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/is_font_valid.html</loc></url>
@@ -463,6 +471,8 @@
 <url><loc>https://raylibr.jeroenjanssens.com/reference/is_music_stream_playing.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/is_music_valid.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/is_n_patch_info.html</loc></url>
+<url><loc>https://raylibr.jeroenjanssens.com/reference/is_path_absolute.html</loc></url>
+<url><loc>https://raylibr.jeroenjanssens.com/reference/is_path_directory.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/is_path_file.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/is_ray.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/is_ray_collision.html</loc></url>
@@ -509,6 +519,7 @@
 <url><loc>https://raylibr.jeroenjanssens.com/reference/load_model_from_mesh.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/load_music_stream.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/load_render_texture.html</loc></url>
+<url><loc>https://raylibr.jeroenjanssens.com/reference/load_render_texture_ex.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/load_shader.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/load_shader_from_memory.html</loc></url>
 <url><loc>https://raylibr.jeroenjanssens.com/reference/load_sound.html</loc></url>

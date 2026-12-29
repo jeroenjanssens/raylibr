@@ -1,6 +1,8 @@
-# Get Spline Point Bezier Quad
+# Get Spline Point Bezier Quad (deprecated)
 
-Get (evaluate) spline point: Quadratic Bezier.
+Raylib 6.2 renamed this function. Use
+[`get_spline_point_bezier_quadratic()`](https://raylibr.jeroenjanssens.com/reference/get_spline_point_bezier_quadratic.md)
+instead, which takes the same arguments.
 
 ## Usage
 
@@ -12,32 +14,24 @@ get_spline_point_bezier_quad(p1, c2, p3, t)
 
 - p1:
 
-  A numeric vector of length 2.
+  A numeric vector of length 2: the start point.
 
 - c2:
 
-  A numeric vector of length 2.
+  A numeric vector of length 2: the control point.
 
 - p3:
 
-  A numeric vector of length 2.
+  A numeric vector of length 2: the end point.
 
 - t:
 
-  A number.
+  A number from 0 to 1: the position on the curve.
 
 ## Value
 
 A numeric vector of length 2 (x, y): the point on the quadratic Bezier
-curve at parameter `t` (0.0 to 1.0), with endpoints `p1` and `p3` and
-control point `c2`.
-
-## Note
-
-This function has been auto-generated from the following Raylib function
-definition:
-
-    Vector2 GetSplinePointBezierQuad(Vector2 p1, Vector2 c2, Vector2 p3, float t);
+curve at parameter `t`.
 
 ## See also
 
@@ -45,12 +39,15 @@ Other Shapes (2D):
 [`draw_circle()`](https://raylibr.jeroenjanssens.com/reference/draw_circle.md),
 [`draw_circle_gradient()`](https://raylibr.jeroenjanssens.com/reference/draw_circle_gradient.md),
 [`draw_circle_lines()`](https://raylibr.jeroenjanssens.com/reference/draw_circle_lines.md),
+[`draw_circle_lines_ex()`](https://raylibr.jeroenjanssens.com/reference/draw_circle_lines_ex.md),
 [`draw_circle_lines_v()`](https://raylibr.jeroenjanssens.com/reference/draw_circle_lines_v.md),
 [`draw_circle_sector()`](https://raylibr.jeroenjanssens.com/reference/draw_circle_sector.md),
 [`draw_circle_sector_lines()`](https://raylibr.jeroenjanssens.com/reference/draw_circle_sector_lines.md),
+[`draw_circle_sector_lines_ex()`](https://raylibr.jeroenjanssens.com/reference/draw_circle_sector_lines_ex.md),
 [`draw_circle_v()`](https://raylibr.jeroenjanssens.com/reference/draw_circle_v.md),
 [`draw_ellipse()`](https://raylibr.jeroenjanssens.com/reference/draw_ellipse.md),
 [`draw_ellipse_lines()`](https://raylibr.jeroenjanssens.com/reference/draw_ellipse_lines.md),
+[`draw_ellipse_lines_ex()`](https://raylibr.jeroenjanssens.com/reference/draw_ellipse_lines_ex.md),
 [`draw_ellipse_lines_v()`](https://raylibr.jeroenjanssens.com/reference/draw_ellipse_lines_v.md),
 [`draw_ellipse_v()`](https://raylibr.jeroenjanssens.com/reference/draw_ellipse_v.md),
 [`draw_line()`](https://raylibr.jeroenjanssens.com/reference/draw_line.md),
@@ -78,6 +75,7 @@ Other Shapes (2D):
 [`draw_rectangle_v()`](https://raylibr.jeroenjanssens.com/reference/draw_rectangle_v.md),
 [`draw_ring()`](https://raylibr.jeroenjanssens.com/reference/draw_ring.md),
 [`draw_ring_lines()`](https://raylibr.jeroenjanssens.com/reference/draw_ring_lines.md),
+[`draw_ring_lines_ex()`](https://raylibr.jeroenjanssens.com/reference/draw_ring_lines_ex.md),
 [`draw_spline_basis()`](https://raylibr.jeroenjanssens.com/reference/draw_spline_basis.md),
 [`draw_spline_bezier_cubic()`](https://raylibr.jeroenjanssens.com/reference/draw_spline_bezier_cubic.md),
 [`draw_spline_bezier_quadratic()`](https://raylibr.jeroenjanssens.com/reference/draw_spline_bezier_quadratic.md),
@@ -90,12 +88,15 @@ Other Shapes (2D):
 [`draw_spline_segment_linear()`](https://raylibr.jeroenjanssens.com/reference/draw_spline_segment_linear.md),
 [`draw_triangle()`](https://raylibr.jeroenjanssens.com/reference/draw_triangle.md),
 [`draw_triangle_fan()`](https://raylibr.jeroenjanssens.com/reference/draw_triangle_fan.md),
+[`draw_triangle_gradient()`](https://raylibr.jeroenjanssens.com/reference/draw_triangle_gradient.md),
 [`draw_triangle_lines()`](https://raylibr.jeroenjanssens.com/reference/draw_triangle_lines.md),
+[`draw_triangle_lines_ex()`](https://raylibr.jeroenjanssens.com/reference/draw_triangle_lines_ex.md),
 [`draw_triangle_strip()`](https://raylibr.jeroenjanssens.com/reference/draw_triangle_strip.md),
 [`get_shapes_texture()`](https://raylibr.jeroenjanssens.com/reference/get_shapes_texture.md),
 [`get_shapes_texture_rectangle()`](https://raylibr.jeroenjanssens.com/reference/get_shapes_texture_rectangle.md),
 [`get_spline_point_basis()`](https://raylibr.jeroenjanssens.com/reference/get_spline_point_basis.md),
 [`get_spline_point_bezier_cubic()`](https://raylibr.jeroenjanssens.com/reference/get_spline_point_bezier_cubic.md),
+[`get_spline_point_bezier_quadratic()`](https://raylibr.jeroenjanssens.com/reference/get_spline_point_bezier_quadratic.md),
 [`get_spline_point_catmull_rom()`](https://raylibr.jeroenjanssens.com/reference/get_spline_point_catmull_rom.md),
 [`get_spline_point_linear()`](https://raylibr.jeroenjanssens.com/reference/get_spline_point_linear.md),
 [`set_shapes_texture()`](https://raylibr.jeroenjanssens.com/reference/set_shapes_texture.md)
@@ -103,7 +104,8 @@ Other Shapes (2D):
 ## Examples
 
 ``` r
-get_spline_point_bezier_quad(c(100, 100), c(100, 100), c(100, 100), 0.0)
-#>   x   y 
-#> 100 100 
+# Instead of get_spline_point_bezier_quad():
+get_spline_point_bezier_quadratic(c(0, 0), c(50, 100), c(100, 0), 0.5)
+#>  x  y 
+#> 50 50 
 ```

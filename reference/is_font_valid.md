@@ -1,6 +1,6 @@
 # Is Font Valid
 
-Check if a font is valid (font data loaded, WARNING: GPU texture not
+Check if font is valid (font data loaded, WARNING: GPU texture not
 checked).
 
 ## Usage

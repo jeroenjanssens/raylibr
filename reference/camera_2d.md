@@ -13,7 +13,7 @@ camera_2d(offset, target, rotation = 0, zoom = 1)
 - offset:
 
   A numeric vector of length 2. Camera offset (screen space offset from
-  window origin).
+  window origin, unscaled by DPI, real pixel size).
 
 - target:
 
@@ -41,7 +41,7 @@ This class has been auto-generated from the following Raylib struct
 definition:
 
     typedef struct Camera2D {
-        Vector2 offset;        // Camera offset (screen space offset from window origin)
+        Vector2 offset;        // Camera offset (screen space offset from window origin, unscaled by DPI, real pixel size)
         Vector2 target;        // Camera target (world space target point that is mapped to screen space offset)
         float rotation;        // Camera rotation in degrees (pivots around target)
         float zoom;        // Camera zoom (scaling around target), must not be set to 0, set to 1.0f for no scale

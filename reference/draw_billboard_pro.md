@@ -1,6 +1,7 @@
 # Draw Billboard Pro
 
-Draw a billboard texture defined by source and rotation.
+Draw a billboard texture defined by source rectangle with scaling and
+rotation.
 
 ## Usage
 
@@ -65,7 +66,7 @@ No return value, called for the side effect of drawing.
 This function has been auto-generated from the following Raylib function
 definition:
 
-    void DrawBillboardPro(Camera camera, Texture2D texture, Rectangle source, Vector3 position, Vector3 up, Vector2 size, Vector2 origin, float rotation, Color tint);
+    void DrawBillboardPro(Camera camera, Texture2D texture, Rectangle rec, Vector3 position, Vector3 up, Vector2 size, Vector2 origin, float rotation, Color tint);
 
 ## See also
 

@@ -105,7 +105,7 @@ bash inst/wasm/build-webr.sh
 
 This produces a webR-compatible package tarball. The script:
 
-1.  Extracts Raylib 6.0 from the bundled tarball
+1.  Extracts Raylib 6.2 from the bundled tarball
 2.  Patches Raylib’s platform code for worker mode
     (`inst/wasm/patch_raylib.py`)
 3.  Compiles Raylib with `emcc`

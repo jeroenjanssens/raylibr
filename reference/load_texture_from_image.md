@@ -67,6 +67,7 @@ Other Textures & images:
 [`load_image_from_texture()`](https://raylibr.jeroenjanssens.com/reference/load_image_from_texture.md),
 [`load_image_raw()`](https://raylibr.jeroenjanssens.com/reference/load_image_raw.md),
 [`load_render_texture()`](https://raylibr.jeroenjanssens.com/reference/load_render_texture.md),
+[`load_render_texture_ex()`](https://raylibr.jeroenjanssens.com/reference/load_render_texture_ex.md),
 [`load_texture()`](https://raylibr.jeroenjanssens.com/reference/load_texture.md),
 [`set_texture_filter()`](https://raylibr.jeroenjanssens.com/reference/set_texture_filter.md),
 [`set_texture_wrap()`](https://raylibr.jeroenjanssens.com/reference/set_texture_wrap.md),

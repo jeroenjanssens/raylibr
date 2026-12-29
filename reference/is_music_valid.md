@@ -1,6 +1,6 @@
 # Is Music Valid
 
-Checks if a music stream is valid (context and buffers initialized).
+Check if music stream is valid (context and buffers initialized).
 
 ## Usage
 

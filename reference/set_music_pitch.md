@@ -1,6 +1,6 @@
 # Set Music Pitch
 
-Set pitch for a music (1.0 is base level).
+Set pitch for music (1.0 is base level).
 
 ## Usage
 

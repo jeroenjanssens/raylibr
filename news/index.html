@@ -15,7 +15,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">raylibr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">6.0.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">6.0.8.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -71,6 +71,14 @@
       <small>Source: <a href="https://github.com/jeroenjanssens/raylibr/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="raylibr-development-version">raylibr (development version)<a class="anchor" aria-label="anchor" href="#raylibr-development-version"></a></h2>
+<ul><li><p>raylibr now bundles Raylib 6.2 (it was 6.0).</p></li>
+<li><p>New functions from Raylib 6.2: <code><a href="../reference/draw_circle_lines_ex.html">draw_circle_lines_ex()</a></code>, <code><a href="../reference/draw_circle_sector_lines_ex.html">draw_circle_sector_lines_ex()</a></code>, <code><a href="../reference/draw_ellipse_lines_ex.html">draw_ellipse_lines_ex()</a></code>, <code><a href="../reference/draw_ring_lines_ex.html">draw_ring_lines_ex()</a></code> and <code><a href="../reference/draw_triangle_lines_ex.html">draw_triangle_lines_ex()</a></code> draw outlines with a given thickness, <code><a href="../reference/draw_triangle_gradient.html">draw_triangle_gradient()</a></code> draws a triangle with a color per corner, <code><a href="../reference/load_render_texture_ex.html">load_render_texture_ex()</a></code> loads a render texture with a given pixel format, and <code><a href="../reference/is_file_hidden.html">is_file_hidden()</a></code>, <code><a href="../reference/is_path_absolute.html">is_path_absolute()</a></code> and <code><a href="../reference/is_path_directory.html">is_path_directory()</a></code> test paths.</p></li>
+<li><p><code><a href="../reference/get_spline_point_bezier_quad.html">get_spline_point_bezier_quad()</a></code> is deprecated, because Raylib renamed it. Use <code><a href="../reference/get_spline_point_bezier_quadratic.html">get_spline_point_bezier_quadratic()</a></code> instead.</p></li>
+<li><p><code><a href="../reference/draw_rectangle_rounded_lines_ex.html">draw_rectangle_rounded_lines_ex()</a></code> now draws the outline inside the rectangle, like <code><a href="../reference/draw_rectangle_lines_ex.html">draw_rectangle_lines_ex()</a></code>. It used to draw it around the rectangle. Use a negative <code>line_thick</code> for that.</p></li>
+<li><p>Raylib 6.2 renamed or reordered the parameters of some functions, such as <code><a href="../reference/draw_texture_pro.html">draw_texture_pro()</a></code> and <code><a href="../reference/draw_capsule.html">draw_capsule()</a></code>. In raylibr, their arguments keep the same names and order, so existing code doesn’t need to change.</p></li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="6.0.8" id="raylibr-608">raylibr 6.0.8<a class="anchor" aria-label="anchor" href="#raylibr-608"></a></h2>
 <ul><li><p>The package’s compiled routines can now only be called through their registered symbols (<code>R_forceSymbols()</code>), as CRAN’s checks ask for.</p></li>

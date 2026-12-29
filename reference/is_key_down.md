@@ -1,6 +1,6 @@
 # Is Key Down
 
-Check if a key is being pressed.
+Check if key is being pressed.
 
 ## Usage
 

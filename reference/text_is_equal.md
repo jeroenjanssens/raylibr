@@ -1,6 +1,6 @@
 # Text Is Equal
 
-Check if two text string are equal.
+Check if two text strings are equal.
 
 ## Usage
 

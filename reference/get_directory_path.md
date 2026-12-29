@@ -1,6 +1,6 @@
 # Get Directory Path
 
-Get full path for a given fileName with path (uses static string).
+Get full path for a provided fileName with path (uses static string).
 
 ## Usage
 
@@ -50,7 +50,10 @@ Other File system:
 [`get_working_directory()`](https://raylibr.jeroenjanssens.com/reference/get_working_directory.md),
 [`is_file_dropped()`](https://raylibr.jeroenjanssens.com/reference/is_file_dropped.md),
 [`is_file_extension()`](https://raylibr.jeroenjanssens.com/reference/is_file_extension.md),
+[`is_file_hidden()`](https://raylibr.jeroenjanssens.com/reference/is_file_hidden.md),
 [`is_file_name_valid()`](https://raylibr.jeroenjanssens.com/reference/is_file_name_valid.md),
+[`is_path_absolute()`](https://raylibr.jeroenjanssens.com/reference/is_path_absolute.md),
+[`is_path_directory()`](https://raylibr.jeroenjanssens.com/reference/is_path_directory.md),
 [`is_path_file()`](https://raylibr.jeroenjanssens.com/reference/is_path_file.md),
 [`load_file_text()`](https://raylibr.jeroenjanssens.com/reference/load_file_text.md),
 [`make_directory()`](https://raylibr.jeroenjanssens.com/reference/make_directory.md),
@@ -62,5 +65,5 @@ Other File system:
 get_directory_path("/usr/local/bin/Rscript")
 #> [1] "/usr/local/bin"
 get_directory_path(tempfile("test.txt"))
-#> [1] "/tmp/Rtmpj6iXeb"
+#> [1] "/tmp/Rtmp5JXT7g"
 ```

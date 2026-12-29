@@ -1,6 +1,6 @@
 # Is Model Valid
 
-Check if a model is valid (loaded in GPU, VAO/VBOs).
+Check if model is valid (loaded in GPU, VAO/VBOs).
 
 ## Usage
 

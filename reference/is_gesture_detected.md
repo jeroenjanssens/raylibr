@@ -1,6 +1,6 @@
 # Is Gesture Detected
 
-Check if a gesture have been detected.
+Check if gesture has been detected.
 
 ## Usage
 

@@ -34,7 +34,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">raylibr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">6.0.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">6.0.8.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -202,7 +202,7 @@ SDK</a> (tested with 4.0+)</li>
 <div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">bash</span> inst/wasm/build-webr.sh</span></code></pre></div>
 <p>This produces a webR-compatible package tarball. The script:</p>
 <ol style="list-style-type: decimal">
-<li>Extracts Raylib 6.0 from the bundled tarball</li>
+<li>Extracts Raylib 6.2 from the bundled tarball</li>
 <li>Patches Raylib’s platform code for worker mode
 (<code>inst/wasm/patch_raylib.py</code>)</li>
 <li>Compiles Raylib with <code>emcc</code>

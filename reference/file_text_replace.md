@@ -1,6 +1,6 @@
 # File Text Replace
 
-Replace text in an existing file.
+Replace text in an existing file, returns 0 on success.
 
 ## Usage
 
@@ -58,7 +58,10 @@ Other File system:
 [`get_working_directory()`](https://raylibr.jeroenjanssens.com/reference/get_working_directory.md),
 [`is_file_dropped()`](https://raylibr.jeroenjanssens.com/reference/is_file_dropped.md),
 [`is_file_extension()`](https://raylibr.jeroenjanssens.com/reference/is_file_extension.md),
+[`is_file_hidden()`](https://raylibr.jeroenjanssens.com/reference/is_file_hidden.md),
 [`is_file_name_valid()`](https://raylibr.jeroenjanssens.com/reference/is_file_name_valid.md),
+[`is_path_absolute()`](https://raylibr.jeroenjanssens.com/reference/is_path_absolute.md),
+[`is_path_directory()`](https://raylibr.jeroenjanssens.com/reference/is_path_directory.md),
 [`is_path_file()`](https://raylibr.jeroenjanssens.com/reference/is_path_file.md),
 [`load_file_text()`](https://raylibr.jeroenjanssens.com/reference/load_file_text.md),
 [`make_directory()`](https://raylibr.jeroenjanssens.com/reference/make_directory.md),
@@ -70,7 +73,7 @@ Other File system:
 f <- tempfile()
 writeLines("hello world", f)
 file_text_replace(f, "world", "raylib")
-#> [1] 1
+#> [1] 0
 readLines(f)
 #> [1] "hello raylib"
 unlink(f)

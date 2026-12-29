@@ -37,5 +37,5 @@ Other Drawing & timing:
 
 ``` r
 get_frame_time()
-#> [1] 0.03334434
+#> [1] 0.03333379
 ```

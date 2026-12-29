@@ -138,18 +138,24 @@
   : Draw Circle Gradient
 - [`draw_circle_lines()`](https://raylibr.jeroenjanssens.com/reference/draw_circle_lines.md)
   : Draw Circle Lines
+- [`draw_circle_lines_ex()`](https://raylibr.jeroenjanssens.com/reference/draw_circle_lines_ex.md)
+  : Draw Circle Lines Ex
 - [`draw_circle_lines_v()`](https://raylibr.jeroenjanssens.com/reference/draw_circle_lines_v.md)
   : Draw Circle Lines V
 - [`draw_circle_sector()`](https://raylibr.jeroenjanssens.com/reference/draw_circle_sector.md)
   : Draw Circle Sector
 - [`draw_circle_sector_lines()`](https://raylibr.jeroenjanssens.com/reference/draw_circle_sector_lines.md)
   : Draw Circle Sector Lines
+- [`draw_circle_sector_lines_ex()`](https://raylibr.jeroenjanssens.com/reference/draw_circle_sector_lines_ex.md)
+  : Draw Circle Sector Lines Ex
 - [`draw_circle_v()`](https://raylibr.jeroenjanssens.com/reference/draw_circle_v.md)
   : Draw Circle V
 - [`draw_ellipse()`](https://raylibr.jeroenjanssens.com/reference/draw_ellipse.md)
   : Draw Ellipse
 - [`draw_ellipse_lines()`](https://raylibr.jeroenjanssens.com/reference/draw_ellipse_lines.md)
   : Draw Ellipse Lines
+- [`draw_ellipse_lines_ex()`](https://raylibr.jeroenjanssens.com/reference/draw_ellipse_lines_ex.md)
+  : Draw Ellipse Lines Ex
 - [`draw_ellipse_lines_v()`](https://raylibr.jeroenjanssens.com/reference/draw_ellipse_lines_v.md)
   : Draw Ellipse Lines V
 - [`draw_ellipse_v()`](https://raylibr.jeroenjanssens.com/reference/draw_ellipse_v.md)
@@ -158,6 +164,8 @@
   : Draw Ring
 - [`draw_ring_lines()`](https://raylibr.jeroenjanssens.com/reference/draw_ring_lines.md)
   : Draw Ring Lines
+- [`draw_ring_lines_ex()`](https://raylibr.jeroenjanssens.com/reference/draw_ring_lines_ex.md)
+  : Draw Ring Lines Ex
 - [`draw_rectangle()`](https://raylibr.jeroenjanssens.com/reference/draw_rectangle.md)
   : Draw Rectangle
 - [`draw_rectangle_gradient_ex()`](https://raylibr.jeroenjanssens.com/reference/draw_rectangle_gradient_ex.md)
@@ -184,8 +192,12 @@
   : Draw Rectangle V
 - [`draw_triangle()`](https://raylibr.jeroenjanssens.com/reference/draw_triangle.md)
   : Draw Triangle
+- [`draw_triangle_gradient()`](https://raylibr.jeroenjanssens.com/reference/draw_triangle_gradient.md)
+  : Draw Triangle Gradient
 - [`draw_triangle_lines()`](https://raylibr.jeroenjanssens.com/reference/draw_triangle_lines.md)
   : Draw Triangle Lines
+- [`draw_triangle_lines_ex()`](https://raylibr.jeroenjanssens.com/reference/draw_triangle_lines_ex.md)
+  : Draw Triangle Lines Ex
 - [`draw_triangle_fan()`](https://raylibr.jeroenjanssens.com/reference/draw_triangle_fan.md)
   : Draw triangle fan
 - [`draw_triangle_strip()`](https://raylibr.jeroenjanssens.com/reference/draw_triangle_strip.md)
@@ -221,7 +233,9 @@
 - [`get_spline_point_bezier_cubic()`](https://raylibr.jeroenjanssens.com/reference/get_spline_point_bezier_cubic.md)
   : Get Spline Point Bezier Cubic
 - [`get_spline_point_bezier_quad()`](https://raylibr.jeroenjanssens.com/reference/get_spline_point_bezier_quad.md)
-  : Get Spline Point Bezier Quad
+  : Get Spline Point Bezier Quad (deprecated)
+- [`get_spline_point_bezier_quadratic()`](https://raylibr.jeroenjanssens.com/reference/get_spline_point_bezier_quadratic.md)
+  : Get Spline Point Bezier Quadratic
 - [`get_spline_point_catmull_rom()`](https://raylibr.jeroenjanssens.com/reference/get_spline_point_catmull_rom.md)
   : Get Spline Point Catmull Rom
 - [`get_spline_point_linear()`](https://raylibr.jeroenjanssens.com/reference/get_spline_point_linear.md)
@@ -249,6 +263,8 @@
   : Load Image Raw
 - [`load_render_texture()`](https://raylibr.jeroenjanssens.com/reference/load_render_texture.md)
   : Load Render Texture
+- [`load_render_texture_ex()`](https://raylibr.jeroenjanssens.com/reference/load_render_texture_ex.md)
+  : Load Render Texture Ex
 - [`unload_texture()`](https://raylibr.jeroenjanssens.com/reference/unload_texture.md)
   : Unload Texture
 - [`unload_image()`](https://raylibr.jeroenjanssens.com/reference/unload_image.md)
@@ -937,8 +953,14 @@
   : Is File Dropped
 - [`is_file_extension()`](https://raylibr.jeroenjanssens.com/reference/is_file_extension.md)
   : Is File Extension
+- [`is_file_hidden()`](https://raylibr.jeroenjanssens.com/reference/is_file_hidden.md)
+  : Is File Hidden
 - [`is_file_name_valid()`](https://raylibr.jeroenjanssens.com/reference/is_file_name_valid.md)
   : Is File Name Valid
+- [`is_path_absolute()`](https://raylibr.jeroenjanssens.com/reference/is_path_absolute.md)
+  : Is Path Absolute
+- [`is_path_directory()`](https://raylibr.jeroenjanssens.com/reference/is_path_directory.md)
+  : Is Path Directory
 - [`is_path_file()`](https://raylibr.jeroenjanssens.com/reference/is_path_file.md)
   : Is Path File
 - [`directory_exists()`](https://raylibr.jeroenjanssens.com/reference/directory_exists.md)

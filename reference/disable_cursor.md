@@ -1,6 +1,6 @@
 # Disable Cursor
 
-Disables cursor (lock cursor).
+Disable cursor (lock cursor).
 
 ## Usage
 

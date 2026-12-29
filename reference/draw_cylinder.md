@@ -43,7 +43,7 @@ No return value, called for the side effect of drawing.
 This function has been auto-generated from the following Raylib function
 definition:
 
-    void DrawCylinder(Vector3 position, float radiusTop, float radiusBottom, float height, int slices, Color color);
+    void DrawCylinder(Vector3 position, float radiusTop, float radiusBottom, float height, int sides, Color color);
 
 ## See also
 

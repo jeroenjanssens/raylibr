@@ -1,6 +1,6 @@
 # Draw Billboard Rec
 
-Draw a billboard texture defined by source.
+Draw a billboard texture defined by rectangle.
 
 ## Usage
 
@@ -43,7 +43,7 @@ No return value, called for the side effect of drawing.
 This function has been auto-generated from the following Raylib function
 definition:
 
-    void DrawBillboardRec(Camera camera, Texture2D texture, Rectangle source, Vector3 position, Vector2 size, Color tint);
+    void DrawBillboardRec(Camera camera, Texture2D texture, Rectangle rec, Vector3 position, Vector2 size, Color tint);
 
 ## See also
 
