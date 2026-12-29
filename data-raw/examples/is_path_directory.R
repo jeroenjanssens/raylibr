@@ -1,0 +1,5 @@
+f <- tempfile()
+writeLines("hello", f)
+is_path_directory(f)
+is_path_directory(tempdir())
+unlink(f)

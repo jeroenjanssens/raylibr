@@ -17,7 +17,7 @@ file_text_replace(file_name, search, replacement)
 A single integer: 0 on success (text replaced and file saved), or a non-zero value on failure.
 }
 \description{
-Replace text in an existing file.
+Replace text in an existing file, returns 0 on success.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:
@@ -56,7 +56,10 @@ unlink(f)
 \code{\link{get_working_directory}()},
 \code{\link{is_file_dropped}()},
 \code{\link{is_file_extension}()},
+\code{\link{is_file_hidden}()},
 \code{\link{is_file_name_valid}()},
+\code{\link{is_path_absolute}()},
+\code{\link{is_path_directory}()},
 \code{\link{is_path_file}()},
 \code{\link{load_file_text}()},
 \code{\link{make_directory}()},

@@ -13,7 +13,7 @@ is_shader_valid(shader)
 \code{TRUE} if \code{shader} is loaded on the GPU, otherwise \code{FALSE}.
 }
 \description{
-Check if a shader is valid (loaded on GPU).
+Check if shader is valid (loaded on GPU).
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

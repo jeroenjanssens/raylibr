@@ -13,7 +13,7 @@ get_directory_path(file_path)
 A single string: the directory component of \code{file_path} (uses a static string; value is overwritten by the next call).
 }
 \description{
-Get full path for a given fileName with path (uses static string).
+Get full path for a provided fileName with path (uses static string).
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:
@@ -49,7 +49,10 @@ get_directory_path(tempfile("test.txt"))
 \code{\link{get_working_directory}()},
 \code{\link{is_file_dropped}()},
 \code{\link{is_file_extension}()},
+\code{\link{is_file_hidden}()},
 \code{\link{is_file_name_valid}()},
+\code{\link{is_path_absolute}()},
+\code{\link{is_path_directory}()},
 \code{\link{is_path_file}()},
 \code{\link{load_file_text}()},
 \code{\link{make_directory}()},

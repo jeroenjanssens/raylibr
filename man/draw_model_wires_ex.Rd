@@ -30,7 +30,7 @@ draw_model_wires_ex(
 No return value, called for the side effect of drawing.
 }
 \description{
-Draw a model wires (with texture if set) with extended parameters.
+Draw a model wires with custom transform.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

@@ -13,7 +13,7 @@ unload_sound_alias(alias)
 No return value, called for the side effect of freeing the memory used by \code{alias}.
 }
 \description{
-Unload a sound alias (does not deallocate sample data).
+Unload sound alias (does not deallocate sample data).
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

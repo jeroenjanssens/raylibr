@@ -15,7 +15,7 @@ is_gamepad_button_up(gamepad, button)
 \code{TRUE} if \code{button} on \code{gamepad} is not being pressed, otherwise \code{FALSE}.
 }
 \description{
-Check if a gamepad button is NOT being pressed.
+Check if gamepad button is NOT being pressed.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

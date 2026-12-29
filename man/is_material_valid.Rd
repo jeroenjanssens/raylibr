@@ -13,7 +13,7 @@ is_material_valid(material)
 \code{TRUE} if \code{material} has a shader assigned and its map textures are loaded on the GPU, otherwise \code{FALSE}.
 }
 \description{
-Check if a material is valid (shader assigned, map textures loaded in GPU).
+Check if material is valid (shader assigned, map textures loaded in GPU).
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

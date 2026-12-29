@@ -79,13 +79,13 @@ void draw_cylinder_wires_ex_(Vector3 start_pos, Vector3 end_pos, float start_rad
 // [[Rcpp::export]]
 void draw_capsule_(Vector3 start_pos, Vector3 end_pos, float radius, int slices, int rings, Color color) {
   raylibr_require_window("draw_capsule");
-  return DrawCapsule(start_pos, end_pos, radius, slices, rings, color);
+  return DrawCapsule(start_pos, end_pos, radius, rings, slices, color);
 }
 
 // [[Rcpp::export]]
 void draw_capsule_wires_(Vector3 start_pos, Vector3 end_pos, float radius, int slices, int rings, Color color) {
   raylibr_require_window("draw_capsule_wires");
-  return DrawCapsuleWires(start_pos, end_pos, radius, slices, rings, color);
+  return DrawCapsuleWires(start_pos, end_pos, radius, rings, slices, color);
 }
 
 // [[Rcpp::export]]
@@ -405,7 +405,7 @@ void draw_cylinder_wires_ex_vectorized_(NumericMatrix start_pos, NumericMatrix e
 void draw_capsule_vectorized_(NumericMatrix start_pos, NumericMatrix end_pos, NumericVector radius, NumericVector slices, NumericVector rings, List color) {
   raylibr_require_window("draw_capsule");
   for (int i = 0; i < start_pos.nrow(); i++) {
-    DrawCapsule(Vector3{as<float>(wrap(start_pos(i,0))), as<float>(wrap(start_pos(i,1))), as<float>(wrap(start_pos(i,2)))}, Vector3{as<float>(wrap(end_pos(i,0))), as<float>(wrap(end_pos(i,1))), as<float>(wrap(end_pos(i,2)))}, (float)radius[i], (int)slices[i], (int)rings[i], as<Color>(color[i]));
+    DrawCapsule(Vector3{as<float>(wrap(start_pos(i,0))), as<float>(wrap(start_pos(i,1))), as<float>(wrap(start_pos(i,2)))}, Vector3{as<float>(wrap(end_pos(i,0))), as<float>(wrap(end_pos(i,1))), as<float>(wrap(end_pos(i,2)))}, (float)radius[i], (int)rings[i], (int)slices[i], as<Color>(color[i]));
   }
 }
 
@@ -413,7 +413,7 @@ void draw_capsule_vectorized_(NumericMatrix start_pos, NumericMatrix end_pos, Nu
 void draw_capsule_wires_vectorized_(NumericMatrix start_pos, NumericMatrix end_pos, NumericVector radius, NumericVector slices, NumericVector rings, List color) {
   raylibr_require_window("draw_capsule_wires");
   for (int i = 0; i < start_pos.nrow(); i++) {
-    DrawCapsuleWires(Vector3{as<float>(wrap(start_pos(i,0))), as<float>(wrap(start_pos(i,1))), as<float>(wrap(start_pos(i,2)))}, Vector3{as<float>(wrap(end_pos(i,0))), as<float>(wrap(end_pos(i,1))), as<float>(wrap(end_pos(i,2)))}, (float)radius[i], (int)slices[i], (int)rings[i], as<Color>(color[i]));
+    DrawCapsuleWires(Vector3{as<float>(wrap(start_pos(i,0))), as<float>(wrap(start_pos(i,1))), as<float>(wrap(start_pos(i,2)))}, Vector3{as<float>(wrap(end_pos(i,0))), as<float>(wrap(end_pos(i,1))), as<float>(wrap(end_pos(i,2)))}, (float)radius[i], (int)rings[i], (int)slices[i], as<Color>(color[i]));
   }
 }
 

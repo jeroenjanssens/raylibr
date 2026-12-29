@@ -15,7 +15,7 @@ is_gamepad_button_pressed(gamepad, button)
 \code{TRUE} if \code{button} on \code{gamepad} was pressed this frame (transition from up to down), otherwise \code{FALSE}.
 }
 \description{
-Check if a gamepad button has been pressed once.
+Check if gamepad button has been pressed once.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

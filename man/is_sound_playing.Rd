@@ -13,7 +13,7 @@ is_sound_playing(sound)
 \code{TRUE} if \code{sound} is currently playing, otherwise \code{FALSE}.
 }
 \description{
-Check if a sound is currently playing.
+Check if sound is currently playing.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

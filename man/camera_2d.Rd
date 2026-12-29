@@ -7,7 +7,7 @@
 camera_2d(offset, target, rotation = 0, zoom = 1)
 }
 \arguments{
-\item{offset}{A numeric vector of length 2. Camera offset (screen space offset from window origin).}
+\item{offset}{A numeric vector of length 2. Camera offset (screen space offset from window origin, unscaled by DPI, real pixel size).}
 
 \item{target}{A numeric vector of length 2. Camera target (world space target point that is mapped to screen space offset).}
 
@@ -25,7 +25,7 @@ Create a new camera_2d object.
 This class has been auto-generated from the following Raylib struct definition:
 
 \if{html}{\out{<div class="sourceCode">}}\preformatted{typedef struct Camera2D \{
-    Vector2 offset;        // Camera offset (screen space offset from window origin)
+    Vector2 offset;        // Camera offset (screen space offset from window origin, unscaled by DPI, real pixel size)
     Vector2 target;        // Camera target (world space target point that is mapped to screen space offset)
     float rotation;        // Camera rotation in degrees (pivots around target)
     float zoom;        // Camera zoom (scaling around target), must not be set to 0, set to 1.0f for no scale

@@ -21,12 +21,12 @@ draw_rectangle_rounded_lines_ex(rec, roundness, segments, line_thick, color)
 No return value, called for the side effect of drawing.
 }
 \description{
-Draw rectangle with rounded edges outline.
+Draw rectangle lines with rounded edges outline and line thickness.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:
 
-\if{html}{\out{<div class="sourceCode">}}\preformatted{void DrawRectangleRoundedLinesEx(Rectangle rec, float roundness, int segments, float lineThick, Color color);
+\if{html}{\out{<div class="sourceCode">}}\preformatted{void DrawRectangleRoundedLinesEx(Rectangle rec, float roundness, int segments, float thick, Color color);
 }\if{html}{\out{</div>}}
 }
 \examples{
@@ -45,12 +45,15 @@ raylibr_screenshot(function() draw_rectangle_rounded_lines_ex(
 \code{\link{draw_circle}()},
 \code{\link{draw_circle_gradient}()},
 \code{\link{draw_circle_lines}()},
+\code{\link{draw_circle_lines_ex}()},
 \code{\link{draw_circle_lines_v}()},
 \code{\link{draw_circle_sector}()},
 \code{\link{draw_circle_sector_lines}()},
+\code{\link{draw_circle_sector_lines_ex}()},
 \code{\link{draw_circle_v}()},
 \code{\link{draw_ellipse}()},
 \code{\link{draw_ellipse_lines}()},
+\code{\link{draw_ellipse_lines_ex}()},
 \code{\link{draw_ellipse_lines_v}()},
 \code{\link{draw_ellipse_v}()},
 \code{\link{draw_line}()},
@@ -77,6 +80,7 @@ raylibr_screenshot(function() draw_rectangle_rounded_lines_ex(
 \code{\link{draw_rectangle_v}()},
 \code{\link{draw_ring}()},
 \code{\link{draw_ring_lines}()},
+\code{\link{draw_ring_lines_ex}()},
 \code{\link{draw_spline_basis}()},
 \code{\link{draw_spline_bezier_cubic}()},
 \code{\link{draw_spline_bezier_quadratic}()},
@@ -89,13 +93,16 @@ raylibr_screenshot(function() draw_rectangle_rounded_lines_ex(
 \code{\link{draw_spline_segment_linear}()},
 \code{\link{draw_triangle}()},
 \code{\link{draw_triangle_fan}()},
+\code{\link{draw_triangle_gradient}()},
 \code{\link{draw_triangle_lines}()},
+\code{\link{draw_triangle_lines_ex}()},
 \code{\link{draw_triangle_strip}()},
 \code{\link{get_shapes_texture}()},
 \code{\link{get_shapes_texture_rectangle}()},
 \code{\link{get_spline_point_basis}()},
 \code{\link{get_spline_point_bezier_cubic}()},
 \code{\link{get_spline_point_bezier_quad}()},
+\code{\link{get_spline_point_bezier_quadratic}()},
 \code{\link{get_spline_point_catmull_rom}()},
 \code{\link{get_spline_point_linear}()},
 \code{\link{set_shapes_texture}()}

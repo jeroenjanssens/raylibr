@@ -10,7 +10,7 @@ end_texture_mode()
 No return value, called for side effects.
 }
 \description{
-Ends drawing to render texture.
+End drawing to render texture.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

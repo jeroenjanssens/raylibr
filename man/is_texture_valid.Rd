@@ -13,7 +13,7 @@ is_texture_valid(texture)
 \code{TRUE} if \code{texture} is loaded on the GPU, otherwise \code{FALSE}.
 }
 \description{
-Check if a texture is valid (loaded in GPU).
+Check if texture is valid (loaded in GPU).
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:
@@ -61,6 +61,7 @@ is_texture_valid(texture(0L, 64L, 64L, 1L, 7L))
 \code{\link{load_image_from_texture}()},
 \code{\link{load_image_raw}()},
 \code{\link{load_render_texture}()},
+\code{\link{load_render_texture_ex}()},
 \code{\link{load_texture}()},
 \code{\link{load_texture_from_image}()},
 \code{\link{set_texture_filter}()},

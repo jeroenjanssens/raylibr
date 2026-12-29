@@ -28,7 +28,7 @@ Draw a cylinder/cone.
 \note{
 This function has been auto-generated from the following Raylib function definition:
 
-\if{html}{\out{<div class="sourceCode">}}\preformatted{void DrawCylinder(Vector3 position, float radiusTop, float radiusBottom, float height, int slices, Color color);
+\if{html}{\out{<div class="sourceCode">}}\preformatted{void DrawCylinder(Vector3 position, float radiusTop, float radiusBottom, float height, int sides, Color color);
 }\if{html}{\out{</div>}}
 }
 \examples{

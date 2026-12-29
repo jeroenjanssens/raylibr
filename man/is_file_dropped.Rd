@@ -10,7 +10,7 @@ is_file_dropped()
 \code{TRUE} if one or more files were dropped onto the window this frame, otherwise \code{FALSE}.
 }
 \description{
-Check if a file has been dropped into window.
+Check if file has been dropped into window.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:
@@ -48,7 +48,10 @@ with_window({
 \code{\link{get_prev_directory_path}()},
 \code{\link{get_working_directory}()},
 \code{\link{is_file_extension}()},
+\code{\link{is_file_hidden}()},
 \code{\link{is_file_name_valid}()},
+\code{\link{is_path_absolute}()},
+\code{\link{is_path_directory}()},
 \code{\link{is_path_file}()},
 \code{\link{load_file_text}()},
 \code{\link{make_directory}()},

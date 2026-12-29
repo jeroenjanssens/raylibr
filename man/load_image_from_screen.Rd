@@ -10,7 +10,7 @@ load_image_from_screen()
 An object of class \code{image}: a snapshot of the current render framebuffer stored in CPU memory. Free it with \code{\link[=unload_image]{unload_image()}} when no longer needed.
 }
 \description{
-Load image from screen buffer and (screenshot).
+Load image from screen buffer (screenshot).
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:
@@ -65,6 +65,7 @@ with_window({
 \code{\link{load_image_from_texture}()},
 \code{\link{load_image_raw}()},
 \code{\link{load_render_texture}()},
+\code{\link{load_render_texture_ex}()},
 \code{\link{load_texture}()},
 \code{\link{load_texture_from_image}()},
 \code{\link{set_texture_filter}()},

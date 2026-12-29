@@ -28,7 +28,7 @@ Draw capsule wireframe with the center of its sphere caps at startPos and endPos
 \note{
 This function has been auto-generated from the following Raylib function definition:
 
-\if{html}{\out{<div class="sourceCode">}}\preformatted{void DrawCapsuleWires(Vector3 startPos, Vector3 endPos, float radius, int slices, int rings, Color color);
+\if{html}{\out{<div class="sourceCode">}}\preformatted{void DrawCapsuleWires(Vector3 startPos, Vector3 endPos, float radius, int rings, int slices, Color color);
 }\if{html}{\out{</div>}}
 }
 \examples{

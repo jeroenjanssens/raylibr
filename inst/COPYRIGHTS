@@ -5,17 +5,19 @@ also listed in the Authors@R field of DESCRIPTION with role "cph".
 Bundled source code
 ================================================================================
 
-raylib 6.0
+raylib 6.2
   License: zlib/libpng
   Copyright (c) 2013-2026 Ramon Santamaria (@raysan5)
   Source: https://github.com/raysan5/raylib
-  Included as: inst/raylib-6.0-minimal.tar.gz, extracted and compiled during
-    installation. Built from the official 6.0 release by
+  Included as: inst/raylib-6.2-minimal.tar.gz, extracted and compiled during
+    installation. Built from the official 6.2 release by
     data-raw/make_raylib_tarball.R, which removes window backends and
     libraries raylibr does not compile (RGFW, SDL, DRM, Android, Win32,
     memory backends, and the OpenGL 1.1 software renderer). At install time
-    tools/patch_raylib.R applies two small fixes to rcore.c (HiDPI scale in
-    BeginMode2D() and resetting window flags in CloseWindow()).
+    tools/patch_raylib.R applies small fixes to rcore.c (HiDPI scale in
+    BeginMode2D(), resetting window flags in CloseWindow(), and the result of
+    FileCopy()), raudio.c (SeekMusicStream() without an audio device) and
+    GLFW's glx_context.c (keeping libGL loaded).
 
 raygui 5.0
   License: zlib/libpng
@@ -31,7 +33,7 @@ raygui 5.0
 
 The raylib source includes these libraries (in src/external/ of the tarball):
 
-GLFW 3.4
+GLFW 3.5
   License: zlib/libpng
   Copyright (c) 2002-2006 Marcus Geelnard
   Copyright (c) 2006-2019 Camilla Löwy
@@ -87,6 +89,12 @@ vox_loader
   License: MIT
   Copyright (c) 2021 Johann Nadalutti
   Files: src/external/vox_loader.h
+
+pep (Prediction-Encoded Pixels)
+  License: CC0-1.0
+  Authors: ENDESGA, with contributions from Mariusz Dzikowski, Akreson and
+    Alepacho
+  Files: src/external/pep.h
 
 sdefl, sinfl
   License: MIT or public domain, at your choice

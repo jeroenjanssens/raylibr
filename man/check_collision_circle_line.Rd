@@ -19,7 +19,7 @@ check_collision_circle_line(center, radius, p1, p2)
 \code{TRUE} if the circle defined by \code{center} and \code{radius} intersects the line segment from \code{p1} to \code{p2}, otherwise \code{FALSE}.
 }
 \description{
-Check if circle collides with a line created betweeen two points \[p1\] and \[p2\].
+Check if circle collides with a line created between two points \[p1\] and \[p2\].
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

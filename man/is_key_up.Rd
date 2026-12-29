@@ -13,7 +13,7 @@ is_key_up(key)
 \code{TRUE} if \code{key} is not currently being pressed, otherwise \code{FALSE}.
 }
 \description{
-Check if a key is NOT being pressed.
+Check if key is NOT being pressed.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

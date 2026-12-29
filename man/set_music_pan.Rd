@@ -15,7 +15,7 @@ set_music_pan(music, pan)
 No return value, called for side effects.
 }
 \description{
-Set pan for a music (-1.0 left, 0.0 center, 1.0 right).
+Set pan for music (-1.0 left, 0.0 center, 1.0 right).
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

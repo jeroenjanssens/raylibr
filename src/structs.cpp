@@ -657,7 +657,7 @@ Camera3D camera_3d_set_projection_(Camera3D obj, int projection) {
 
 ////////////////////////////////////////////////////////////////////////////////
 // typedef struct Camera2D {
-//     Vector2 offset;    // Camera offset (screen space offset from window origin)
+//     Vector2 offset;    // Camera offset (screen space offset from window origin, unscaled by DPI, real pixel size)
 //     Vector2 target;    // Camera target (world space target point that is mapped to screen space offset)
 //     float rotation;    // Camera rotation in degrees (pivots around target)
 //     float zoom;    // Camera zoom (scaling around target), must not be set to 0, set to 1.0f for no scale
@@ -1014,7 +1014,7 @@ namespace Rcpp {
 ////////////////////////////////////////////////////////////////////////////////
 // typedef struct ModelAnimation {
 //     char[32] name;    // Animation name
-//     int boneCount;    // Number of bones (per pose)
+//     unsigned int boneCount;    // Number of bones (per pose)
 //     int keyframeCount;    // Number of animation key frames
 //     ModelAnimPose * keyframePoses;    // Animation sequence keyframe poses [keyframe][pose]
 // } ModelAnimation;

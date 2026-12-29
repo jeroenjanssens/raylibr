@@ -19,7 +19,7 @@ draw_triangle_3d(v1, v2, v3, color)
 No return value, called for the side effect of drawing.
 }
 \description{
-Draw a color-filled triangle (vertex in counter-clockwise order!).
+Draw a color-filled triangle, counter-clockwise vertex order.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

@@ -52,81 +52,27 @@ void draw_line_dashed_(Vector2 start_pos, Vector2 end_pos, int dash_size, int sp
 }
 
 // [[Rcpp::export]]
-void draw_circle_(int center_x, int center_y, float radius, Color color) {
-  raylibr_require_window("draw_circle");
-  return DrawCircle(center_x, center_y, radius, color);
+void draw_triangle_(Vector2 v1, Vector2 v2, Vector2 v3, Color color) {
+  raylibr_require_window("draw_triangle");
+  return DrawTriangle(v1, v2, v3, color);
 }
 
 // [[Rcpp::export]]
-void draw_circle_v_(Vector2 center, float radius, Color color) {
-  raylibr_require_window("draw_circle_v");
-  return DrawCircleV(center, radius, color);
+void draw_triangle_gradient_(Vector2 v1, Vector2 v2, Vector2 v3, Color c1, Color c2, Color c3) {
+  raylibr_require_window("draw_triangle_gradient");
+  return DrawTriangleGradient(v1, v2, v3, c1, c2, c3);
 }
 
 // [[Rcpp::export]]
-void draw_circle_gradient_(Vector2 center, float radius, Color inner, Color outer) {
-  raylibr_require_window("draw_circle_gradient");
-  return DrawCircleGradient(center, radius, inner, outer);
+void draw_triangle_lines_(Vector2 v1, Vector2 v2, Vector2 v3, Color color) {
+  raylibr_require_window("draw_triangle_lines");
+  return DrawTriangleLines(v1, v2, v3, color);
 }
 
 // [[Rcpp::export]]
-void draw_circle_sector_(Vector2 center, float radius, float start_angle, float end_angle, int segments, Color color) {
-  raylibr_require_window("draw_circle_sector");
-  return DrawCircleSector(center, radius, start_angle, end_angle, segments, color);
-}
-
-// [[Rcpp::export]]
-void draw_circle_sector_lines_(Vector2 center, float radius, float start_angle, float end_angle, int segments, Color color) {
-  raylibr_require_window("draw_circle_sector_lines");
-  return DrawCircleSectorLines(center, radius, start_angle, end_angle, segments, color);
-}
-
-// [[Rcpp::export]]
-void draw_circle_lines_(int center_x, int center_y, float radius, Color color) {
-  raylibr_require_window("draw_circle_lines");
-  return DrawCircleLines(center_x, center_y, radius, color);
-}
-
-// [[Rcpp::export]]
-void draw_circle_lines_v_(Vector2 center, float radius, Color color) {
-  raylibr_require_window("draw_circle_lines_v");
-  return DrawCircleLinesV(center, radius, color);
-}
-
-// [[Rcpp::export]]
-void draw_ellipse_(int center_x, int center_y, float radius_h, float radius_v, Color color) {
-  raylibr_require_window("draw_ellipse");
-  return DrawEllipse(center_x, center_y, radius_h, radius_v, color);
-}
-
-// [[Rcpp::export]]
-void draw_ellipse_v_(Vector2 center, float radius_h, float radius_v, Color color) {
-  raylibr_require_window("draw_ellipse_v");
-  return DrawEllipseV(center, radius_h, radius_v, color);
-}
-
-// [[Rcpp::export]]
-void draw_ellipse_lines_(int center_x, int center_y, float radius_h, float radius_v, Color color) {
-  raylibr_require_window("draw_ellipse_lines");
-  return DrawEllipseLines(center_x, center_y, radius_h, radius_v, color);
-}
-
-// [[Rcpp::export]]
-void draw_ellipse_lines_v_(Vector2 center, float radius_h, float radius_v, Color color) {
-  raylibr_require_window("draw_ellipse_lines_v");
-  return DrawEllipseLinesV(center, radius_h, radius_v, color);
-}
-
-// [[Rcpp::export]]
-void draw_ring_(Vector2 center, float inner_radius, float outer_radius, float start_angle, float end_angle, int segments, Color color) {
-  raylibr_require_window("draw_ring");
-  return DrawRing(center, inner_radius, outer_radius, start_angle, end_angle, segments, color);
-}
-
-// [[Rcpp::export]]
-void draw_ring_lines_(Vector2 center, float inner_radius, float outer_radius, float start_angle, float end_angle, int segments, Color color) {
-  raylibr_require_window("draw_ring_lines");
-  return DrawRingLines(center, inner_radius, outer_radius, start_angle, end_angle, segments, color);
+void draw_triangle_lines_ex_(Vector2 v1, Vector2 v2, Vector2 v3, float thick, Color color) {
+  raylibr_require_window("draw_triangle_lines_ex");
+  return DrawTriangleLinesEx(v1, v2, v3, thick, color);
 }
 
 // [[Rcpp::export]]
@@ -202,18 +148,6 @@ void draw_rectangle_rounded_lines_ex_(Rectangle rec, float roundness, int segmen
 }
 
 // [[Rcpp::export]]
-void draw_triangle_(Vector2 v1, Vector2 v2, Vector2 v3, Color color) {
-  raylibr_require_window("draw_triangle");
-  return DrawTriangle(v1, v2, v3, color);
-}
-
-// [[Rcpp::export]]
-void draw_triangle_lines_(Vector2 v1, Vector2 v2, Vector2 v3, Color color) {
-  raylibr_require_window("draw_triangle_lines");
-  return DrawTriangleLines(v1, v2, v3, color);
-}
-
-// [[Rcpp::export]]
 void draw_poly_(Vector2 center, int sides, float radius, float rotation, Color color) {
   raylibr_require_window("draw_poly");
   return DrawPoly(center, sides, radius, rotation, color);
@@ -229,6 +163,108 @@ void draw_poly_lines_(Vector2 center, int sides, float radius, float rotation, C
 void draw_poly_lines_ex_(Vector2 center, int sides, float radius, float rotation, float line_thick, Color color) {
   raylibr_require_window("draw_poly_lines_ex");
   return DrawPolyLinesEx(center, sides, radius, rotation, line_thick, color);
+}
+
+// [[Rcpp::export]]
+void draw_circle_(int center_x, int center_y, float radius, Color color) {
+  raylibr_require_window("draw_circle");
+  return DrawCircle(center_x, center_y, radius, color);
+}
+
+// [[Rcpp::export]]
+void draw_circle_v_(Vector2 center, float radius, Color color) {
+  raylibr_require_window("draw_circle_v");
+  return DrawCircleV(center, radius, color);
+}
+
+// [[Rcpp::export]]
+void draw_circle_gradient_(Vector2 center, float radius, Color inner, Color outer) {
+  raylibr_require_window("draw_circle_gradient");
+  return DrawCircleGradient(center, radius, inner, outer);
+}
+
+// [[Rcpp::export]]
+void draw_circle_sector_(Vector2 center, float radius, float start_angle, float end_angle, int segments, Color color) {
+  raylibr_require_window("draw_circle_sector");
+  return DrawCircleSector(center, radius, start_angle, end_angle, segments, color);
+}
+
+// [[Rcpp::export]]
+void draw_circle_sector_lines_(Vector2 center, float radius, float start_angle, float end_angle, int segments, Color color) {
+  raylibr_require_window("draw_circle_sector_lines");
+  return DrawCircleSectorLines(center, radius, start_angle, end_angle, segments, color);
+}
+
+// [[Rcpp::export]]
+void draw_circle_sector_lines_ex_(Vector2 center, float radius, float start_angle, float end_angle, int segments, float thick, Color color) {
+  raylibr_require_window("draw_circle_sector_lines_ex");
+  return DrawCircleSectorLinesEx(center, radius, start_angle, end_angle, segments, thick, color);
+}
+
+// [[Rcpp::export]]
+void draw_circle_lines_(int center_x, int center_y, float radius, Color color) {
+  raylibr_require_window("draw_circle_lines");
+  return DrawCircleLines(center_x, center_y, radius, color);
+}
+
+// [[Rcpp::export]]
+void draw_circle_lines_v_(Vector2 center, float radius, Color color) {
+  raylibr_require_window("draw_circle_lines_v");
+  return DrawCircleLinesV(center, radius, color);
+}
+
+// [[Rcpp::export]]
+void draw_circle_lines_ex_(Vector2 center, float radius, float thick, Color color) {
+  raylibr_require_window("draw_circle_lines_ex");
+  return DrawCircleLinesEx(center, radius, thick, color);
+}
+
+// [[Rcpp::export]]
+void draw_ellipse_(int center_x, int center_y, float radius_h, float radius_v, Color color) {
+  raylibr_require_window("draw_ellipse");
+  return DrawEllipse(center_x, center_y, radius_h, radius_v, color);
+}
+
+// [[Rcpp::export]]
+void draw_ellipse_v_(Vector2 center, float radius_h, float radius_v, Color color) {
+  raylibr_require_window("draw_ellipse_v");
+  return DrawEllipseV(center, radius_h, radius_v, color);
+}
+
+// [[Rcpp::export]]
+void draw_ellipse_lines_(int center_x, int center_y, float radius_h, float radius_v, Color color) {
+  raylibr_require_window("draw_ellipse_lines");
+  return DrawEllipseLines(center_x, center_y, radius_h, radius_v, color);
+}
+
+// [[Rcpp::export]]
+void draw_ellipse_lines_v_(Vector2 center, float radius_h, float radius_v, Color color) {
+  raylibr_require_window("draw_ellipse_lines_v");
+  return DrawEllipseLinesV(center, radius_h, radius_v, color);
+}
+
+// [[Rcpp::export]]
+void draw_ellipse_lines_ex_(Vector2 center, float radius_h, float radius_v, float thick, Color color) {
+  raylibr_require_window("draw_ellipse_lines_ex");
+  return DrawEllipseLinesEx(center, radius_h, radius_v, thick, color);
+}
+
+// [[Rcpp::export]]
+void draw_ring_(Vector2 center, float inner_radius, float outer_radius, float start_angle, float end_angle, int segments, Color color) {
+  raylibr_require_window("draw_ring");
+  return DrawRing(center, inner_radius, outer_radius, start_angle, end_angle, segments, color);
+}
+
+// [[Rcpp::export]]
+void draw_ring_lines_(Vector2 center, float inner_radius, float outer_radius, float start_angle, float end_angle, int segments, Color color) {
+  raylibr_require_window("draw_ring_lines");
+  return DrawRingLines(center, inner_radius, outer_radius, start_angle, end_angle, segments, color);
+}
+
+// [[Rcpp::export]]
+void draw_ring_lines_ex_(Vector2 center, float inner_radius, float outer_radius, float start_angle, float end_angle, int segments, float thick, Color color) {
+  raylibr_require_window("draw_ring_lines_ex");
+  return DrawRingLinesEx(center, inner_radius, outer_radius, start_angle, end_angle, segments, thick, color);
 }
 
 // [[Rcpp::export]]
@@ -277,8 +313,8 @@ Vector2 get_spline_point_catmull_rom_(Vector2 p1, Vector2 p2, Vector2 p3, Vector
 }
 
 // [[Rcpp::export]]
-Vector2 get_spline_point_bezier_quad_(Vector2 p1, Vector2 c2, Vector2 p3, float t) {
-  return GetSplinePointBezierQuad(p1, c2, p3, t);
+Vector2 get_spline_point_bezier_quadratic_(Vector2 p1, Vector2 c2, Vector2 p3, float t) {
+  return GetSplinePointBezierQuadratic(p1, c2, p3, t);
 }
 
 // [[Rcpp::export]]
@@ -421,106 +457,34 @@ void draw_line_dashed_vectorized_(NumericMatrix start_pos, NumericMatrix end_pos
 }
 
 // [[Rcpp::export]]
-void draw_circle_vectorized_(NumericVector center_x, NumericVector center_y, NumericVector radius, List color) {
-  raylibr_require_window("draw_circle");
-  for (int i = 0; i < center_x.length(); i++) {
-    DrawCircle((int)center_x[i], (int)center_y[i], (float)radius[i], as<Color>(color[i]));
+void draw_triangle_vectorized_(NumericMatrix v1, NumericMatrix v2, NumericMatrix v3, List color) {
+  raylibr_require_window("draw_triangle");
+  for (int i = 0; i < v1.nrow(); i++) {
+    DrawTriangle(Vector2{as<float>(wrap(v1(i,0))), as<float>(wrap(v1(i,1)))}, Vector2{as<float>(wrap(v2(i,0))), as<float>(wrap(v2(i,1)))}, Vector2{as<float>(wrap(v3(i,0))), as<float>(wrap(v3(i,1)))}, as<Color>(color[i]));
   }
 }
 
 // [[Rcpp::export]]
-void draw_circle_v_vectorized_(NumericMatrix center, NumericVector radius, List color) {
-  raylibr_require_window("draw_circle_v");
-  for (int i = 0; i < center.nrow(); i++) {
-    DrawCircleV(Vector2{as<float>(wrap(center(i,0))), as<float>(wrap(center(i,1)))}, (float)radius[i], as<Color>(color[i]));
+void draw_triangle_gradient_vectorized_(NumericMatrix v1, NumericMatrix v2, NumericMatrix v3, List c1, List c2, List c3) {
+  raylibr_require_window("draw_triangle_gradient");
+  for (int i = 0; i < v1.nrow(); i++) {
+    DrawTriangleGradient(Vector2{as<float>(wrap(v1(i,0))), as<float>(wrap(v1(i,1)))}, Vector2{as<float>(wrap(v2(i,0))), as<float>(wrap(v2(i,1)))}, Vector2{as<float>(wrap(v3(i,0))), as<float>(wrap(v3(i,1)))}, as<Color>(c1[i]), as<Color>(c2[i]), as<Color>(c3[i]));
   }
 }
 
 // [[Rcpp::export]]
-void draw_circle_gradient_vectorized_(NumericMatrix center, NumericVector radius, List inner, List outer) {
-  raylibr_require_window("draw_circle_gradient");
-  for (int i = 0; i < center.nrow(); i++) {
-    DrawCircleGradient(Vector2{as<float>(wrap(center(i,0))), as<float>(wrap(center(i,1)))}, (float)radius[i], as<Color>(inner[i]), as<Color>(outer[i]));
+void draw_triangle_lines_vectorized_(NumericMatrix v1, NumericMatrix v2, NumericMatrix v3, List color) {
+  raylibr_require_window("draw_triangle_lines");
+  for (int i = 0; i < v1.nrow(); i++) {
+    DrawTriangleLines(Vector2{as<float>(wrap(v1(i,0))), as<float>(wrap(v1(i,1)))}, Vector2{as<float>(wrap(v2(i,0))), as<float>(wrap(v2(i,1)))}, Vector2{as<float>(wrap(v3(i,0))), as<float>(wrap(v3(i,1)))}, as<Color>(color[i]));
   }
 }
 
 // [[Rcpp::export]]
-void draw_circle_sector_vectorized_(NumericMatrix center, NumericVector radius, NumericVector start_angle, NumericVector end_angle, NumericVector segments, List color) {
-  raylibr_require_window("draw_circle_sector");
-  for (int i = 0; i < center.nrow(); i++) {
-    DrawCircleSector(Vector2{as<float>(wrap(center(i,0))), as<float>(wrap(center(i,1)))}, (float)radius[i], (float)start_angle[i], (float)end_angle[i], (int)segments[i], as<Color>(color[i]));
-  }
-}
-
-// [[Rcpp::export]]
-void draw_circle_sector_lines_vectorized_(NumericMatrix center, NumericVector radius, NumericVector start_angle, NumericVector end_angle, NumericVector segments, List color) {
-  raylibr_require_window("draw_circle_sector_lines");
-  for (int i = 0; i < center.nrow(); i++) {
-    DrawCircleSectorLines(Vector2{as<float>(wrap(center(i,0))), as<float>(wrap(center(i,1)))}, (float)radius[i], (float)start_angle[i], (float)end_angle[i], (int)segments[i], as<Color>(color[i]));
-  }
-}
-
-// [[Rcpp::export]]
-void draw_circle_lines_vectorized_(NumericVector center_x, NumericVector center_y, NumericVector radius, List color) {
-  raylibr_require_window("draw_circle_lines");
-  for (int i = 0; i < center_x.length(); i++) {
-    DrawCircleLines((int)center_x[i], (int)center_y[i], (float)radius[i], as<Color>(color[i]));
-  }
-}
-
-// [[Rcpp::export]]
-void draw_circle_lines_v_vectorized_(NumericMatrix center, NumericVector radius, List color) {
-  raylibr_require_window("draw_circle_lines_v");
-  for (int i = 0; i < center.nrow(); i++) {
-    DrawCircleLinesV(Vector2{as<float>(wrap(center(i,0))), as<float>(wrap(center(i,1)))}, (float)radius[i], as<Color>(color[i]));
-  }
-}
-
-// [[Rcpp::export]]
-void draw_ellipse_vectorized_(NumericVector center_x, NumericVector center_y, NumericVector radius_h, NumericVector radius_v, List color) {
-  raylibr_require_window("draw_ellipse");
-  for (int i = 0; i < center_x.length(); i++) {
-    DrawEllipse((int)center_x[i], (int)center_y[i], (float)radius_h[i], (float)radius_v[i], as<Color>(color[i]));
-  }
-}
-
-// [[Rcpp::export]]
-void draw_ellipse_v_vectorized_(NumericMatrix center, NumericVector radius_h, NumericVector radius_v, List color) {
-  raylibr_require_window("draw_ellipse_v");
-  for (int i = 0; i < center.nrow(); i++) {
-    DrawEllipseV(Vector2{as<float>(wrap(center(i,0))), as<float>(wrap(center(i,1)))}, (float)radius_h[i], (float)radius_v[i], as<Color>(color[i]));
-  }
-}
-
-// [[Rcpp::export]]
-void draw_ellipse_lines_vectorized_(NumericVector center_x, NumericVector center_y, NumericVector radius_h, NumericVector radius_v, List color) {
-  raylibr_require_window("draw_ellipse_lines");
-  for (int i = 0; i < center_x.length(); i++) {
-    DrawEllipseLines((int)center_x[i], (int)center_y[i], (float)radius_h[i], (float)radius_v[i], as<Color>(color[i]));
-  }
-}
-
-// [[Rcpp::export]]
-void draw_ellipse_lines_v_vectorized_(NumericMatrix center, NumericVector radius_h, NumericVector radius_v, List color) {
-  raylibr_require_window("draw_ellipse_lines_v");
-  for (int i = 0; i < center.nrow(); i++) {
-    DrawEllipseLinesV(Vector2{as<float>(wrap(center(i,0))), as<float>(wrap(center(i,1)))}, (float)radius_h[i], (float)radius_v[i], as<Color>(color[i]));
-  }
-}
-
-// [[Rcpp::export]]
-void draw_ring_vectorized_(NumericMatrix center, NumericVector inner_radius, NumericVector outer_radius, NumericVector start_angle, NumericVector end_angle, NumericVector segments, List color) {
-  raylibr_require_window("draw_ring");
-  for (int i = 0; i < center.nrow(); i++) {
-    DrawRing(Vector2{as<float>(wrap(center(i,0))), as<float>(wrap(center(i,1)))}, (float)inner_radius[i], (float)outer_radius[i], (float)start_angle[i], (float)end_angle[i], (int)segments[i], as<Color>(color[i]));
-  }
-}
-
-// [[Rcpp::export]]
-void draw_ring_lines_vectorized_(NumericMatrix center, NumericVector inner_radius, NumericVector outer_radius, NumericVector start_angle, NumericVector end_angle, NumericVector segments, List color) {
-  raylibr_require_window("draw_ring_lines");
-  for (int i = 0; i < center.nrow(); i++) {
-    DrawRingLines(Vector2{as<float>(wrap(center(i,0))), as<float>(wrap(center(i,1)))}, (float)inner_radius[i], (float)outer_radius[i], (float)start_angle[i], (float)end_angle[i], (int)segments[i], as<Color>(color[i]));
+void draw_triangle_lines_ex_vectorized_(NumericMatrix v1, NumericMatrix v2, NumericMatrix v3, NumericVector thick, List color) {
+  raylibr_require_window("draw_triangle_lines_ex");
+  for (int i = 0; i < v1.nrow(); i++) {
+    DrawTriangleLinesEx(Vector2{as<float>(wrap(v1(i,0))), as<float>(wrap(v1(i,1)))}, Vector2{as<float>(wrap(v2(i,0))), as<float>(wrap(v2(i,1)))}, Vector2{as<float>(wrap(v3(i,0))), as<float>(wrap(v3(i,1)))}, (float)thick[i], as<Color>(color[i]));
   }
 }
 
@@ -621,22 +585,6 @@ void draw_rectangle_rounded_lines_ex_vectorized_(List rec, NumericVector roundne
 }
 
 // [[Rcpp::export]]
-void draw_triangle_vectorized_(NumericMatrix v1, NumericMatrix v2, NumericMatrix v3, List color) {
-  raylibr_require_window("draw_triangle");
-  for (int i = 0; i < v1.nrow(); i++) {
-    DrawTriangle(Vector2{as<float>(wrap(v1(i,0))), as<float>(wrap(v1(i,1)))}, Vector2{as<float>(wrap(v2(i,0))), as<float>(wrap(v2(i,1)))}, Vector2{as<float>(wrap(v3(i,0))), as<float>(wrap(v3(i,1)))}, as<Color>(color[i]));
-  }
-}
-
-// [[Rcpp::export]]
-void draw_triangle_lines_vectorized_(NumericMatrix v1, NumericMatrix v2, NumericMatrix v3, List color) {
-  raylibr_require_window("draw_triangle_lines");
-  for (int i = 0; i < v1.nrow(); i++) {
-    DrawTriangleLines(Vector2{as<float>(wrap(v1(i,0))), as<float>(wrap(v1(i,1)))}, Vector2{as<float>(wrap(v2(i,0))), as<float>(wrap(v2(i,1)))}, Vector2{as<float>(wrap(v3(i,0))), as<float>(wrap(v3(i,1)))}, as<Color>(color[i]));
-  }
-}
-
-// [[Rcpp::export]]
 void draw_poly_vectorized_(NumericMatrix center, NumericVector sides, NumericVector radius, NumericVector rotation, List color) {
   raylibr_require_window("draw_poly");
   for (int i = 0; i < center.nrow(); i++) {
@@ -657,6 +605,142 @@ void draw_poly_lines_ex_vectorized_(NumericMatrix center, NumericVector sides, N
   raylibr_require_window("draw_poly_lines_ex");
   for (int i = 0; i < center.nrow(); i++) {
     DrawPolyLinesEx(Vector2{as<float>(wrap(center(i,0))), as<float>(wrap(center(i,1)))}, (int)sides[i], (float)radius[i], (float)rotation[i], (float)line_thick[i], as<Color>(color[i]));
+  }
+}
+
+// [[Rcpp::export]]
+void draw_circle_vectorized_(NumericVector center_x, NumericVector center_y, NumericVector radius, List color) {
+  raylibr_require_window("draw_circle");
+  for (int i = 0; i < center_x.length(); i++) {
+    DrawCircle((int)center_x[i], (int)center_y[i], (float)radius[i], as<Color>(color[i]));
+  }
+}
+
+// [[Rcpp::export]]
+void draw_circle_v_vectorized_(NumericMatrix center, NumericVector radius, List color) {
+  raylibr_require_window("draw_circle_v");
+  for (int i = 0; i < center.nrow(); i++) {
+    DrawCircleV(Vector2{as<float>(wrap(center(i,0))), as<float>(wrap(center(i,1)))}, (float)radius[i], as<Color>(color[i]));
+  }
+}
+
+// [[Rcpp::export]]
+void draw_circle_gradient_vectorized_(NumericMatrix center, NumericVector radius, List inner, List outer) {
+  raylibr_require_window("draw_circle_gradient");
+  for (int i = 0; i < center.nrow(); i++) {
+    DrawCircleGradient(Vector2{as<float>(wrap(center(i,0))), as<float>(wrap(center(i,1)))}, (float)radius[i], as<Color>(inner[i]), as<Color>(outer[i]));
+  }
+}
+
+// [[Rcpp::export]]
+void draw_circle_sector_vectorized_(NumericMatrix center, NumericVector radius, NumericVector start_angle, NumericVector end_angle, NumericVector segments, List color) {
+  raylibr_require_window("draw_circle_sector");
+  for (int i = 0; i < center.nrow(); i++) {
+    DrawCircleSector(Vector2{as<float>(wrap(center(i,0))), as<float>(wrap(center(i,1)))}, (float)radius[i], (float)start_angle[i], (float)end_angle[i], (int)segments[i], as<Color>(color[i]));
+  }
+}
+
+// [[Rcpp::export]]
+void draw_circle_sector_lines_vectorized_(NumericMatrix center, NumericVector radius, NumericVector start_angle, NumericVector end_angle, NumericVector segments, List color) {
+  raylibr_require_window("draw_circle_sector_lines");
+  for (int i = 0; i < center.nrow(); i++) {
+    DrawCircleSectorLines(Vector2{as<float>(wrap(center(i,0))), as<float>(wrap(center(i,1)))}, (float)radius[i], (float)start_angle[i], (float)end_angle[i], (int)segments[i], as<Color>(color[i]));
+  }
+}
+
+// [[Rcpp::export]]
+void draw_circle_sector_lines_ex_vectorized_(NumericMatrix center, NumericVector radius, NumericVector start_angle, NumericVector end_angle, NumericVector segments, NumericVector thick, List color) {
+  raylibr_require_window("draw_circle_sector_lines_ex");
+  for (int i = 0; i < center.nrow(); i++) {
+    DrawCircleSectorLinesEx(Vector2{as<float>(wrap(center(i,0))), as<float>(wrap(center(i,1)))}, (float)radius[i], (float)start_angle[i], (float)end_angle[i], (int)segments[i], (float)thick[i], as<Color>(color[i]));
+  }
+}
+
+// [[Rcpp::export]]
+void draw_circle_lines_vectorized_(NumericVector center_x, NumericVector center_y, NumericVector radius, List color) {
+  raylibr_require_window("draw_circle_lines");
+  for (int i = 0; i < center_x.length(); i++) {
+    DrawCircleLines((int)center_x[i], (int)center_y[i], (float)radius[i], as<Color>(color[i]));
+  }
+}
+
+// [[Rcpp::export]]
+void draw_circle_lines_v_vectorized_(NumericMatrix center, NumericVector radius, List color) {
+  raylibr_require_window("draw_circle_lines_v");
+  for (int i = 0; i < center.nrow(); i++) {
+    DrawCircleLinesV(Vector2{as<float>(wrap(center(i,0))), as<float>(wrap(center(i,1)))}, (float)radius[i], as<Color>(color[i]));
+  }
+}
+
+// [[Rcpp::export]]
+void draw_circle_lines_ex_vectorized_(NumericMatrix center, NumericVector radius, NumericVector thick, List color) {
+  raylibr_require_window("draw_circle_lines_ex");
+  for (int i = 0; i < center.nrow(); i++) {
+    DrawCircleLinesEx(Vector2{as<float>(wrap(center(i,0))), as<float>(wrap(center(i,1)))}, (float)radius[i], (float)thick[i], as<Color>(color[i]));
+  }
+}
+
+// [[Rcpp::export]]
+void draw_ellipse_vectorized_(NumericVector center_x, NumericVector center_y, NumericVector radius_h, NumericVector radius_v, List color) {
+  raylibr_require_window("draw_ellipse");
+  for (int i = 0; i < center_x.length(); i++) {
+    DrawEllipse((int)center_x[i], (int)center_y[i], (float)radius_h[i], (float)radius_v[i], as<Color>(color[i]));
+  }
+}
+
+// [[Rcpp::export]]
+void draw_ellipse_v_vectorized_(NumericMatrix center, NumericVector radius_h, NumericVector radius_v, List color) {
+  raylibr_require_window("draw_ellipse_v");
+  for (int i = 0; i < center.nrow(); i++) {
+    DrawEllipseV(Vector2{as<float>(wrap(center(i,0))), as<float>(wrap(center(i,1)))}, (float)radius_h[i], (float)radius_v[i], as<Color>(color[i]));
+  }
+}
+
+// [[Rcpp::export]]
+void draw_ellipse_lines_vectorized_(NumericVector center_x, NumericVector center_y, NumericVector radius_h, NumericVector radius_v, List color) {
+  raylibr_require_window("draw_ellipse_lines");
+  for (int i = 0; i < center_x.length(); i++) {
+    DrawEllipseLines((int)center_x[i], (int)center_y[i], (float)radius_h[i], (float)radius_v[i], as<Color>(color[i]));
+  }
+}
+
+// [[Rcpp::export]]
+void draw_ellipse_lines_v_vectorized_(NumericMatrix center, NumericVector radius_h, NumericVector radius_v, List color) {
+  raylibr_require_window("draw_ellipse_lines_v");
+  for (int i = 0; i < center.nrow(); i++) {
+    DrawEllipseLinesV(Vector2{as<float>(wrap(center(i,0))), as<float>(wrap(center(i,1)))}, (float)radius_h[i], (float)radius_v[i], as<Color>(color[i]));
+  }
+}
+
+// [[Rcpp::export]]
+void draw_ellipse_lines_ex_vectorized_(NumericMatrix center, NumericVector radius_h, NumericVector radius_v, NumericVector thick, List color) {
+  raylibr_require_window("draw_ellipse_lines_ex");
+  for (int i = 0; i < center.nrow(); i++) {
+    DrawEllipseLinesEx(Vector2{as<float>(wrap(center(i,0))), as<float>(wrap(center(i,1)))}, (float)radius_h[i], (float)radius_v[i], (float)thick[i], as<Color>(color[i]));
+  }
+}
+
+// [[Rcpp::export]]
+void draw_ring_vectorized_(NumericMatrix center, NumericVector inner_radius, NumericVector outer_radius, NumericVector start_angle, NumericVector end_angle, NumericVector segments, List color) {
+  raylibr_require_window("draw_ring");
+  for (int i = 0; i < center.nrow(); i++) {
+    DrawRing(Vector2{as<float>(wrap(center(i,0))), as<float>(wrap(center(i,1)))}, (float)inner_radius[i], (float)outer_radius[i], (float)start_angle[i], (float)end_angle[i], (int)segments[i], as<Color>(color[i]));
+  }
+}
+
+// [[Rcpp::export]]
+void draw_ring_lines_vectorized_(NumericMatrix center, NumericVector inner_radius, NumericVector outer_radius, NumericVector start_angle, NumericVector end_angle, NumericVector segments, List color) {
+  raylibr_require_window("draw_ring_lines");
+  for (int i = 0; i < center.nrow(); i++) {
+    DrawRingLines(Vector2{as<float>(wrap(center(i,0))), as<float>(wrap(center(i,1)))}, (float)inner_radius[i], (float)outer_radius[i], (float)start_angle[i], (float)end_angle[i], (int)segments[i], as<Color>(color[i]));
+  }
+}
+
+// [[Rcpp::export]]
+void draw_ring_lines_ex_vectorized_(NumericMatrix center, NumericVector inner_radius, NumericVector outer_radius, NumericVector start_angle, NumericVector end_angle, NumericVector segments, NumericVector thick, List color) {
+  raylibr_require_window("draw_ring_lines_ex");
+  for (int i = 0; i < center.nrow(); i++) {
+    DrawRingLinesEx(Vector2{as<float>(wrap(center(i,0))), as<float>(wrap(center(i,1)))}, (float)inner_radius[i], (float)outer_radius[i], (float)start_angle[i], (float)end_angle[i], (int)segments[i], (float)thick[i], as<Color>(color[i]));
   }
 }
 

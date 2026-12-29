@@ -2,10 +2,10 @@
 # Parse raymath.h to produce raymath_api.json with the same schema as raylib_api.json.
 # Usage: Rscript data-raw/generate_raymath_api.R
 
-raymath_h <- "inst/raylib-6.0-minimal/src/raymath.h"
+raymath_h <- "inst/raylib-6.2-minimal/src/raymath.h"
 if (!file.exists(raymath_h)) {
   message("Extracting raylib tarball to get raymath.h...")
-  system2("tar", c("-xf", "inst/raylib-6.0-minimal.tar.gz", "-C", "inst"))
+  system2("tar", c("-xf", "inst/raylib-6.2-minimal.tar.gz", "-C", "inst"))
 }
 stopifnot(file.exists(raymath_h))
 

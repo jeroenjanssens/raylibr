@@ -169,7 +169,8 @@ reference:
     - starts_with("draw_ring")
     - starts_with("draw_rectangle")
     - draw_triangle
-    - draw_triangle_lines
+    - draw_triangle_gradient
+    - starts_with("draw_triangle_lines")
     - draw_triangle_fan
     - draw_triangle_strip
     - starts_with("draw_poly")
@@ -183,7 +184,7 @@ reference:
     contents:
     - starts_with("load_texture")
     - starts_with("load_image")
-    - load_render_texture
+    - starts_with("load_render_texture")
     - starts_with("unload_texture")
     - starts_with("unload_image")
     - unload_render_texture
@@ -383,7 +384,7 @@ reference:
     contents:
     - starts_with("file_")
     - starts_with("is_file")
-    - is_path_file
+    - starts_with("is_path")
     - directory_exists
     - change_directory
     - get_working_directory
@@ -447,7 +448,7 @@ reference:
     - -starts_with("is_gesture")
     - -starts_with("is_cursor")
     - -starts_with("is_file")
-    - -is_path_file
+    - -starts_with("is_path")
     - -is_audio_device_ready
     - -is_audio_stream_playing
     - -is_audio_stream_processed

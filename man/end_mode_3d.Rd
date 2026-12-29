@@ -10,7 +10,7 @@ end_mode_3d()
 No return value, called for side effects.
 }
 \description{
-Ends 3D mode and returns to default 2D orthographic mode.
+End 3D mode and returns to default 2D orthographic mode.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

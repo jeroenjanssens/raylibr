@@ -13,7 +13,7 @@ clear_background(color = "white")
 No return value, called for the side effect of drawing.
 }
 \description{
-Set background color (framebuffer clear color).
+Clear background (framebuffer) to color.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

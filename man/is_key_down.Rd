@@ -13,7 +13,7 @@ is_key_down(key)
 \code{TRUE} if \code{key} is currently held down, otherwise \code{FALSE}.
 }
 \description{
-Check if a key is being pressed.
+Check if key is being pressed.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

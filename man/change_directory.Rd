@@ -13,12 +13,12 @@ change_directory(dir_path)
 \code{TRUE} if the working directory was changed to \code{dir_path}, otherwise \code{FALSE}.
 }
 \description{
-Change working directory, return true on success.
+Change working directory.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:
 
-\if{html}{\out{<div class="sourceCode">}}\preformatted{bool ChangeDirectory(const char * dirPath);
+\if{html}{\out{<div class="sourceCode">}}\preformatted{int ChangeDirectory(const char * dirPath);
 }\if{html}{\out{</div>}}
 }
 \examples{
@@ -51,7 +51,10 @@ change_directory(old)
 \code{\link{get_working_directory}()},
 \code{\link{is_file_dropped}()},
 \code{\link{is_file_extension}()},
+\code{\link{is_file_hidden}()},
 \code{\link{is_file_name_valid}()},
+\code{\link{is_path_absolute}()},
+\code{\link{is_path_directory}()},
 \code{\link{is_path_file}()},
 \code{\link{load_file_text}()},
 \code{\link{make_directory}()},

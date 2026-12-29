@@ -15,7 +15,7 @@ is_gamepad_button_down(gamepad, button)
 \code{TRUE} if \code{button} on \code{gamepad} is currently held down, otherwise \code{FALSE}.
 }
 \description{
-Check if a gamepad button is being pressed.
+Check if gamepad button is being pressed.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

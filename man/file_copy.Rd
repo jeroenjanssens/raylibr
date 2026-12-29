@@ -15,7 +15,7 @@ file_copy(src_path, dst_path)
 A single integer: 0 on success, or -1 if \code{src_path} could not be read or \code{dst_path} could not be written.
 }
 \description{
-Copy file from one path to another, dstPath created if it doesn't exist.
+Copy file from one path to another, dstPath created if it doesn't exist, returns 0 on success.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:
@@ -55,7 +55,10 @@ unlink(c(src, dst))
 \code{\link{get_working_directory}()},
 \code{\link{is_file_dropped}()},
 \code{\link{is_file_extension}()},
+\code{\link{is_file_hidden}()},
 \code{\link{is_file_name_valid}()},
+\code{\link{is_path_absolute}()},
+\code{\link{is_path_directory}()},
 \code{\link{is_path_file}()},
 \code{\link{load_file_text}()},
 \code{\link{make_directory}()},

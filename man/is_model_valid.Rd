@@ -13,7 +13,7 @@ is_model_valid(model)
 \code{TRUE} if \code{model} is loaded on the GPU (VAO/VBOs initialized), otherwise \code{FALSE}.
 }
 \description{
-Check if a model is valid (loaded in GPU, VAO/VBOs).
+Check if model is valid (loaded in GPU, VAO/VBOs).
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

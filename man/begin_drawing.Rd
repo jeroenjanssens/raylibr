@@ -10,7 +10,7 @@ begin_drawing()
 No return value, called for side effects.
 }
 \description{
-Setup canvas (framebuffer) to start drawing.
+Begin canvas (framebuffer) drawing.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

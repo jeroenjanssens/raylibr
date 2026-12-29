@@ -13,7 +13,7 @@ load_sound_alias(source)
 An object of class \code{sound}: a new sound that shares the sample data of \code{source} without copying it; use \code{\link[=unload_sound_alias]{unload_sound_alias()}} to free the alias without releasing the underlying data.
 }
 \description{
-Create a new sound that shares the same sample data as the source sound, does not own the sound data.
+Load sound alias, new sound that shares the same sample data as the source sound, does not own the sound data.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

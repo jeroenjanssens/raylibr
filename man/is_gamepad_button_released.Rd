@@ -15,7 +15,7 @@ is_gamepad_button_released(gamepad, button)
 \code{TRUE} if \code{button} on \code{gamepad} was released this frame (transition from down to up), otherwise \code{FALSE}.
 }
 \description{
-Check if a gamepad button has been released once.
+Check if gamepad button has been released once.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

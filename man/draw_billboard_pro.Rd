@@ -39,12 +39,12 @@ draw_billboard_pro(
 No return value, called for the side effect of drawing.
 }
 \description{
-Draw a billboard texture defined by source and rotation.
+Draw a billboard texture defined by source rectangle with scaling and rotation.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:
 
-\if{html}{\out{<div class="sourceCode">}}\preformatted{void DrawBillboardPro(Camera camera, Texture2D texture, Rectangle source, Vector3 position, Vector3 up, Vector2 size, Vector2 origin, float rotation, Color tint);
+\if{html}{\out{<div class="sourceCode">}}\preformatted{void DrawBillboardPro(Camera camera, Texture2D texture, Rectangle rec, Vector3 position, Vector3 up, Vector2 size, Vector2 origin, float rotation, Color tint);
 }\if{html}{\out{</div>}}
 }
 \examples{

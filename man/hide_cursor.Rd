@@ -10,7 +10,7 @@ hide_cursor()
 No return value, called for side effects.
 }
 \description{
-Hides cursor.
+Hide cursor.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

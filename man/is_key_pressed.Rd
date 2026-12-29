@@ -13,7 +13,7 @@ is_key_pressed(key)
 \code{TRUE} if \code{key} was pressed this frame (transition from up to down), otherwise \code{FALSE}.
 }
 \description{
-Check if a key has been pressed once.
+Check if key has been pressed once.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

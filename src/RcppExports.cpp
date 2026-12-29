@@ -1650,6 +1650,17 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// is_file_hidden_
+bool is_file_hidden_(const char * file_path);
+RcppExport SEXP _raylibr_is_file_hidden_(SEXP file_pathSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const char * >::type file_path(file_pathSEXP);
+    rcpp_result_gen = Rcpp::wrap(is_file_hidden_(file_path));
+    return rcpp_result_gen;
+END_RCPP
+}
 // get_file_length_
 int get_file_length_(const char * file_name);
 RcppExport SEXP _raylibr_get_file_length_(SEXP file_nameSEXP) {
@@ -1777,6 +1788,28 @@ BEGIN_RCPP
     Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< const char * >::type path(pathSEXP);
     rcpp_result_gen = Rcpp::wrap(is_path_file_(path));
+    return rcpp_result_gen;
+END_RCPP
+}
+// is_path_directory_
+bool is_path_directory_(const char * path);
+RcppExport SEXP _raylibr_is_path_directory_(SEXP pathSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const char * >::type path(pathSEXP);
+    rcpp_result_gen = Rcpp::wrap(is_path_directory_(path));
+    return rcpp_result_gen;
+END_RCPP
+}
+// is_path_absolute_
+bool is_path_absolute_(const char * path);
+RcppExport SEXP _raylibr_is_path_absolute_(SEXP pathSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const char * >::type path(pathSEXP);
+    rcpp_result_gen = Rcpp::wrap(is_path_absolute_(path));
     return rcpp_result_gen;
 END_RCPP
 }
@@ -7864,182 +7897,58 @@ BEGIN_RCPP
     return R_NilValue;
 END_RCPP
 }
-// draw_circle_
-void draw_circle_(int center_x, int center_y, float radius, Color color);
-RcppExport SEXP _raylibr_draw_circle_(SEXP center_xSEXP, SEXP center_ySEXP, SEXP radiusSEXP, SEXP colorSEXP) {
+// draw_triangle_
+void draw_triangle_(Vector2 v1, Vector2 v2, Vector2 v3, Color color);
+RcppExport SEXP _raylibr_draw_triangle_(SEXP v1SEXP, SEXP v2SEXP, SEXP v3SEXP, SEXP colorSEXP) {
 BEGIN_RCPP
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< int >::type center_x(center_xSEXP);
-    Rcpp::traits::input_parameter< int >::type center_y(center_ySEXP);
-    Rcpp::traits::input_parameter< float >::type radius(radiusSEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type v1(v1SEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type v2(v2SEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type v3(v3SEXP);
     Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
-    draw_circle_(center_x, center_y, radius, color);
+    draw_triangle_(v1, v2, v3, color);
     return R_NilValue;
 END_RCPP
 }
-// draw_circle_v_
-void draw_circle_v_(Vector2 center, float radius, Color color);
-RcppExport SEXP _raylibr_draw_circle_v_(SEXP centerSEXP, SEXP radiusSEXP, SEXP colorSEXP) {
+// draw_triangle_gradient_
+void draw_triangle_gradient_(Vector2 v1, Vector2 v2, Vector2 v3, Color c1, Color c2, Color c3);
+RcppExport SEXP _raylibr_draw_triangle_gradient_(SEXP v1SEXP, SEXP v2SEXP, SEXP v3SEXP, SEXP c1SEXP, SEXP c2SEXP, SEXP c3SEXP) {
 BEGIN_RCPP
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< Vector2 >::type center(centerSEXP);
-    Rcpp::traits::input_parameter< float >::type radius(radiusSEXP);
-    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
-    draw_circle_v_(center, radius, color);
+    Rcpp::traits::input_parameter< Vector2 >::type v1(v1SEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type v2(v2SEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type v3(v3SEXP);
+    Rcpp::traits::input_parameter< Color >::type c1(c1SEXP);
+    Rcpp::traits::input_parameter< Color >::type c2(c2SEXP);
+    Rcpp::traits::input_parameter< Color >::type c3(c3SEXP);
+    draw_triangle_gradient_(v1, v2, v3, c1, c2, c3);
     return R_NilValue;
 END_RCPP
 }
-// draw_circle_gradient_
-void draw_circle_gradient_(Vector2 center, float radius, Color inner, Color outer);
-RcppExport SEXP _raylibr_draw_circle_gradient_(SEXP centerSEXP, SEXP radiusSEXP, SEXP innerSEXP, SEXP outerSEXP) {
+// draw_triangle_lines_
+void draw_triangle_lines_(Vector2 v1, Vector2 v2, Vector2 v3, Color color);
+RcppExport SEXP _raylibr_draw_triangle_lines_(SEXP v1SEXP, SEXP v2SEXP, SEXP v3SEXP, SEXP colorSEXP) {
 BEGIN_RCPP
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< Vector2 >::type center(centerSEXP);
-    Rcpp::traits::input_parameter< float >::type radius(radiusSEXP);
-    Rcpp::traits::input_parameter< Color >::type inner(innerSEXP);
-    Rcpp::traits::input_parameter< Color >::type outer(outerSEXP);
-    draw_circle_gradient_(center, radius, inner, outer);
+    Rcpp::traits::input_parameter< Vector2 >::type v1(v1SEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type v2(v2SEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type v3(v3SEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    draw_triangle_lines_(v1, v2, v3, color);
     return R_NilValue;
 END_RCPP
 }
-// draw_circle_sector_
-void draw_circle_sector_(Vector2 center, float radius, float start_angle, float end_angle, int segments, Color color);
-RcppExport SEXP _raylibr_draw_circle_sector_(SEXP centerSEXP, SEXP radiusSEXP, SEXP start_angleSEXP, SEXP end_angleSEXP, SEXP segmentsSEXP, SEXP colorSEXP) {
+// draw_triangle_lines_ex_
+void draw_triangle_lines_ex_(Vector2 v1, Vector2 v2, Vector2 v3, float thick, Color color);
+RcppExport SEXP _raylibr_draw_triangle_lines_ex_(SEXP v1SEXP, SEXP v2SEXP, SEXP v3SEXP, SEXP thickSEXP, SEXP colorSEXP) {
 BEGIN_RCPP
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< Vector2 >::type center(centerSEXP);
-    Rcpp::traits::input_parameter< float >::type radius(radiusSEXP);
-    Rcpp::traits::input_parameter< float >::type start_angle(start_angleSEXP);
-    Rcpp::traits::input_parameter< float >::type end_angle(end_angleSEXP);
-    Rcpp::traits::input_parameter< int >::type segments(segmentsSEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type v1(v1SEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type v2(v2SEXP);
+    Rcpp::traits::input_parameter< Vector2 >::type v3(v3SEXP);
+    Rcpp::traits::input_parameter< float >::type thick(thickSEXP);
     Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
-    draw_circle_sector_(center, radius, start_angle, end_angle, segments, color);
-    return R_NilValue;
-END_RCPP
-}
-// draw_circle_sector_lines_
-void draw_circle_sector_lines_(Vector2 center, float radius, float start_angle, float end_angle, int segments, Color color);
-RcppExport SEXP _raylibr_draw_circle_sector_lines_(SEXP centerSEXP, SEXP radiusSEXP, SEXP start_angleSEXP, SEXP end_angleSEXP, SEXP segmentsSEXP, SEXP colorSEXP) {
-BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< Vector2 >::type center(centerSEXP);
-    Rcpp::traits::input_parameter< float >::type radius(radiusSEXP);
-    Rcpp::traits::input_parameter< float >::type start_angle(start_angleSEXP);
-    Rcpp::traits::input_parameter< float >::type end_angle(end_angleSEXP);
-    Rcpp::traits::input_parameter< int >::type segments(segmentsSEXP);
-    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
-    draw_circle_sector_lines_(center, radius, start_angle, end_angle, segments, color);
-    return R_NilValue;
-END_RCPP
-}
-// draw_circle_lines_
-void draw_circle_lines_(int center_x, int center_y, float radius, Color color);
-RcppExport SEXP _raylibr_draw_circle_lines_(SEXP center_xSEXP, SEXP center_ySEXP, SEXP radiusSEXP, SEXP colorSEXP) {
-BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< int >::type center_x(center_xSEXP);
-    Rcpp::traits::input_parameter< int >::type center_y(center_ySEXP);
-    Rcpp::traits::input_parameter< float >::type radius(radiusSEXP);
-    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
-    draw_circle_lines_(center_x, center_y, radius, color);
-    return R_NilValue;
-END_RCPP
-}
-// draw_circle_lines_v_
-void draw_circle_lines_v_(Vector2 center, float radius, Color color);
-RcppExport SEXP _raylibr_draw_circle_lines_v_(SEXP centerSEXP, SEXP radiusSEXP, SEXP colorSEXP) {
-BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< Vector2 >::type center(centerSEXP);
-    Rcpp::traits::input_parameter< float >::type radius(radiusSEXP);
-    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
-    draw_circle_lines_v_(center, radius, color);
-    return R_NilValue;
-END_RCPP
-}
-// draw_ellipse_
-void draw_ellipse_(int center_x, int center_y, float radius_h, float radius_v, Color color);
-RcppExport SEXP _raylibr_draw_ellipse_(SEXP center_xSEXP, SEXP center_ySEXP, SEXP radius_hSEXP, SEXP radius_vSEXP, SEXP colorSEXP) {
-BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< int >::type center_x(center_xSEXP);
-    Rcpp::traits::input_parameter< int >::type center_y(center_ySEXP);
-    Rcpp::traits::input_parameter< float >::type radius_h(radius_hSEXP);
-    Rcpp::traits::input_parameter< float >::type radius_v(radius_vSEXP);
-    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
-    draw_ellipse_(center_x, center_y, radius_h, radius_v, color);
-    return R_NilValue;
-END_RCPP
-}
-// draw_ellipse_v_
-void draw_ellipse_v_(Vector2 center, float radius_h, float radius_v, Color color);
-RcppExport SEXP _raylibr_draw_ellipse_v_(SEXP centerSEXP, SEXP radius_hSEXP, SEXP radius_vSEXP, SEXP colorSEXP) {
-BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< Vector2 >::type center(centerSEXP);
-    Rcpp::traits::input_parameter< float >::type radius_h(radius_hSEXP);
-    Rcpp::traits::input_parameter< float >::type radius_v(radius_vSEXP);
-    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
-    draw_ellipse_v_(center, radius_h, radius_v, color);
-    return R_NilValue;
-END_RCPP
-}
-// draw_ellipse_lines_
-void draw_ellipse_lines_(int center_x, int center_y, float radius_h, float radius_v, Color color);
-RcppExport SEXP _raylibr_draw_ellipse_lines_(SEXP center_xSEXP, SEXP center_ySEXP, SEXP radius_hSEXP, SEXP radius_vSEXP, SEXP colorSEXP) {
-BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< int >::type center_x(center_xSEXP);
-    Rcpp::traits::input_parameter< int >::type center_y(center_ySEXP);
-    Rcpp::traits::input_parameter< float >::type radius_h(radius_hSEXP);
-    Rcpp::traits::input_parameter< float >::type radius_v(radius_vSEXP);
-    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
-    draw_ellipse_lines_(center_x, center_y, radius_h, radius_v, color);
-    return R_NilValue;
-END_RCPP
-}
-// draw_ellipse_lines_v_
-void draw_ellipse_lines_v_(Vector2 center, float radius_h, float radius_v, Color color);
-RcppExport SEXP _raylibr_draw_ellipse_lines_v_(SEXP centerSEXP, SEXP radius_hSEXP, SEXP radius_vSEXP, SEXP colorSEXP) {
-BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< Vector2 >::type center(centerSEXP);
-    Rcpp::traits::input_parameter< float >::type radius_h(radius_hSEXP);
-    Rcpp::traits::input_parameter< float >::type radius_v(radius_vSEXP);
-    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
-    draw_ellipse_lines_v_(center, radius_h, radius_v, color);
-    return R_NilValue;
-END_RCPP
-}
-// draw_ring_
-void draw_ring_(Vector2 center, float inner_radius, float outer_radius, float start_angle, float end_angle, int segments, Color color);
-RcppExport SEXP _raylibr_draw_ring_(SEXP centerSEXP, SEXP inner_radiusSEXP, SEXP outer_radiusSEXP, SEXP start_angleSEXP, SEXP end_angleSEXP, SEXP segmentsSEXP, SEXP colorSEXP) {
-BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< Vector2 >::type center(centerSEXP);
-    Rcpp::traits::input_parameter< float >::type inner_radius(inner_radiusSEXP);
-    Rcpp::traits::input_parameter< float >::type outer_radius(outer_radiusSEXP);
-    Rcpp::traits::input_parameter< float >::type start_angle(start_angleSEXP);
-    Rcpp::traits::input_parameter< float >::type end_angle(end_angleSEXP);
-    Rcpp::traits::input_parameter< int >::type segments(segmentsSEXP);
-    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
-    draw_ring_(center, inner_radius, outer_radius, start_angle, end_angle, segments, color);
-    return R_NilValue;
-END_RCPP
-}
-// draw_ring_lines_
-void draw_ring_lines_(Vector2 center, float inner_radius, float outer_radius, float start_angle, float end_angle, int segments, Color color);
-RcppExport SEXP _raylibr_draw_ring_lines_(SEXP centerSEXP, SEXP inner_radiusSEXP, SEXP outer_radiusSEXP, SEXP start_angleSEXP, SEXP end_angleSEXP, SEXP segmentsSEXP, SEXP colorSEXP) {
-BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< Vector2 >::type center(centerSEXP);
-    Rcpp::traits::input_parameter< float >::type inner_radius(inner_radiusSEXP);
-    Rcpp::traits::input_parameter< float >::type outer_radius(outer_radiusSEXP);
-    Rcpp::traits::input_parameter< float >::type start_angle(start_angleSEXP);
-    Rcpp::traits::input_parameter< float >::type end_angle(end_angleSEXP);
-    Rcpp::traits::input_parameter< int >::type segments(segmentsSEXP);
-    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
-    draw_ring_lines_(center, inner_radius, outer_radius, start_angle, end_angle, segments, color);
+    draw_triangle_lines_ex_(v1, v2, v3, thick, color);
     return R_NilValue;
 END_RCPP
 }
@@ -8203,32 +8112,6 @@ BEGIN_RCPP
     return R_NilValue;
 END_RCPP
 }
-// draw_triangle_
-void draw_triangle_(Vector2 v1, Vector2 v2, Vector2 v3, Color color);
-RcppExport SEXP _raylibr_draw_triangle_(SEXP v1SEXP, SEXP v2SEXP, SEXP v3SEXP, SEXP colorSEXP) {
-BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< Vector2 >::type v1(v1SEXP);
-    Rcpp::traits::input_parameter< Vector2 >::type v2(v2SEXP);
-    Rcpp::traits::input_parameter< Vector2 >::type v3(v3SEXP);
-    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
-    draw_triangle_(v1, v2, v3, color);
-    return R_NilValue;
-END_RCPP
-}
-// draw_triangle_lines_
-void draw_triangle_lines_(Vector2 v1, Vector2 v2, Vector2 v3, Color color);
-RcppExport SEXP _raylibr_draw_triangle_lines_(SEXP v1SEXP, SEXP v2SEXP, SEXP v3SEXP, SEXP colorSEXP) {
-BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< Vector2 >::type v1(v1SEXP);
-    Rcpp::traits::input_parameter< Vector2 >::type v2(v2SEXP);
-    Rcpp::traits::input_parameter< Vector2 >::type v3(v3SEXP);
-    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
-    draw_triangle_lines_(v1, v2, v3, color);
-    return R_NilValue;
-END_RCPP
-}
 // draw_poly_
 void draw_poly_(Vector2 center, int sides, float radius, float rotation, Color color);
 RcppExport SEXP _raylibr_draw_poly_(SEXP centerSEXP, SEXP sidesSEXP, SEXP radiusSEXP, SEXP rotationSEXP, SEXP colorSEXP) {
@@ -8269,6 +8152,245 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< float >::type line_thick(line_thickSEXP);
     Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
     draw_poly_lines_ex_(center, sides, radius, rotation, line_thick, color);
+    return R_NilValue;
+END_RCPP
+}
+// draw_circle_
+void draw_circle_(int center_x, int center_y, float radius, Color color);
+RcppExport SEXP _raylibr_draw_circle_(SEXP center_xSEXP, SEXP center_ySEXP, SEXP radiusSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< int >::type center_x(center_xSEXP);
+    Rcpp::traits::input_parameter< int >::type center_y(center_ySEXP);
+    Rcpp::traits::input_parameter< float >::type radius(radiusSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    draw_circle_(center_x, center_y, radius, color);
+    return R_NilValue;
+END_RCPP
+}
+// draw_circle_v_
+void draw_circle_v_(Vector2 center, float radius, Color color);
+RcppExport SEXP _raylibr_draw_circle_v_(SEXP centerSEXP, SEXP radiusSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Vector2 >::type center(centerSEXP);
+    Rcpp::traits::input_parameter< float >::type radius(radiusSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    draw_circle_v_(center, radius, color);
+    return R_NilValue;
+END_RCPP
+}
+// draw_circle_gradient_
+void draw_circle_gradient_(Vector2 center, float radius, Color inner, Color outer);
+RcppExport SEXP _raylibr_draw_circle_gradient_(SEXP centerSEXP, SEXP radiusSEXP, SEXP innerSEXP, SEXP outerSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Vector2 >::type center(centerSEXP);
+    Rcpp::traits::input_parameter< float >::type radius(radiusSEXP);
+    Rcpp::traits::input_parameter< Color >::type inner(innerSEXP);
+    Rcpp::traits::input_parameter< Color >::type outer(outerSEXP);
+    draw_circle_gradient_(center, radius, inner, outer);
+    return R_NilValue;
+END_RCPP
+}
+// draw_circle_sector_
+void draw_circle_sector_(Vector2 center, float radius, float start_angle, float end_angle, int segments, Color color);
+RcppExport SEXP _raylibr_draw_circle_sector_(SEXP centerSEXP, SEXP radiusSEXP, SEXP start_angleSEXP, SEXP end_angleSEXP, SEXP segmentsSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Vector2 >::type center(centerSEXP);
+    Rcpp::traits::input_parameter< float >::type radius(radiusSEXP);
+    Rcpp::traits::input_parameter< float >::type start_angle(start_angleSEXP);
+    Rcpp::traits::input_parameter< float >::type end_angle(end_angleSEXP);
+    Rcpp::traits::input_parameter< int >::type segments(segmentsSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    draw_circle_sector_(center, radius, start_angle, end_angle, segments, color);
+    return R_NilValue;
+END_RCPP
+}
+// draw_circle_sector_lines_
+void draw_circle_sector_lines_(Vector2 center, float radius, float start_angle, float end_angle, int segments, Color color);
+RcppExport SEXP _raylibr_draw_circle_sector_lines_(SEXP centerSEXP, SEXP radiusSEXP, SEXP start_angleSEXP, SEXP end_angleSEXP, SEXP segmentsSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Vector2 >::type center(centerSEXP);
+    Rcpp::traits::input_parameter< float >::type radius(radiusSEXP);
+    Rcpp::traits::input_parameter< float >::type start_angle(start_angleSEXP);
+    Rcpp::traits::input_parameter< float >::type end_angle(end_angleSEXP);
+    Rcpp::traits::input_parameter< int >::type segments(segmentsSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    draw_circle_sector_lines_(center, radius, start_angle, end_angle, segments, color);
+    return R_NilValue;
+END_RCPP
+}
+// draw_circle_sector_lines_ex_
+void draw_circle_sector_lines_ex_(Vector2 center, float radius, float start_angle, float end_angle, int segments, float thick, Color color);
+RcppExport SEXP _raylibr_draw_circle_sector_lines_ex_(SEXP centerSEXP, SEXP radiusSEXP, SEXP start_angleSEXP, SEXP end_angleSEXP, SEXP segmentsSEXP, SEXP thickSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Vector2 >::type center(centerSEXP);
+    Rcpp::traits::input_parameter< float >::type radius(radiusSEXP);
+    Rcpp::traits::input_parameter< float >::type start_angle(start_angleSEXP);
+    Rcpp::traits::input_parameter< float >::type end_angle(end_angleSEXP);
+    Rcpp::traits::input_parameter< int >::type segments(segmentsSEXP);
+    Rcpp::traits::input_parameter< float >::type thick(thickSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    draw_circle_sector_lines_ex_(center, radius, start_angle, end_angle, segments, thick, color);
+    return R_NilValue;
+END_RCPP
+}
+// draw_circle_lines_
+void draw_circle_lines_(int center_x, int center_y, float radius, Color color);
+RcppExport SEXP _raylibr_draw_circle_lines_(SEXP center_xSEXP, SEXP center_ySEXP, SEXP radiusSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< int >::type center_x(center_xSEXP);
+    Rcpp::traits::input_parameter< int >::type center_y(center_ySEXP);
+    Rcpp::traits::input_parameter< float >::type radius(radiusSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    draw_circle_lines_(center_x, center_y, radius, color);
+    return R_NilValue;
+END_RCPP
+}
+// draw_circle_lines_v_
+void draw_circle_lines_v_(Vector2 center, float radius, Color color);
+RcppExport SEXP _raylibr_draw_circle_lines_v_(SEXP centerSEXP, SEXP radiusSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Vector2 >::type center(centerSEXP);
+    Rcpp::traits::input_parameter< float >::type radius(radiusSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    draw_circle_lines_v_(center, radius, color);
+    return R_NilValue;
+END_RCPP
+}
+// draw_circle_lines_ex_
+void draw_circle_lines_ex_(Vector2 center, float radius, float thick, Color color);
+RcppExport SEXP _raylibr_draw_circle_lines_ex_(SEXP centerSEXP, SEXP radiusSEXP, SEXP thickSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Vector2 >::type center(centerSEXP);
+    Rcpp::traits::input_parameter< float >::type radius(radiusSEXP);
+    Rcpp::traits::input_parameter< float >::type thick(thickSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    draw_circle_lines_ex_(center, radius, thick, color);
+    return R_NilValue;
+END_RCPP
+}
+// draw_ellipse_
+void draw_ellipse_(int center_x, int center_y, float radius_h, float radius_v, Color color);
+RcppExport SEXP _raylibr_draw_ellipse_(SEXP center_xSEXP, SEXP center_ySEXP, SEXP radius_hSEXP, SEXP radius_vSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< int >::type center_x(center_xSEXP);
+    Rcpp::traits::input_parameter< int >::type center_y(center_ySEXP);
+    Rcpp::traits::input_parameter< float >::type radius_h(radius_hSEXP);
+    Rcpp::traits::input_parameter< float >::type radius_v(radius_vSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    draw_ellipse_(center_x, center_y, radius_h, radius_v, color);
+    return R_NilValue;
+END_RCPP
+}
+// draw_ellipse_v_
+void draw_ellipse_v_(Vector2 center, float radius_h, float radius_v, Color color);
+RcppExport SEXP _raylibr_draw_ellipse_v_(SEXP centerSEXP, SEXP radius_hSEXP, SEXP radius_vSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Vector2 >::type center(centerSEXP);
+    Rcpp::traits::input_parameter< float >::type radius_h(radius_hSEXP);
+    Rcpp::traits::input_parameter< float >::type radius_v(radius_vSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    draw_ellipse_v_(center, radius_h, radius_v, color);
+    return R_NilValue;
+END_RCPP
+}
+// draw_ellipse_lines_
+void draw_ellipse_lines_(int center_x, int center_y, float radius_h, float radius_v, Color color);
+RcppExport SEXP _raylibr_draw_ellipse_lines_(SEXP center_xSEXP, SEXP center_ySEXP, SEXP radius_hSEXP, SEXP radius_vSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< int >::type center_x(center_xSEXP);
+    Rcpp::traits::input_parameter< int >::type center_y(center_ySEXP);
+    Rcpp::traits::input_parameter< float >::type radius_h(radius_hSEXP);
+    Rcpp::traits::input_parameter< float >::type radius_v(radius_vSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    draw_ellipse_lines_(center_x, center_y, radius_h, radius_v, color);
+    return R_NilValue;
+END_RCPP
+}
+// draw_ellipse_lines_v_
+void draw_ellipse_lines_v_(Vector2 center, float radius_h, float radius_v, Color color);
+RcppExport SEXP _raylibr_draw_ellipse_lines_v_(SEXP centerSEXP, SEXP radius_hSEXP, SEXP radius_vSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Vector2 >::type center(centerSEXP);
+    Rcpp::traits::input_parameter< float >::type radius_h(radius_hSEXP);
+    Rcpp::traits::input_parameter< float >::type radius_v(radius_vSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    draw_ellipse_lines_v_(center, radius_h, radius_v, color);
+    return R_NilValue;
+END_RCPP
+}
+// draw_ellipse_lines_ex_
+void draw_ellipse_lines_ex_(Vector2 center, float radius_h, float radius_v, float thick, Color color);
+RcppExport SEXP _raylibr_draw_ellipse_lines_ex_(SEXP centerSEXP, SEXP radius_hSEXP, SEXP radius_vSEXP, SEXP thickSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Vector2 >::type center(centerSEXP);
+    Rcpp::traits::input_parameter< float >::type radius_h(radius_hSEXP);
+    Rcpp::traits::input_parameter< float >::type radius_v(radius_vSEXP);
+    Rcpp::traits::input_parameter< float >::type thick(thickSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    draw_ellipse_lines_ex_(center, radius_h, radius_v, thick, color);
+    return R_NilValue;
+END_RCPP
+}
+// draw_ring_
+void draw_ring_(Vector2 center, float inner_radius, float outer_radius, float start_angle, float end_angle, int segments, Color color);
+RcppExport SEXP _raylibr_draw_ring_(SEXP centerSEXP, SEXP inner_radiusSEXP, SEXP outer_radiusSEXP, SEXP start_angleSEXP, SEXP end_angleSEXP, SEXP segmentsSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Vector2 >::type center(centerSEXP);
+    Rcpp::traits::input_parameter< float >::type inner_radius(inner_radiusSEXP);
+    Rcpp::traits::input_parameter< float >::type outer_radius(outer_radiusSEXP);
+    Rcpp::traits::input_parameter< float >::type start_angle(start_angleSEXP);
+    Rcpp::traits::input_parameter< float >::type end_angle(end_angleSEXP);
+    Rcpp::traits::input_parameter< int >::type segments(segmentsSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    draw_ring_(center, inner_radius, outer_radius, start_angle, end_angle, segments, color);
+    return R_NilValue;
+END_RCPP
+}
+// draw_ring_lines_
+void draw_ring_lines_(Vector2 center, float inner_radius, float outer_radius, float start_angle, float end_angle, int segments, Color color);
+RcppExport SEXP _raylibr_draw_ring_lines_(SEXP centerSEXP, SEXP inner_radiusSEXP, SEXP outer_radiusSEXP, SEXP start_angleSEXP, SEXP end_angleSEXP, SEXP segmentsSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Vector2 >::type center(centerSEXP);
+    Rcpp::traits::input_parameter< float >::type inner_radius(inner_radiusSEXP);
+    Rcpp::traits::input_parameter< float >::type outer_radius(outer_radiusSEXP);
+    Rcpp::traits::input_parameter< float >::type start_angle(start_angleSEXP);
+    Rcpp::traits::input_parameter< float >::type end_angle(end_angleSEXP);
+    Rcpp::traits::input_parameter< int >::type segments(segmentsSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    draw_ring_lines_(center, inner_radius, outer_radius, start_angle, end_angle, segments, color);
+    return R_NilValue;
+END_RCPP
+}
+// draw_ring_lines_ex_
+void draw_ring_lines_ex_(Vector2 center, float inner_radius, float outer_radius, float start_angle, float end_angle, int segments, float thick, Color color);
+RcppExport SEXP _raylibr_draw_ring_lines_ex_(SEXP centerSEXP, SEXP inner_radiusSEXP, SEXP outer_radiusSEXP, SEXP start_angleSEXP, SEXP end_angleSEXP, SEXP segmentsSEXP, SEXP thickSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Vector2 >::type center(centerSEXP);
+    Rcpp::traits::input_parameter< float >::type inner_radius(inner_radiusSEXP);
+    Rcpp::traits::input_parameter< float >::type outer_radius(outer_radiusSEXP);
+    Rcpp::traits::input_parameter< float >::type start_angle(start_angleSEXP);
+    Rcpp::traits::input_parameter< float >::type end_angle(end_angleSEXP);
+    Rcpp::traits::input_parameter< int >::type segments(segmentsSEXP);
+    Rcpp::traits::input_parameter< float >::type thick(thickSEXP);
+    Rcpp::traits::input_parameter< Color >::type color(colorSEXP);
+    draw_ring_lines_ex_(center, inner_radius, outer_radius, start_angle, end_angle, segments, thick, color);
     return R_NilValue;
 END_RCPP
 }
@@ -8387,9 +8509,9 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
-// get_spline_point_bezier_quad_
-Vector2 get_spline_point_bezier_quad_(Vector2 p1, Vector2 c2, Vector2 p3, float t);
-RcppExport SEXP _raylibr_get_spline_point_bezier_quad_(SEXP p1SEXP, SEXP c2SEXP, SEXP p3SEXP, SEXP tSEXP) {
+// get_spline_point_bezier_quadratic_
+Vector2 get_spline_point_bezier_quadratic_(Vector2 p1, Vector2 c2, Vector2 p3, float t);
+RcppExport SEXP _raylibr_get_spline_point_bezier_quadratic_(SEXP p1SEXP, SEXP c2SEXP, SEXP p3SEXP, SEXP tSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -8397,7 +8519,7 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< Vector2 >::type c2(c2SEXP);
     Rcpp::traits::input_parameter< Vector2 >::type p3(p3SEXP);
     Rcpp::traits::input_parameter< float >::type t(tSEXP);
-    rcpp_result_gen = Rcpp::wrap(get_spline_point_bezier_quad_(p1, c2, p3, t));
+    rcpp_result_gen = Rcpp::wrap(get_spline_point_bezier_quadratic_(p1, c2, p3, t));
     return rcpp_result_gen;
 END_RCPP
 }
@@ -8701,182 +8823,58 @@ BEGIN_RCPP
     return R_NilValue;
 END_RCPP
 }
-// draw_circle_vectorized_
-void draw_circle_vectorized_(NumericVector center_x, NumericVector center_y, NumericVector radius, List color);
-RcppExport SEXP _raylibr_draw_circle_vectorized_(SEXP center_xSEXP, SEXP center_ySEXP, SEXP radiusSEXP, SEXP colorSEXP) {
+// draw_triangle_vectorized_
+void draw_triangle_vectorized_(NumericMatrix v1, NumericMatrix v2, NumericMatrix v3, List color);
+RcppExport SEXP _raylibr_draw_triangle_vectorized_(SEXP v1SEXP, SEXP v2SEXP, SEXP v3SEXP, SEXP colorSEXP) {
 BEGIN_RCPP
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< NumericVector >::type center_x(center_xSEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type center_y(center_ySEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type radius(radiusSEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type v1(v1SEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type v2(v2SEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type v3(v3SEXP);
     Rcpp::traits::input_parameter< List >::type color(colorSEXP);
-    draw_circle_vectorized_(center_x, center_y, radius, color);
+    draw_triangle_vectorized_(v1, v2, v3, color);
     return R_NilValue;
 END_RCPP
 }
-// draw_circle_v_vectorized_
-void draw_circle_v_vectorized_(NumericMatrix center, NumericVector radius, List color);
-RcppExport SEXP _raylibr_draw_circle_v_vectorized_(SEXP centerSEXP, SEXP radiusSEXP, SEXP colorSEXP) {
+// draw_triangle_gradient_vectorized_
+void draw_triangle_gradient_vectorized_(NumericMatrix v1, NumericMatrix v2, NumericMatrix v3, List c1, List c2, List c3);
+RcppExport SEXP _raylibr_draw_triangle_gradient_vectorized_(SEXP v1SEXP, SEXP v2SEXP, SEXP v3SEXP, SEXP c1SEXP, SEXP c2SEXP, SEXP c3SEXP) {
 BEGIN_RCPP
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< NumericMatrix >::type center(centerSEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type radius(radiusSEXP);
-    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
-    draw_circle_v_vectorized_(center, radius, color);
+    Rcpp::traits::input_parameter< NumericMatrix >::type v1(v1SEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type v2(v2SEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type v3(v3SEXP);
+    Rcpp::traits::input_parameter< List >::type c1(c1SEXP);
+    Rcpp::traits::input_parameter< List >::type c2(c2SEXP);
+    Rcpp::traits::input_parameter< List >::type c3(c3SEXP);
+    draw_triangle_gradient_vectorized_(v1, v2, v3, c1, c2, c3);
     return R_NilValue;
 END_RCPP
 }
-// draw_circle_gradient_vectorized_
-void draw_circle_gradient_vectorized_(NumericMatrix center, NumericVector radius, List inner, List outer);
-RcppExport SEXP _raylibr_draw_circle_gradient_vectorized_(SEXP centerSEXP, SEXP radiusSEXP, SEXP innerSEXP, SEXP outerSEXP) {
+// draw_triangle_lines_vectorized_
+void draw_triangle_lines_vectorized_(NumericMatrix v1, NumericMatrix v2, NumericMatrix v3, List color);
+RcppExport SEXP _raylibr_draw_triangle_lines_vectorized_(SEXP v1SEXP, SEXP v2SEXP, SEXP v3SEXP, SEXP colorSEXP) {
 BEGIN_RCPP
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< NumericMatrix >::type center(centerSEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type radius(radiusSEXP);
-    Rcpp::traits::input_parameter< List >::type inner(innerSEXP);
-    Rcpp::traits::input_parameter< List >::type outer(outerSEXP);
-    draw_circle_gradient_vectorized_(center, radius, inner, outer);
+    Rcpp::traits::input_parameter< NumericMatrix >::type v1(v1SEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type v2(v2SEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type v3(v3SEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    draw_triangle_lines_vectorized_(v1, v2, v3, color);
     return R_NilValue;
 END_RCPP
 }
-// draw_circle_sector_vectorized_
-void draw_circle_sector_vectorized_(NumericMatrix center, NumericVector radius, NumericVector start_angle, NumericVector end_angle, NumericVector segments, List color);
-RcppExport SEXP _raylibr_draw_circle_sector_vectorized_(SEXP centerSEXP, SEXP radiusSEXP, SEXP start_angleSEXP, SEXP end_angleSEXP, SEXP segmentsSEXP, SEXP colorSEXP) {
+// draw_triangle_lines_ex_vectorized_
+void draw_triangle_lines_ex_vectorized_(NumericMatrix v1, NumericMatrix v2, NumericMatrix v3, NumericVector thick, List color);
+RcppExport SEXP _raylibr_draw_triangle_lines_ex_vectorized_(SEXP v1SEXP, SEXP v2SEXP, SEXP v3SEXP, SEXP thickSEXP, SEXP colorSEXP) {
 BEGIN_RCPP
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< NumericMatrix >::type center(centerSEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type radius(radiusSEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type start_angle(start_angleSEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type end_angle(end_angleSEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type segments(segmentsSEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type v1(v1SEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type v2(v2SEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type v3(v3SEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type thick(thickSEXP);
     Rcpp::traits::input_parameter< List >::type color(colorSEXP);
-    draw_circle_sector_vectorized_(center, radius, start_angle, end_angle, segments, color);
-    return R_NilValue;
-END_RCPP
-}
-// draw_circle_sector_lines_vectorized_
-void draw_circle_sector_lines_vectorized_(NumericMatrix center, NumericVector radius, NumericVector start_angle, NumericVector end_angle, NumericVector segments, List color);
-RcppExport SEXP _raylibr_draw_circle_sector_lines_vectorized_(SEXP centerSEXP, SEXP radiusSEXP, SEXP start_angleSEXP, SEXP end_angleSEXP, SEXP segmentsSEXP, SEXP colorSEXP) {
-BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< NumericMatrix >::type center(centerSEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type radius(radiusSEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type start_angle(start_angleSEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type end_angle(end_angleSEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type segments(segmentsSEXP);
-    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
-    draw_circle_sector_lines_vectorized_(center, radius, start_angle, end_angle, segments, color);
-    return R_NilValue;
-END_RCPP
-}
-// draw_circle_lines_vectorized_
-void draw_circle_lines_vectorized_(NumericVector center_x, NumericVector center_y, NumericVector radius, List color);
-RcppExport SEXP _raylibr_draw_circle_lines_vectorized_(SEXP center_xSEXP, SEXP center_ySEXP, SEXP radiusSEXP, SEXP colorSEXP) {
-BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< NumericVector >::type center_x(center_xSEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type center_y(center_ySEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type radius(radiusSEXP);
-    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
-    draw_circle_lines_vectorized_(center_x, center_y, radius, color);
-    return R_NilValue;
-END_RCPP
-}
-// draw_circle_lines_v_vectorized_
-void draw_circle_lines_v_vectorized_(NumericMatrix center, NumericVector radius, List color);
-RcppExport SEXP _raylibr_draw_circle_lines_v_vectorized_(SEXP centerSEXP, SEXP radiusSEXP, SEXP colorSEXP) {
-BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< NumericMatrix >::type center(centerSEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type radius(radiusSEXP);
-    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
-    draw_circle_lines_v_vectorized_(center, radius, color);
-    return R_NilValue;
-END_RCPP
-}
-// draw_ellipse_vectorized_
-void draw_ellipse_vectorized_(NumericVector center_x, NumericVector center_y, NumericVector radius_h, NumericVector radius_v, List color);
-RcppExport SEXP _raylibr_draw_ellipse_vectorized_(SEXP center_xSEXP, SEXP center_ySEXP, SEXP radius_hSEXP, SEXP radius_vSEXP, SEXP colorSEXP) {
-BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< NumericVector >::type center_x(center_xSEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type center_y(center_ySEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type radius_h(radius_hSEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type radius_v(radius_vSEXP);
-    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
-    draw_ellipse_vectorized_(center_x, center_y, radius_h, radius_v, color);
-    return R_NilValue;
-END_RCPP
-}
-// draw_ellipse_v_vectorized_
-void draw_ellipse_v_vectorized_(NumericMatrix center, NumericVector radius_h, NumericVector radius_v, List color);
-RcppExport SEXP _raylibr_draw_ellipse_v_vectorized_(SEXP centerSEXP, SEXP radius_hSEXP, SEXP radius_vSEXP, SEXP colorSEXP) {
-BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< NumericMatrix >::type center(centerSEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type radius_h(radius_hSEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type radius_v(radius_vSEXP);
-    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
-    draw_ellipse_v_vectorized_(center, radius_h, radius_v, color);
-    return R_NilValue;
-END_RCPP
-}
-// draw_ellipse_lines_vectorized_
-void draw_ellipse_lines_vectorized_(NumericVector center_x, NumericVector center_y, NumericVector radius_h, NumericVector radius_v, List color);
-RcppExport SEXP _raylibr_draw_ellipse_lines_vectorized_(SEXP center_xSEXP, SEXP center_ySEXP, SEXP radius_hSEXP, SEXP radius_vSEXP, SEXP colorSEXP) {
-BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< NumericVector >::type center_x(center_xSEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type center_y(center_ySEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type radius_h(radius_hSEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type radius_v(radius_vSEXP);
-    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
-    draw_ellipse_lines_vectorized_(center_x, center_y, radius_h, radius_v, color);
-    return R_NilValue;
-END_RCPP
-}
-// draw_ellipse_lines_v_vectorized_
-void draw_ellipse_lines_v_vectorized_(NumericMatrix center, NumericVector radius_h, NumericVector radius_v, List color);
-RcppExport SEXP _raylibr_draw_ellipse_lines_v_vectorized_(SEXP centerSEXP, SEXP radius_hSEXP, SEXP radius_vSEXP, SEXP colorSEXP) {
-BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< NumericMatrix >::type center(centerSEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type radius_h(radius_hSEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type radius_v(radius_vSEXP);
-    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
-    draw_ellipse_lines_v_vectorized_(center, radius_h, radius_v, color);
-    return R_NilValue;
-END_RCPP
-}
-// draw_ring_vectorized_
-void draw_ring_vectorized_(NumericMatrix center, NumericVector inner_radius, NumericVector outer_radius, NumericVector start_angle, NumericVector end_angle, NumericVector segments, List color);
-RcppExport SEXP _raylibr_draw_ring_vectorized_(SEXP centerSEXP, SEXP inner_radiusSEXP, SEXP outer_radiusSEXP, SEXP start_angleSEXP, SEXP end_angleSEXP, SEXP segmentsSEXP, SEXP colorSEXP) {
-BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< NumericMatrix >::type center(centerSEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type inner_radius(inner_radiusSEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type outer_radius(outer_radiusSEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type start_angle(start_angleSEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type end_angle(end_angleSEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type segments(segmentsSEXP);
-    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
-    draw_ring_vectorized_(center, inner_radius, outer_radius, start_angle, end_angle, segments, color);
-    return R_NilValue;
-END_RCPP
-}
-// draw_ring_lines_vectorized_
-void draw_ring_lines_vectorized_(NumericMatrix center, NumericVector inner_radius, NumericVector outer_radius, NumericVector start_angle, NumericVector end_angle, NumericVector segments, List color);
-RcppExport SEXP _raylibr_draw_ring_lines_vectorized_(SEXP centerSEXP, SEXP inner_radiusSEXP, SEXP outer_radiusSEXP, SEXP start_angleSEXP, SEXP end_angleSEXP, SEXP segmentsSEXP, SEXP colorSEXP) {
-BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< NumericMatrix >::type center(centerSEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type inner_radius(inner_radiusSEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type outer_radius(outer_radiusSEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type start_angle(start_angleSEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type end_angle(end_angleSEXP);
-    Rcpp::traits::input_parameter< NumericVector >::type segments(segmentsSEXP);
-    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
-    draw_ring_lines_vectorized_(center, inner_radius, outer_radius, start_angle, end_angle, segments, color);
+    draw_triangle_lines_ex_vectorized_(v1, v2, v3, thick, color);
     return R_NilValue;
 END_RCPP
 }
@@ -9040,32 +9038,6 @@ BEGIN_RCPP
     return R_NilValue;
 END_RCPP
 }
-// draw_triangle_vectorized_
-void draw_triangle_vectorized_(NumericMatrix v1, NumericMatrix v2, NumericMatrix v3, List color);
-RcppExport SEXP _raylibr_draw_triangle_vectorized_(SEXP v1SEXP, SEXP v2SEXP, SEXP v3SEXP, SEXP colorSEXP) {
-BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< NumericMatrix >::type v1(v1SEXP);
-    Rcpp::traits::input_parameter< NumericMatrix >::type v2(v2SEXP);
-    Rcpp::traits::input_parameter< NumericMatrix >::type v3(v3SEXP);
-    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
-    draw_triangle_vectorized_(v1, v2, v3, color);
-    return R_NilValue;
-END_RCPP
-}
-// draw_triangle_lines_vectorized_
-void draw_triangle_lines_vectorized_(NumericMatrix v1, NumericMatrix v2, NumericMatrix v3, List color);
-RcppExport SEXP _raylibr_draw_triangle_lines_vectorized_(SEXP v1SEXP, SEXP v2SEXP, SEXP v3SEXP, SEXP colorSEXP) {
-BEGIN_RCPP
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< NumericMatrix >::type v1(v1SEXP);
-    Rcpp::traits::input_parameter< NumericMatrix >::type v2(v2SEXP);
-    Rcpp::traits::input_parameter< NumericMatrix >::type v3(v3SEXP);
-    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
-    draw_triangle_lines_vectorized_(v1, v2, v3, color);
-    return R_NilValue;
-END_RCPP
-}
 // draw_poly_vectorized_
 void draw_poly_vectorized_(NumericMatrix center, NumericVector sides, NumericVector radius, NumericVector rotation, List color);
 RcppExport SEXP _raylibr_draw_poly_vectorized_(SEXP centerSEXP, SEXP sidesSEXP, SEXP radiusSEXP, SEXP rotationSEXP, SEXP colorSEXP) {
@@ -9106,6 +9078,245 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< NumericVector >::type line_thick(line_thickSEXP);
     Rcpp::traits::input_parameter< List >::type color(colorSEXP);
     draw_poly_lines_ex_vectorized_(center, sides, radius, rotation, line_thick, color);
+    return R_NilValue;
+END_RCPP
+}
+// draw_circle_vectorized_
+void draw_circle_vectorized_(NumericVector center_x, NumericVector center_y, NumericVector radius, List color);
+RcppExport SEXP _raylibr_draw_circle_vectorized_(SEXP center_xSEXP, SEXP center_ySEXP, SEXP radiusSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericVector >::type center_x(center_xSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type center_y(center_ySEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type radius(radiusSEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    draw_circle_vectorized_(center_x, center_y, radius, color);
+    return R_NilValue;
+END_RCPP
+}
+// draw_circle_v_vectorized_
+void draw_circle_v_vectorized_(NumericMatrix center, NumericVector radius, List color);
+RcppExport SEXP _raylibr_draw_circle_v_vectorized_(SEXP centerSEXP, SEXP radiusSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericMatrix >::type center(centerSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type radius(radiusSEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    draw_circle_v_vectorized_(center, radius, color);
+    return R_NilValue;
+END_RCPP
+}
+// draw_circle_gradient_vectorized_
+void draw_circle_gradient_vectorized_(NumericMatrix center, NumericVector radius, List inner, List outer);
+RcppExport SEXP _raylibr_draw_circle_gradient_vectorized_(SEXP centerSEXP, SEXP radiusSEXP, SEXP innerSEXP, SEXP outerSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericMatrix >::type center(centerSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type radius(radiusSEXP);
+    Rcpp::traits::input_parameter< List >::type inner(innerSEXP);
+    Rcpp::traits::input_parameter< List >::type outer(outerSEXP);
+    draw_circle_gradient_vectorized_(center, radius, inner, outer);
+    return R_NilValue;
+END_RCPP
+}
+// draw_circle_sector_vectorized_
+void draw_circle_sector_vectorized_(NumericMatrix center, NumericVector radius, NumericVector start_angle, NumericVector end_angle, NumericVector segments, List color);
+RcppExport SEXP _raylibr_draw_circle_sector_vectorized_(SEXP centerSEXP, SEXP radiusSEXP, SEXP start_angleSEXP, SEXP end_angleSEXP, SEXP segmentsSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericMatrix >::type center(centerSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type radius(radiusSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type start_angle(start_angleSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type end_angle(end_angleSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type segments(segmentsSEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    draw_circle_sector_vectorized_(center, radius, start_angle, end_angle, segments, color);
+    return R_NilValue;
+END_RCPP
+}
+// draw_circle_sector_lines_vectorized_
+void draw_circle_sector_lines_vectorized_(NumericMatrix center, NumericVector radius, NumericVector start_angle, NumericVector end_angle, NumericVector segments, List color);
+RcppExport SEXP _raylibr_draw_circle_sector_lines_vectorized_(SEXP centerSEXP, SEXP radiusSEXP, SEXP start_angleSEXP, SEXP end_angleSEXP, SEXP segmentsSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericMatrix >::type center(centerSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type radius(radiusSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type start_angle(start_angleSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type end_angle(end_angleSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type segments(segmentsSEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    draw_circle_sector_lines_vectorized_(center, radius, start_angle, end_angle, segments, color);
+    return R_NilValue;
+END_RCPP
+}
+// draw_circle_sector_lines_ex_vectorized_
+void draw_circle_sector_lines_ex_vectorized_(NumericMatrix center, NumericVector radius, NumericVector start_angle, NumericVector end_angle, NumericVector segments, NumericVector thick, List color);
+RcppExport SEXP _raylibr_draw_circle_sector_lines_ex_vectorized_(SEXP centerSEXP, SEXP radiusSEXP, SEXP start_angleSEXP, SEXP end_angleSEXP, SEXP segmentsSEXP, SEXP thickSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericMatrix >::type center(centerSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type radius(radiusSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type start_angle(start_angleSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type end_angle(end_angleSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type segments(segmentsSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type thick(thickSEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    draw_circle_sector_lines_ex_vectorized_(center, radius, start_angle, end_angle, segments, thick, color);
+    return R_NilValue;
+END_RCPP
+}
+// draw_circle_lines_vectorized_
+void draw_circle_lines_vectorized_(NumericVector center_x, NumericVector center_y, NumericVector radius, List color);
+RcppExport SEXP _raylibr_draw_circle_lines_vectorized_(SEXP center_xSEXP, SEXP center_ySEXP, SEXP radiusSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericVector >::type center_x(center_xSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type center_y(center_ySEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type radius(radiusSEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    draw_circle_lines_vectorized_(center_x, center_y, radius, color);
+    return R_NilValue;
+END_RCPP
+}
+// draw_circle_lines_v_vectorized_
+void draw_circle_lines_v_vectorized_(NumericMatrix center, NumericVector radius, List color);
+RcppExport SEXP _raylibr_draw_circle_lines_v_vectorized_(SEXP centerSEXP, SEXP radiusSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericMatrix >::type center(centerSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type radius(radiusSEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    draw_circle_lines_v_vectorized_(center, radius, color);
+    return R_NilValue;
+END_RCPP
+}
+// draw_circle_lines_ex_vectorized_
+void draw_circle_lines_ex_vectorized_(NumericMatrix center, NumericVector radius, NumericVector thick, List color);
+RcppExport SEXP _raylibr_draw_circle_lines_ex_vectorized_(SEXP centerSEXP, SEXP radiusSEXP, SEXP thickSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericMatrix >::type center(centerSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type radius(radiusSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type thick(thickSEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    draw_circle_lines_ex_vectorized_(center, radius, thick, color);
+    return R_NilValue;
+END_RCPP
+}
+// draw_ellipse_vectorized_
+void draw_ellipse_vectorized_(NumericVector center_x, NumericVector center_y, NumericVector radius_h, NumericVector radius_v, List color);
+RcppExport SEXP _raylibr_draw_ellipse_vectorized_(SEXP center_xSEXP, SEXP center_ySEXP, SEXP radius_hSEXP, SEXP radius_vSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericVector >::type center_x(center_xSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type center_y(center_ySEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type radius_h(radius_hSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type radius_v(radius_vSEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    draw_ellipse_vectorized_(center_x, center_y, radius_h, radius_v, color);
+    return R_NilValue;
+END_RCPP
+}
+// draw_ellipse_v_vectorized_
+void draw_ellipse_v_vectorized_(NumericMatrix center, NumericVector radius_h, NumericVector radius_v, List color);
+RcppExport SEXP _raylibr_draw_ellipse_v_vectorized_(SEXP centerSEXP, SEXP radius_hSEXP, SEXP radius_vSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericMatrix >::type center(centerSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type radius_h(radius_hSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type radius_v(radius_vSEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    draw_ellipse_v_vectorized_(center, radius_h, radius_v, color);
+    return R_NilValue;
+END_RCPP
+}
+// draw_ellipse_lines_vectorized_
+void draw_ellipse_lines_vectorized_(NumericVector center_x, NumericVector center_y, NumericVector radius_h, NumericVector radius_v, List color);
+RcppExport SEXP _raylibr_draw_ellipse_lines_vectorized_(SEXP center_xSEXP, SEXP center_ySEXP, SEXP radius_hSEXP, SEXP radius_vSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericVector >::type center_x(center_xSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type center_y(center_ySEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type radius_h(radius_hSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type radius_v(radius_vSEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    draw_ellipse_lines_vectorized_(center_x, center_y, radius_h, radius_v, color);
+    return R_NilValue;
+END_RCPP
+}
+// draw_ellipse_lines_v_vectorized_
+void draw_ellipse_lines_v_vectorized_(NumericMatrix center, NumericVector radius_h, NumericVector radius_v, List color);
+RcppExport SEXP _raylibr_draw_ellipse_lines_v_vectorized_(SEXP centerSEXP, SEXP radius_hSEXP, SEXP radius_vSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericMatrix >::type center(centerSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type radius_h(radius_hSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type radius_v(radius_vSEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    draw_ellipse_lines_v_vectorized_(center, radius_h, radius_v, color);
+    return R_NilValue;
+END_RCPP
+}
+// draw_ellipse_lines_ex_vectorized_
+void draw_ellipse_lines_ex_vectorized_(NumericMatrix center, NumericVector radius_h, NumericVector radius_v, NumericVector thick, List color);
+RcppExport SEXP _raylibr_draw_ellipse_lines_ex_vectorized_(SEXP centerSEXP, SEXP radius_hSEXP, SEXP radius_vSEXP, SEXP thickSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericMatrix >::type center(centerSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type radius_h(radius_hSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type radius_v(radius_vSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type thick(thickSEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    draw_ellipse_lines_ex_vectorized_(center, radius_h, radius_v, thick, color);
+    return R_NilValue;
+END_RCPP
+}
+// draw_ring_vectorized_
+void draw_ring_vectorized_(NumericMatrix center, NumericVector inner_radius, NumericVector outer_radius, NumericVector start_angle, NumericVector end_angle, NumericVector segments, List color);
+RcppExport SEXP _raylibr_draw_ring_vectorized_(SEXP centerSEXP, SEXP inner_radiusSEXP, SEXP outer_radiusSEXP, SEXP start_angleSEXP, SEXP end_angleSEXP, SEXP segmentsSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericMatrix >::type center(centerSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type inner_radius(inner_radiusSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type outer_radius(outer_radiusSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type start_angle(start_angleSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type end_angle(end_angleSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type segments(segmentsSEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    draw_ring_vectorized_(center, inner_radius, outer_radius, start_angle, end_angle, segments, color);
+    return R_NilValue;
+END_RCPP
+}
+// draw_ring_lines_vectorized_
+void draw_ring_lines_vectorized_(NumericMatrix center, NumericVector inner_radius, NumericVector outer_radius, NumericVector start_angle, NumericVector end_angle, NumericVector segments, List color);
+RcppExport SEXP _raylibr_draw_ring_lines_vectorized_(SEXP centerSEXP, SEXP inner_radiusSEXP, SEXP outer_radiusSEXP, SEXP start_angleSEXP, SEXP end_angleSEXP, SEXP segmentsSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericMatrix >::type center(centerSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type inner_radius(inner_radiusSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type outer_radius(outer_radiusSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type start_angle(start_angleSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type end_angle(end_angleSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type segments(segmentsSEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    draw_ring_lines_vectorized_(center, inner_radius, outer_radius, start_angle, end_angle, segments, color);
+    return R_NilValue;
+END_RCPP
+}
+// draw_ring_lines_ex_vectorized_
+void draw_ring_lines_ex_vectorized_(NumericMatrix center, NumericVector inner_radius, NumericVector outer_radius, NumericVector start_angle, NumericVector end_angle, NumericVector segments, NumericVector thick, List color);
+RcppExport SEXP _raylibr_draw_ring_lines_ex_vectorized_(SEXP centerSEXP, SEXP inner_radiusSEXP, SEXP outer_radiusSEXP, SEXP start_angleSEXP, SEXP end_angleSEXP, SEXP segmentsSEXP, SEXP thickSEXP, SEXP colorSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericMatrix >::type center(centerSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type inner_radius(inner_radiusSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type outer_radius(outer_radiusSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type start_angle(start_angleSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type end_angle(end_angleSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type segments(segmentsSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type thick(thickSEXP);
+    Rcpp::traits::input_parameter< List >::type color(colorSEXP);
+    draw_ring_lines_ex_vectorized_(center, inner_radius, outer_radius, start_angle, end_angle, segments, thick, color);
     return R_NilValue;
 END_RCPP
 }
@@ -11533,6 +11744,19 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// load_render_texture_ex_
+RenderTexture2D load_render_texture_ex_(int width, int height, int format);
+RcppExport SEXP _raylibr_load_render_texture_ex_(SEXP widthSEXP, SEXP heightSEXP, SEXP formatSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< int >::type width(widthSEXP);
+    Rcpp::traits::input_parameter< int >::type height(heightSEXP);
+    Rcpp::traits::input_parameter< int >::type format(formatSEXP);
+    rcpp_result_gen = Rcpp::wrap(load_render_texture_ex_(width, height, format));
+    return rcpp_result_gen;
+END_RCPP
+}
 // is_texture_valid_
 bool is_texture_valid_(Texture2D texture);
 RcppExport SEXP _raylibr_is_texture_valid_(SEXP textureSEXP) {
@@ -12005,6 +12229,7 @@ static const R_CallMethodDef CallEntries[] = {
     {"_raylibr_file_exists_", (DL_FUNC) &_raylibr_file_exists_, 1},
     {"_raylibr_directory_exists_", (DL_FUNC) &_raylibr_directory_exists_, 1},
     {"_raylibr_is_file_extension_", (DL_FUNC) &_raylibr_is_file_extension_, 2},
+    {"_raylibr_is_file_hidden_", (DL_FUNC) &_raylibr_is_file_hidden_, 1},
     {"_raylibr_get_file_length_", (DL_FUNC) &_raylibr_get_file_length_, 1},
     {"_raylibr_get_file_mod_time_", (DL_FUNC) &_raylibr_get_file_mod_time_, 1},
     {"_raylibr_get_file_extension_", (DL_FUNC) &_raylibr_get_file_extension_, 1},
@@ -12017,6 +12242,8 @@ static const R_CallMethodDef CallEntries[] = {
     {"_raylibr_make_directory_", (DL_FUNC) &_raylibr_make_directory_, 1},
     {"_raylibr_change_directory_", (DL_FUNC) &_raylibr_change_directory_, 1},
     {"_raylibr_is_path_file_", (DL_FUNC) &_raylibr_is_path_file_, 1},
+    {"_raylibr_is_path_directory_", (DL_FUNC) &_raylibr_is_path_directory_, 1},
+    {"_raylibr_is_path_absolute_", (DL_FUNC) &_raylibr_is_path_absolute_, 1},
     {"_raylibr_is_file_name_valid_", (DL_FUNC) &_raylibr_is_file_name_valid_, 1},
     {"_raylibr_is_file_dropped_", (DL_FUNC) &_raylibr_is_file_dropped_, 0},
     {"_raylibr_get_directory_file_count_", (DL_FUNC) &_raylibr_get_directory_file_count_, 1},
@@ -12537,19 +12764,10 @@ static const R_CallMethodDef CallEntries[] = {
     {"_raylibr_draw_line_ex_", (DL_FUNC) &_raylibr_draw_line_ex_, 4},
     {"_raylibr_draw_line_bezier_", (DL_FUNC) &_raylibr_draw_line_bezier_, 4},
     {"_raylibr_draw_line_dashed_", (DL_FUNC) &_raylibr_draw_line_dashed_, 5},
-    {"_raylibr_draw_circle_", (DL_FUNC) &_raylibr_draw_circle_, 4},
-    {"_raylibr_draw_circle_v_", (DL_FUNC) &_raylibr_draw_circle_v_, 3},
-    {"_raylibr_draw_circle_gradient_", (DL_FUNC) &_raylibr_draw_circle_gradient_, 4},
-    {"_raylibr_draw_circle_sector_", (DL_FUNC) &_raylibr_draw_circle_sector_, 6},
-    {"_raylibr_draw_circle_sector_lines_", (DL_FUNC) &_raylibr_draw_circle_sector_lines_, 6},
-    {"_raylibr_draw_circle_lines_", (DL_FUNC) &_raylibr_draw_circle_lines_, 4},
-    {"_raylibr_draw_circle_lines_v_", (DL_FUNC) &_raylibr_draw_circle_lines_v_, 3},
-    {"_raylibr_draw_ellipse_", (DL_FUNC) &_raylibr_draw_ellipse_, 5},
-    {"_raylibr_draw_ellipse_v_", (DL_FUNC) &_raylibr_draw_ellipse_v_, 4},
-    {"_raylibr_draw_ellipse_lines_", (DL_FUNC) &_raylibr_draw_ellipse_lines_, 5},
-    {"_raylibr_draw_ellipse_lines_v_", (DL_FUNC) &_raylibr_draw_ellipse_lines_v_, 4},
-    {"_raylibr_draw_ring_", (DL_FUNC) &_raylibr_draw_ring_, 7},
-    {"_raylibr_draw_ring_lines_", (DL_FUNC) &_raylibr_draw_ring_lines_, 7},
+    {"_raylibr_draw_triangle_", (DL_FUNC) &_raylibr_draw_triangle_, 4},
+    {"_raylibr_draw_triangle_gradient_", (DL_FUNC) &_raylibr_draw_triangle_gradient_, 6},
+    {"_raylibr_draw_triangle_lines_", (DL_FUNC) &_raylibr_draw_triangle_lines_, 4},
+    {"_raylibr_draw_triangle_lines_ex_", (DL_FUNC) &_raylibr_draw_triangle_lines_ex_, 5},
     {"_raylibr_draw_rectangle_", (DL_FUNC) &_raylibr_draw_rectangle_, 5},
     {"_raylibr_draw_rectangle_v_", (DL_FUNC) &_raylibr_draw_rectangle_v_, 3},
     {"_raylibr_draw_rectangle_rec_", (DL_FUNC) &_raylibr_draw_rectangle_rec_, 2},
@@ -12562,11 +12780,26 @@ static const R_CallMethodDef CallEntries[] = {
     {"_raylibr_draw_rectangle_rounded_", (DL_FUNC) &_raylibr_draw_rectangle_rounded_, 4},
     {"_raylibr_draw_rectangle_rounded_lines_", (DL_FUNC) &_raylibr_draw_rectangle_rounded_lines_, 4},
     {"_raylibr_draw_rectangle_rounded_lines_ex_", (DL_FUNC) &_raylibr_draw_rectangle_rounded_lines_ex_, 5},
-    {"_raylibr_draw_triangle_", (DL_FUNC) &_raylibr_draw_triangle_, 4},
-    {"_raylibr_draw_triangle_lines_", (DL_FUNC) &_raylibr_draw_triangle_lines_, 4},
     {"_raylibr_draw_poly_", (DL_FUNC) &_raylibr_draw_poly_, 5},
     {"_raylibr_draw_poly_lines_", (DL_FUNC) &_raylibr_draw_poly_lines_, 5},
     {"_raylibr_draw_poly_lines_ex_", (DL_FUNC) &_raylibr_draw_poly_lines_ex_, 6},
+    {"_raylibr_draw_circle_", (DL_FUNC) &_raylibr_draw_circle_, 4},
+    {"_raylibr_draw_circle_v_", (DL_FUNC) &_raylibr_draw_circle_v_, 3},
+    {"_raylibr_draw_circle_gradient_", (DL_FUNC) &_raylibr_draw_circle_gradient_, 4},
+    {"_raylibr_draw_circle_sector_", (DL_FUNC) &_raylibr_draw_circle_sector_, 6},
+    {"_raylibr_draw_circle_sector_lines_", (DL_FUNC) &_raylibr_draw_circle_sector_lines_, 6},
+    {"_raylibr_draw_circle_sector_lines_ex_", (DL_FUNC) &_raylibr_draw_circle_sector_lines_ex_, 7},
+    {"_raylibr_draw_circle_lines_", (DL_FUNC) &_raylibr_draw_circle_lines_, 4},
+    {"_raylibr_draw_circle_lines_v_", (DL_FUNC) &_raylibr_draw_circle_lines_v_, 3},
+    {"_raylibr_draw_circle_lines_ex_", (DL_FUNC) &_raylibr_draw_circle_lines_ex_, 4},
+    {"_raylibr_draw_ellipse_", (DL_FUNC) &_raylibr_draw_ellipse_, 5},
+    {"_raylibr_draw_ellipse_v_", (DL_FUNC) &_raylibr_draw_ellipse_v_, 4},
+    {"_raylibr_draw_ellipse_lines_", (DL_FUNC) &_raylibr_draw_ellipse_lines_, 5},
+    {"_raylibr_draw_ellipse_lines_v_", (DL_FUNC) &_raylibr_draw_ellipse_lines_v_, 4},
+    {"_raylibr_draw_ellipse_lines_ex_", (DL_FUNC) &_raylibr_draw_ellipse_lines_ex_, 5},
+    {"_raylibr_draw_ring_", (DL_FUNC) &_raylibr_draw_ring_, 7},
+    {"_raylibr_draw_ring_lines_", (DL_FUNC) &_raylibr_draw_ring_lines_, 7},
+    {"_raylibr_draw_ring_lines_ex_", (DL_FUNC) &_raylibr_draw_ring_lines_ex_, 8},
     {"_raylibr_draw_spline_segment_linear_", (DL_FUNC) &_raylibr_draw_spline_segment_linear_, 4},
     {"_raylibr_draw_spline_segment_basis_", (DL_FUNC) &_raylibr_draw_spline_segment_basis_, 6},
     {"_raylibr_draw_spline_segment_catmull_rom_", (DL_FUNC) &_raylibr_draw_spline_segment_catmull_rom_, 6},
@@ -12575,7 +12808,7 @@ static const R_CallMethodDef CallEntries[] = {
     {"_raylibr_get_spline_point_linear_", (DL_FUNC) &_raylibr_get_spline_point_linear_, 3},
     {"_raylibr_get_spline_point_basis_", (DL_FUNC) &_raylibr_get_spline_point_basis_, 5},
     {"_raylibr_get_spline_point_catmull_rom_", (DL_FUNC) &_raylibr_get_spline_point_catmull_rom_, 5},
-    {"_raylibr_get_spline_point_bezier_quad_", (DL_FUNC) &_raylibr_get_spline_point_bezier_quad_, 4},
+    {"_raylibr_get_spline_point_bezier_quadratic_", (DL_FUNC) &_raylibr_get_spline_point_bezier_quadratic_, 4},
     {"_raylibr_get_spline_point_bezier_cubic_", (DL_FUNC) &_raylibr_get_spline_point_bezier_cubic_, 5},
     {"_raylibr_check_collision_recs_", (DL_FUNC) &_raylibr_check_collision_recs_, 2},
     {"_raylibr_check_collision_circles_", (DL_FUNC) &_raylibr_check_collision_circles_, 4},
@@ -12599,19 +12832,10 @@ static const R_CallMethodDef CallEntries[] = {
     {"_raylibr_draw_line_ex_vectorized_", (DL_FUNC) &_raylibr_draw_line_ex_vectorized_, 4},
     {"_raylibr_draw_line_bezier_vectorized_", (DL_FUNC) &_raylibr_draw_line_bezier_vectorized_, 4},
     {"_raylibr_draw_line_dashed_vectorized_", (DL_FUNC) &_raylibr_draw_line_dashed_vectorized_, 5},
-    {"_raylibr_draw_circle_vectorized_", (DL_FUNC) &_raylibr_draw_circle_vectorized_, 4},
-    {"_raylibr_draw_circle_v_vectorized_", (DL_FUNC) &_raylibr_draw_circle_v_vectorized_, 3},
-    {"_raylibr_draw_circle_gradient_vectorized_", (DL_FUNC) &_raylibr_draw_circle_gradient_vectorized_, 4},
-    {"_raylibr_draw_circle_sector_vectorized_", (DL_FUNC) &_raylibr_draw_circle_sector_vectorized_, 6},
-    {"_raylibr_draw_circle_sector_lines_vectorized_", (DL_FUNC) &_raylibr_draw_circle_sector_lines_vectorized_, 6},
-    {"_raylibr_draw_circle_lines_vectorized_", (DL_FUNC) &_raylibr_draw_circle_lines_vectorized_, 4},
-    {"_raylibr_draw_circle_lines_v_vectorized_", (DL_FUNC) &_raylibr_draw_circle_lines_v_vectorized_, 3},
-    {"_raylibr_draw_ellipse_vectorized_", (DL_FUNC) &_raylibr_draw_ellipse_vectorized_, 5},
-    {"_raylibr_draw_ellipse_v_vectorized_", (DL_FUNC) &_raylibr_draw_ellipse_v_vectorized_, 4},
-    {"_raylibr_draw_ellipse_lines_vectorized_", (DL_FUNC) &_raylibr_draw_ellipse_lines_vectorized_, 5},
-    {"_raylibr_draw_ellipse_lines_v_vectorized_", (DL_FUNC) &_raylibr_draw_ellipse_lines_v_vectorized_, 4},
-    {"_raylibr_draw_ring_vectorized_", (DL_FUNC) &_raylibr_draw_ring_vectorized_, 7},
-    {"_raylibr_draw_ring_lines_vectorized_", (DL_FUNC) &_raylibr_draw_ring_lines_vectorized_, 7},
+    {"_raylibr_draw_triangle_vectorized_", (DL_FUNC) &_raylibr_draw_triangle_vectorized_, 4},
+    {"_raylibr_draw_triangle_gradient_vectorized_", (DL_FUNC) &_raylibr_draw_triangle_gradient_vectorized_, 6},
+    {"_raylibr_draw_triangle_lines_vectorized_", (DL_FUNC) &_raylibr_draw_triangle_lines_vectorized_, 4},
+    {"_raylibr_draw_triangle_lines_ex_vectorized_", (DL_FUNC) &_raylibr_draw_triangle_lines_ex_vectorized_, 5},
     {"_raylibr_draw_rectangle_vectorized_", (DL_FUNC) &_raylibr_draw_rectangle_vectorized_, 5},
     {"_raylibr_draw_rectangle_v_vectorized_", (DL_FUNC) &_raylibr_draw_rectangle_v_vectorized_, 3},
     {"_raylibr_draw_rectangle_rec_vectorized_", (DL_FUNC) &_raylibr_draw_rectangle_rec_vectorized_, 2},
@@ -12624,11 +12848,26 @@ static const R_CallMethodDef CallEntries[] = {
     {"_raylibr_draw_rectangle_rounded_vectorized_", (DL_FUNC) &_raylibr_draw_rectangle_rounded_vectorized_, 4},
     {"_raylibr_draw_rectangle_rounded_lines_vectorized_", (DL_FUNC) &_raylibr_draw_rectangle_rounded_lines_vectorized_, 4},
     {"_raylibr_draw_rectangle_rounded_lines_ex_vectorized_", (DL_FUNC) &_raylibr_draw_rectangle_rounded_lines_ex_vectorized_, 5},
-    {"_raylibr_draw_triangle_vectorized_", (DL_FUNC) &_raylibr_draw_triangle_vectorized_, 4},
-    {"_raylibr_draw_triangle_lines_vectorized_", (DL_FUNC) &_raylibr_draw_triangle_lines_vectorized_, 4},
     {"_raylibr_draw_poly_vectorized_", (DL_FUNC) &_raylibr_draw_poly_vectorized_, 5},
     {"_raylibr_draw_poly_lines_vectorized_", (DL_FUNC) &_raylibr_draw_poly_lines_vectorized_, 5},
     {"_raylibr_draw_poly_lines_ex_vectorized_", (DL_FUNC) &_raylibr_draw_poly_lines_ex_vectorized_, 6},
+    {"_raylibr_draw_circle_vectorized_", (DL_FUNC) &_raylibr_draw_circle_vectorized_, 4},
+    {"_raylibr_draw_circle_v_vectorized_", (DL_FUNC) &_raylibr_draw_circle_v_vectorized_, 3},
+    {"_raylibr_draw_circle_gradient_vectorized_", (DL_FUNC) &_raylibr_draw_circle_gradient_vectorized_, 4},
+    {"_raylibr_draw_circle_sector_vectorized_", (DL_FUNC) &_raylibr_draw_circle_sector_vectorized_, 6},
+    {"_raylibr_draw_circle_sector_lines_vectorized_", (DL_FUNC) &_raylibr_draw_circle_sector_lines_vectorized_, 6},
+    {"_raylibr_draw_circle_sector_lines_ex_vectorized_", (DL_FUNC) &_raylibr_draw_circle_sector_lines_ex_vectorized_, 7},
+    {"_raylibr_draw_circle_lines_vectorized_", (DL_FUNC) &_raylibr_draw_circle_lines_vectorized_, 4},
+    {"_raylibr_draw_circle_lines_v_vectorized_", (DL_FUNC) &_raylibr_draw_circle_lines_v_vectorized_, 3},
+    {"_raylibr_draw_circle_lines_ex_vectorized_", (DL_FUNC) &_raylibr_draw_circle_lines_ex_vectorized_, 4},
+    {"_raylibr_draw_ellipse_vectorized_", (DL_FUNC) &_raylibr_draw_ellipse_vectorized_, 5},
+    {"_raylibr_draw_ellipse_v_vectorized_", (DL_FUNC) &_raylibr_draw_ellipse_v_vectorized_, 4},
+    {"_raylibr_draw_ellipse_lines_vectorized_", (DL_FUNC) &_raylibr_draw_ellipse_lines_vectorized_, 5},
+    {"_raylibr_draw_ellipse_lines_v_vectorized_", (DL_FUNC) &_raylibr_draw_ellipse_lines_v_vectorized_, 4},
+    {"_raylibr_draw_ellipse_lines_ex_vectorized_", (DL_FUNC) &_raylibr_draw_ellipse_lines_ex_vectorized_, 5},
+    {"_raylibr_draw_ring_vectorized_", (DL_FUNC) &_raylibr_draw_ring_vectorized_, 7},
+    {"_raylibr_draw_ring_lines_vectorized_", (DL_FUNC) &_raylibr_draw_ring_lines_vectorized_, 7},
+    {"_raylibr_draw_ring_lines_ex_vectorized_", (DL_FUNC) &_raylibr_draw_ring_lines_ex_vectorized_, 8},
     {"_raylibr_draw_spline_segment_linear_vectorized_", (DL_FUNC) &_raylibr_draw_spline_segment_linear_vectorized_, 4},
     {"_raylibr_draw_spline_segment_basis_vectorized_", (DL_FUNC) &_raylibr_draw_spline_segment_basis_vectorized_, 6},
     {"_raylibr_draw_spline_segment_catmull_rom_vectorized_", (DL_FUNC) &_raylibr_draw_spline_segment_catmull_rom_vectorized_, 6},
@@ -12828,6 +13067,7 @@ static const R_CallMethodDef CallEntries[] = {
     {"_raylibr_load_texture_", (DL_FUNC) &_raylibr_load_texture_, 1},
     {"_raylibr_load_texture_from_image_", (DL_FUNC) &_raylibr_load_texture_from_image_, 1},
     {"_raylibr_load_render_texture_", (DL_FUNC) &_raylibr_load_render_texture_, 2},
+    {"_raylibr_load_render_texture_ex_", (DL_FUNC) &_raylibr_load_render_texture_ex_, 3},
     {"_raylibr_is_texture_valid_", (DL_FUNC) &_raylibr_is_texture_valid_, 1},
     {"_raylibr_unload_texture_", (DL_FUNC) &_raylibr_unload_texture_, 1},
     {"_raylibr_is_render_texture_valid_", (DL_FUNC) &_raylibr_is_render_texture_valid_, 1},

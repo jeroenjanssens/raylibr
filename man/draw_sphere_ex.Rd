@@ -21,7 +21,7 @@ draw_sphere_ex(center_pos, radius, rings, slices, color)
 No return value, called for the side effect of drawing.
 }
 \description{
-Draw sphere with extended parameters.
+Draw sphere with defined rings and slices.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

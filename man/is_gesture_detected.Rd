@@ -13,7 +13,7 @@ is_gesture_detected(gesture)
 \code{TRUE} if the gesture identified by \code{gesture} was detected this frame, otherwise \code{FALSE}.
 }
 \description{
-Check if a gesture have been detected.
+Check if gesture has been detected.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

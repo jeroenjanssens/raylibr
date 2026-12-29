@@ -23,12 +23,12 @@ draw_billboard_rec(camera, texture, source, position, size, tint)
 No return value, called for the side effect of drawing.
 }
 \description{
-Draw a billboard texture defined by source.
+Draw a billboard texture defined by rectangle.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:
 
-\if{html}{\out{<div class="sourceCode">}}\preformatted{void DrawBillboardRec(Camera camera, Texture2D texture, Rectangle source, Vector3 position, Vector2 size, Color tint);
+\if{html}{\out{<div class="sourceCode">}}\preformatted{void DrawBillboardRec(Camera camera, Texture2D texture, Rectangle rec, Vector3 position, Vector2 size, Color tint);
 }\if{html}{\out{</div>}}
 }
 \examples{

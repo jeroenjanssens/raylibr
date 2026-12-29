@@ -13,7 +13,7 @@ is_wave_valid(wave)
 \code{TRUE} if \code{wave} has data loaded and valid parameters, otherwise \code{FALSE}.
 }
 \description{
-Checks if wave data is valid (data loaded and parameters).
+Check if wave data is valid (data loaded and parameters).
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:
