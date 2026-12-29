@@ -305,6 +305,7 @@ test_that("all functions work with every format, size and mask", {
 
 test_that("text is drawn on images", {
   img <- gen_image_color(60L, 30L, "white")
+  on.exit(unload_image(img))
   expect_error(image_draw_text(img, "Hi", 0L, 0L, 10L, "red"), "window")
   skip_if_no_gl()
   with_window({
@@ -320,5 +321,4 @@ test_that("text is drawn on images", {
     expect_error(image_text_ex(font, "Hello", 10, -100, "red"), "spacing")
     expect_error(image_draw_text(img, "Hi", 0L, 0L, 0L, "red"), "font_size|positive")
   })
-  unload_image(img)
 })

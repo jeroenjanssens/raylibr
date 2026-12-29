@@ -5,24 +5,27 @@ This is an update that fixes the problems shown on the CRAN check page of
 
 * **valgrind (additional issue).** The invalid reads came from two text
   functions of the bundled raylib, which `text_insert()` and
-  `text_insert_alloc()` call. We backported raylib's own fixes, along with
-  its fixes for out-of-bounds accesses in five other text functions
-  (`tools/patch_raylib.R`). The reported leaks are fixed too: wrappers now
+  `text_insert_alloc()` call. raylibr now bundles raylib 6.2, in which these
+  and similar bugs in five other text functions are fixed. The reported leaks are fixed too: wrappers now
   free the strings raylib allocates, and the examples unload the images they
   create. We reproduced the three invalid reads of 6.0.7 with R 4.6.2
-  configured with `--with-valgrind-instrumentation=2`. With 6.0.8, the
+  configured with `--with-valgrind-instrumentation=2`. With 6.2.0, the
   examples give 0 errors and no lost memory. The tests give no invalid
-  reads or writes; the only loss reported is 128 bytes allocated by glibc's
-  `dlopen()`.
+  reads or writes, and no memory allocated by raylibr is lost; what is
+  reported is allocated by glibc's `dlopen()` and by the cli package.
 
 * **NOTE "Please ensure forceSymbols = TRUE".** The package now calls
   `R_forceSymbols(dll, TRUE)` when its shared library is loaded.
 
+* **New features.** The update to raylib 6.2 adds functions, and raylibr
+  now also has raylib's functions that change an image in memory. No
+  function or argument was removed.
+
 ## Bundled code
 
-* raylib 6.0 is bundled as `inst/raylib-6.0-minimal.tar.gz` and compiled
+* raylib 6.2 is bundled as `inst/raylib-6.2-minimal.tar.gz` and compiled
   during installation with R's compiler and flags (`CC`, `AR`, `CFLAGS`,
-  `CPICFLAGS`). It is the official 6.0 release without window backends and
+  `CPICFLAGS`). It is the official 6.2 release without window backends and
   libraries raylibr does not use (see `data-raw/make_raylib_tarball.R` in
   the repository). Building it needs GNU make, OpenGL and, on Linux, X11
   development libraries, as declared in SystemRequirements. On Linux,
@@ -62,5 +65,5 @@ This is an update that fixes the problems shown on the CRAN check page of
 
 0 errors | 0 warnings | 1 note
 
-* "Days since last update: 3". We know this is soon after 6.0.7, but it
+* "Days since last update: 4". We know this is soon after 6.0.7, but it
   fixes the problems CRAN asked us to correct.
