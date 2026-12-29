@@ -16,7 +16,8 @@ raylib 6.2
     memory backends, and the OpenGL 1.1 software renderer). At install time
     tools/patch_raylib.R applies small fixes to rcore.c (HiDPI scale in
     BeginMode2D(), resetting window flags in CloseWindow(), and the result of
-    FileCopy()), raudio.c (SeekMusicStream() without an audio device) and
+    FileCopy()), rtextures.c (ImageResize(),
+    ImageResizeNN()), raudio.c (SeekMusicStream() without an audio device) and
     GLFW's glx_context.c (keeping libGL loaded).
 
 raygui 5.0

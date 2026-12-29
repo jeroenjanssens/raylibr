@@ -935,6 +935,7 @@ Image image_text_(const char * text, int font_size, Color color) {
 // [[Rcpp::export]]
 Image image_text_ex_(Font font, const char * text, float font_size, float spacing, Color tint) {
   raylibr_require_window("image_text_ex");
+  raylibr_check_text(font, text, font_size, spacing);
   return ImageTextEx(font, text, font_size, spacing, tint);
 }
 

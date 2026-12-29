@@ -10,6 +10,20 @@
   pixel format, and `is_file_hidden()`, `is_path_absolute()` and
   `is_path_directory()` test paths.
 
+* 53 new functions change an image in memory, before it becomes a texture. They
+  resize, crop, rotate, flip, blur or recolor it, such as `image_resize()`,
+  `image_crop()` and `image_color_tint()`, or draw shapes, text and other
+  images on it, such as `image_draw_circle()` and `image_draw_text()`. All of
+  them change the image itself and return it invisibly, so they can be used in
+  a pipe. Use `image_copy()` first to keep the original.
+
+* `image_draw_line_ex()` and `image_draw_triangle()` are now vectorized.
+
+* Printing an image now shows its transparency.
+
+* `image_text_ex()` no longer crashes R when the text becomes less than a pixel
+  wide or has a negative width.
+
 * `get_spline_point_bezier_quad()` is deprecated, because Raylib renamed it.
   Use `get_spline_point_bezier_quadratic()` instead.
 

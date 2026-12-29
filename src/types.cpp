@@ -162,7 +162,7 @@ CharacterMatrix image_to_raster_(Image img) {
     for (int x = 0; x < w; x++) {
       int idx = (y * w + x) * 4;
       char hex[10];
-      snprintf(hex, sizeof(hex), "#%02X%02X%02X", pixels[idx], pixels[idx+1], pixels[idx+2]);
+      snprintf(hex, sizeof(hex), "#%02X%02X%02X%02X", pixels[idx], pixels[idx+1], pixels[idx+2], pixels[idx+3]);
       mat(y, x) = hex;
     }
   }

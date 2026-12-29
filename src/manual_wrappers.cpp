@@ -147,18 +147,47 @@ void upload_mesh_(SEXP mesh_ptr, bool dynamic) {
   UploadMesh(m.get(), dynamic);
 }
 
-// --- Image drawing with mutation ---------------------------------------------
+// --- Changing images in place ------------------------------------------------
 
-// [[Rcpp::export]]
-void image_draw_line_ex_(SEXP dst_ptr, Vector2 start, Vector2 end, int thick, Color color) {
-  XPtr<Image> img(dst_ptr);
-  ImageDrawLineEx(img.get(), start, end, thick, color);
+static std::vector<Vector2> image_points(Rcpp::NumericMatrix points) {
+  auto pts = matrix_to_vec2(points);
+  for (const Vector2& p : pts) raylibr_check_number(p, "points");
+  return pts;
 }
 
 // [[Rcpp::export]]
-void image_draw_triangle_(SEXP dst_ptr, Vector2 v1, Vector2 v2, Vector2 v3, Color color) {
-  XPtr<Image> img(dst_ptr);
-  ImageDrawTriangle(img.get(), v1, v2, v3, color);
+void image_draw_line_strip_(SEXP dst, Rcpp::NumericMatrix points, Color color) {
+  Image *dst_ptr = raylibr_image_ptr(dst, "dst");
+  auto pts = image_points(points);
+  ImageDrawLineStrip(dst_ptr, pts.data(), pts.size(), color);
+}
+
+// [[Rcpp::export]]
+void image_draw_triangle_fan_(SEXP dst, Rcpp::NumericMatrix points, Color color) {
+  Image *dst_ptr = raylibr_image_ptr(dst, "dst");
+  auto pts = image_points(points);
+  ImageDrawTriangleFan(dst_ptr, pts.data(), pts.size(), color);
+}
+
+// [[Rcpp::export]]
+void image_draw_triangle_strip_(SEXP dst, Rcpp::NumericMatrix points, Color color) {
+  Image *dst_ptr = raylibr_image_ptr(dst, "dst");
+  auto pts = image_points(points);
+  ImageDrawTriangleStrip(dst_ptr, pts.data(), pts.size(), color);
+}
+
+// [[Rcpp::export]]
+void image_kernel_convolution_(SEXP image, Rcpp::NumericMatrix kernel) {
+  Image *image_ptr = raylibr_image_ptr(image, "image");
+  // Raylib wants the kernel row by row
+  std::vector<float> values;
+  for (int i = 0; i < kernel.nrow(); i++) {
+    for (int j = 0; j < kernel.ncol(); j++) {
+      values.push_back((float)kernel(i, j));
+      raylibr_check_number(values.back(), "kernel");
+    }
+  }
+  ImageKernelConvolution(image_ptr, values.data(), values.size());
 }
 
 // --- Matrix array function ---------------------------------------------------

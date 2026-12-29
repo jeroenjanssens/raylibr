@@ -55,6 +55,50 @@ patches <- list(
       "        else result = -1; // Source file could not be read [raylibr]\n"
     )
   ),
+  # ImageResizeNN() rounds the scale up, so when it makes a small image much
+  # larger, or the image is 32768 pixels wide or high, it reads outside the
+  # image. Compute the source pixel exactly.
+  list(
+    file = "rtextures.c",
+    old = paste0(
+      "            x2 = ((x*xRatio) >> 16);\n",
+      "            y2 = ((y*yRatio) >> 16);\n"
+    ),
+    new = paste0(
+      "            x2 = (int)((long long)x*image->width/newWidth);    // [raylibr]\n",
+      "            y2 = (int)((long long)y*image->height/newHeight);  // [raylibr]\n"
+    )
+  ),
+  list(
+    file = "rtextures.c",
+    old = paste0(
+      "    // EDIT: added +1 to account for an early rounding problem\n",
+      "    int xRatio = ((image->width << 16)/newWidth) + 1;\n",
+      "    int yRatio = ((image->height << 16)/newHeight) + 1;\n",
+      "\n"
+    ),
+    new = "    // The source pixels are computed exactly below [raylibr]\n"
+  ),
+  # ImageTextEx() resizes the image of the text to a width of 0 if the text is
+  # narrow and the font size small: a division by zero.
+  list(
+    file = "rtextures.c",
+    old = "void ImageResize(Image *image, int newWidth, int newHeight)\n{\n",
+    new = paste0(
+      "void ImageResize(Image *image, int newWidth, int newHeight)\n{\n",
+      "    if (newWidth < 1) newWidth = 1;    // [raylibr]\n",
+      "    if (newHeight < 1) newHeight = 1;  // [raylibr]\n"
+    )
+  ),
+  list(
+    file = "rtextures.c",
+    old = "void ImageResizeNN(Image *image, int newWidth, int newHeight)\n{\n",
+    new = paste0(
+      "void ImageResizeNN(Image *image, int newWidth, int newHeight)\n{\n",
+      "    if (newWidth < 1) newWidth = 1;    // [raylibr]\n",
+      "    if (newHeight < 1) newHeight = 1;  // [raylibr]\n"
+    )
+  ),
   # Without an audio device, music streams get no stream buffer, but
   # IsMusicValid() doesn't check the buffer, and SeekMusicStream() dereferences
   # it, which crashes R. Return early instead, like the other audio functions

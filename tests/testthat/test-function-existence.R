@@ -78,7 +78,8 @@ test_that("manual wrapper functions exist", {
     "wave_crop", "wave_format",
     "set_material_texture", "set_model_mesh_material",
     "gen_mesh_tangents", "upload_mesh",
-    "image_draw_line_ex", "image_draw_triangle",
+    "image_draw_line_strip", "image_draw_triangle_fan",
+    "image_draw_triangle_strip", "image_kernel_convolution",
     "draw_mesh_instanced",
     "set_model_texture",
     # raymath manual wrappers

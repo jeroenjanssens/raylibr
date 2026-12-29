@@ -49,15 +49,38 @@ Check validity with `is_image_valid(img)` and free memory with `unload_image(img
 
 ## Image manipulation
 
-Images live in CPU memory, so you can modify them before uploading to the GPU:
+Images live in CPU memory, so you can change them before uploading them to the GPU. This doesn't need a window, except for drawing text.
+
+These functions change the image itself. They also return it, so you can use them in a pipe:
+
+```{raylib change-images, eval=CAN_RENDER}
+img <- gen_image_checked(200L, 200L, 25L, 25L, "steelblue", "gold") |>
+  image_draw_circle(100L, 100L, 60L, "tomato") |>
+  image_draw_text("raylibr", 55L, 90L, 24L, "white")
+tex <- load_texture_from_image(img)
+
+image_blur_gaussian(img, 6L)
+image_rotate(img, 20L)
+blurred <- load_texture_from_image(img)
+unload_image(img)
+
+draw_texture(tex, 40L, 100L, "white")
+draw_texture(blurred, 340L, 70L, "white")
+```
+
+- **Size and position**: `image_resize()`, `image_resize_nn()` (for pixel art), `image_resize_canvas()`, `image_crop()`, `image_rotate()`, `image_flip_horizontal()`, `image_flip_vertical()`
+- **Color**: `image_color_tint()`, `image_color_invert()`, `image_color_grayscale()`, `image_color_contrast()`, `image_color_brightness()`, `image_color_replace()`
+- **Filters**: `image_blur_gaussian()`, `image_kernel_convolution()`, `image_dither()`
+- **Transparency**: `image_alpha_mask()`, `image_alpha_crop()`, `image_alpha_clear()`
+- **Drawing**: `image_draw_line()`, `image_draw_rectangle()`, `image_draw_circle()`, `image_draw_triangle()`, `image_draw_image()`, `image_draw_text()`, and more
+
+To keep the original, or to use only a part of it, make a new image first:
 
 ```{r eval=FALSE}
 copy <- image_copy(img)
 sub <- image_from_image(img, rectangle(0, 0, 100, 100))
 channel <- image_from_channel(img, 0L)
 ```
-
-You can also draw onto images with `image_draw_line_ex()` and `image_draw_triangle()`.
 
 ## Drawing textures
 

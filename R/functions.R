@@ -8112,6 +8112,762 @@ image_text_ex <- function(font, text, font_size, spacing, tint) {
   image_text_ex_(font, text, font_size, spacing, tint)
 }
 
+#' Image Format
+#'
+#' Convert image data to desired format.
+#'
+#' @param image An image.
+#' @param new_format An integer.
+#'
+#' @return `image`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @details The formats are: 1 (gray), 2 (gray and alpha), 3 (R5G6B5), 4 (R8G8B8), 5 (R5G5B5A1), 6 (R4G4B4A4), 7 (R8G8B8A8, the format of generated images), 8 (R32), 9 (R32G32B32), 10 (R32G32B32A32), 11 (R16), 12 (R16G16B16) and 13 (R16G16B16A16).
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageFormat(Image * image, int newFormat);
+#' ```
+#'
+#' @eval .family_seealso("image_format")
+#'
+#' @examples
+#' img <- gen_image_checked(200L, 200L, 50L, 50L, "steelblue", "gold")
+#' image_format(img, 1L)  # Gray
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_format <- function(image, new_format) {
+  if (!is_image(image)) abort(paste0('`image` must be an image, not ', friendly_typeof(image), '.'), call = NULL)
+  if (!is_int(new_format)) abort(paste0('`new_format` must be an integer, not ', friendly_typeof(new_format), '.'), call = NULL)
+  image_format_(image, new_format)
+  invisible(image)
+}
+
+#' Image To Pot
+#'
+#' Convert image to POT (power-of-two).
+#'
+#' @param image An image.
+#' @param fill A color.
+#'
+#' @return `image`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageToPOT(Image * image, Color fill);
+#' ```
+#'
+#' @eval .family_seealso("image_to_pot")
+#'
+#' @examples
+#' img <- gen_image_color(200L, 100L, "steelblue")
+#' image_to_pot(img, "gold")  # 256 x 128
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_to_pot <- function(image, fill) {
+  if (!is_image(image)) abort(paste0('`image` must be an image, not ', friendly_typeof(image), '.'), call = NULL)
+  if (!is_color(fill)) abort(paste0('`fill` must be a color, not ', friendly_typeof(fill), '.'), call = NULL)
+  image_to_pot_(image, fill)
+  invisible(image)
+}
+
+#' Image Crop
+#'
+#' Crop an image to a defined rectangle.
+#'
+#' @param image An image.
+#' @param crop A rectangle.
+#'
+#' @return `image`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageCrop(Image * image, Rectangle crop);
+#' ```
+#'
+#' @eval .family_seealso("image_crop")
+#'
+#' @examples
+#' img <- gen_image_checked(200L, 200L, 50L, 50L, "steelblue", "gold")
+#' image_crop(img, rectangle(25, 25, 100, 50))
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_crop <- function(image, crop) {
+  if (!is_image(image)) abort(paste0('`image` must be an image, not ', friendly_typeof(image), '.'), call = NULL)
+  if (!is_rectangle(crop)) abort(paste0('`crop` must be a rectangle, not ', friendly_typeof(crop), '.'), call = NULL)
+  image_crop_(image, crop)
+  invisible(image)
+}
+
+#' Image Alpha Crop
+#'
+#' Crop image depending on alpha value.
+#'
+#' @param image An image.
+#' @param threshold A number.
+#'
+#' @return `image`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageAlphaCrop(Image * image, float threshold);
+#' ```
+#'
+#' @eval .family_seealso("image_alpha_crop")
+#'
+#' @examples
+#' img <- gen_image_gradient_radial(200L, 200L, 0.2, "tomato", color(0, 0, 0, 0))
+#' image_alpha_crop(img, 0.5)
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_alpha_crop <- function(image, threshold) {
+  if (!is_image(image)) abort(paste0('`image` must be an image, not ', friendly_typeof(image), '.'), call = NULL)
+  if (!is_float(threshold)) abort(paste0('`threshold` must be a number, not ', friendly_typeof(threshold), '.'), call = NULL)
+  image_alpha_crop_(image, threshold)
+  invisible(image)
+}
+
+#' Image Alpha Clear
+#'
+#' Clear alpha channel to desired color.
+#'
+#' @param image An image.
+#' @param color A color.
+#' @param threshold A number.
+#'
+#' @return `image`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageAlphaClear(Image * image, Color color, float threshold);
+#' ```
+#'
+#' @eval .family_seealso("image_alpha_clear")
+#'
+#' @examples
+#' img <- gen_image_gradient_radial(200L, 200L, 0.2, "tomato", color(0, 0, 0, 0))
+#' image_alpha_clear(img, "gold", 0.5)
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_alpha_clear <- function(image, color, threshold) {
+  if (!is_image(image)) abort(paste0('`image` must be an image, not ', friendly_typeof(image), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  if (!is_float(threshold)) abort(paste0('`threshold` must be a number, not ', friendly_typeof(threshold), '.'), call = NULL)
+  image_alpha_clear_(image, color, threshold)
+  invisible(image)
+}
+
+#' Image Alpha Mask
+#'
+#' Apply alpha mask to image.
+#'
+#' @param image An image.
+#' @param alpha_mask An image.
+#'
+#' @return `image`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageAlphaMask(Image * image, Image alphaMask);
+#' ```
+#'
+#' @eval .family_seealso("image_alpha_mask")
+#'
+#' @examples
+#' img <- gen_image_gradient_linear(200L, 200L, 45L, "steelblue", "gold")
+#' mask <- gen_image_gradient_radial(200L, 200L, 0, "white", "black")
+#' image_alpha_mask(img, mask)
+#' unload_image(mask)
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_alpha_mask <- function(image, alpha_mask) {
+  if (!is_image(image)) abort(paste0('`image` must be an image, not ', friendly_typeof(image), '.'), call = NULL)
+  if (!is_image(alpha_mask)) abort(paste0('`alpha_mask` must be an image, not ', friendly_typeof(alpha_mask), '.'), call = NULL)
+  image_alpha_mask_(image, alpha_mask)
+  invisible(image)
+}
+
+#' Image Alpha Premultiply
+#'
+#' Premultiply alpha channel.
+#'
+#' @param image An image.
+#'
+#' @return `image`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageAlphaPremultiply(Image * image);
+#' ```
+#'
+#' @eval .family_seealso("image_alpha_premultiply")
+#'
+#' @examples
+#' img <- gen_image_gradient_radial(200L, 200L, 0.2, "tomato", color(0, 0, 0, 0))
+#' image_alpha_premultiply(img)
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_alpha_premultiply <- function(image) {
+  if (!is_image(image)) abort(paste0('`image` must be an image, not ', friendly_typeof(image), '.'), call = NULL)
+  image_alpha_premultiply_(image)
+  invisible(image)
+}
+
+#' Image Blur Gaussian
+#'
+#' Apply Gaussian blur using a box blur approximation.
+#'
+#' @param image An image.
+#' @param blur_size An integer.
+#'
+#' @return `image`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageBlurGaussian(Image * image, int blurSize);
+#' ```
+#'
+#' @eval .family_seealso("image_blur_gaussian")
+#'
+#' @examples
+#' img <- gen_image_checked(200L, 200L, 50L, 50L, "steelblue", "gold")
+#' image_blur_gaussian(img, 10L)
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_blur_gaussian <- function(image, blur_size) {
+  if (!is_image(image)) abort(paste0('`image` must be an image, not ', friendly_typeof(image), '.'), call = NULL)
+  if (!is_int(blur_size)) abort(paste0('`blur_size` must be an integer, not ', friendly_typeof(blur_size), '.'), call = NULL)
+  image_blur_gaussian_(image, blur_size)
+  invisible(image)
+}
+
+#' Image Resize
+#'
+#' Resize image (Bicubic scaling algorithm).
+#'
+#' @param image An image.
+#' @param new_width An integer.
+#' @param new_height An integer.
+#'
+#' @return `image`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageResize(Image * image, int newWidth, int newHeight);
+#' ```
+#'
+#' @eval .family_seealso("image_resize")
+#'
+#' @examples
+#' img <- gen_image_checked(200L, 200L, 50L, 50L, "steelblue", "gold")
+#' image_resize(img, 300L, 100L)
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_resize <- function(image, new_width, new_height) {
+  if (!is_image(image)) abort(paste0('`image` must be an image, not ', friendly_typeof(image), '.'), call = NULL)
+  if (!is_int(new_width)) abort(paste0('`new_width` must be an integer, not ', friendly_typeof(new_width), '.'), call = NULL)
+  if (!is_int(new_height)) abort(paste0('`new_height` must be an integer, not ', friendly_typeof(new_height), '.'), call = NULL)
+  image_resize_(image, new_width, new_height)
+  invisible(image)
+}
+
+#' Image Resize Nn
+#'
+#' Resize image (Nearest-Neighbor scaling algorithm).
+#'
+#' @param image An image.
+#' @param new_width An integer.
+#' @param new_height An integer.
+#'
+#' @return `image`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageResizeNN(Image * image, int newWidth, int newHeight);
+#' ```
+#'
+#' @eval .family_seealso("image_resize_nn")
+#'
+#' @examples
+#' img <- gen_image_checked(4L, 4L, 1L, 1L, "steelblue", "gold")
+#' image_resize_nn(img, 200L, 200L)
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_resize_nn <- function(image, new_width, new_height) {
+  if (!is_image(image)) abort(paste0('`image` must be an image, not ', friendly_typeof(image), '.'), call = NULL)
+  if (!is_int(new_width)) abort(paste0('`new_width` must be an integer, not ', friendly_typeof(new_width), '.'), call = NULL)
+  if (!is_int(new_height)) abort(paste0('`new_height` must be an integer, not ', friendly_typeof(new_height), '.'), call = NULL)
+  image_resize_nn_(image, new_width, new_height)
+  invisible(image)
+}
+
+#' Image Resize Canvas
+#'
+#' Resize canvas and fill with color.
+#'
+#' @param image An image.
+#' @param new_width An integer.
+#' @param new_height An integer.
+#' @param offset_x An integer.
+#' @param offset_y An integer.
+#' @param fill A color.
+#'
+#' @return `image`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageResizeCanvas(Image * image, int newWidth, int newHeight, int offsetX, int offsetY, Color fill);
+#' ```
+#'
+#' @eval .family_seealso("image_resize_canvas")
+#'
+#' @examples
+#' img <- gen_image_checked(200L, 200L, 50L, 50L, "steelblue", "gold")
+#' image_resize_canvas(img, 300L, 300L, 50L, 50L, "gray")
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_resize_canvas <- function(image, new_width, new_height, offset_x, offset_y, fill) {
+  if (!is_image(image)) abort(paste0('`image` must be an image, not ', friendly_typeof(image), '.'), call = NULL)
+  if (!is_int(new_width)) abort(paste0('`new_width` must be an integer, not ', friendly_typeof(new_width), '.'), call = NULL)
+  if (!is_int(new_height)) abort(paste0('`new_height` must be an integer, not ', friendly_typeof(new_height), '.'), call = NULL)
+  if (!is_int(offset_x)) abort(paste0('`offset_x` must be an integer, not ', friendly_typeof(offset_x), '.'), call = NULL)
+  if (!is_int(offset_y)) abort(paste0('`offset_y` must be an integer, not ', friendly_typeof(offset_y), '.'), call = NULL)
+  if (!is_color(fill)) abort(paste0('`fill` must be a color, not ', friendly_typeof(fill), '.'), call = NULL)
+  image_resize_canvas_(image, new_width, new_height, offset_x, offset_y, fill)
+  invisible(image)
+}
+
+#' Image Mipmaps
+#'
+#' Compute all mipmap levels for a provided image.
+#'
+#' @param image An image.
+#'
+#' @return `image`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageMipmaps(Image * image);
+#' ```
+#'
+#' @eval .family_seealso("image_mipmaps")
+#'
+#' @examples
+#' img <- gen_image_checked(200L, 200L, 50L, 50L, "steelblue", "gold")
+#' image_mipmaps(img)
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_mipmaps <- function(image) {
+  if (!is_image(image)) abort(paste0('`image` must be an image, not ', friendly_typeof(image), '.'), call = NULL)
+  image_mipmaps_(image)
+  invisible(image)
+}
+
+#' Image Dither
+#'
+#' Dither image data to 16bpp or lower (Floyd-Steinberg dithering).
+#'
+#' @param image An image.
+#' @param r_bpp An integer.
+#' @param g_bpp An integer.
+#' @param b_bpp An integer.
+#' @param a_bpp An integer.
+#'
+#' @return `image`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @details The numbers of bits per channel must be 5, 6, 5 and 0, or 5, 5, 5 and 1, or 4, 4, 4 and 4.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageDither(Image * image, int rBpp, int gBpp, int bBpp, int aBpp);
+#' ```
+#'
+#' @eval .family_seealso("image_dither")
+#'
+#' @examples
+#' img <- gen_image_gradient_linear(200L, 200L, 45L, "steelblue", "gold")
+#' image_dither(img, 4L, 4L, 4L, 4L)
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_dither <- function(image, r_bpp, g_bpp, b_bpp, a_bpp) {
+  if (!is_image(image)) abort(paste0('`image` must be an image, not ', friendly_typeof(image), '.'), call = NULL)
+  if (!is_int(r_bpp)) abort(paste0('`r_bpp` must be an integer, not ', friendly_typeof(r_bpp), '.'), call = NULL)
+  if (!is_int(g_bpp)) abort(paste0('`g_bpp` must be an integer, not ', friendly_typeof(g_bpp), '.'), call = NULL)
+  if (!is_int(b_bpp)) abort(paste0('`b_bpp` must be an integer, not ', friendly_typeof(b_bpp), '.'), call = NULL)
+  if (!is_int(a_bpp)) abort(paste0('`a_bpp` must be an integer, not ', friendly_typeof(a_bpp), '.'), call = NULL)
+  image_dither_(image, r_bpp, g_bpp, b_bpp, a_bpp)
+  invisible(image)
+}
+
+#' Image Flip Vertical
+#'
+#' Flip image vertically.
+#'
+#' @param image An image.
+#'
+#' @return `image`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageFlipVertical(Image * image);
+#' ```
+#'
+#' @eval .family_seealso("image_flip_vertical")
+#'
+#' @examples
+#' img <- gen_image_gradient_linear(200L, 200L, 45L, "steelblue", "gold")
+#' image_flip_vertical(img)
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_flip_vertical <- function(image) {
+  if (!is_image(image)) abort(paste0('`image` must be an image, not ', friendly_typeof(image), '.'), call = NULL)
+  image_flip_vertical_(image)
+  invisible(image)
+}
+
+#' Image Flip Horizontal
+#'
+#' Flip image horizontally.
+#'
+#' @param image An image.
+#'
+#' @return `image`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageFlipHorizontal(Image * image);
+#' ```
+#'
+#' @eval .family_seealso("image_flip_horizontal")
+#'
+#' @examples
+#' img <- gen_image_gradient_linear(200L, 200L, 45L, "steelblue", "gold")
+#' image_flip_horizontal(img)
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_flip_horizontal <- function(image) {
+  if (!is_image(image)) abort(paste0('`image` must be an image, not ', friendly_typeof(image), '.'), call = NULL)
+  image_flip_horizontal_(image)
+  invisible(image)
+}
+
+#' Image Rotate
+#'
+#' Rotate image by input angle in degrees (-359 to 359).
+#'
+#' @param image An image.
+#' @param degrees An integer.
+#'
+#' @return `image`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageRotate(Image * image, int degrees);
+#' ```
+#'
+#' @eval .family_seealso("image_rotate")
+#'
+#' @examples
+#' img <- gen_image_checked(200L, 200L, 50L, 50L, "steelblue", "gold")
+#' image_rotate(img, 30L)
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_rotate <- function(image, degrees) {
+  if (!is_image(image)) abort(paste0('`image` must be an image, not ', friendly_typeof(image), '.'), call = NULL)
+  if (!is_int(degrees)) abort(paste0('`degrees` must be an integer, not ', friendly_typeof(degrees), '.'), call = NULL)
+  image_rotate_(image, degrees)
+  invisible(image)
+}
+
+#' Image Rotate Cw
+#'
+#' Rotate image clockwise 90deg.
+#'
+#' @param image An image.
+#'
+#' @return `image`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageRotateCW(Image * image);
+#' ```
+#'
+#' @eval .family_seealso("image_rotate_cw")
+#'
+#' @examples
+#' img <- gen_image_gradient_linear(200L, 200L, 45L, "steelblue", "gold")
+#' image_rotate_cw(img)
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_rotate_cw <- function(image) {
+  if (!is_image(image)) abort(paste0('`image` must be an image, not ', friendly_typeof(image), '.'), call = NULL)
+  image_rotate_cw_(image)
+  invisible(image)
+}
+
+#' Image Rotate Ccw
+#'
+#' Rotate image counter-clockwise 90deg.
+#'
+#' @param image An image.
+#'
+#' @return `image`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageRotateCCW(Image * image);
+#' ```
+#'
+#' @eval .family_seealso("image_rotate_ccw")
+#'
+#' @examples
+#' img <- gen_image_gradient_linear(200L, 200L, 45L, "steelblue", "gold")
+#' image_rotate_ccw(img)
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_rotate_ccw <- function(image) {
+  if (!is_image(image)) abort(paste0('`image` must be an image, not ', friendly_typeof(image), '.'), call = NULL)
+  image_rotate_ccw_(image)
+  invisible(image)
+}
+
+#' Image Color Tint
+#'
+#' Modify image color: tint.
+#'
+#' @param image An image.
+#' @param color A color.
+#'
+#' @return `image`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageColorTint(Image * image, Color color);
+#' ```
+#'
+#' @eval .family_seealso("image_color_tint")
+#'
+#' @examples
+#' img <- gen_image_checked(200L, 200L, 50L, 50L, "steelblue", "gold")
+#' image_color_tint(img, "tomato")
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_color_tint <- function(image, color) {
+  if (!is_image(image)) abort(paste0('`image` must be an image, not ', friendly_typeof(image), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  image_color_tint_(image, color)
+  invisible(image)
+}
+
+#' Image Color Invert
+#'
+#' Modify image color: invert.
+#'
+#' @param image An image.
+#'
+#' @return `image`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageColorInvert(Image * image);
+#' ```
+#'
+#' @eval .family_seealso("image_color_invert")
+#'
+#' @examples
+#' img <- gen_image_checked(200L, 200L, 50L, 50L, "steelblue", "gold")
+#' image_color_invert(img)
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_color_invert <- function(image) {
+  if (!is_image(image)) abort(paste0('`image` must be an image, not ', friendly_typeof(image), '.'), call = NULL)
+  image_color_invert_(image)
+  invisible(image)
+}
+
+#' Image Color Grayscale
+#'
+#' Modify image color: grayscale.
+#'
+#' @param image An image.
+#'
+#' @return `image`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageColorGrayscale(Image * image);
+#' ```
+#'
+#' @eval .family_seealso("image_color_grayscale")
+#'
+#' @examples
+#' img <- gen_image_checked(200L, 200L, 50L, 50L, "steelblue", "gold")
+#' image_color_grayscale(img)
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_color_grayscale <- function(image) {
+  if (!is_image(image)) abort(paste0('`image` must be an image, not ', friendly_typeof(image), '.'), call = NULL)
+  image_color_grayscale_(image)
+  invisible(image)
+}
+
+#' Image Color Contrast
+#'
+#' Modify image color: contrast (-100 to 100).
+#'
+#' @param image An image.
+#' @param contrast An integer.
+#'
+#' @return `image`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageColorContrast(Image * image, int contrast);
+#' ```
+#'
+#' @eval .family_seealso("image_color_contrast")
+#'
+#' @examples
+#' img <- gen_image_checked(200L, 200L, 50L, 50L, "steelblue", "gold")
+#' image_color_contrast(img, -50L)
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_color_contrast <- function(image, contrast) {
+  if (!is_image(image)) abort(paste0('`image` must be an image, not ', friendly_typeof(image), '.'), call = NULL)
+  if (!is_int(contrast)) abort(paste0('`contrast` must be an integer, not ', friendly_typeof(contrast), '.'), call = NULL)
+  image_color_contrast_(image, contrast)
+  invisible(image)
+}
+
+#' Image Color Brightness
+#'
+#' Modify image color: brightness (-255 to 255).
+#'
+#' @param image An image.
+#' @param brightness An integer.
+#'
+#' @return `image`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageColorBrightness(Image * image, int brightness);
+#' ```
+#'
+#' @eval .family_seealso("image_color_brightness")
+#'
+#' @examples
+#' img <- gen_image_checked(200L, 200L, 50L, 50L, "steelblue", "gold")
+#' image_color_brightness(img, 50L)
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_color_brightness <- function(image, brightness) {
+  if (!is_image(image)) abort(paste0('`image` must be an image, not ', friendly_typeof(image), '.'), call = NULL)
+  if (!is_int(brightness)) abort(paste0('`brightness` must be an integer, not ', friendly_typeof(brightness), '.'), call = NULL)
+  image_color_brightness_(image, brightness)
+  invisible(image)
+}
+
+#' Image Color Replace
+#'
+#' Modify image color: replace color.
+#'
+#' @param image An image.
+#' @param color A color.
+#' @param replace A color.
+#'
+#' @return `image`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageColorReplace(Image * image, Color color, Color replace);
+#' ```
+#'
+#' @eval .family_seealso("image_color_replace")
+#'
+#' @examples
+#' img <- gen_image_checked(200L, 200L, 50L, 50L, "steelblue", "gold")
+#' image_color_replace(img, "gold", "white")
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_color_replace <- function(image, color, replace) {
+  if (!is_image(image)) abort(paste0('`image` must be an image, not ', friendly_typeof(image), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  if (!is_color(replace)) abort(paste0('`replace` must be a color, not ', friendly_typeof(replace), '.'), call = NULL)
+  image_color_replace_(image, color, replace)
+  invisible(image)
+}
+
 #' Get Image Alpha Border
 #'
 #' Get image alpha border rectangle.
@@ -8170,6 +8926,1306 @@ get_image_color <- function(image, x, y) {
   if (!is_int(x)) abort(paste0('`x` must be an integer, not ', friendly_typeof(x), '.'), call = NULL)
   if (!is_int(y)) abort(paste0('`y` must be an integer, not ', friendly_typeof(y), '.'), call = NULL)
   get_image_color_(image, x, y)
+}
+
+#' Image Clear Background
+#'
+#' Clear image background with provided color.
+#'
+#' @param dst An image.
+#' @param color A color.
+#'
+#' @return `dst`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageClearBackground(Image * dst, Color color);
+#' ```
+#'
+#' @eval .family_seealso("image_clear_background")
+#'
+#' @examples
+#' img <- gen_image_checked(200L, 200L, 50L, 50L, "steelblue", "gold")
+#' image_clear_background(img, "white")
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_clear_background <- function(dst, color) {
+  if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  image_clear_background_(dst, color)
+  invisible(dst)
+}
+
+#' Image Draw Pixel
+#'
+#' Draw pixel within an image.
+#'
+#' @param dst An image.
+#' @param pos_x An integer.
+#' @param pos_y An integer.
+#' @param color A color.
+#'
+#' @return `dst`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageDrawPixel(Image * dst, int posX, int posY, Color color);
+#' ```
+#'
+#' @eval .family_seealso("image_draw_pixel")
+#'
+#' @examples
+#' img <- gen_image_color(200L, 200L, "white")
+#' image_draw_pixel(img, seq(10L, 190L, 5L), 100L, "red")  # Several pixels
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_draw_pixel <- function(dst, pos_x, pos_y, color) {
+  lens <- c(length(pos_x), length(pos_y), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+    pos_x <- rep(pos_x, length.out = n)
+    pos_y <- rep(pos_y, length.out = n)
+    color <- .color_recycle(color, n)
+    image_draw_pixel_vectorized_(dst, pos_x, pos_y, color)
+    return(invisible(dst))
+  }
+  if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+  if (!is_int(pos_x)) abort(paste0('`pos_x` must be an integer, not ', friendly_typeof(pos_x), '.'), call = NULL)
+  if (!is_int(pos_y)) abort(paste0('`pos_y` must be an integer, not ', friendly_typeof(pos_y), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  image_draw_pixel_(dst, pos_x, pos_y, color)
+  invisible(dst)
+}
+
+#' Image Draw Pixel V
+#'
+#' Draw pixel within an image (Vector version).
+#'
+#' @param dst An image.
+#' @param position A numeric vector of length 2.
+#' @param color A color.
+#'
+#' @return `dst`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageDrawPixelV(Image * dst, Vector2 position, Color color);
+#' ```
+#'
+#' @eval .family_seealso("image_draw_pixel_v")
+#'
+#' @examples
+#' img <- gen_image_color(200L, 200L, "white")
+#' image_draw_pixel_v(img, c(100, 100), "red")
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_draw_pixel_v <- function(dst, position, color) {
+  lens <- c(.vec_len(position), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+    position <- .vec_recycle(position, n, 2)
+    color <- .color_recycle(color, n)
+    image_draw_pixel_v_vectorized_(dst, position, color)
+    return(invisible(dst))
+  }
+  if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+  if (!is_vector_2(position)) abort(paste0('`position` must be a numeric vector of length 2, not ', friendly_typeof(position), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  image_draw_pixel_v_(dst, position, color)
+  invisible(dst)
+}
+
+#' Image Draw Line
+#'
+#' Draw line within an image.
+#'
+#' @param dst An image.
+#' @param start_pos_x An integer.
+#' @param start_pos_y An integer.
+#' @param end_pos_x An integer.
+#' @param end_pos_y An integer.
+#' @param color A color.
+#'
+#' @return `dst`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageDrawLine(Image * dst, int startPosX, int startPosY, int endPosX, int endPosY, Color color);
+#' ```
+#'
+#' @eval .family_seealso("image_draw_line")
+#'
+#' @examples
+#' img <- gen_image_color(200L, 200L, "white")
+#' image_draw_line(img, 10L, 10L, 190L, 100L, "red")
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_draw_line <- function(dst, start_pos_x, start_pos_y, end_pos_x, end_pos_y, color) {
+  lens <- c(length(start_pos_x), length(start_pos_y), length(end_pos_x), length(end_pos_y), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+    start_pos_x <- rep(start_pos_x, length.out = n)
+    start_pos_y <- rep(start_pos_y, length.out = n)
+    end_pos_x <- rep(end_pos_x, length.out = n)
+    end_pos_y <- rep(end_pos_y, length.out = n)
+    color <- .color_recycle(color, n)
+    image_draw_line_vectorized_(dst, start_pos_x, start_pos_y, end_pos_x, end_pos_y, color)
+    return(invisible(dst))
+  }
+  if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+  if (!is_int(start_pos_x)) abort(paste0('`start_pos_x` must be an integer, not ', friendly_typeof(start_pos_x), '.'), call = NULL)
+  if (!is_int(start_pos_y)) abort(paste0('`start_pos_y` must be an integer, not ', friendly_typeof(start_pos_y), '.'), call = NULL)
+  if (!is_int(end_pos_x)) abort(paste0('`end_pos_x` must be an integer, not ', friendly_typeof(end_pos_x), '.'), call = NULL)
+  if (!is_int(end_pos_y)) abort(paste0('`end_pos_y` must be an integer, not ', friendly_typeof(end_pos_y), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  image_draw_line_(dst, start_pos_x, start_pos_y, end_pos_x, end_pos_y, color)
+  invisible(dst)
+}
+
+#' Image Draw Line V
+#'
+#' Draw line within an image (Vector version).
+#'
+#' @param dst An image.
+#' @param start A numeric vector of length 2.
+#' @param end A numeric vector of length 2.
+#' @param color A color.
+#'
+#' @return `dst`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageDrawLineV(Image * dst, Vector2 start, Vector2 end, Color color);
+#' ```
+#'
+#' @eval .family_seealso("image_draw_line_v")
+#'
+#' @examples
+#' img <- gen_image_color(200L, 200L, "white")
+#' image_draw_line_v(img, c(10, 10), c(190, 100), "red")
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_draw_line_v <- function(dst, start, end, color) {
+  lens <- c(.vec_len(start), .vec_len(end), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+    start <- .vec_recycle(start, n, 2)
+    end <- .vec_recycle(end, n, 2)
+    color <- .color_recycle(color, n)
+    image_draw_line_v_vectorized_(dst, start, end, color)
+    return(invisible(dst))
+  }
+  if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+  if (!is_vector_2(start)) abort(paste0('`start` must be a numeric vector of length 2, not ', friendly_typeof(start), '.'), call = NULL)
+  if (!is_vector_2(end)) abort(paste0('`end` must be a numeric vector of length 2, not ', friendly_typeof(end), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  image_draw_line_v_(dst, start, end, color)
+  invisible(dst)
+}
+
+#' Image Draw Line Ex
+#'
+#' Draw a line defining thickness within an image.
+#'
+#' @param dst An image.
+#' @param start A numeric vector of length 2.
+#' @param end A numeric vector of length 2.
+#' @param thick An integer.
+#' @param color A color.
+#'
+#' @return `dst`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageDrawLineEx(Image * dst, Vector2 start, Vector2 end, int thick, Color color);
+#' ```
+#'
+#' @eval .family_seealso("image_draw_line_ex")
+#'
+#' @examples
+#' img <- gen_image_color(200L, 200L, "white")
+#' image_draw_line_ex(img, c(10, 10), c(190, 190), 5L, "red")
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_draw_line_ex <- function(dst, start, end, thick, color) {
+  lens <- c(.vec_len(start), .vec_len(end), length(thick), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+    start <- .vec_recycle(start, n, 2)
+    end <- .vec_recycle(end, n, 2)
+    thick <- rep(thick, length.out = n)
+    color <- .color_recycle(color, n)
+    image_draw_line_ex_vectorized_(dst, start, end, thick, color)
+    return(invisible(dst))
+  }
+  if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+  if (!is_vector_2(start)) abort(paste0('`start` must be a numeric vector of length 2, not ', friendly_typeof(start), '.'), call = NULL)
+  if (!is_vector_2(end)) abort(paste0('`end` must be a numeric vector of length 2, not ', friendly_typeof(end), '.'), call = NULL)
+  if (!is_int(thick)) abort(paste0('`thick` must be an integer, not ', friendly_typeof(thick), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  image_draw_line_ex_(dst, start, end, thick, color)
+  invisible(dst)
+}
+
+#' Image Draw Triangle
+#'
+#' Draw triangle within an image.
+#'
+#' @param dst An image.
+#' @param v1 A numeric vector of length 2.
+#' @param v2 A numeric vector of length 2.
+#' @param v3 A numeric vector of length 2.
+#' @param color A color.
+#'
+#' @return `dst`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageDrawTriangle(Image * dst, Vector2 v1, Vector2 v2, Vector2 v3, Color color);
+#' ```
+#'
+#' @eval .family_seealso("image_draw_triangle")
+#'
+#' @examples
+#' img <- gen_image_color(200L, 200L, "white")
+#' # Vertices in counter-clockwise order
+#' image_draw_triangle(img, c(100, 10), c(10, 190), c(190, 190), "blue")
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_draw_triangle <- function(dst, v1, v2, v3, color) {
+  lens <- c(.vec_len(v1), .vec_len(v2), .vec_len(v3), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+    v1 <- .vec_recycle(v1, n, 2)
+    v2 <- .vec_recycle(v2, n, 2)
+    v3 <- .vec_recycle(v3, n, 2)
+    color <- .color_recycle(color, n)
+    image_draw_triangle_vectorized_(dst, v1, v2, v3, color)
+    return(invisible(dst))
+  }
+  if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+  if (!is_vector_2(v1)) abort(paste0('`v1` must be a numeric vector of length 2, not ', friendly_typeof(v1), '.'), call = NULL)
+  if (!is_vector_2(v2)) abort(paste0('`v2` must be a numeric vector of length 2, not ', friendly_typeof(v2), '.'), call = NULL)
+  if (!is_vector_2(v3)) abort(paste0('`v3` must be a numeric vector of length 2, not ', friendly_typeof(v3), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  image_draw_triangle_(dst, v1, v2, v3, color)
+  invisible(dst)
+}
+
+#' Image Draw Triangle Gradient
+#'
+#' Draw triangle with interpolated colors within an image.
+#'
+#' @param dst An image.
+#' @param v1 A numeric vector of length 2.
+#' @param v2 A numeric vector of length 2.
+#' @param v3 A numeric vector of length 2.
+#' @param c1 A color.
+#' @param c2 A color.
+#' @param c3 A color.
+#'
+#' @return `dst`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageDrawTriangleGradient(Image * dst, Vector2 v1, Vector2 v2, Vector2 v3, Color c1, Color c2, Color c3);
+#' ```
+#'
+#' @eval .family_seealso("image_draw_triangle_gradient")
+#'
+#' @examples
+#' img <- gen_image_color(200L, 200L, "white")
+#' image_draw_triangle_gradient(img, c(100, 10), c(10, 190), c(190, 190), "tomato", "gold", "steelblue")
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_draw_triangle_gradient <- function(dst, v1, v2, v3, c1, c2, c3) {
+  lens <- c(.vec_len(v1), .vec_len(v2), .vec_len(v3), .color_len(c1), .color_len(c2), .color_len(c3))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+    v1 <- .vec_recycle(v1, n, 2)
+    v2 <- .vec_recycle(v2, n, 2)
+    v3 <- .vec_recycle(v3, n, 2)
+    c1 <- .color_recycle(c1, n)
+    c2 <- .color_recycle(c2, n)
+    c3 <- .color_recycle(c3, n)
+    image_draw_triangle_gradient_vectorized_(dst, v1, v2, v3, c1, c2, c3)
+    return(invisible(dst))
+  }
+  if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+  if (!is_vector_2(v1)) abort(paste0('`v1` must be a numeric vector of length 2, not ', friendly_typeof(v1), '.'), call = NULL)
+  if (!is_vector_2(v2)) abort(paste0('`v2` must be a numeric vector of length 2, not ', friendly_typeof(v2), '.'), call = NULL)
+  if (!is_vector_2(v3)) abort(paste0('`v3` must be a numeric vector of length 2, not ', friendly_typeof(v3), '.'), call = NULL)
+  if (!is_color(c1)) abort(paste0('`c1` must be a color, not ', friendly_typeof(c1), '.'), call = NULL)
+  if (!is_color(c2)) abort(paste0('`c2` must be a color, not ', friendly_typeof(c2), '.'), call = NULL)
+  if (!is_color(c3)) abort(paste0('`c3` must be a color, not ', friendly_typeof(c3), '.'), call = NULL)
+  image_draw_triangle_gradient_(dst, v1, v2, v3, c1, c2, c3)
+  invisible(dst)
+}
+
+#' Image Draw Triangle Lines
+#'
+#' Draw triangle outline within an image.
+#'
+#' @param dst An image.
+#' @param v1 A numeric vector of length 2.
+#' @param v2 A numeric vector of length 2.
+#' @param v3 A numeric vector of length 2.
+#' @param color A color.
+#'
+#' @return `dst`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageDrawTriangleLines(Image * dst, Vector2 v1, Vector2 v2, Vector2 v3, Color color);
+#' ```
+#'
+#' @eval .family_seealso("image_draw_triangle_lines")
+#'
+#' @examples
+#' img <- gen_image_color(200L, 200L, "white")
+#' image_draw_triangle_lines(img, c(100, 10), c(10, 190), c(190, 190), "blue")
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_draw_triangle_lines <- function(dst, v1, v2, v3, color) {
+  lens <- c(.vec_len(v1), .vec_len(v2), .vec_len(v3), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+    v1 <- .vec_recycle(v1, n, 2)
+    v2 <- .vec_recycle(v2, n, 2)
+    v3 <- .vec_recycle(v3, n, 2)
+    color <- .color_recycle(color, n)
+    image_draw_triangle_lines_vectorized_(dst, v1, v2, v3, color)
+    return(invisible(dst))
+  }
+  if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+  if (!is_vector_2(v1)) abort(paste0('`v1` must be a numeric vector of length 2, not ', friendly_typeof(v1), '.'), call = NULL)
+  if (!is_vector_2(v2)) abort(paste0('`v2` must be a numeric vector of length 2, not ', friendly_typeof(v2), '.'), call = NULL)
+  if (!is_vector_2(v3)) abort(paste0('`v3` must be a numeric vector of length 2, not ', friendly_typeof(v3), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  image_draw_triangle_lines_(dst, v1, v2, v3, color)
+  invisible(dst)
+}
+
+#' Image Draw Rectangle
+#'
+#' Draw rectangle within an image.
+#'
+#' @param dst An image.
+#' @param pos_x An integer.
+#' @param pos_y An integer.
+#' @param width An integer.
+#' @param height An integer.
+#' @param color A color.
+#'
+#' @return `dst`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageDrawRectangle(Image * dst, int posX, int posY, int width, int height, Color color);
+#' ```
+#'
+#' @eval .family_seealso("image_draw_rectangle")
+#'
+#' @examples
+#' img <- gen_image_color(200L, 200L, "white")
+#' image_draw_rectangle(img, 50L, 50L, 100L, 80L, "tomato")
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_draw_rectangle <- function(dst, pos_x, pos_y, width, height, color) {
+  lens <- c(length(pos_x), length(pos_y), length(width), length(height), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+    pos_x <- rep(pos_x, length.out = n)
+    pos_y <- rep(pos_y, length.out = n)
+    width <- rep(width, length.out = n)
+    height <- rep(height, length.out = n)
+    color <- .color_recycle(color, n)
+    image_draw_rectangle_vectorized_(dst, pos_x, pos_y, width, height, color)
+    return(invisible(dst))
+  }
+  if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+  if (!is_int(pos_x)) abort(paste0('`pos_x` must be an integer, not ', friendly_typeof(pos_x), '.'), call = NULL)
+  if (!is_int(pos_y)) abort(paste0('`pos_y` must be an integer, not ', friendly_typeof(pos_y), '.'), call = NULL)
+  if (!is_int(width)) abort(paste0('`width` must be an integer, not ', friendly_typeof(width), '.'), call = NULL)
+  if (!is_int(height)) abort(paste0('`height` must be an integer, not ', friendly_typeof(height), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  image_draw_rectangle_(dst, pos_x, pos_y, width, height, color)
+  invisible(dst)
+}
+
+#' Image Draw Rectangle V
+#'
+#' Draw rectangle within an image (Vector version).
+#'
+#' @param dst An image.
+#' @param position A numeric vector of length 2.
+#' @param size A numeric vector of length 2.
+#' @param color A color.
+#'
+#' @return `dst`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageDrawRectangleV(Image * dst, Vector2 position, Vector2 size, Color color);
+#' ```
+#'
+#' @eval .family_seealso("image_draw_rectangle_v")
+#'
+#' @examples
+#' img <- gen_image_color(200L, 200L, "white")
+#' image_draw_rectangle_v(img, c(50, 50), c(100, 80), "tomato")
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_draw_rectangle_v <- function(dst, position, size, color) {
+  lens <- c(.vec_len(position), .vec_len(size), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+    position <- .vec_recycle(position, n, 2)
+    size <- .vec_recycle(size, n, 2)
+    color <- .color_recycle(color, n)
+    image_draw_rectangle_v_vectorized_(dst, position, size, color)
+    return(invisible(dst))
+  }
+  if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+  if (!is_vector_2(position)) abort(paste0('`position` must be a numeric vector of length 2, not ', friendly_typeof(position), '.'), call = NULL)
+  if (!is_vector_2(size)) abort(paste0('`size` must be a numeric vector of length 2, not ', friendly_typeof(size), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  image_draw_rectangle_v_(dst, position, size, color)
+  invisible(dst)
+}
+
+#' Image Draw Rectangle Rec
+#'
+#' Draw rectangle within an image.
+#'
+#' @param dst An image.
+#' @param rec A rectangle.
+#' @param color A color.
+#'
+#' @return `dst`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageDrawRectangleRec(Image * dst, Rectangle rec, Color color);
+#' ```
+#'
+#' @eval .family_seealso("image_draw_rectangle_rec")
+#'
+#' @examples
+#' img <- gen_image_color(200L, 200L, "white")
+#' image_draw_rectangle_rec(img, rectangle(50, 50, 100, 80), "tomato")
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_draw_rectangle_rec <- function(dst, rec, color) {
+  lens <- c(.struct_len(rec), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+    rec <- .struct_recycle(rec, n)
+    color <- .color_recycle(color, n)
+    image_draw_rectangle_rec_vectorized_(dst, rec, color)
+    return(invisible(dst))
+  }
+  if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+  if (!is_rectangle(rec)) abort(paste0('`rec` must be a rectangle, not ', friendly_typeof(rec), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  image_draw_rectangle_rec_(dst, rec, color)
+  invisible(dst)
+}
+
+#' Image Draw Rectangle Pro
+#'
+#' Draw a color-filled rectangle with pro parameters within and image.
+#'
+#' @param dst An image.
+#' @param rec A rectangle.
+#' @param origin A numeric vector of length 2.
+#' @param rotation A number.
+#' @param color A color.
+#'
+#' @return `dst`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageDrawRectanglePro(Image * dst, Rectangle rec, Vector2 origin, float rotation, Color color);
+#' ```
+#'
+#' @eval .family_seealso("image_draw_rectangle_pro")
+#'
+#' @examples
+#' img <- gen_image_color(200L, 200L, "white")
+#' image_draw_rectangle_pro(img, rectangle(50, 60, 100, 80), c(50, 40), 30, "tomato")
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_draw_rectangle_pro <- function(dst, rec, origin, rotation, color) {
+  lens <- c(.struct_len(rec), .vec_len(origin), length(rotation), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+    rec <- .struct_recycle(rec, n)
+    origin <- .vec_recycle(origin, n, 2)
+    rotation <- rep(rotation, length.out = n)
+    color <- .color_recycle(color, n)
+    image_draw_rectangle_pro_vectorized_(dst, rec, origin, rotation, color)
+    return(invisible(dst))
+  }
+  if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+  if (!is_rectangle(rec)) abort(paste0('`rec` must be a rectangle, not ', friendly_typeof(rec), '.'), call = NULL)
+  if (!is_vector_2(origin)) abort(paste0('`origin` must be a numeric vector of length 2, not ', friendly_typeof(origin), '.'), call = NULL)
+  if (!is_float(rotation)) abort(paste0('`rotation` must be a number, not ', friendly_typeof(rotation), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  image_draw_rectangle_pro_(dst, rec, origin, rotation, color)
+  invisible(dst)
+}
+
+#' Image Draw Rectangle Lines
+#'
+#' Draw rectangle lines within an image.
+#'
+#' @param dst An image.
+#' @param pos_x An integer.
+#' @param pos_y An integer.
+#' @param width An integer.
+#' @param height An integer.
+#' @param color A color.
+#'
+#' @return `dst`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageDrawRectangleLines(Image * dst, int posX, int posY, int width, int height, Color color);
+#' ```
+#'
+#' @eval .family_seealso("image_draw_rectangle_lines")
+#'
+#' @examples
+#' img <- gen_image_color(200L, 200L, "white")
+#' image_draw_rectangle_lines(img, 50L, 50L, 100L, 80L, "tomato")
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_draw_rectangle_lines <- function(dst, pos_x, pos_y, width, height, color) {
+  lens <- c(length(pos_x), length(pos_y), length(width), length(height), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+    pos_x <- rep(pos_x, length.out = n)
+    pos_y <- rep(pos_y, length.out = n)
+    width <- rep(width, length.out = n)
+    height <- rep(height, length.out = n)
+    color <- .color_recycle(color, n)
+    image_draw_rectangle_lines_vectorized_(dst, pos_x, pos_y, width, height, color)
+    return(invisible(dst))
+  }
+  if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+  if (!is_int(pos_x)) abort(paste0('`pos_x` must be an integer, not ', friendly_typeof(pos_x), '.'), call = NULL)
+  if (!is_int(pos_y)) abort(paste0('`pos_y` must be an integer, not ', friendly_typeof(pos_y), '.'), call = NULL)
+  if (!is_int(width)) abort(paste0('`width` must be an integer, not ', friendly_typeof(width), '.'), call = NULL)
+  if (!is_int(height)) abort(paste0('`height` must be an integer, not ', friendly_typeof(height), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  image_draw_rectangle_lines_(dst, pos_x, pos_y, width, height, color)
+  invisible(dst)
+}
+
+#' Image Draw Rectangle Lines Ex
+#'
+#' Draw rectangle lines within an image with line thickness.
+#'
+#' @param dst An image.
+#' @param rec A rectangle.
+#' @param thick An integer.
+#' @param color A color.
+#'
+#' @return `dst`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageDrawRectangleLinesEx(Image * dst, Rectangle rec, int thick, Color color);
+#' ```
+#'
+#' @eval .family_seealso("image_draw_rectangle_lines_ex")
+#'
+#' @examples
+#' img <- gen_image_color(200L, 200L, "white")
+#' image_draw_rectangle_lines_ex(img, rectangle(50, 50, 100, 80), 5L, "tomato")
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_draw_rectangle_lines_ex <- function(dst, rec, thick, color) {
+  lens <- c(.struct_len(rec), length(thick), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+    rec <- .struct_recycle(rec, n)
+    thick <- rep(thick, length.out = n)
+    color <- .color_recycle(color, n)
+    image_draw_rectangle_lines_ex_vectorized_(dst, rec, thick, color)
+    return(invisible(dst))
+  }
+  if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+  if (!is_rectangle(rec)) abort(paste0('`rec` must be a rectangle, not ', friendly_typeof(rec), '.'), call = NULL)
+  if (!is_int(thick)) abort(paste0('`thick` must be an integer, not ', friendly_typeof(thick), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  image_draw_rectangle_lines_ex_(dst, rec, thick, color)
+  invisible(dst)
+}
+
+#' Image Draw Rectangle Gradient Ex
+#'
+#' Draw rectangle with gradient colors within an image, counter-clockwise color order.
+#'
+#' @param dst An image.
+#' @param rec A rectangle.
+#' @param col1 A color.
+#' @param col2 A color.
+#' @param col3 A color.
+#' @param col4 A color.
+#'
+#' @return `dst`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageDrawRectangleGradientEx(Image * dst, Rectangle rec, Color col1, Color col2, Color col3, Color col4);
+#' ```
+#'
+#' @eval .family_seealso("image_draw_rectangle_gradient_ex")
+#'
+#' @examples
+#' img <- gen_image_color(200L, 200L, "white")
+#' image_draw_rectangle_gradient_ex(img, rectangle(50, 50, 100, 80), "tomato", "gold", "steelblue", "white")
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_draw_rectangle_gradient_ex <- function(dst, rec, col1, col2, col3, col4) {
+  lens <- c(.struct_len(rec), .color_len(col1), .color_len(col2), .color_len(col3), .color_len(col4))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+    rec <- .struct_recycle(rec, n)
+    col1 <- .color_recycle(col1, n)
+    col2 <- .color_recycle(col2, n)
+    col3 <- .color_recycle(col3, n)
+    col4 <- .color_recycle(col4, n)
+    image_draw_rectangle_gradient_ex_vectorized_(dst, rec, col1, col2, col3, col4)
+    return(invisible(dst))
+  }
+  if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+  if (!is_rectangle(rec)) abort(paste0('`rec` must be a rectangle, not ', friendly_typeof(rec), '.'), call = NULL)
+  if (!is_color(col1)) abort(paste0('`col1` must be a color, not ', friendly_typeof(col1), '.'), call = NULL)
+  if (!is_color(col2)) abort(paste0('`col2` must be a color, not ', friendly_typeof(col2), '.'), call = NULL)
+  if (!is_color(col3)) abort(paste0('`col3` must be a color, not ', friendly_typeof(col3), '.'), call = NULL)
+  if (!is_color(col4)) abort(paste0('`col4` must be a color, not ', friendly_typeof(col4), '.'), call = NULL)
+  image_draw_rectangle_gradient_ex_(dst, rec, col1, col2, col3, col4)
+  invisible(dst)
+}
+
+#' Image Draw Circle
+#'
+#' Draw a filled circle within an image.
+#'
+#' @param dst An image.
+#' @param center_x An integer.
+#' @param center_y An integer.
+#' @param radius An integer.
+#' @param color A color.
+#'
+#' @return `dst`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageDrawCircle(Image * dst, int centerX, int centerY, int radius, Color color);
+#' ```
+#'
+#' @eval .family_seealso("image_draw_circle")
+#'
+#' @examples
+#' img <- gen_image_color(200L, 200L, "white")
+#' image_draw_circle(img, c(50L, 100L, 150L), 100L, 20L, c("tomato", "gold", "steelblue"))
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_draw_circle <- function(dst, center_x, center_y, radius, color) {
+  lens <- c(length(center_x), length(center_y), length(radius), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+    center_x <- rep(center_x, length.out = n)
+    center_y <- rep(center_y, length.out = n)
+    radius <- rep(radius, length.out = n)
+    color <- .color_recycle(color, n)
+    image_draw_circle_vectorized_(dst, center_x, center_y, radius, color)
+    return(invisible(dst))
+  }
+  if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+  if (!is_int(center_x)) abort(paste0('`center_x` must be an integer, not ', friendly_typeof(center_x), '.'), call = NULL)
+  if (!is_int(center_y)) abort(paste0('`center_y` must be an integer, not ', friendly_typeof(center_y), '.'), call = NULL)
+  if (!is_int(radius)) abort(paste0('`radius` must be an integer, not ', friendly_typeof(radius), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  image_draw_circle_(dst, center_x, center_y, radius, color)
+  invisible(dst)
+}
+
+#' Image Draw Circle V
+#'
+#' Draw a filled circle within an image (Vector version).
+#'
+#' @param dst An image.
+#' @param center A numeric vector of length 2.
+#' @param radius An integer.
+#' @param color A color.
+#'
+#' @return `dst`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageDrawCircleV(Image * dst, Vector2 center, int radius, Color color);
+#' ```
+#'
+#' @eval .family_seealso("image_draw_circle_v")
+#'
+#' @examples
+#' img <- gen_image_color(200L, 200L, "white")
+#' image_draw_circle_v(img, c(100, 100), 60L, "steelblue")
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_draw_circle_v <- function(dst, center, radius, color) {
+  lens <- c(.vec_len(center), length(radius), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+    center <- .vec_recycle(center, n, 2)
+    radius <- rep(radius, length.out = n)
+    color <- .color_recycle(color, n)
+    image_draw_circle_v_vectorized_(dst, center, radius, color)
+    return(invisible(dst))
+  }
+  if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+  if (!is_vector_2(center)) abort(paste0('`center` must be a numeric vector of length 2, not ', friendly_typeof(center), '.'), call = NULL)
+  if (!is_int(radius)) abort(paste0('`radius` must be an integer, not ', friendly_typeof(radius), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  image_draw_circle_v_(dst, center, radius, color)
+  invisible(dst)
+}
+
+#' Image Draw Circle Lines
+#'
+#' Draw circle outline within an image.
+#'
+#' @param dst An image.
+#' @param center_x An integer.
+#' @param center_y An integer.
+#' @param radius An integer.
+#' @param color A color.
+#'
+#' @return `dst`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageDrawCircleLines(Image * dst, int centerX, int centerY, int radius, Color color);
+#' ```
+#'
+#' @eval .family_seealso("image_draw_circle_lines")
+#'
+#' @examples
+#' img <- gen_image_color(200L, 200L, "white")
+#' image_draw_circle_lines(img, 100L, 100L, 60L, "steelblue")
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_draw_circle_lines <- function(dst, center_x, center_y, radius, color) {
+  lens <- c(length(center_x), length(center_y), length(radius), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+    center_x <- rep(center_x, length.out = n)
+    center_y <- rep(center_y, length.out = n)
+    radius <- rep(radius, length.out = n)
+    color <- .color_recycle(color, n)
+    image_draw_circle_lines_vectorized_(dst, center_x, center_y, radius, color)
+    return(invisible(dst))
+  }
+  if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+  if (!is_int(center_x)) abort(paste0('`center_x` must be an integer, not ', friendly_typeof(center_x), '.'), call = NULL)
+  if (!is_int(center_y)) abort(paste0('`center_y` must be an integer, not ', friendly_typeof(center_y), '.'), call = NULL)
+  if (!is_int(radius)) abort(paste0('`radius` must be an integer, not ', friendly_typeof(radius), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  image_draw_circle_lines_(dst, center_x, center_y, radius, color)
+  invisible(dst)
+}
+
+#' Image Draw Circle Lines V
+#'
+#' Draw circle outline within an image (Vector version).
+#'
+#' @param dst An image.
+#' @param center A numeric vector of length 2.
+#' @param radius An integer.
+#' @param color A color.
+#'
+#' @return `dst`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageDrawCircleLinesV(Image * dst, Vector2 center, int radius, Color color);
+#' ```
+#'
+#' @eval .family_seealso("image_draw_circle_lines_v")
+#'
+#' @examples
+#' img <- gen_image_color(200L, 200L, "white")
+#' image_draw_circle_lines_v(img, c(100, 100), 60L, "steelblue")
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_draw_circle_lines_v <- function(dst, center, radius, color) {
+  lens <- c(.vec_len(center), length(radius), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+    center <- .vec_recycle(center, n, 2)
+    radius <- rep(radius, length.out = n)
+    color <- .color_recycle(color, n)
+    image_draw_circle_lines_v_vectorized_(dst, center, radius, color)
+    return(invisible(dst))
+  }
+  if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+  if (!is_vector_2(center)) abort(paste0('`center` must be a numeric vector of length 2, not ', friendly_typeof(center), '.'), call = NULL)
+  if (!is_int(radius)) abort(paste0('`radius` must be an integer, not ', friendly_typeof(radius), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  image_draw_circle_lines_v_(dst, center, radius, color)
+  invisible(dst)
+}
+
+#' Image Draw Circle Gradient
+#'
+#' Draw a gradient-filled circle within an image.
+#'
+#' @param dst An image.
+#' @param center A numeric vector of length 2.
+#' @param radius A number.
+#' @param inner A color.
+#' @param outer A color.
+#'
+#' @return `dst`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageDrawCircleGradient(Image * dst, Vector2 center, float radius, Color inner, Color outer);
+#' ```
+#'
+#' @eval .family_seealso("image_draw_circle_gradient")
+#'
+#' @examples
+#' img <- gen_image_color(200L, 200L, "white")
+#' image_draw_circle_gradient(img, c(100, 100), 80, "gold", "tomato")
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_draw_circle_gradient <- function(dst, center, radius, inner, outer) {
+  lens <- c(.vec_len(center), length(radius), .color_len(inner), .color_len(outer))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+    center <- .vec_recycle(center, n, 2)
+    radius <- rep(radius, length.out = n)
+    inner <- .color_recycle(inner, n)
+    outer <- .color_recycle(outer, n)
+    image_draw_circle_gradient_vectorized_(dst, center, radius, inner, outer)
+    return(invisible(dst))
+  }
+  if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+  if (!is_vector_2(center)) abort(paste0('`center` must be a numeric vector of length 2, not ', friendly_typeof(center), '.'), call = NULL)
+  if (!is_float(radius)) abort(paste0('`radius` must be a number, not ', friendly_typeof(radius), '.'), call = NULL)
+  if (!is_color(inner)) abort(paste0('`inner` must be a color, not ', friendly_typeof(inner), '.'), call = NULL)
+  if (!is_color(outer)) abort(paste0('`outer` must be a color, not ', friendly_typeof(outer), '.'), call = NULL)
+  image_draw_circle_gradient_(dst, center, radius, inner, outer)
+  invisible(dst)
+}
+
+#' Image Draw Image
+#'
+#' Draw an image within an image.
+#'
+#' @param dst An image.
+#' @param src An image.
+#' @param pos_x An integer.
+#' @param pos_y An integer.
+#' @param tint A color.
+#'
+#' @return `dst`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageDrawImage(Image * dst, Image src, int posX, int posY, Color tint);
+#' ```
+#'
+#' @eval .family_seealso("image_draw_image")
+#'
+#' @examples
+#' img <- gen_image_color(200L, 200L, "white")
+#' src <- gen_image_checked(60L, 60L, 15L, 15L, "steelblue", "gold")
+#' image_draw_image(img, src, 20L, 20L, "white")
+#' unload_image(src)
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_draw_image <- function(dst, src, pos_x, pos_y, tint) {
+  lens <- c(.struct_len(src), length(pos_x), length(pos_y), .color_len(tint))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+    src <- .struct_recycle(src, n)
+    pos_x <- rep(pos_x, length.out = n)
+    pos_y <- rep(pos_y, length.out = n)
+    tint <- .color_recycle(tint, n)
+    image_draw_image_vectorized_(dst, src, pos_x, pos_y, tint)
+    return(invisible(dst))
+  }
+  if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+  if (!is_image(src)) abort(paste0('`src` must be an image, not ', friendly_typeof(src), '.'), call = NULL)
+  if (!is_int(pos_x)) abort(paste0('`pos_x` must be an integer, not ', friendly_typeof(pos_x), '.'), call = NULL)
+  if (!is_int(pos_y)) abort(paste0('`pos_y` must be an integer, not ', friendly_typeof(pos_y), '.'), call = NULL)
+  if (!is_color(tint)) abort(paste0('`tint` must be a color, not ', friendly_typeof(tint), '.'), call = NULL)
+  image_draw_image_(dst, src, pos_x, pos_y, tint)
+  invisible(dst)
+}
+
+#' Image Draw Image Ex
+#'
+#' Draw an image with scaling and rotation within an image.
+#'
+#' @param dst An image.
+#' @param src An image.
+#' @param position A numeric vector of length 2.
+#' @param rotation A number.
+#' @param scale A number.
+#' @param tint A color.
+#'
+#' @return `dst`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageDrawImageEx(Image * dst, Image src, Vector2 position, float rotation, float scale, Color tint);
+#' ```
+#'
+#' @eval .family_seealso("image_draw_image_ex")
+#'
+#' @examples
+#' img <- gen_image_color(200L, 200L, "white")
+#' src <- gen_image_checked(60L, 60L, 15L, 15L, "steelblue", "gold")
+#' image_draw_image_ex(img, src, c(100, 20), 45, 1.5, "white")
+#' unload_image(src)
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_draw_image_ex <- function(dst, src, position, rotation, scale, tint) {
+  lens <- c(.struct_len(src), .vec_len(position), length(rotation), length(scale), .color_len(tint))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+    src <- .struct_recycle(src, n)
+    position <- .vec_recycle(position, n, 2)
+    rotation <- rep(rotation, length.out = n)
+    scale <- rep(scale, length.out = n)
+    tint <- .color_recycle(tint, n)
+    image_draw_image_ex_vectorized_(dst, src, position, rotation, scale, tint)
+    return(invisible(dst))
+  }
+  if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+  if (!is_image(src)) abort(paste0('`src` must be an image, not ', friendly_typeof(src), '.'), call = NULL)
+  if (!is_vector_2(position)) abort(paste0('`position` must be a numeric vector of length 2, not ', friendly_typeof(position), '.'), call = NULL)
+  if (!is_float(rotation)) abort(paste0('`rotation` must be a number, not ', friendly_typeof(rotation), '.'), call = NULL)
+  if (!is_float(scale)) abort(paste0('`scale` must be a number, not ', friendly_typeof(scale), '.'), call = NULL)
+  if (!is_color(tint)) abort(paste0('`tint` must be a color, not ', friendly_typeof(tint), '.'), call = NULL)
+  image_draw_image_ex_(dst, src, position, rotation, scale, tint)
+  invisible(dst)
+}
+
+#' Image Draw Image Rec
+#'
+#' Draw a part of an image defined by a rectangle within an image.
+#'
+#' @param dst An image.
+#' @param src An image.
+#' @param src_rec A rectangle.
+#' @param position A numeric vector of length 2.
+#' @param tint A color.
+#'
+#' @return `dst`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageDrawImageRec(Image * dst, Image src, Rectangle srcRec, Vector2 position, Color tint);
+#' ```
+#'
+#' @eval .family_seealso("image_draw_image_rec")
+#'
+#' @examples
+#' img <- gen_image_color(200L, 200L, "white")
+#' src <- gen_image_checked(60L, 60L, 15L, 15L, "steelblue", "gold")
+#' image_draw_image_rec(img, src, rectangle(0, 0, 30, 60), c(20, 20), "white")
+#' unload_image(src)
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_draw_image_rec <- function(dst, src, src_rec, position, tint) {
+  lens <- c(.struct_len(src), .struct_len(src_rec), .vec_len(position), .color_len(tint))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+    src <- .struct_recycle(src, n)
+    src_rec <- .struct_recycle(src_rec, n)
+    position <- .vec_recycle(position, n, 2)
+    tint <- .color_recycle(tint, n)
+    image_draw_image_rec_vectorized_(dst, src, src_rec, position, tint)
+    return(invisible(dst))
+  }
+  if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+  if (!is_image(src)) abort(paste0('`src` must be an image, not ', friendly_typeof(src), '.'), call = NULL)
+  if (!is_rectangle(src_rec)) abort(paste0('`src_rec` must be a rectangle, not ', friendly_typeof(src_rec), '.'), call = NULL)
+  if (!is_vector_2(position)) abort(paste0('`position` must be a numeric vector of length 2, not ', friendly_typeof(position), '.'), call = NULL)
+  if (!is_color(tint)) abort(paste0('`tint` must be a color, not ', friendly_typeof(tint), '.'), call = NULL)
+  image_draw_image_rec_(dst, src, src_rec, position, tint)
+  invisible(dst)
+}
+
+#' Image Draw Image Pro
+#'
+#' Draw a part of an image defined by a rectangle into destination rectangle, with scaling and rotation, within an image.
+#'
+#' @param dst An image.
+#' @param src An image.
+#' @param src_rec A rectangle.
+#' @param dst_rec A rectangle.
+#' @param origin A numeric vector of length 2.
+#' @param rotation A number.
+#' @param tint A color.
+#'
+#' @return `dst`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @details Raylib 6.2 ignores `origin` and `rotation`. Use [image_draw_image_ex()] to draw a rotated image.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageDrawImagePro(Image * dst, Image src, Rectangle srcRec, Rectangle dstRec, Vector2 origin, float rotation, Color tint);
+#' ```
+#'
+#' @eval .family_seealso("image_draw_image_pro")
+#'
+#' @examples
+#' img <- gen_image_color(200L, 200L, "white")
+#' src <- gen_image_checked(60L, 60L, 15L, 15L, "steelblue", "gold")
+#' image_draw_image_pro(img, src, rectangle(0, 0, 30, 30), rectangle(20, 20, 160, 160), c(0, 0), 0, "white")
+#' unload_image(src)
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_draw_image_pro <- function(dst, src, src_rec, dst_rec, origin, rotation, tint) {
+  lens <- c(.struct_len(src), .struct_len(src_rec), .struct_len(dst_rec), .vec_len(origin), length(rotation), .color_len(tint))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+    src <- .struct_recycle(src, n)
+    src_rec <- .struct_recycle(src_rec, n)
+    dst_rec <- .struct_recycle(dst_rec, n)
+    origin <- .vec_recycle(origin, n, 2)
+    rotation <- rep(rotation, length.out = n)
+    tint <- .color_recycle(tint, n)
+    image_draw_image_pro_vectorized_(dst, src, src_rec, dst_rec, origin, rotation, tint)
+    return(invisible(dst))
+  }
+  if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+  if (!is_image(src)) abort(paste0('`src` must be an image, not ', friendly_typeof(src), '.'), call = NULL)
+  if (!is_rectangle(src_rec)) abort(paste0('`src_rec` must be a rectangle, not ', friendly_typeof(src_rec), '.'), call = NULL)
+  if (!is_rectangle(dst_rec)) abort(paste0('`dst_rec` must be a rectangle, not ', friendly_typeof(dst_rec), '.'), call = NULL)
+  if (!is_vector_2(origin)) abort(paste0('`origin` must be a numeric vector of length 2, not ', friendly_typeof(origin), '.'), call = NULL)
+  if (!is_float(rotation)) abort(paste0('`rotation` must be a number, not ', friendly_typeof(rotation), '.'), call = NULL)
+  if (!is_color(tint)) abort(paste0('`tint` must be a color, not ', friendly_typeof(tint), '.'), call = NULL)
+  image_draw_image_pro_(dst, src, src_rec, dst_rec, origin, rotation, tint)
+  invisible(dst)
+}
+
+#' Image Draw Text
+#'
+#' Draw text (using default font) within an image (destination).
+#'
+#' @param dst An image.
+#' @param text A string.
+#' @param pos_x An integer.
+#' @param pos_y An integer.
+#' @param font_size An integer.
+#' @param color A color.
+#'
+#' @return `dst`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageDrawText(Image * dst, const char * text, int posX, int posY, int fontSize, Color color);
+#' ```
+#'
+#' @eval .family_seealso("image_draw_text")
+#'
+#' @examplesIf has_display()
+#' img <- gen_image_color(200L, 200L, "white")
+#' with_window({
+#'   image_draw_text(img, "Hello", 20L, 80L, 40L, "tomato")
+#' })
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_draw_text <- function(dst, text, pos_x, pos_y, font_size, color) {
+  lens <- c(length(text), length(pos_x), length(pos_y), length(font_size), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+    text <- rep(text, length.out = n)
+    pos_x <- rep(pos_x, length.out = n)
+    pos_y <- rep(pos_y, length.out = n)
+    font_size <- rep(font_size, length.out = n)
+    color <- .color_recycle(color, n)
+    image_draw_text_vectorized_(dst, text, pos_x, pos_y, font_size, color)
+    return(invisible(dst))
+  }
+  if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+  if (!is_const_char_pointer(text)) abort(paste0('`text` must be a string, not ', friendly_typeof(text), '.'), call = NULL)
+  if (!is_int(pos_x)) abort(paste0('`pos_x` must be an integer, not ', friendly_typeof(pos_x), '.'), call = NULL)
+  if (!is_int(pos_y)) abort(paste0('`pos_y` must be an integer, not ', friendly_typeof(pos_y), '.'), call = NULL)
+  if (!is_int(font_size)) abort(paste0('`font_size` must be an integer, not ', friendly_typeof(font_size), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  image_draw_text_(dst, text, pos_x, pos_y, font_size, color)
+  invisible(dst)
+}
+
+#' Image Draw Text Ex
+#'
+#' Draw text (custom sprite font) within an image (destination).
+#'
+#' @param dst An image.
+#' @param font A font.
+#' @param text A string.
+#' @param position A numeric vector of length 2.
+#' @param font_size A number.
+#' @param spacing A number.
+#' @param tint A color.
+#'
+#' @return `dst`, invisibly. The image is changed in place, so the result doesn't need to be assigned. Use [image_copy()] first to keep the original.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void ImageDrawTextEx(Image * dst, Font font, const char * text, Vector2 position, float fontSize, float spacing, Color tint);
+#' ```
+#'
+#' @eval .family_seealso("image_draw_text_ex")
+#'
+#' @examplesIf has_display()
+#' img <- gen_image_color(200L, 200L, "white")
+#' with_window({
+#'   image_draw_text_ex(img, get_font_default(), "Hello", c(20, 80), 40, 4, "tomato")
+#' })
+#' img
+#' unload_image(img)
+#'
+#' @export
+image_draw_text_ex <- function(dst, font, text, position, font_size, spacing, tint) {
+  lens <- c(.struct_len(font), length(text), .vec_len(position), length(font_size), length(spacing), .color_len(tint))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+    font <- .struct_recycle(font, n)
+    text <- rep(text, length.out = n)
+    position <- .vec_recycle(position, n, 2)
+    font_size <- rep(font_size, length.out = n)
+    spacing <- rep(spacing, length.out = n)
+    tint <- .color_recycle(tint, n)
+    image_draw_text_ex_vectorized_(dst, font, text, position, font_size, spacing, tint)
+    return(invisible(dst))
+  }
+  if (!is_image(dst)) abort(paste0('`dst` must be an image, not ', friendly_typeof(dst), '.'), call = NULL)
+  if (!is_font(font)) abort(paste0('`font` must be a font, not ', friendly_typeof(font), '.'), call = NULL)
+  if (!is_const_char_pointer(text)) abort(paste0('`text` must be a string, not ', friendly_typeof(text), '.'), call = NULL)
+  if (!is_vector_2(position)) abort(paste0('`position` must be a numeric vector of length 2, not ', friendly_typeof(position), '.'), call = NULL)
+  if (!is_float(font_size)) abort(paste0('`font_size` must be a number, not ', friendly_typeof(font_size), '.'), call = NULL)
+  if (!is_float(spacing)) abort(paste0('`spacing` must be a number, not ', friendly_typeof(spacing), '.'), call = NULL)
+  if (!is_color(tint)) abort(paste0('`tint` must be a color, not ', friendly_typeof(tint), '.'), call = NULL)
+  image_draw_text_ex_(dst, font, text, position, font_size, spacing, tint)
+  invisible(dst)
 }
 
 #' Load Texture
