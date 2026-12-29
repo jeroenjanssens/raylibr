@@ -13,7 +13,7 @@ is_audio_stream_valid(stream)
 \code{TRUE} if \code{stream} is valid (buffers initialized), otherwise \code{FALSE}.
 }
 \description{
-Checks if an audio stream is valid (buffers initialized).
+Check if an audio stream is valid (buffers initialized).
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

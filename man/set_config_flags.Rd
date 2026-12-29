@@ -13,7 +13,7 @@ set_config_flags(flags)
 No return value, called for side effects.
 }
 \description{
-Setup init configuration flags (view FLAGS).
+Set init configuration flags (view FLAGS).
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

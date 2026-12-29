@@ -9,6 +9,68 @@ library(jsonlite)
 
 api <- fromJSON("data-raw/raylib_api.json")
 
+# --- Stable R arguments -------------------------------------------------------
+# Raylib sometimes renames or reorders the parameters of a function. In C that's
+# harmless or a compile error, but in R it breaks calls that name their
+# arguments, or silently changes calls that don't. So the R functions keep the
+# argument names and order they had. The C signature on the help page is
+# Raylib's own.
+
+# C function -> c(<name in Raylib> = "<name kept in R>"), both in C style
+renamed_params <- list(
+  # Raylib 6.2
+  DrawTextureRec              = c(rec = "source"),
+  DrawTexturePro              = c(srcrec = "source", dstrec = "dest"),
+  DrawTextureNPatch           = c(dstrec = "dest"),
+  SetShapesTexture            = c(rec = "source"),
+  DrawBillboardRec            = c(rec = "source"),
+  DrawBillboardPro            = c(rec = "source"),
+  DrawCylinder                = c(sides = "slices"),
+  DrawCylinderWires           = c(sides = "slices"),
+  DrawPolyLinesEx             = c(thick = "lineThick"),
+  DrawRectangleLinesEx        = c(thick = "lineThick"),
+  DrawRectangleRoundedLinesEx = c(thick = "lineThick"),
+  DrawRectangleGradientEx     = c(col1 = "topLeft", col2 = "bottomLeft",
+                                  col3 = "bottomRight", col4 = "topRight")
+)
+
+# C function -> the names of Raylib's parameters, in the order of the R arguments
+reordered_params <- list(
+  # Raylib 6.2 swapped slices and rings
+  DrawCapsule      = c("startPos", "endPos", "radius", "slices", "rings", "color"),
+  DrawCapsuleWires = c("startPos", "endPos", "radius", "slices", "rings", "color")
+)
+
+# Keep Raylib's own signature for the help pages, and the position of each of
+# its parameters among the R arguments (c_order) for the calls in C++
+api$functions$c_params <- vapply(api$functions$params, function(p) {
+  if (is.null(p) || nrow(p) == 0) "void" else paste(p$type, p$name, collapse = ", ")
+}, "")
+for (fn in names(reordered_params)) {
+  i <- match(fn, api$functions$name)
+  p <- api$functions$params[[i]]
+  order <- match(reordered_params[[fn]], p$name)
+  stopifnot(!is.na(i), identical(sort(order), seq_len(nrow(p))))
+  if (identical(order, seq_len(nrow(p)))) stop(fn, "() no longer needs to be in reordered_params")
+  p <- p[order, ]
+  p$c_order <- order(order)
+  api$functions$params[[i]] <- p
+}
+for (fn in names(renamed_params)) {
+  i <- match(fn, api$functions$name)
+  j <- match(names(renamed_params[[fn]]), api$functions$params[[i]]$name)
+  if (anyNA(c(i, j))) stop("renamed_params doesn't match the parameters of ", fn, "()")
+  api$functions$params[[i]]$name[j] <- renamed_params[[fn]]
+}
+
+# Descriptions that don't fit the R function (see returns_true_on_success)
+api$functions$description[api$functions$name == "ChangeDirectory"] <- "Change working directory"
+
+# The arguments of a call to a Raylib function, in the order of its C parameters
+in_c_order <- function(args, params) {
+  if (is.null(params$c_order)) args else args[params$c_order]
+}
+
 escape_rd <- function(x) {
   x <- gsub("[", "\\\\[", x, fixed = TRUE)
   gsub("]", "\\\\]", x, fixed = TRUE)
@@ -446,7 +508,7 @@ skip_functions <- c(
   "LoadModelAnimations", "UnloadModelAnimations",
   "UpdateModelAnimationBones",
   "ImageKernelConvolution",
-  "ImageDrawTriangleEx", "ImageDrawTriangleLines",
+  "ImageDrawTriangleGradient", "ImageDrawTriangleLines",
   "ImageDrawTriangleLinesEx", "ImageDrawTriangleFan", "ImageDrawTriangleStrip",
   "LoadWaveSamples", "UnloadWaveSamples",
   "GetWindowHandle",
@@ -643,7 +705,7 @@ needs_window <- function(cname) {
     "^GetFPS$", "^GetKeyName$",
     "^(Maximize|Minimize|Restore)Window$", "^SetWindow", "^Toggle(Fullscreen|BorderlessWindowed)$",
     "^(Show|Hide|Enable|Disable)Cursor$", "^SetMouse(Position|Cursor)$",
-    "^(Load|Unload|Update)Texture", "^(Load|Unload)RenderTexture$", "^SetTexture(Filter|Wrap)$",
+    "^(Load|Unload|Update)Texture", "^(Load|Unload)RenderTexture", "^SetTexture(Filter|Wrap)$",
     "^GenTextureMipmaps$", "^LoadImageFrom(Screen|Texture)$",
     "^(Load|Unload)Shader", "^SetShaderValue", "^GetShaderLocation",
     "^GenMesh", "^UploadMesh$", "^UnloadMesh$", "^(Load|Unload)Model", "^LoadMaterialDefault$",
@@ -667,6 +729,10 @@ post_call_cpp <- list(
 returns_allocated_string <- c(
   "LoadFileText", "TextReplaceAlloc", "TextReplaceBetweenAlloc", "TextInsertAlloc"
 )
+
+# Raylib functions that return 0 on success, but whose wrapper returns a logical.
+# ChangeDirectory() returned a bool before Raylib 6.2.
+returns_true_on_success <- c("ChangeDirectory")
 
 # Whether a function's generated example can run anywhere, including on CRAN:
 # it needs no window, has no side effects (files, audio devices, global
@@ -764,13 +830,7 @@ get_r_recycle_expr <- function(c_type, name) {
 }
 
 build_original_c_sig <- function(func_row) {
-  params <- func_row$params[[1]]
-  if (is.null(params) || nrow(params) == 0) {
-    param_str <- "void"
-  } else {
-    param_str <- paste(params$type, params$name, collapse = ", ")
-  }
-  paste0(func_row$returnType, " ", func_row$name, "(", param_str, ");")
+  paste0(func_row$returnType, " ", func_row$name, "(", func_row$c_params, ");")
 }
 
 # Families (the "See also" lists in the help pages) are the sections of the
@@ -1019,11 +1079,13 @@ generate_function_cpp <- function(func_row) {
     call_args <- param_names
     nullable <- params$name %in% null_if_empty_params[[name]]
     call_args[nullable] <- sprintf("(%s[0] ? %s : nullptr)", param_names[nullable], param_names[nullable])
-    call_str <- paste(call_args, collapse = ", ")
+    call_str <- paste(in_c_order(call_args, params), collapse = ", ")
   }
 
   allocated_string <- name %in% returns_allocated_string
   if (allocated_string) cpp_ret <- "SEXP"
+  true_on_success <- name %in% returns_true_on_success
+  if (true_on_success) cpp_ret <- "bool"
 
   lines <- c(
     "// [[Rcpp::export]]",
@@ -1037,6 +1099,8 @@ generate_function_cpp <- function(func_row) {
         "  UNPROTECT(1);",
         "  return result;"
       )
+    } else if (true_on_success) {
+      paste0("  return ", name, "(", call_str, ") == 0;")
     } else if (is.null(post_call_cpp[[name]])) {
       paste0("  return ", name, "(", call_str, ");")
     } else {
@@ -1072,7 +1136,7 @@ generate_function_cpp_vectorized <- function(func_row) {
   call_args <- sapply(seq_len(nrow(params)), function(i) {
     get_vec_index_expr(params$type[i], param_names[i])
   })
-  call_str <- paste(call_args, collapse = ", ")
+  call_str <- paste(in_c_order(call_args, params), collapse = ", ")
 
   lines <- c(
     "// [[Rcpp::export]]",

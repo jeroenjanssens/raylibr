@@ -13,7 +13,7 @@ is_mouse_button_down(button)
 \code{TRUE} if \code{button} is currently held down, otherwise \code{FALSE}.
 }
 \description{
-Check if a mouse button is being pressed.
+Check if mouse button is being pressed.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

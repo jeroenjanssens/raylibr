@@ -70,6 +70,7 @@ with_window({
 \code{\link{load_image_from_texture}()},
 \code{\link{load_image_raw}()},
 \code{\link{load_render_texture}()},
+\code{\link{load_render_texture_ex}()},
 \code{\link{load_texture}()},
 \code{\link{set_texture_filter}()},
 \code{\link{set_texture_wrap}()},

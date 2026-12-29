@@ -1,4 +1,4 @@
-# Build inst/raylib-6.0-minimal.tar.gz from the official Raylib release.
+# Build inst/raylib-6.2-minimal.tar.gz from the official Raylib release.
 #
 # Keeps src/ and LICENSE, minus the parts raylibr never compiles: window
 # backends other than GLFW (desktop) and Emscripten (webR), the RGFW
@@ -8,7 +8,7 @@
 #
 # Usage: Rscript data-raw/make_raylib_tarball.R
 
-version <- "6.0"
+version <- "6.2"
 name <- paste0("raylib-", version, "-minimal")
 url <- sprintf("https://github.com/raysan5/raylib/archive/refs/tags/%s.tar.gz", version)
 
@@ -48,7 +48,7 @@ for (p in remove) {
   unlink(path, recursive = TRUE)
 }
 
-dest <- normalizePath(file.path("inst", paste0(name, ".tar.gz")), mustWork = FALSE)
+dest <- file.path(normalizePath("inst"), paste0(name, ".tar.gz"))
 old <- setwd(tmp)
 # COPYFILE_DISABLE keeps macOS metadata files out of the archive
 Sys.setenv(COPYFILE_DISABLE = "1")

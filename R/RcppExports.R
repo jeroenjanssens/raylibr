@@ -625,6 +625,10 @@ is_file_extension_ <- function(file_name, ext) {
     .Call(`_raylibr_is_file_extension_`, file_name, ext)
 }
 
+is_file_hidden_ <- function(file_path) {
+    .Call(`_raylibr_is_file_hidden_`, file_path)
+}
+
 get_file_length_ <- function(file_name) {
     .Call(`_raylibr_get_file_length_`, file_name)
 }
@@ -671,6 +675,14 @@ change_directory_ <- function(dir_path) {
 
 is_path_file_ <- function(path) {
     .Call(`_raylibr_is_path_file_`, path)
+}
+
+is_path_directory_ <- function(path) {
+    .Call(`_raylibr_is_path_directory_`, path)
+}
+
+is_path_absolute_ <- function(path) {
+    .Call(`_raylibr_is_path_absolute_`, path)
 }
 
 is_file_name_valid_ <- function(file_name) {
@@ -2753,56 +2765,20 @@ draw_line_dashed_ <- function(start_pos, end_pos, dash_size, space_size, color) 
     invisible(.Call(`_raylibr_draw_line_dashed_`, start_pos, end_pos, dash_size, space_size, color))
 }
 
-draw_circle_ <- function(center_x, center_y, radius, color) {
-    invisible(.Call(`_raylibr_draw_circle_`, center_x, center_y, radius, color))
+draw_triangle_ <- function(v1, v2, v3, color) {
+    invisible(.Call(`_raylibr_draw_triangle_`, v1, v2, v3, color))
 }
 
-draw_circle_v_ <- function(center, radius, color) {
-    invisible(.Call(`_raylibr_draw_circle_v_`, center, radius, color))
+draw_triangle_gradient_ <- function(v1, v2, v3, c1, c2, c3) {
+    invisible(.Call(`_raylibr_draw_triangle_gradient_`, v1, v2, v3, c1, c2, c3))
 }
 
-draw_circle_gradient_ <- function(center, radius, inner, outer) {
-    invisible(.Call(`_raylibr_draw_circle_gradient_`, center, radius, inner, outer))
+draw_triangle_lines_ <- function(v1, v2, v3, color) {
+    invisible(.Call(`_raylibr_draw_triangle_lines_`, v1, v2, v3, color))
 }
 
-draw_circle_sector_ <- function(center, radius, start_angle, end_angle, segments, color) {
-    invisible(.Call(`_raylibr_draw_circle_sector_`, center, radius, start_angle, end_angle, segments, color))
-}
-
-draw_circle_sector_lines_ <- function(center, radius, start_angle, end_angle, segments, color) {
-    invisible(.Call(`_raylibr_draw_circle_sector_lines_`, center, radius, start_angle, end_angle, segments, color))
-}
-
-draw_circle_lines_ <- function(center_x, center_y, radius, color) {
-    invisible(.Call(`_raylibr_draw_circle_lines_`, center_x, center_y, radius, color))
-}
-
-draw_circle_lines_v_ <- function(center, radius, color) {
-    invisible(.Call(`_raylibr_draw_circle_lines_v_`, center, radius, color))
-}
-
-draw_ellipse_ <- function(center_x, center_y, radius_h, radius_v, color) {
-    invisible(.Call(`_raylibr_draw_ellipse_`, center_x, center_y, radius_h, radius_v, color))
-}
-
-draw_ellipse_v_ <- function(center, radius_h, radius_v, color) {
-    invisible(.Call(`_raylibr_draw_ellipse_v_`, center, radius_h, radius_v, color))
-}
-
-draw_ellipse_lines_ <- function(center_x, center_y, radius_h, radius_v, color) {
-    invisible(.Call(`_raylibr_draw_ellipse_lines_`, center_x, center_y, radius_h, radius_v, color))
-}
-
-draw_ellipse_lines_v_ <- function(center, radius_h, radius_v, color) {
-    invisible(.Call(`_raylibr_draw_ellipse_lines_v_`, center, radius_h, radius_v, color))
-}
-
-draw_ring_ <- function(center, inner_radius, outer_radius, start_angle, end_angle, segments, color) {
-    invisible(.Call(`_raylibr_draw_ring_`, center, inner_radius, outer_radius, start_angle, end_angle, segments, color))
-}
-
-draw_ring_lines_ <- function(center, inner_radius, outer_radius, start_angle, end_angle, segments, color) {
-    invisible(.Call(`_raylibr_draw_ring_lines_`, center, inner_radius, outer_radius, start_angle, end_angle, segments, color))
+draw_triangle_lines_ex_ <- function(v1, v2, v3, thick, color) {
+    invisible(.Call(`_raylibr_draw_triangle_lines_ex_`, v1, v2, v3, thick, color))
 }
 
 draw_rectangle_ <- function(pos_x, pos_y, width, height, color) {
@@ -2853,14 +2829,6 @@ draw_rectangle_rounded_lines_ex_ <- function(rec, roundness, segments, line_thic
     invisible(.Call(`_raylibr_draw_rectangle_rounded_lines_ex_`, rec, roundness, segments, line_thick, color))
 }
 
-draw_triangle_ <- function(v1, v2, v3, color) {
-    invisible(.Call(`_raylibr_draw_triangle_`, v1, v2, v3, color))
-}
-
-draw_triangle_lines_ <- function(v1, v2, v3, color) {
-    invisible(.Call(`_raylibr_draw_triangle_lines_`, v1, v2, v3, color))
-}
-
 draw_poly_ <- function(center, sides, radius, rotation, color) {
     invisible(.Call(`_raylibr_draw_poly_`, center, sides, radius, rotation, color))
 }
@@ -2871,6 +2839,74 @@ draw_poly_lines_ <- function(center, sides, radius, rotation, color) {
 
 draw_poly_lines_ex_ <- function(center, sides, radius, rotation, line_thick, color) {
     invisible(.Call(`_raylibr_draw_poly_lines_ex_`, center, sides, radius, rotation, line_thick, color))
+}
+
+draw_circle_ <- function(center_x, center_y, radius, color) {
+    invisible(.Call(`_raylibr_draw_circle_`, center_x, center_y, radius, color))
+}
+
+draw_circle_v_ <- function(center, radius, color) {
+    invisible(.Call(`_raylibr_draw_circle_v_`, center, radius, color))
+}
+
+draw_circle_gradient_ <- function(center, radius, inner, outer) {
+    invisible(.Call(`_raylibr_draw_circle_gradient_`, center, radius, inner, outer))
+}
+
+draw_circle_sector_ <- function(center, radius, start_angle, end_angle, segments, color) {
+    invisible(.Call(`_raylibr_draw_circle_sector_`, center, radius, start_angle, end_angle, segments, color))
+}
+
+draw_circle_sector_lines_ <- function(center, radius, start_angle, end_angle, segments, color) {
+    invisible(.Call(`_raylibr_draw_circle_sector_lines_`, center, radius, start_angle, end_angle, segments, color))
+}
+
+draw_circle_sector_lines_ex_ <- function(center, radius, start_angle, end_angle, segments, thick, color) {
+    invisible(.Call(`_raylibr_draw_circle_sector_lines_ex_`, center, radius, start_angle, end_angle, segments, thick, color))
+}
+
+draw_circle_lines_ <- function(center_x, center_y, radius, color) {
+    invisible(.Call(`_raylibr_draw_circle_lines_`, center_x, center_y, radius, color))
+}
+
+draw_circle_lines_v_ <- function(center, radius, color) {
+    invisible(.Call(`_raylibr_draw_circle_lines_v_`, center, radius, color))
+}
+
+draw_circle_lines_ex_ <- function(center, radius, thick, color) {
+    invisible(.Call(`_raylibr_draw_circle_lines_ex_`, center, radius, thick, color))
+}
+
+draw_ellipse_ <- function(center_x, center_y, radius_h, radius_v, color) {
+    invisible(.Call(`_raylibr_draw_ellipse_`, center_x, center_y, radius_h, radius_v, color))
+}
+
+draw_ellipse_v_ <- function(center, radius_h, radius_v, color) {
+    invisible(.Call(`_raylibr_draw_ellipse_v_`, center, radius_h, radius_v, color))
+}
+
+draw_ellipse_lines_ <- function(center_x, center_y, radius_h, radius_v, color) {
+    invisible(.Call(`_raylibr_draw_ellipse_lines_`, center_x, center_y, radius_h, radius_v, color))
+}
+
+draw_ellipse_lines_v_ <- function(center, radius_h, radius_v, color) {
+    invisible(.Call(`_raylibr_draw_ellipse_lines_v_`, center, radius_h, radius_v, color))
+}
+
+draw_ellipse_lines_ex_ <- function(center, radius_h, radius_v, thick, color) {
+    invisible(.Call(`_raylibr_draw_ellipse_lines_ex_`, center, radius_h, radius_v, thick, color))
+}
+
+draw_ring_ <- function(center, inner_radius, outer_radius, start_angle, end_angle, segments, color) {
+    invisible(.Call(`_raylibr_draw_ring_`, center, inner_radius, outer_radius, start_angle, end_angle, segments, color))
+}
+
+draw_ring_lines_ <- function(center, inner_radius, outer_radius, start_angle, end_angle, segments, color) {
+    invisible(.Call(`_raylibr_draw_ring_lines_`, center, inner_radius, outer_radius, start_angle, end_angle, segments, color))
+}
+
+draw_ring_lines_ex_ <- function(center, inner_radius, outer_radius, start_angle, end_angle, segments, thick, color) {
+    invisible(.Call(`_raylibr_draw_ring_lines_ex_`, center, inner_radius, outer_radius, start_angle, end_angle, segments, thick, color))
 }
 
 draw_spline_segment_linear_ <- function(p1, p2, thick, color) {
@@ -2905,8 +2941,8 @@ get_spline_point_catmull_rom_ <- function(p1, p2, p3, p4, t) {
     .Call(`_raylibr_get_spline_point_catmull_rom_`, p1, p2, p3, p4, t)
 }
 
-get_spline_point_bezier_quad_ <- function(p1, c2, p3, t) {
-    .Call(`_raylibr_get_spline_point_bezier_quad_`, p1, c2, p3, t)
+get_spline_point_bezier_quadratic_ <- function(p1, c2, p3, t) {
+    .Call(`_raylibr_get_spline_point_bezier_quadratic_`, p1, c2, p3, t)
 }
 
 get_spline_point_bezier_cubic_ <- function(p1, c2, c3, p4, t) {
@@ -3001,56 +3037,20 @@ draw_line_dashed_vectorized_ <- function(start_pos, end_pos, dash_size, space_si
     invisible(.Call(`_raylibr_draw_line_dashed_vectorized_`, start_pos, end_pos, dash_size, space_size, color))
 }
 
-draw_circle_vectorized_ <- function(center_x, center_y, radius, color) {
-    invisible(.Call(`_raylibr_draw_circle_vectorized_`, center_x, center_y, radius, color))
+draw_triangle_vectorized_ <- function(v1, v2, v3, color) {
+    invisible(.Call(`_raylibr_draw_triangle_vectorized_`, v1, v2, v3, color))
 }
 
-draw_circle_v_vectorized_ <- function(center, radius, color) {
-    invisible(.Call(`_raylibr_draw_circle_v_vectorized_`, center, radius, color))
+draw_triangle_gradient_vectorized_ <- function(v1, v2, v3, c1, c2, c3) {
+    invisible(.Call(`_raylibr_draw_triangle_gradient_vectorized_`, v1, v2, v3, c1, c2, c3))
 }
 
-draw_circle_gradient_vectorized_ <- function(center, radius, inner, outer) {
-    invisible(.Call(`_raylibr_draw_circle_gradient_vectorized_`, center, radius, inner, outer))
+draw_triangle_lines_vectorized_ <- function(v1, v2, v3, color) {
+    invisible(.Call(`_raylibr_draw_triangle_lines_vectorized_`, v1, v2, v3, color))
 }
 
-draw_circle_sector_vectorized_ <- function(center, radius, start_angle, end_angle, segments, color) {
-    invisible(.Call(`_raylibr_draw_circle_sector_vectorized_`, center, radius, start_angle, end_angle, segments, color))
-}
-
-draw_circle_sector_lines_vectorized_ <- function(center, radius, start_angle, end_angle, segments, color) {
-    invisible(.Call(`_raylibr_draw_circle_sector_lines_vectorized_`, center, radius, start_angle, end_angle, segments, color))
-}
-
-draw_circle_lines_vectorized_ <- function(center_x, center_y, radius, color) {
-    invisible(.Call(`_raylibr_draw_circle_lines_vectorized_`, center_x, center_y, radius, color))
-}
-
-draw_circle_lines_v_vectorized_ <- function(center, radius, color) {
-    invisible(.Call(`_raylibr_draw_circle_lines_v_vectorized_`, center, radius, color))
-}
-
-draw_ellipse_vectorized_ <- function(center_x, center_y, radius_h, radius_v, color) {
-    invisible(.Call(`_raylibr_draw_ellipse_vectorized_`, center_x, center_y, radius_h, radius_v, color))
-}
-
-draw_ellipse_v_vectorized_ <- function(center, radius_h, radius_v, color) {
-    invisible(.Call(`_raylibr_draw_ellipse_v_vectorized_`, center, radius_h, radius_v, color))
-}
-
-draw_ellipse_lines_vectorized_ <- function(center_x, center_y, radius_h, radius_v, color) {
-    invisible(.Call(`_raylibr_draw_ellipse_lines_vectorized_`, center_x, center_y, radius_h, radius_v, color))
-}
-
-draw_ellipse_lines_v_vectorized_ <- function(center, radius_h, radius_v, color) {
-    invisible(.Call(`_raylibr_draw_ellipse_lines_v_vectorized_`, center, radius_h, radius_v, color))
-}
-
-draw_ring_vectorized_ <- function(center, inner_radius, outer_radius, start_angle, end_angle, segments, color) {
-    invisible(.Call(`_raylibr_draw_ring_vectorized_`, center, inner_radius, outer_radius, start_angle, end_angle, segments, color))
-}
-
-draw_ring_lines_vectorized_ <- function(center, inner_radius, outer_radius, start_angle, end_angle, segments, color) {
-    invisible(.Call(`_raylibr_draw_ring_lines_vectorized_`, center, inner_radius, outer_radius, start_angle, end_angle, segments, color))
+draw_triangle_lines_ex_vectorized_ <- function(v1, v2, v3, thick, color) {
+    invisible(.Call(`_raylibr_draw_triangle_lines_ex_vectorized_`, v1, v2, v3, thick, color))
 }
 
 draw_rectangle_vectorized_ <- function(pos_x, pos_y, width, height, color) {
@@ -3101,14 +3101,6 @@ draw_rectangle_rounded_lines_ex_vectorized_ <- function(rec, roundness, segments
     invisible(.Call(`_raylibr_draw_rectangle_rounded_lines_ex_vectorized_`, rec, roundness, segments, line_thick, color))
 }
 
-draw_triangle_vectorized_ <- function(v1, v2, v3, color) {
-    invisible(.Call(`_raylibr_draw_triangle_vectorized_`, v1, v2, v3, color))
-}
-
-draw_triangle_lines_vectorized_ <- function(v1, v2, v3, color) {
-    invisible(.Call(`_raylibr_draw_triangle_lines_vectorized_`, v1, v2, v3, color))
-}
-
 draw_poly_vectorized_ <- function(center, sides, radius, rotation, color) {
     invisible(.Call(`_raylibr_draw_poly_vectorized_`, center, sides, radius, rotation, color))
 }
@@ -3119,6 +3111,74 @@ draw_poly_lines_vectorized_ <- function(center, sides, radius, rotation, color) 
 
 draw_poly_lines_ex_vectorized_ <- function(center, sides, radius, rotation, line_thick, color) {
     invisible(.Call(`_raylibr_draw_poly_lines_ex_vectorized_`, center, sides, radius, rotation, line_thick, color))
+}
+
+draw_circle_vectorized_ <- function(center_x, center_y, radius, color) {
+    invisible(.Call(`_raylibr_draw_circle_vectorized_`, center_x, center_y, radius, color))
+}
+
+draw_circle_v_vectorized_ <- function(center, radius, color) {
+    invisible(.Call(`_raylibr_draw_circle_v_vectorized_`, center, radius, color))
+}
+
+draw_circle_gradient_vectorized_ <- function(center, radius, inner, outer) {
+    invisible(.Call(`_raylibr_draw_circle_gradient_vectorized_`, center, radius, inner, outer))
+}
+
+draw_circle_sector_vectorized_ <- function(center, radius, start_angle, end_angle, segments, color) {
+    invisible(.Call(`_raylibr_draw_circle_sector_vectorized_`, center, radius, start_angle, end_angle, segments, color))
+}
+
+draw_circle_sector_lines_vectorized_ <- function(center, radius, start_angle, end_angle, segments, color) {
+    invisible(.Call(`_raylibr_draw_circle_sector_lines_vectorized_`, center, radius, start_angle, end_angle, segments, color))
+}
+
+draw_circle_sector_lines_ex_vectorized_ <- function(center, radius, start_angle, end_angle, segments, thick, color) {
+    invisible(.Call(`_raylibr_draw_circle_sector_lines_ex_vectorized_`, center, radius, start_angle, end_angle, segments, thick, color))
+}
+
+draw_circle_lines_vectorized_ <- function(center_x, center_y, radius, color) {
+    invisible(.Call(`_raylibr_draw_circle_lines_vectorized_`, center_x, center_y, radius, color))
+}
+
+draw_circle_lines_v_vectorized_ <- function(center, radius, color) {
+    invisible(.Call(`_raylibr_draw_circle_lines_v_vectorized_`, center, radius, color))
+}
+
+draw_circle_lines_ex_vectorized_ <- function(center, radius, thick, color) {
+    invisible(.Call(`_raylibr_draw_circle_lines_ex_vectorized_`, center, radius, thick, color))
+}
+
+draw_ellipse_vectorized_ <- function(center_x, center_y, radius_h, radius_v, color) {
+    invisible(.Call(`_raylibr_draw_ellipse_vectorized_`, center_x, center_y, radius_h, radius_v, color))
+}
+
+draw_ellipse_v_vectorized_ <- function(center, radius_h, radius_v, color) {
+    invisible(.Call(`_raylibr_draw_ellipse_v_vectorized_`, center, radius_h, radius_v, color))
+}
+
+draw_ellipse_lines_vectorized_ <- function(center_x, center_y, radius_h, radius_v, color) {
+    invisible(.Call(`_raylibr_draw_ellipse_lines_vectorized_`, center_x, center_y, radius_h, radius_v, color))
+}
+
+draw_ellipse_lines_v_vectorized_ <- function(center, radius_h, radius_v, color) {
+    invisible(.Call(`_raylibr_draw_ellipse_lines_v_vectorized_`, center, radius_h, radius_v, color))
+}
+
+draw_ellipse_lines_ex_vectorized_ <- function(center, radius_h, radius_v, thick, color) {
+    invisible(.Call(`_raylibr_draw_ellipse_lines_ex_vectorized_`, center, radius_h, radius_v, thick, color))
+}
+
+draw_ring_vectorized_ <- function(center, inner_radius, outer_radius, start_angle, end_angle, segments, color) {
+    invisible(.Call(`_raylibr_draw_ring_vectorized_`, center, inner_radius, outer_radius, start_angle, end_angle, segments, color))
+}
+
+draw_ring_lines_vectorized_ <- function(center, inner_radius, outer_radius, start_angle, end_angle, segments, color) {
+    invisible(.Call(`_raylibr_draw_ring_lines_vectorized_`, center, inner_radius, outer_radius, start_angle, end_angle, segments, color))
+}
+
+draw_ring_lines_ex_vectorized_ <- function(center, inner_radius, outer_radius, start_angle, end_angle, segments, thick, color) {
+    invisible(.Call(`_raylibr_draw_ring_lines_ex_vectorized_`, center, inner_radius, outer_radius, start_angle, end_angle, segments, thick, color))
 }
 
 draw_spline_segment_linear_vectorized_ <- function(p1, p2, thick, color) {
@@ -3915,6 +3975,10 @@ load_texture_from_image_ <- function(image) {
 
 load_render_texture_ <- function(width, height) {
     .Call(`_raylibr_load_render_texture_`, width, height)
+}
+
+load_render_texture_ex_ <- function(width, height, format) {
+    .Call(`_raylibr_load_render_texture_ex_`, width, height, format)
 }
 
 is_texture_valid_ <- function(texture) {

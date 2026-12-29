@@ -13,7 +13,7 @@ is_mouse_button_up(button)
 \code{TRUE} if \code{button} is not currently being pressed, otherwise \code{FALSE}.
 }
 \description{
-Check if a mouse button is NOT being pressed.
+Check if mouse button is NOT being pressed.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

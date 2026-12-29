@@ -21,9 +21,9 @@ mkdir -p "$BUILD_DIR/inst-include"
 
 echo "=== Building Raylib (PLATFORM_WEB_EMSCRIPTEN) ==="
 cd "$BUILD_DIR"
-rm -rf raylib-6.0-minimal
-tar -xf "$RAYLIBR_DIR/inst/raylib-6.0-minimal.tar.gz"
-cd raylib-6.0-minimal/src
+rm -rf raylib-6.2-minimal
+tar -xf "$RAYLIBR_DIR/inst/raylib-6.2-minimal.tar.gz"
+cd raylib-6.2-minimal/src
 
 # Add -fPIC for SIDE_MODULE compatibility
 sed -i.bak 's/^CFLAGS = -Wall/CFLAGS = -Wall -fPIC/' Makefile
@@ -49,7 +49,7 @@ emar rcs "$BUILD_DIR/libraylib.web.a" rcore.o rshapes.o rtextures.o rtext.o rmod
 
 # Copy headers
 for h in raylib.h raymath.h rlgl.h rcamera.h; do
-    cp "$BUILD_DIR/raylib-6.0-minimal/src/$h" "$BUILD_DIR/inst-include/"
+    cp "$BUILD_DIR/raylib-6.2-minimal/src/$h" "$BUILD_DIR/inst-include/"
 done
 cp "$RAYLIBR_DIR/inst/raygui.h" "$BUILD_DIR/inst-include/"
 

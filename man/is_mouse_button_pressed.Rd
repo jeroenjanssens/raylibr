@@ -13,7 +13,7 @@ is_mouse_button_pressed(button)
 \code{TRUE} if \code{button} was pressed this frame (transition from up to down), otherwise \code{FALSE}.
 }
 \description{
-Check if a mouse button has been pressed once.
+Check if mouse button has been pressed once.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

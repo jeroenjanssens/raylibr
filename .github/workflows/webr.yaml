@@ -9,7 +9,7 @@ on:
       - 'DESCRIPTION'
       - 'NAMESPACE'
       - 'inst/wasm/**'
-      - 'inst/raylib-6.0-minimal.tar.gz'
+      - 'inst/raylib-6.2-minimal.tar.gz'
       - 'inst/raygui.h'
   workflow_dispatch:
 

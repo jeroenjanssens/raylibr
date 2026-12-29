@@ -21,7 +21,7 @@ draw_texture_ex(texture, position, rotation, scale, tint)
 No return value, called for the side effect of drawing.
 }
 \description{
-Draw a Texture2D with extended parameters.
+Draw a Texture2D with rotation and scale.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:
@@ -77,6 +77,7 @@ with_window({
 \code{\link{load_image_from_texture}()},
 \code{\link{load_image_raw}()},
 \code{\link{load_render_texture}()},
+\code{\link{load_render_texture_ex}()},
 \code{\link{load_texture}()},
 \code{\link{load_texture_from_image}()},
 \code{\link{set_texture_filter}()},

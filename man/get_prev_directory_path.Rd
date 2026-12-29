@@ -13,7 +13,7 @@ get_prev_directory_path(dir_path)
 A single string: the parent directory of \code{dir_path} (uses a static string; value is overwritten by the next call).
 }
 \description{
-Get previous directory path for a given path (uses static string).
+Get previous directory path for a provided path (uses static string).
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:
@@ -48,7 +48,10 @@ get_prev_directory_path("/usr/local/bin")
 \code{\link{get_working_directory}()},
 \code{\link{is_file_dropped}()},
 \code{\link{is_file_extension}()},
+\code{\link{is_file_hidden}()},
 \code{\link{is_file_name_valid}()},
+\code{\link{is_path_absolute}()},
+\code{\link{is_path_directory}()},
 \code{\link{is_path_file}()},
 \code{\link{load_file_text}()},
 \code{\link{make_directory}()},

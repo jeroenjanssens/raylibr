@@ -584,6 +584,11 @@ bool is_file_extension_(const char * file_name, const char * ext) {
 }
 
 // [[Rcpp::export]]
+bool is_file_hidden_(const char * file_path) {
+  return IsFileHidden(file_path);
+}
+
+// [[Rcpp::export]]
 int get_file_length_(const char * file_name) {
   return GetFileLength(file_name);
 }
@@ -635,12 +640,22 @@ int make_directory_(const char * dir_path) {
 
 // [[Rcpp::export]]
 bool change_directory_(const char * dir_path) {
-  return ChangeDirectory(dir_path);
+  return ChangeDirectory(dir_path) == 0;
 }
 
 // [[Rcpp::export]]
 bool is_path_file_(const char * path) {
   return IsPathFile(path);
+}
+
+// [[Rcpp::export]]
+bool is_path_directory_(const char * path) {
+  return IsPathDirectory(path);
+}
+
+// [[Rcpp::export]]
+bool is_path_absolute_(const char * path) {
+  return IsPathAbsolute(path);
 }
 
 // [[Rcpp::export]]

@@ -17,7 +17,8 @@ test_that("newly auto-generated raylib functions exist", {
     # Spline points
     "get_spline_point_linear", "get_spline_point_basis",
     "get_spline_point_catmull_rom",
-    "get_spline_point_bezier_quad", "get_spline_point_bezier_cubic",
+    "get_spline_point_bezier_quad", "get_spline_point_bezier_quadratic",
+    "get_spline_point_bezier_cubic",
     # Collision
     "check_collision_circle_line",
     # Image

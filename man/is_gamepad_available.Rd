@@ -13,7 +13,7 @@ is_gamepad_available(gamepad)
 \code{TRUE} if \code{gamepad} is currently connected and available, otherwise \code{FALSE}.
 }
 \description{
-Check if a gamepad is available.
+Check if gamepad is available.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

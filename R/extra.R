@@ -96,7 +96,7 @@ load_font_ex <- function(file_name, font_size) {
 #' Get the version of the Raylib library that is being used.
 #'
 #' @return A single string: the version of the bundled raylib library, e.g.
-#'   `"6.0"`.
+#'   `"6.2"`.
 #'
 #' @examples
 #' raylib_version()
@@ -1857,6 +1857,32 @@ export_html <- function(script, output = NULL, title = NULL,
   message("Serve with a local web server. A 'repo/' subdirectory with the ",
           "raylibr webR package is required.")
   invisible(output)
+}
+
+#' Get Spline Point Bezier Quad (deprecated)
+#'
+#' Raylib 6.2 renamed this function. Use
+#' [get_spline_point_bezier_quadratic()] instead, which takes the same
+#' arguments.
+#'
+#' @param p1 A numeric vector of length 2: the start point.
+#' @param c2 A numeric vector of length 2: the control point.
+#' @param p3 A numeric vector of length 2: the end point.
+#' @param t A number from 0 to 1: the position on the curve.
+#'
+#' @return A numeric vector of length 2 (x, y): the point on the quadratic
+#'   Bezier curve at parameter `t`.
+#'
+#' @eval .family_seealso("get_spline_point_bezier_quad")
+#'
+#' @examples
+#' # Instead of get_spline_point_bezier_quad():
+#' get_spline_point_bezier_quadratic(c(0, 0), c(50, 100), c(100, 0), 0.5)
+#'
+#' @export
+get_spline_point_bezier_quad <- function(p1, c2, p3, t) {
+  .Deprecated("get_spline_point_bezier_quadratic")
+  get_spline_point_bezier_quadratic(p1, c2, p3, t)
 }
 
 abort <- function(message, call = NULL) {

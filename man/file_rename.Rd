@@ -15,7 +15,7 @@ file_rename(file_name, file_rename)
 A single integer: 0 on success, -1 if the file does not exist, or the value returned by the system rename() call on failure.
 }
 \description{
-Rename file (if exists).
+Rename file (if exists), returns 0 on success.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:
@@ -55,7 +55,10 @@ unlink(new)
 \code{\link{get_working_directory}()},
 \code{\link{is_file_dropped}()},
 \code{\link{is_file_extension}()},
+\code{\link{is_file_hidden}()},
 \code{\link{is_file_name_valid}()},
+\code{\link{is_path_absolute}()},
+\code{\link{is_path_directory}()},
 \code{\link{is_path_file}()},
 \code{\link{load_file_text}()},
 \code{\link{make_directory}()},

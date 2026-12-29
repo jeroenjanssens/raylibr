@@ -8,7 +8,7 @@ raylib_version()
 }
 \value{
 A single string: the version of the bundled raylib library, e.g.
-\code{"6.0"}.
+\code{"6.2"}.
 }
 \description{
 Get the version of the Raylib library that is being used.

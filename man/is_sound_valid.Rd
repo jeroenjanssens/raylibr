@@ -13,7 +13,7 @@ is_sound_valid(sound)
 \code{TRUE} if \code{sound} has data loaded and buffers initialized, otherwise \code{FALSE}.
 }
 \description{
-Checks if a sound is valid (data loaded and buffers initialized).
+Check if sound is valid (data loaded and buffers initialized).
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

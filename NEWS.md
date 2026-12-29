@@ -1,3 +1,26 @@
+# raylibr (development version)
+
+* raylibr now bundles Raylib 6.2 (it was 6.0).
+
+* New functions from Raylib 6.2: `draw_circle_lines_ex()`,
+  `draw_circle_sector_lines_ex()`, `draw_ellipse_lines_ex()`,
+  `draw_ring_lines_ex()` and `draw_triangle_lines_ex()` draw outlines with a
+  given thickness, `draw_triangle_gradient()` draws a triangle with a color
+  per corner, `load_render_texture_ex()` loads a render texture with a given
+  pixel format, and `is_file_hidden()`, `is_path_absolute()` and
+  `is_path_directory()` test paths.
+
+* `get_spline_point_bezier_quad()` is deprecated, because Raylib renamed it.
+  Use `get_spline_point_bezier_quadratic()` instead.
+
+* `draw_rectangle_rounded_lines_ex()` now draws the outline inside the
+  rectangle, like `draw_rectangle_lines_ex()`. It used to draw it around the
+  rectangle. Use a negative `line_thick` for that.
+
+* Raylib 6.2 renamed or reordered the parameters of some functions, such as
+  `draw_texture_pro()` and `draw_capsule()`. In raylibr, their arguments keep
+  the same names and order, so existing code doesn't need to change.
+
 # raylibr 6.0.8
 
 * The package's compiled routines can now only be called through their

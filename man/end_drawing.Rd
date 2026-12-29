@@ -10,7 +10,7 @@ end_drawing()
 No return value, called for side effects.
 }
 \description{
-End canvas drawing and swap buffers (double buffering).
+End canvas (framebuffer) drawing and swap buffers (double buffering).
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

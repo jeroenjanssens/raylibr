@@ -13,7 +13,7 @@ update_music_stream(music)
 No return value, called for side effects.
 }
 \description{
-Updates buffers for music streaming.
+Update buffers for music streaming.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

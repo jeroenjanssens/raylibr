@@ -13,7 +13,7 @@ is_key_pressed_repeat(key)
 \code{TRUE} if \code{key} was pressed or is being held long enough to auto-repeat this frame, otherwise \code{FALSE}.
 }
 \description{
-Check if a key has been pressed again.
+Check if key has been pressed again.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

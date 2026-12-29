@@ -13,7 +13,7 @@ is_font_valid(font)
 \code{TRUE} if \code{font} has glyph data loaded (note: the GPU texture is not checked), otherwise \code{FALSE}.
 }
 \description{
-Check if a font is valid (font data loaded, WARNING: GPU texture not checked).
+Check if font is valid (font data loaded, WARNING: GPU texture not checked).
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

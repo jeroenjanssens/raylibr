@@ -13,7 +13,7 @@ is_key_released(key)
 \code{TRUE} if \code{key} was released this frame (transition from down to up), otherwise \code{FALSE}.
 }
 \description{
-Check if a key has been released once.
+Check if key has been released once.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

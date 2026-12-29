@@ -2,7 +2,7 @@
 
 ## Project overview
 
-`raylibr` is an R package that wraps Raylib 6.0 via Rcpp. Most of the C++ and R code is auto-generated from `data-raw/raylib_api.json` by `data-raw/generate.R`.
+`raylibr` is an R package that wraps Raylib 6.2 via Rcpp. Most of the C++ and R code is auto-generated from `data-raw/raylib_api.json` by `data-raw/generate.R`.
 
 ## Code generation
 
@@ -19,6 +19,8 @@ Generated files (do not edit by hand):
 - `R/functions.R`, `R/enums.R`, per-struct R files
 - `R/families.R` — the "See also" lists, one per section of the reference index in `_pkgdown.yml` (shown in HTML and text help, not in the PDF manual)
 - `inst/include/raylibr_types.h`
+
+When a new Raylib version renames or reorders parameters, the R functions keep their argument names and order: add the function to `renamed_params` or `reordered_params` in `data-raw/generate.R`.
 
 Inputs of the generator besides the API JSON files:
 - `data-raw/examples/<name>.R` — the example of each generated function that can't be generated (most of them). The first line can be `# examplesIf: <condition>` (usually `has_display()`, for examples that open a window or audio device) or `# same as: <other name>`. Generation stops if a function has no runnable example or a file matches no function. `Rscript data-raw/check_examples.R [names]` runs them one by one with `RAYLIBR_GL=true` and reports failures and leftovers (open windows, files written, changed state); R CMD check runs them all in one session.
@@ -37,7 +39,7 @@ Hand-maintained files:
 
 ## Building
 
-The package bundles Raylib source in `inst/raylib-6.0-minimal.tar.gz`. It's extracted and compiled during `R CMD INSTALL`. If you get stale build artifacts, delete `src/raylib_built` and reinstall.
+The package bundles Raylib source in `inst/raylib-6.2-minimal.tar.gz`. It's extracted and compiled during `R CMD INSTALL`. If you get stale build artifacts, delete `src/raylib_built` and reinstall.
 
 ## Testing
 

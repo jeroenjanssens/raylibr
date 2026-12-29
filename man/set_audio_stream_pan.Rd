@@ -15,7 +15,7 @@ set_audio_stream_pan(stream, pan)
 No return value, called for side effects.
 }
 \description{
-Set pan for audio stream (-1.0 to 1.0 range, 0.0 is centered).
+Set pan for audio stream (-1.0 left, 0.0 center, 1.0 right).
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

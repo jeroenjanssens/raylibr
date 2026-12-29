@@ -147,6 +147,12 @@ RenderTexture2D load_render_texture_(int width, int height) {
 }
 
 // [[Rcpp::export]]
+RenderTexture2D load_render_texture_ex_(int width, int height, int format) {
+  raylibr_require_window("load_render_texture_ex");
+  return LoadRenderTextureEx(width, height, format);
+}
+
+// [[Rcpp::export]]
 bool is_texture_valid_(Texture2D texture) {
   return IsTextureValid(texture);
 }

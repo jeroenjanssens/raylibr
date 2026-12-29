@@ -13,7 +13,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 BUILD_DIR="/tmp/raylibr-wasm-build"
 OUT_DIR="${SCRIPT_DIR}/../../docs/wasm"
-RAYLIB_TAR="${SCRIPT_DIR}/../raylib-6.0-minimal.tar.gz"
+RAYLIB_TAR="${SCRIPT_DIR}/../raylib-6.2-minimal.tar.gz"
 
 # Check emcc
 command -v emcc >/dev/null 2>&1 || { echo "emcc not found. Run: source ~/emsdk/emsdk_env.sh"; exit 1; }
@@ -22,10 +22,10 @@ command -v emcc >/dev/null 2>&1 || { echo "emcc not found. Run: source ~/emsdk/e
 rm -rf "$BUILD_DIR"
 mkdir -p "$BUILD_DIR"
 tar xf "$RAYLIB_TAR" -C "$BUILD_DIR"
-(cd "$BUILD_DIR/raylib-6.0-minimal/src" && make PLATFORM=PLATFORM_WEB -j$(sysctl -n hw.ncpu 2>/dev/null || nproc) 2>&1 | tail -1)
+(cd "$BUILD_DIR/raylib-6.2-minimal/src" && make PLATFORM=PLATFORM_WEB -j$(sysctl -n hw.ncpu 2>/dev/null || nproc) 2>&1 | tail -1)
 
-RAYLIB_LIB="$BUILD_DIR/raylib-6.0-minimal/src/libraylib.web.a"
-RAYLIB_INC="$BUILD_DIR/raylib-6.0-minimal/src"
+RAYLIB_LIB="$BUILD_DIR/raylib-6.2-minimal/src/libraylib.web.a"
+RAYLIB_INC="$BUILD_DIR/raylib-6.2-minimal/src"
 
 # Compile demos
 mkdir -p "$OUT_DIR"

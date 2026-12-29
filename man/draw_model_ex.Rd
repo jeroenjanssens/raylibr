@@ -23,7 +23,7 @@ draw_model_ex(model, position, rotation_axis, rotation_angle, scale, tint)
 No return value, called for the side effect of drawing.
 }
 \description{
-Draw a model with extended parameters.
+Draw a model with custom transform.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

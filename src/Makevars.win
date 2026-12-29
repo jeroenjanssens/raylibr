@@ -1,6 +1,6 @@
 .PHONY: all cleanray
 
-RAYLIB_SRC = raylib-6.0-minimal
+RAYLIB_SRC = raylib-6.2-minimal
 
 # Build Raylib with R's compiler and flags (appended to Raylib's own via CUSTOM_CFLAGS)
 RAYLIB_MAKE_ARGS = PLATFORM=PLATFORM_DESKTOP CC="$(CC)" AR="$(AR)" CUSTOM_CFLAGS="$(CFLAGS) $(CPICFLAGS)"

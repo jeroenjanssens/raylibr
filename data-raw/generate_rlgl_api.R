@@ -2,10 +2,10 @@
 # Parse rlgl.h to produce rlgl_api.json with the same schema as raylib_api.json.
 # Usage: Rscript data-raw/generate_rlgl_api.R
 
-rlgl_h <- "inst/raylib-6.0-minimal/src/rlgl.h"
+rlgl_h <- "inst/raylib-6.2-minimal/src/rlgl.h"
 if (!file.exists(rlgl_h)) {
   message("Extracting raylib tarball to get rlgl.h...")
-  system2("tar", c("-xf", "inst/raylib-6.0-minimal.tar.gz", "-C", "inst"))
+  system2("tar", c("-xf", "inst/raylib-6.2-minimal.tar.gz", "-C", "inst"))
 }
 stopifnot(file.exists(rlgl_h))
 

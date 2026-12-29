@@ -24,7 +24,7 @@ Draw a part of a texture defined by a rectangle.
 \note{
 This function has been auto-generated from the following Raylib function definition:
 
-\if{html}{\out{<div class="sourceCode">}}\preformatted{void DrawTextureRec(Texture2D texture, Rectangle source, Vector2 position, Color tint);
+\if{html}{\out{<div class="sourceCode">}}\preformatted{void DrawTextureRec(Texture2D texture, Rectangle rec, Vector2 position, Color tint);
 }\if{html}{\out{</div>}}
 }
 \examples{
@@ -76,6 +76,7 @@ with_window({
 \code{\link{load_image_from_texture}()},
 \code{\link{load_image_raw}()},
 \code{\link{load_render_texture}()},
+\code{\link{load_render_texture_ex}()},
 \code{\link{load_texture}()},
 \code{\link{load_texture_from_image}()},
 \code{\link{set_texture_filter}()},

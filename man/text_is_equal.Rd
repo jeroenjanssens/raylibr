@@ -15,7 +15,7 @@ text_is_equal(text1, text2)
 \code{TRUE} if \code{text1} and \code{text2} are identical (case-sensitive), otherwise \code{FALSE}.
 }
 \description{
-Check if two text string are equal.
+Check if two text strings are equal.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

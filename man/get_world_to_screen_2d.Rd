@@ -15,7 +15,7 @@ get_world_to_screen_2d(position, camera)
 A numeric vector of length 2 (x, y): the screen-space position corresponding to the 2D camera world-space position \code{position}.
 }
 \description{
-Get the screen space position for a 2d camera world space position.
+Get screen space position for a 2d camera world space position.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

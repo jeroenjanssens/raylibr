@@ -13,7 +13,7 @@ is_mouse_button_released(button)
 \code{TRUE} if \code{button} was released this frame (transition from down to up), otherwise \code{FALSE}.
 }
 \description{
-Check if a mouse button has been released once.
+Check if mouse button has been released once.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

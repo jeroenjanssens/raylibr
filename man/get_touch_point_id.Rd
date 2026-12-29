@@ -13,7 +13,7 @@ get_touch_point_id(index)
 A single integer: the identifier of the touch point at \code{index}.
 }
 \description{
-Get touch point identifier for given index.
+Get touch point identifier for provided index.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

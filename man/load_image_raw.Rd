@@ -73,6 +73,7 @@ unload_image(img)
 \code{\link{load_image_from_screen}()},
 \code{\link{load_image_from_texture}()},
 \code{\link{load_render_texture}()},
+\code{\link{load_render_texture_ex}()},
 \code{\link{load_texture}()},
 \code{\link{load_texture_from_image}()},
 \code{\link{set_texture_filter}()},

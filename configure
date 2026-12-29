@@ -35,7 +35,7 @@ case "$UNAME" in
     SYS_LIBS="-lGL -lm -lpthread -ldl -lrt -lX11"
     ;;
   Darwin)
-    SYS_LIBS="-framework OpenGL -framework Cocoa -framework IOKit -framework CoreFoundation -framework CoreGraphics"
+    SYS_LIBS="-framework OpenGL -framework Cocoa -framework IOKit -framework CoreFoundation -framework CoreGraphics -framework QuartzCore"
     ;;
   *)
     SYS_LIBS=""

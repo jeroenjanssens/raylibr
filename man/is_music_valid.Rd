@@ -13,7 +13,7 @@ is_music_valid(music)
 \code{TRUE} if \code{music} has an initialized context and buffers, otherwise \code{FALSE}.
 }
 \description{
-Checks if a music stream is valid (context and buffers initialized).
+Check if music stream is valid (context and buffers initialized).
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

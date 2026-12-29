@@ -1249,7 +1249,7 @@ disable_event_waiting <- function() {
 
 #' Show Cursor
 #'
-#' Shows cursor.
+#' Show cursor.
 #'
 #'
 #' @return No return value, called for side effects.
@@ -1275,7 +1275,7 @@ show_cursor <- function() {
 
 #' Hide Cursor
 #'
-#' Hides cursor.
+#' Hide cursor.
 #'
 #'
 #' @return No return value, called for side effects.
@@ -1324,7 +1324,7 @@ is_cursor_hidden <- function() {
 
 #' Enable Cursor
 #'
-#' Enables cursor (unlock cursor).
+#' Enable cursor (unlock cursor).
 #'
 #'
 #' @return No return value, called for side effects.
@@ -1350,7 +1350,7 @@ enable_cursor <- function() {
 
 #' Disable Cursor
 #'
-#' Disables cursor (lock cursor).
+#' Disable cursor (lock cursor).
 #'
 #'
 #' @return No return value, called for side effects.
@@ -1399,7 +1399,7 @@ is_cursor_on_screen <- function() {
 
 #' Clear Background
 #'
-#' Set background color (framebuffer clear color).
+#' Clear background (framebuffer) to color.
 #'
 #' @param color A color.
 #'
@@ -1427,7 +1427,7 @@ clear_background <- function(color = "white") {
 
 #' Begin Drawing
 #'
-#' Setup canvas (framebuffer) to start drawing.
+#' Begin canvas (framebuffer) drawing.
 #'
 #'
 #' @return No return value, called for side effects.
@@ -1456,7 +1456,7 @@ begin_drawing <- function() {
 
 #' End Drawing
 #'
-#' End canvas drawing and swap buffers (double buffering).
+#' End canvas (framebuffer) drawing and swap buffers (double buffering).
 #'
 #'
 #' @return No return value, called for side effects.
@@ -1516,7 +1516,7 @@ begin_mode_2d <- function(camera) {
 
 #' End Mode 2d
 #'
-#' Ends 2D mode with custom camera.
+#' End 2D mode with custom camera.
 #'
 #'
 #' @return No return value, called for side effects.
@@ -1576,7 +1576,7 @@ begin_mode_3d <- function(camera) {
 
 #' End Mode 3d
 #'
-#' Ends 3D mode and returns to default 2D orthographic mode.
+#' End 3D mode and returns to default 2D orthographic mode.
 #'
 #'
 #' @return No return value, called for side effects.
@@ -1639,7 +1639,7 @@ begin_texture_mode <- function(target) {
 
 #' End Texture Mode
 #'
-#' Ends drawing to render texture.
+#' End drawing to render texture.
 #'
 #'
 #' @return No return value, called for side effects.
@@ -1954,7 +1954,7 @@ load_shader_from_memory <- function(vs_code, fs_code) {
 
 #' Is Shader Valid
 #'
-#' Check if a shader is valid (loaded on GPU).
+#' Check if shader is valid (loaded on GPU).
 #'
 #' @param shader A shader.
 #'
@@ -2241,7 +2241,7 @@ get_screen_to_world_ray_ex <- function(position, camera, width, height) {
 
 #' Get World To Screen
 #'
-#' Get the screen space position for a 3d world space position.
+#' Get screen space position for a 3d world space position.
 #'
 #' @param position A numeric vector of length 3.
 #' @param camera A camera_3d.
@@ -2268,7 +2268,7 @@ get_world_to_screen <- function(position, camera) {
 
 #' Get World To Screen Ex
 #'
-#' Get size position for a 3d world space position.
+#' Get sized screen space position for a 3d world space position.
 #'
 #' @param position A numeric vector of length 3.
 #' @param camera A camera_3d.
@@ -2299,7 +2299,7 @@ get_world_to_screen_ex <- function(position, camera, width, height) {
 
 #' Get World To Screen 2d
 #'
-#' Get the screen space position for a 2d camera world space position.
+#' Get screen space position for a 2d camera world space position.
 #'
 #' @param position A numeric vector of length 2.
 #' @param camera A camera_2d.
@@ -2326,7 +2326,7 @@ get_world_to_screen_2d <- function(position, camera) {
 
 #' Get Screen To World 2d
 #'
-#' Get the world space position for a 2d camera screen space position.
+#' Get world space position for a 2d camera screen space position.
 #'
 #' @param position A numeric vector of length 2.
 #' @param camera A camera_2d.
@@ -2671,7 +2671,7 @@ take_screenshot <- function(file_name) {
 
 #' Set Config Flags
 #'
-#' Setup init configuration flags (view FLAGS).
+#' Set init configuration flags (view FLAGS).
 #'
 #' @param flags A non-negative integer.
 #'
@@ -2808,7 +2808,7 @@ save_file_text <- function(file_name, text) {
 
 #' File Rename
 #'
-#' Rename file (if exists).
+#' Rename file (if exists), returns 0 on success.
 #'
 #' @param file_name A string.
 #' @param file_rename A string.
@@ -2840,7 +2840,7 @@ file_rename <- function(file_name, file_rename) {
 
 #' File Remove
 #'
-#' Remove file (if exists).
+#' Remove file (if exists), returns 0 on success.
 #'
 #' @param file_name A string.
 #'
@@ -2869,7 +2869,7 @@ file_remove <- function(file_name) {
 
 #' File Copy
 #'
-#' Copy file from one path to another, dstPath created if it doesn't exist.
+#' Copy file from one path to another, dstPath created if it doesn't exist, returns 0 on success.
 #'
 #' @param src_path A string.
 #' @param dst_path A string.
@@ -2901,7 +2901,7 @@ file_copy <- function(src_path, dst_path) {
 
 #' File Move
 #'
-#' Move file from one directory to another, dstPath created if it doesn't exist.
+#' Move file from one directory to another, dstPath created if it doesn't exist, returns 0 on success.
 #'
 #' @param src_path A string.
 #' @param dst_path A string.
@@ -2933,7 +2933,7 @@ file_move <- function(src_path, dst_path) {
 
 #' File Text Replace
 #'
-#' Replace text in an existing file.
+#' Replace text in an existing file, returns 0 on success.
 #'
 #' @param file_name A string.
 #' @param search A string.
@@ -2966,7 +2966,7 @@ file_text_replace <- function(file_name, search, replacement) {
 
 #' File Text Find Index
 #'
-#' Find text in existing file.
+#' Find text in existing file, returns -1 if index not found or index otherwise.
 #'
 #' @param file_name A string.
 #' @param search A string.
@@ -3026,7 +3026,7 @@ file_exists <- function(file_name) {
 
 #' Directory Exists
 #'
-#' Check if a directory path exists.
+#' Check if directory path exists.
 #'
 #' @param dir_path A string.
 #'
@@ -3077,6 +3077,34 @@ is_file_extension <- function(file_name, ext) {
   if (!is_const_char_pointer(file_name)) abort(paste0('`file_name` must be a string, not ', friendly_typeof(file_name), '.'), call = NULL)
   if (!is_const_char_pointer(ext)) abort(paste0('`ext` must be a string, not ', friendly_typeof(ext), '.'), call = NULL)
   is_file_extension_(file_name, ext)
+}
+
+#' Is File Hidden
+#'
+#' Check if file path (file or directory) is hidden by OS.
+#'
+#' @param file_path A string.
+#'
+#' @return `TRUE` if the file is hidden, otherwise `FALSE`. On Windows, this is a file with the hidden attribute; elsewhere, one whose name starts with a dot. There, the file doesn't have to exist.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' bool IsFileHidden(const char * filePath);
+#' ```
+#'
+#' @eval .family_seealso("is_file_hidden")
+#'
+#' @examples
+#' f <- file.path(tempdir(), "visible.txt")
+#' writeLines("hello", f)
+#' is_file_hidden(f)
+#' unlink(f)
+#'
+#' @export
+is_file_hidden <- function(file_path) {
+  if (!is_const_char_pointer(file_path)) abort(paste0('`file_path` must be a string, not ', friendly_typeof(file_path), '.'), call = NULL)
+  is_file_hidden_(file_path)
 }
 
 #' Get File Length
@@ -3217,7 +3245,7 @@ get_file_name_without_ext <- function(file_path) {
 
 #' Get Directory Path
 #'
-#' Get full path for a given fileName with path (uses static string).
+#' Get full path for a provided fileName with path (uses static string).
 #'
 #' @param file_path A string.
 #'
@@ -3243,7 +3271,7 @@ get_directory_path <- function(file_path) {
 
 #' Get Prev Directory Path
 #'
-#' Get previous directory path for a given path (uses static string).
+#' Get previous directory path for a provided path (uses static string).
 #'
 #' @param dir_path A string.
 #'
@@ -3342,7 +3370,7 @@ make_directory <- function(dir_path) {
 
 #' Change Directory
 #'
-#' Change working directory, return true on success.
+#' Change working directory.
 #'
 #' @param dir_path A string.
 #'
@@ -3351,7 +3379,7 @@ make_directory <- function(dir_path) {
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
-#' bool ChangeDirectory(const char * dirPath);
+#' int ChangeDirectory(const char * dirPath);
 #' ```
 #'
 #' @eval .family_seealso("change_directory")
@@ -3370,7 +3398,7 @@ change_directory <- function(dir_path) {
 
 #' Is Path File
 #'
-#' Check if a given path is a file or a directory.
+#' Check if provided path points to a file.
 #'
 #' @param path A string.
 #'
@@ -3395,6 +3423,61 @@ change_directory <- function(dir_path) {
 is_path_file <- function(path) {
   if (!is_const_char_pointer(path)) abort(paste0('`path` must be a string, not ', friendly_typeof(path), '.'), call = NULL)
   is_path_file_(path)
+}
+
+#' Is Path Directory
+#'
+#' Check if provided path points to a directory.
+#'
+#' @param path A string.
+#'
+#' @return `TRUE` if `path` is not a regular file, otherwise `FALSE`. Raylib doesn't check that the path exists, so this is also `TRUE` for a path that doesn't; use [directory_exists()] to check for an existing directory.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' bool IsPathDirectory(const char * path);
+#' ```
+#'
+#' @eval .family_seealso("is_path_directory")
+#'
+#' @examples
+#' f <- tempfile()
+#' writeLines("hello", f)
+#' is_path_directory(f)
+#' is_path_directory(tempdir())
+#' unlink(f)
+#'
+#' @export
+is_path_directory <- function(path) {
+  if (!is_const_char_pointer(path)) abort(paste0('`path` must be a string, not ', friendly_typeof(path), '.'), call = NULL)
+  is_path_directory_(path)
+}
+
+#' Is Path Absolute
+#'
+#' Check if provided path is an absolute path.
+#'
+#' @param path A string.
+#'
+#' @return `TRUE` if `path` is an absolute path, otherwise `FALSE`. The path doesn't have to exist.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' bool IsPathAbsolute(const char * path);
+#' ```
+#'
+#' @eval .family_seealso("is_path_absolute")
+#'
+#' @examples
+#' is_path_absolute(tempdir())
+#' is_path_absolute("data/file.csv")
+#'
+#' @export
+is_path_absolute <- function(path) {
+  if (!is_const_char_pointer(path)) abort(paste0('`path` must be a string, not ', friendly_typeof(path), '.'), call = NULL)
+  is_path_absolute_(path)
 }
 
 #' Is File Name Valid
@@ -3425,7 +3508,7 @@ is_file_name_valid <- function(file_name) {
 
 #' Is File Dropped
 #'
-#' Check if a file has been dropped into window.
+#' Check if file has been dropped into window.
 #'
 #'
 #' @return `TRUE` if one or more files were dropped onto the window this frame, otherwise `FALSE`.
@@ -3514,7 +3597,7 @@ get_directory_file_count_ex <- function(base_path, filter, scan_subdirs) {
 
 #' Is Key Pressed
 #'
-#' Check if a key has been pressed once.
+#' Check if key has been pressed once.
 #'
 #' @param key An integer.
 #'
@@ -3539,7 +3622,7 @@ is_key_pressed <- function(key) {
 
 #' Is Key Pressed Repeat
 #'
-#' Check if a key has been pressed again.
+#' Check if key has been pressed again.
 #'
 #' @param key An integer.
 #'
@@ -3564,7 +3647,7 @@ is_key_pressed_repeat <- function(key) {
 
 #' Is Key Down
 #'
-#' Check if a key is being pressed.
+#' Check if key is being pressed.
 #'
 #' @param key An integer.
 #'
@@ -3589,7 +3672,7 @@ is_key_down <- function(key) {
 
 #' Is Key Released
 #'
-#' Check if a key has been released once.
+#' Check if key has been released once.
 #'
 #' @param key An integer.
 #'
@@ -3614,7 +3697,7 @@ is_key_released <- function(key) {
 
 #' Is Key Up
 #'
-#' Check if a key is NOT being pressed.
+#' Check if key is NOT being pressed.
 #'
 #' @param key An integer.
 #'
@@ -3744,7 +3827,7 @@ set_exit_key <- function(key) {
 
 #' Is Gamepad Available
 #'
-#' Check if a gamepad is available.
+#' Check if gamepad is available.
 #'
 #' @param gamepad An integer.
 #'
@@ -3794,7 +3877,7 @@ get_gamepad_name <- function(gamepad) {
 
 #' Is Gamepad Button Pressed
 #'
-#' Check if a gamepad button has been pressed once.
+#' Check if gamepad button has been pressed once.
 #'
 #' @param gamepad An integer.
 #' @param button An integer.
@@ -3821,7 +3904,7 @@ is_gamepad_button_pressed <- function(gamepad, button) {
 
 #' Is Gamepad Button Down
 #'
-#' Check if a gamepad button is being pressed.
+#' Check if gamepad button is being pressed.
 #'
 #' @param gamepad An integer.
 #' @param button An integer.
@@ -3848,7 +3931,7 @@ is_gamepad_button_down <- function(gamepad, button) {
 
 #' Is Gamepad Button Released
 #'
-#' Check if a gamepad button has been released once.
+#' Check if gamepad button has been released once.
 #'
 #' @param gamepad An integer.
 #' @param button An integer.
@@ -3875,7 +3958,7 @@ is_gamepad_button_released <- function(gamepad, button) {
 
 #' Is Gamepad Button Up
 #'
-#' Check if a gamepad button is NOT being pressed.
+#' Check if gamepad button is NOT being pressed.
 #'
 #' @param gamepad An integer.
 #' @param button An integer.
@@ -4037,7 +4120,7 @@ set_gamepad_vibration <- function(gamepad, left_motor, right_motor, duration) {
 
 #' Is Mouse Button Pressed
 #'
-#' Check if a mouse button has been pressed once.
+#' Check if mouse button has been pressed once.
 #'
 #' @param button An integer.
 #'
@@ -4062,7 +4145,7 @@ is_mouse_button_pressed <- function(button) {
 
 #' Is Mouse Button Down
 #'
-#' Check if a mouse button is being pressed.
+#' Check if mouse button is being pressed.
 #'
 #' @param button An integer.
 #'
@@ -4087,7 +4170,7 @@ is_mouse_button_down <- function(button) {
 
 #' Is Mouse Button Released
 #'
-#' Check if a mouse button has been released once.
+#' Check if mouse button has been released once.
 #'
 #' @param button An integer.
 #'
@@ -4112,7 +4195,7 @@ is_mouse_button_released <- function(button) {
 
 #' Is Mouse Button Up
 #'
-#' Check if a mouse button is NOT being pressed.
+#' Check if mouse button is NOT being pressed.
 #'
 #' @param button An integer.
 #'
@@ -4463,7 +4546,7 @@ get_touch_position <- function(index) {
 
 #' Get Touch Point Id
 #'
-#' Get touch point identifier for given index.
+#' Get touch point identifier for provided index.
 #'
 #' @param index An integer.
 #'
@@ -4538,7 +4621,7 @@ set_gestures_enabled <- function(flags) {
 
 #' Is Gesture Detected
 #'
-#' Check if a gesture have been detected.
+#' Check if gesture has been detected.
 #'
 #' @param gesture A non-negative integer.
 #'
@@ -4711,7 +4794,7 @@ get_gesture_pinch_angle <- function() {
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
-#' void SetShapesTexture(Texture2D texture, Rectangle source);
+#' void SetShapesTexture(Texture2D texture, Rectangle rec);
 #' ```
 #'
 #' @eval .family_seealso("set_shapes_texture")
@@ -5054,13 +5137,13 @@ draw_line_dashed <- function(start_pos, end_pos, dash_size, space_size, color) {
   draw_line_dashed_(start_pos, end_pos, dash_size, space_size, color)
 }
 
-#' Draw Circle
+#' Draw Triangle
 #'
-#' Draw a color-filled circle.
+#' Draw a color-filled triangle, counter-clockwise vertex order.
 #'
-#' @param center_x An integer.
-#' @param center_y An integer.
-#' @param radius A number.
+#' @param v1 A numeric vector of length 2.
+#' @param v2 A numeric vector of length 2.
+#' @param v3 A numeric vector of length 2.
 #' @param color A color.
 #'
 #' @return No return value, called for the side effect of drawing.
@@ -5068,41 +5151,87 @@ draw_line_dashed <- function(start_pos, end_pos, dash_size, space_size, color) {
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
-#' void DrawCircle(int centerX, int centerY, float radius, Color color);
+#' void DrawTriangle(Vector2 v1, Vector2 v2, Vector2 v3, Color color);
 #' ```
 #'
-#' @eval .family_seealso("draw_circle")
+#' @eval .family_seealso("draw_triangle")
+#'
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() draw_triangle(c(200, 50), c(100, 250), c(300, 250), "red"))
+#'
+#' @export
+draw_triangle <- function(v1, v2, v3, color) {
+  lens <- c(.vec_len(v1), .vec_len(v2), .vec_len(v3), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    v1 <- .vec_recycle(v1, n, 2)
+    v2 <- .vec_recycle(v2, n, 2)
+    v3 <- .vec_recycle(v3, n, 2)
+    color <- .color_recycle(color, n)
+    return(draw_triangle_vectorized_(v1, v2, v3, color))
+  }
+  if (!is_vector_2(v1)) abort(paste0('`v1` must be a numeric vector of length 2, not ', friendly_typeof(v1), '.'), call = NULL)
+  if (!is_vector_2(v2)) abort(paste0('`v2` must be a numeric vector of length 2, not ', friendly_typeof(v2), '.'), call = NULL)
+  if (!is_vector_2(v3)) abort(paste0('`v3` must be a numeric vector of length 2, not ', friendly_typeof(v3), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  draw_triangle_(v1, v2, v3, color)
+}
+
+#' Draw Triangle Gradient
+#'
+#' Draw triangle with interpolated colors, counter-clockwise vertex/color order.
+#'
+#' @param v1 A numeric vector of length 2.
+#' @param v2 A numeric vector of length 2.
+#' @param v3 A numeric vector of length 2.
+#' @param c1 A color.
+#' @param c2 A color.
+#' @param c3 A color.
+#'
+#' @return No return value, called for the side effect of drawing.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void DrawTriangleGradient(Vector2 v1, Vector2 v2, Vector2 v3, Color c1, Color c2, Color c3);
+#' ```
+#'
+#' @eval .family_seealso("draw_triangle_gradient")
 #'
 #' @examplesIf has_display()
 #' raylibr_screenshot(function() {
-#'   draw_circle(200L, 150L, 80.0, "yellow")
-#'   draw_circle(210L, 160L, 80.0, color_alpha("white", 0.3))
+#'   draw_triangle_gradient(c(320, 90), c(160, 390), c(480, 390), "tomato", "gold", "steelblue")
 #' })
 #'
 #' @export
-draw_circle <- function(center_x, center_y, radius, color) {
-  lens <- c(length(center_x), length(center_y), length(radius), .color_len(color))
+draw_triangle_gradient <- function(v1, v2, v3, c1, c2, c3) {
+  lens <- c(.vec_len(v1), .vec_len(v2), .vec_len(v3), .color_len(c1), .color_len(c2), .color_len(c3))
   if (any(lens > 1)) {
     n <- max(lens)
-    center_x <- rep(center_x, length.out = n)
-    center_y <- rep(center_y, length.out = n)
-    radius <- rep(radius, length.out = n)
-    color <- .color_recycle(color, n)
-    return(draw_circle_vectorized_(center_x, center_y, radius, color))
+    v1 <- .vec_recycle(v1, n, 2)
+    v2 <- .vec_recycle(v2, n, 2)
+    v3 <- .vec_recycle(v3, n, 2)
+    c1 <- .color_recycle(c1, n)
+    c2 <- .color_recycle(c2, n)
+    c3 <- .color_recycle(c3, n)
+    return(draw_triangle_gradient_vectorized_(v1, v2, v3, c1, c2, c3))
   }
-  if (!is_int(center_x)) abort(paste0('`center_x` must be an integer, not ', friendly_typeof(center_x), '.'), call = NULL)
-  if (!is_int(center_y)) abort(paste0('`center_y` must be an integer, not ', friendly_typeof(center_y), '.'), call = NULL)
-  if (!is_float(radius)) abort(paste0('`radius` must be a number, not ', friendly_typeof(radius), '.'), call = NULL)
-  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
-  draw_circle_(center_x, center_y, radius, color)
+  if (!is_vector_2(v1)) abort(paste0('`v1` must be a numeric vector of length 2, not ', friendly_typeof(v1), '.'), call = NULL)
+  if (!is_vector_2(v2)) abort(paste0('`v2` must be a numeric vector of length 2, not ', friendly_typeof(v2), '.'), call = NULL)
+  if (!is_vector_2(v3)) abort(paste0('`v3` must be a numeric vector of length 2, not ', friendly_typeof(v3), '.'), call = NULL)
+  if (!is_color(c1)) abort(paste0('`c1` must be a color, not ', friendly_typeof(c1), '.'), call = NULL)
+  if (!is_color(c2)) abort(paste0('`c2` must be a color, not ', friendly_typeof(c2), '.'), call = NULL)
+  if (!is_color(c3)) abort(paste0('`c3` must be a color, not ', friendly_typeof(c3), '.'), call = NULL)
+  draw_triangle_gradient_(v1, v2, v3, c1, c2, c3)
 }
 
-#' Draw Circle V
+#' Draw Triangle Lines
 #'
-#' Draw a color-filled circle (Vector version).
+#' Draw triangle outline, counter-clockwise vertex order.
 #'
-#' @param center A numeric vector of length 2.
-#' @param radius A number.
+#' @param v1 A numeric vector of length 2.
+#' @param v2 A numeric vector of length 2.
+#' @param v3 A numeric vector of length 2.
 #' @param color A color.
 #'
 #' @return No return value, called for the side effect of drawing.
@@ -5110,79 +5239,40 @@ draw_circle <- function(center_x, center_y, radius, color) {
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
-#' void DrawCircleV(Vector2 center, float radius, Color color);
+#' void DrawTriangleLines(Vector2 v1, Vector2 v2, Vector2 v3, Color color);
 #' ```
 #'
-#' @eval .family_seealso("draw_circle_v")
+#' @eval .family_seealso("draw_triangle_lines")
 #'
 #' @examplesIf has_display()
-#' raylibr_screenshot(function() draw_circle_v(c(200, 150), 80.0, "red"))
+#' raylibr_screenshot(function() draw_triangle_lines(c(200, 50), c(100, 250), c(300, 250), "red"))
 #'
 #' @export
-draw_circle_v <- function(center, radius, color) {
-  lens <- c(.vec_len(center), length(radius), .color_len(color))
+draw_triangle_lines <- function(v1, v2, v3, color) {
+  lens <- c(.vec_len(v1), .vec_len(v2), .vec_len(v3), .color_len(color))
   if (any(lens > 1)) {
     n <- max(lens)
-    center <- .vec_recycle(center, n, 2)
-    radius <- rep(radius, length.out = n)
+    v1 <- .vec_recycle(v1, n, 2)
+    v2 <- .vec_recycle(v2, n, 2)
+    v3 <- .vec_recycle(v3, n, 2)
     color <- .color_recycle(color, n)
-    return(draw_circle_v_vectorized_(center, radius, color))
+    return(draw_triangle_lines_vectorized_(v1, v2, v3, color))
   }
-  if (!is_vector_2(center)) abort(paste0('`center` must be a numeric vector of length 2, not ', friendly_typeof(center), '.'), call = NULL)
-  if (!is_float(radius)) abort(paste0('`radius` must be a number, not ', friendly_typeof(radius), '.'), call = NULL)
+  if (!is_vector_2(v1)) abort(paste0('`v1` must be a numeric vector of length 2, not ', friendly_typeof(v1), '.'), call = NULL)
+  if (!is_vector_2(v2)) abort(paste0('`v2` must be a numeric vector of length 2, not ', friendly_typeof(v2), '.'), call = NULL)
+  if (!is_vector_2(v3)) abort(paste0('`v3` must be a numeric vector of length 2, not ', friendly_typeof(v3), '.'), call = NULL)
   if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
-  draw_circle_v_(center, radius, color)
+  draw_triangle_lines_(v1, v2, v3, color)
 }
 
-#' Draw Circle Gradient
+#' Draw Triangle Lines Ex
 #'
-#' Draw a gradient-filled circle.
+#' Draw triangle outline with line thickness, counter-clockwise vertex order.
 #'
-#' @param center A numeric vector of length 2.
-#' @param radius A number.
-#' @param inner A color.
-#' @param outer A color.
-#'
-#' @return No return value, called for the side effect of drawing.
-#'
-#' @note This function has been auto-generated from the following Raylib function definition:
-#'
-#' ```
-#' void DrawCircleGradient(Vector2 center, float radius, Color inner, Color outer);
-#' ```
-#'
-#' @eval .family_seealso("draw_circle_gradient")
-#'
-#' @examplesIf has_display()
-#' raylibr_screenshot(function() draw_circle_gradient(c(200, 150), 80.0, "red", "red"))
-#'
-#' @export
-draw_circle_gradient <- function(center, radius, inner, outer) {
-  lens <- c(.vec_len(center), length(radius), .color_len(inner), .color_len(outer))
-  if (any(lens > 1)) {
-    n <- max(lens)
-    center <- .vec_recycle(center, n, 2)
-    radius <- rep(radius, length.out = n)
-    inner <- .color_recycle(inner, n)
-    outer <- .color_recycle(outer, n)
-    return(draw_circle_gradient_vectorized_(center, radius, inner, outer))
-  }
-  if (!is_vector_2(center)) abort(paste0('`center` must be a numeric vector of length 2, not ', friendly_typeof(center), '.'), call = NULL)
-  if (!is_float(radius)) abort(paste0('`radius` must be a number, not ', friendly_typeof(radius), '.'), call = NULL)
-  if (!is_color(inner)) abort(paste0('`inner` must be a color, not ', friendly_typeof(inner), '.'), call = NULL)
-  if (!is_color(outer)) abort(paste0('`outer` must be a color, not ', friendly_typeof(outer), '.'), call = NULL)
-  draw_circle_gradient_(center, radius, inner, outer)
-}
-
-#' Draw Circle Sector
-#'
-#' Draw a piece of a circle.
-#'
-#' @param center A numeric vector of length 2.
-#' @param radius A number.
-#' @param start_angle A number.
-#' @param end_angle A number.
-#' @param segments An integer.
+#' @param v1 A numeric vector of length 2.
+#' @param v2 A numeric vector of length 2.
+#' @param v3 A numeric vector of length 2.
+#' @param thick A number.
 #' @param color A color.
 #'
 #' @return No return value, called for the side effect of drawing.
@@ -5190,428 +5280,38 @@ draw_circle_gradient <- function(center, radius, inner, outer) {
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
-#' void DrawCircleSector(Vector2 center, float radius, float startAngle, float endAngle, int segments, Color color);
+#' void DrawTriangleLinesEx(Vector2 v1, Vector2 v2, Vector2 v3, float thick, Color color);
 #' ```
 #'
-#' @eval .family_seealso("draw_circle_sector")
+#' @eval .family_seealso("draw_triangle_lines_ex")
 #'
 #' @examplesIf has_display()
-#' raylibr_screenshot(function() draw_circle_sector(c(200, 150), 80.0, 0.0, 270.0, 36L, "red"))
-#'
-#' @export
-draw_circle_sector <- function(center, radius, start_angle, end_angle, segments, color) {
-  lens <- c(.vec_len(center), length(radius), length(start_angle), length(end_angle), length(segments), .color_len(color))
-  if (any(lens > 1)) {
-    n <- max(lens)
-    center <- .vec_recycle(center, n, 2)
-    radius <- rep(radius, length.out = n)
-    start_angle <- rep(start_angle, length.out = n)
-    end_angle <- rep(end_angle, length.out = n)
-    segments <- rep(segments, length.out = n)
-    color <- .color_recycle(color, n)
-    return(draw_circle_sector_vectorized_(center, radius, start_angle, end_angle, segments, color))
-  }
-  if (!is_vector_2(center)) abort(paste0('`center` must be a numeric vector of length 2, not ', friendly_typeof(center), '.'), call = NULL)
-  if (!is_float(radius)) abort(paste0('`radius` must be a number, not ', friendly_typeof(radius), '.'), call = NULL)
-  if (!is_float(start_angle)) abort(paste0('`start_angle` must be a number, not ', friendly_typeof(start_angle), '.'), call = NULL)
-  if (!is_float(end_angle)) abort(paste0('`end_angle` must be a number, not ', friendly_typeof(end_angle), '.'), call = NULL)
-  if (!is_int(segments)) abort(paste0('`segments` must be an integer, not ', friendly_typeof(segments), '.'), call = NULL)
-  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
-  draw_circle_sector_(center, radius, start_angle, end_angle, segments, color)
-}
-
-#' Draw Circle Sector Lines
-#'
-#' Draw circle sector outline.
-#'
-#' @param center A numeric vector of length 2.
-#' @param radius A number.
-#' @param start_angle A number.
-#' @param end_angle A number.
-#' @param segments An integer.
-#' @param color A color.
-#'
-#' @return No return value, called for the side effect of drawing.
-#'
-#' @note This function has been auto-generated from the following Raylib function definition:
-#'
-#' ```
-#' void DrawCircleSectorLines(Vector2 center, float radius, float startAngle, float endAngle, int segments, Color color);
-#' ```
-#'
-#' @eval .family_seealso("draw_circle_sector_lines")
-#'
-#' @examplesIf has_display()
-#' raylibr_screenshot(function() draw_circle_sector_lines(
-#'                                   c(200, 150),
-#'                                   80.0,
-#'                                   0.0,
-#'                                   270.0,
-#'                                   36L,
+#' raylibr_screenshot(function() draw_triangle_lines_ex(
+#'                                   c(200, 50),
+#'                                   c(100, 250),
+#'                                   c(300, 250),
+#'                                   3.0,
 #'                                   "red"
 #'                                 ))
 #'
 #' @export
-draw_circle_sector_lines <- function(center, radius, start_angle, end_angle, segments, color) {
-  lens <- c(.vec_len(center), length(radius), length(start_angle), length(end_angle), length(segments), .color_len(color))
+draw_triangle_lines_ex <- function(v1, v2, v3, thick, color) {
+  lens <- c(.vec_len(v1), .vec_len(v2), .vec_len(v3), length(thick), .color_len(color))
   if (any(lens > 1)) {
     n <- max(lens)
-    center <- .vec_recycle(center, n, 2)
-    radius <- rep(radius, length.out = n)
-    start_angle <- rep(start_angle, length.out = n)
-    end_angle <- rep(end_angle, length.out = n)
-    segments <- rep(segments, length.out = n)
+    v1 <- .vec_recycle(v1, n, 2)
+    v2 <- .vec_recycle(v2, n, 2)
+    v3 <- .vec_recycle(v3, n, 2)
+    thick <- rep(thick, length.out = n)
     color <- .color_recycle(color, n)
-    return(draw_circle_sector_lines_vectorized_(center, radius, start_angle, end_angle, segments, color))
+    return(draw_triangle_lines_ex_vectorized_(v1, v2, v3, thick, color))
   }
-  if (!is_vector_2(center)) abort(paste0('`center` must be a numeric vector of length 2, not ', friendly_typeof(center), '.'), call = NULL)
-  if (!is_float(radius)) abort(paste0('`radius` must be a number, not ', friendly_typeof(radius), '.'), call = NULL)
-  if (!is_float(start_angle)) abort(paste0('`start_angle` must be a number, not ', friendly_typeof(start_angle), '.'), call = NULL)
-  if (!is_float(end_angle)) abort(paste0('`end_angle` must be a number, not ', friendly_typeof(end_angle), '.'), call = NULL)
-  if (!is_int(segments)) abort(paste0('`segments` must be an integer, not ', friendly_typeof(segments), '.'), call = NULL)
+  if (!is_vector_2(v1)) abort(paste0('`v1` must be a numeric vector of length 2, not ', friendly_typeof(v1), '.'), call = NULL)
+  if (!is_vector_2(v2)) abort(paste0('`v2` must be a numeric vector of length 2, not ', friendly_typeof(v2), '.'), call = NULL)
+  if (!is_vector_2(v3)) abort(paste0('`v3` must be a numeric vector of length 2, not ', friendly_typeof(v3), '.'), call = NULL)
+  if (!is_float(thick)) abort(paste0('`thick` must be a number, not ', friendly_typeof(thick), '.'), call = NULL)
   if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
-  draw_circle_sector_lines_(center, radius, start_angle, end_angle, segments, color)
-}
-
-#' Draw Circle Lines
-#'
-#' Draw circle outline.
-#'
-#' @param center_x An integer.
-#' @param center_y An integer.
-#' @param radius A number.
-#' @param color A color.
-#'
-#' @return No return value, called for the side effect of drawing.
-#'
-#' @note This function has been auto-generated from the following Raylib function definition:
-#'
-#' ```
-#' void DrawCircleLines(int centerX, int centerY, float radius, Color color);
-#' ```
-#'
-#' @eval .family_seealso("draw_circle_lines")
-#'
-#' @examplesIf has_display()
-#' raylibr_screenshot(function() draw_circle_lines(200L, 150L, 80.0, "red"))
-#'
-#' @export
-draw_circle_lines <- function(center_x, center_y, radius, color) {
-  lens <- c(length(center_x), length(center_y), length(radius), .color_len(color))
-  if (any(lens > 1)) {
-    n <- max(lens)
-    center_x <- rep(center_x, length.out = n)
-    center_y <- rep(center_y, length.out = n)
-    radius <- rep(radius, length.out = n)
-    color <- .color_recycle(color, n)
-    return(draw_circle_lines_vectorized_(center_x, center_y, radius, color))
-  }
-  if (!is_int(center_x)) abort(paste0('`center_x` must be an integer, not ', friendly_typeof(center_x), '.'), call = NULL)
-  if (!is_int(center_y)) abort(paste0('`center_y` must be an integer, not ', friendly_typeof(center_y), '.'), call = NULL)
-  if (!is_float(radius)) abort(paste0('`radius` must be a number, not ', friendly_typeof(radius), '.'), call = NULL)
-  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
-  draw_circle_lines_(center_x, center_y, radius, color)
-}
-
-#' Draw Circle Lines V
-#'
-#' Draw circle outline (Vector version).
-#'
-#' @param center A numeric vector of length 2.
-#' @param radius A number.
-#' @param color A color.
-#'
-#' @return No return value, called for the side effect of drawing.
-#'
-#' @note This function has been auto-generated from the following Raylib function definition:
-#'
-#' ```
-#' void DrawCircleLinesV(Vector2 center, float radius, Color color);
-#' ```
-#'
-#' @eval .family_seealso("draw_circle_lines_v")
-#'
-#' @examplesIf has_display()
-#' raylibr_screenshot(function() draw_circle_lines_v(c(200, 150), 80.0, "red"))
-#'
-#' @export
-draw_circle_lines_v <- function(center, radius, color) {
-  lens <- c(.vec_len(center), length(radius), .color_len(color))
-  if (any(lens > 1)) {
-    n <- max(lens)
-    center <- .vec_recycle(center, n, 2)
-    radius <- rep(radius, length.out = n)
-    color <- .color_recycle(color, n)
-    return(draw_circle_lines_v_vectorized_(center, radius, color))
-  }
-  if (!is_vector_2(center)) abort(paste0('`center` must be a numeric vector of length 2, not ', friendly_typeof(center), '.'), call = NULL)
-  if (!is_float(radius)) abort(paste0('`radius` must be a number, not ', friendly_typeof(radius), '.'), call = NULL)
-  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
-  draw_circle_lines_v_(center, radius, color)
-}
-
-#' Draw Ellipse
-#'
-#' Draw ellipse.
-#'
-#' @param center_x An integer.
-#' @param center_y An integer.
-#' @param radius_h A number.
-#' @param radius_v A number.
-#' @param color A color.
-#'
-#' @return No return value, called for the side effect of drawing.
-#'
-#' @note This function has been auto-generated from the following Raylib function definition:
-#'
-#' ```
-#' void DrawEllipse(int centerX, int centerY, float radiusH, float radiusV, Color color);
-#' ```
-#'
-#' @eval .family_seealso("draw_ellipse")
-#'
-#' @examplesIf has_display()
-#' raylibr_screenshot(function() draw_ellipse(200L, 150L, 80.0, 80.0, "red"))
-#'
-#' @export
-draw_ellipse <- function(center_x, center_y, radius_h, radius_v, color) {
-  lens <- c(length(center_x), length(center_y), length(radius_h), length(radius_v), .color_len(color))
-  if (any(lens > 1)) {
-    n <- max(lens)
-    center_x <- rep(center_x, length.out = n)
-    center_y <- rep(center_y, length.out = n)
-    radius_h <- rep(radius_h, length.out = n)
-    radius_v <- rep(radius_v, length.out = n)
-    color <- .color_recycle(color, n)
-    return(draw_ellipse_vectorized_(center_x, center_y, radius_h, radius_v, color))
-  }
-  if (!is_int(center_x)) abort(paste0('`center_x` must be an integer, not ', friendly_typeof(center_x), '.'), call = NULL)
-  if (!is_int(center_y)) abort(paste0('`center_y` must be an integer, not ', friendly_typeof(center_y), '.'), call = NULL)
-  if (!is_float(radius_h)) abort(paste0('`radius_h` must be a number, not ', friendly_typeof(radius_h), '.'), call = NULL)
-  if (!is_float(radius_v)) abort(paste0('`radius_v` must be a number, not ', friendly_typeof(radius_v), '.'), call = NULL)
-  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
-  draw_ellipse_(center_x, center_y, radius_h, radius_v, color)
-}
-
-#' Draw Ellipse V
-#'
-#' Draw ellipse (Vector version).
-#'
-#' @param center A numeric vector of length 2.
-#' @param radius_h A number.
-#' @param radius_v A number.
-#' @param color A color.
-#'
-#' @return No return value, called for the side effect of drawing.
-#'
-#' @note This function has been auto-generated from the following Raylib function definition:
-#'
-#' ```
-#' void DrawEllipseV(Vector2 center, float radiusH, float radiusV, Color color);
-#' ```
-#'
-#' @eval .family_seealso("draw_ellipse_v")
-#'
-#' @examplesIf has_display()
-#' raylibr_screenshot(function() draw_ellipse_v(c(200, 150), 80.0, 80.0, "red"))
-#'
-#' @export
-draw_ellipse_v <- function(center, radius_h, radius_v, color) {
-  lens <- c(.vec_len(center), length(radius_h), length(radius_v), .color_len(color))
-  if (any(lens > 1)) {
-    n <- max(lens)
-    center <- .vec_recycle(center, n, 2)
-    radius_h <- rep(radius_h, length.out = n)
-    radius_v <- rep(radius_v, length.out = n)
-    color <- .color_recycle(color, n)
-    return(draw_ellipse_v_vectorized_(center, radius_h, radius_v, color))
-  }
-  if (!is_vector_2(center)) abort(paste0('`center` must be a numeric vector of length 2, not ', friendly_typeof(center), '.'), call = NULL)
-  if (!is_float(radius_h)) abort(paste0('`radius_h` must be a number, not ', friendly_typeof(radius_h), '.'), call = NULL)
-  if (!is_float(radius_v)) abort(paste0('`radius_v` must be a number, not ', friendly_typeof(radius_v), '.'), call = NULL)
-  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
-  draw_ellipse_v_(center, radius_h, radius_v, color)
-}
-
-#' Draw Ellipse Lines
-#'
-#' Draw ellipse outline.
-#'
-#' @param center_x An integer.
-#' @param center_y An integer.
-#' @param radius_h A number.
-#' @param radius_v A number.
-#' @param color A color.
-#'
-#' @return No return value, called for the side effect of drawing.
-#'
-#' @note This function has been auto-generated from the following Raylib function definition:
-#'
-#' ```
-#' void DrawEllipseLines(int centerX, int centerY, float radiusH, float radiusV, Color color);
-#' ```
-#'
-#' @eval .family_seealso("draw_ellipse_lines")
-#'
-#' @examplesIf has_display()
-#' raylibr_screenshot(function() draw_ellipse_lines(200L, 150L, 80.0, 80.0, "red"))
-#'
-#' @export
-draw_ellipse_lines <- function(center_x, center_y, radius_h, radius_v, color) {
-  lens <- c(length(center_x), length(center_y), length(radius_h), length(radius_v), .color_len(color))
-  if (any(lens > 1)) {
-    n <- max(lens)
-    center_x <- rep(center_x, length.out = n)
-    center_y <- rep(center_y, length.out = n)
-    radius_h <- rep(radius_h, length.out = n)
-    radius_v <- rep(radius_v, length.out = n)
-    color <- .color_recycle(color, n)
-    return(draw_ellipse_lines_vectorized_(center_x, center_y, radius_h, radius_v, color))
-  }
-  if (!is_int(center_x)) abort(paste0('`center_x` must be an integer, not ', friendly_typeof(center_x), '.'), call = NULL)
-  if (!is_int(center_y)) abort(paste0('`center_y` must be an integer, not ', friendly_typeof(center_y), '.'), call = NULL)
-  if (!is_float(radius_h)) abort(paste0('`radius_h` must be a number, not ', friendly_typeof(radius_h), '.'), call = NULL)
-  if (!is_float(radius_v)) abort(paste0('`radius_v` must be a number, not ', friendly_typeof(radius_v), '.'), call = NULL)
-  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
-  draw_ellipse_lines_(center_x, center_y, radius_h, radius_v, color)
-}
-
-#' Draw Ellipse Lines V
-#'
-#' Draw ellipse outline (Vector version).
-#'
-#' @param center A numeric vector of length 2.
-#' @param radius_h A number.
-#' @param radius_v A number.
-#' @param color A color.
-#'
-#' @return No return value, called for the side effect of drawing.
-#'
-#' @note This function has been auto-generated from the following Raylib function definition:
-#'
-#' ```
-#' void DrawEllipseLinesV(Vector2 center, float radiusH, float radiusV, Color color);
-#' ```
-#'
-#' @eval .family_seealso("draw_ellipse_lines_v")
-#'
-#' @examplesIf has_display()
-#' raylibr_screenshot(function() draw_ellipse_lines_v(c(200, 150), 80.0, 80.0, "red"))
-#'
-#' @export
-draw_ellipse_lines_v <- function(center, radius_h, radius_v, color) {
-  lens <- c(.vec_len(center), length(radius_h), length(radius_v), .color_len(color))
-  if (any(lens > 1)) {
-    n <- max(lens)
-    center <- .vec_recycle(center, n, 2)
-    radius_h <- rep(radius_h, length.out = n)
-    radius_v <- rep(radius_v, length.out = n)
-    color <- .color_recycle(color, n)
-    return(draw_ellipse_lines_v_vectorized_(center, radius_h, radius_v, color))
-  }
-  if (!is_vector_2(center)) abort(paste0('`center` must be a numeric vector of length 2, not ', friendly_typeof(center), '.'), call = NULL)
-  if (!is_float(radius_h)) abort(paste0('`radius_h` must be a number, not ', friendly_typeof(radius_h), '.'), call = NULL)
-  if (!is_float(radius_v)) abort(paste0('`radius_v` must be a number, not ', friendly_typeof(radius_v), '.'), call = NULL)
-  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
-  draw_ellipse_lines_v_(center, radius_h, radius_v, color)
-}
-
-#' Draw Ring
-#'
-#' Draw ring.
-#'
-#' @param center A numeric vector of length 2.
-#' @param inner_radius A number.
-#' @param outer_radius A number.
-#' @param start_angle A number.
-#' @param end_angle A number.
-#' @param segments An integer.
-#' @param color A color.
-#'
-#' @return No return value, called for the side effect of drawing.
-#'
-#' @note This function has been auto-generated from the following Raylib function definition:
-#'
-#' ```
-#' void DrawRing(Vector2 center, float innerRadius, float outerRadius, float startAngle, float endAngle, int segments, Color color);
-#' ```
-#'
-#' @eval .family_seealso("draw_ring")
-#'
-#' @examplesIf has_display()
-#' raylibr_screenshot(function() draw_ring(c(200, 150), 80.0, 80.0, 0.0, 270.0, 36L, "red"))
-#'
-#' @export
-draw_ring <- function(center, inner_radius, outer_radius, start_angle, end_angle, segments, color) {
-  lens <- c(.vec_len(center), length(inner_radius), length(outer_radius), length(start_angle), length(end_angle), length(segments), .color_len(color))
-  if (any(lens > 1)) {
-    n <- max(lens)
-    center <- .vec_recycle(center, n, 2)
-    inner_radius <- rep(inner_radius, length.out = n)
-    outer_radius <- rep(outer_radius, length.out = n)
-    start_angle <- rep(start_angle, length.out = n)
-    end_angle <- rep(end_angle, length.out = n)
-    segments <- rep(segments, length.out = n)
-    color <- .color_recycle(color, n)
-    return(draw_ring_vectorized_(center, inner_radius, outer_radius, start_angle, end_angle, segments, color))
-  }
-  if (!is_vector_2(center)) abort(paste0('`center` must be a numeric vector of length 2, not ', friendly_typeof(center), '.'), call = NULL)
-  if (!is_float(inner_radius)) abort(paste0('`inner_radius` must be a number, not ', friendly_typeof(inner_radius), '.'), call = NULL)
-  if (!is_float(outer_radius)) abort(paste0('`outer_radius` must be a number, not ', friendly_typeof(outer_radius), '.'), call = NULL)
-  if (!is_float(start_angle)) abort(paste0('`start_angle` must be a number, not ', friendly_typeof(start_angle), '.'), call = NULL)
-  if (!is_float(end_angle)) abort(paste0('`end_angle` must be a number, not ', friendly_typeof(end_angle), '.'), call = NULL)
-  if (!is_int(segments)) abort(paste0('`segments` must be an integer, not ', friendly_typeof(segments), '.'), call = NULL)
-  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
-  draw_ring_(center, inner_radius, outer_radius, start_angle, end_angle, segments, color)
-}
-
-#' Draw Ring Lines
-#'
-#' Draw ring outline.
-#'
-#' @param center A numeric vector of length 2.
-#' @param inner_radius A number.
-#' @param outer_radius A number.
-#' @param start_angle A number.
-#' @param end_angle A number.
-#' @param segments An integer.
-#' @param color A color.
-#'
-#' @return No return value, called for the side effect of drawing.
-#'
-#' @note This function has been auto-generated from the following Raylib function definition:
-#'
-#' ```
-#' void DrawRingLines(Vector2 center, float innerRadius, float outerRadius, float startAngle, float endAngle, int segments, Color color);
-#' ```
-#'
-#' @eval .family_seealso("draw_ring_lines")
-#'
-#' @examplesIf has_display()
-#' raylibr_screenshot(function() draw_ring_lines(c(200, 150), 80.0, 80.0, 0.0, 270.0, 36L, "red"))
-#'
-#' @export
-draw_ring_lines <- function(center, inner_radius, outer_radius, start_angle, end_angle, segments, color) {
-  lens <- c(.vec_len(center), length(inner_radius), length(outer_radius), length(start_angle), length(end_angle), length(segments), .color_len(color))
-  if (any(lens > 1)) {
-    n <- max(lens)
-    center <- .vec_recycle(center, n, 2)
-    inner_radius <- rep(inner_radius, length.out = n)
-    outer_radius <- rep(outer_radius, length.out = n)
-    start_angle <- rep(start_angle, length.out = n)
-    end_angle <- rep(end_angle, length.out = n)
-    segments <- rep(segments, length.out = n)
-    color <- .color_recycle(color, n)
-    return(draw_ring_lines_vectorized_(center, inner_radius, outer_radius, start_angle, end_angle, segments, color))
-  }
-  if (!is_vector_2(center)) abort(paste0('`center` must be a numeric vector of length 2, not ', friendly_typeof(center), '.'), call = NULL)
-  if (!is_float(inner_radius)) abort(paste0('`inner_radius` must be a number, not ', friendly_typeof(inner_radius), '.'), call = NULL)
-  if (!is_float(outer_radius)) abort(paste0('`outer_radius` must be a number, not ', friendly_typeof(outer_radius), '.'), call = NULL)
-  if (!is_float(start_angle)) abort(paste0('`start_angle` must be a number, not ', friendly_typeof(start_angle), '.'), call = NULL)
-  if (!is_float(end_angle)) abort(paste0('`end_angle` must be a number, not ', friendly_typeof(end_angle), '.'), call = NULL)
-  if (!is_int(segments)) abort(paste0('`segments` must be an integer, not ', friendly_typeof(segments), '.'), call = NULL)
-  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
-  draw_ring_lines_(center, inner_radius, outer_radius, start_angle, end_angle, segments, color)
+  draw_triangle_lines_ex_(v1, v2, v3, thick, color)
 }
 
 #' Draw Rectangle
@@ -5867,7 +5567,7 @@ draw_rectangle_gradient_h <- function(pos_x, pos_y, width, height, left, right) 
 
 #' Draw Rectangle Gradient Ex
 #'
-#' Draw a gradient-filled rectangle with custom vertex colors.
+#' Draw a gradient-filled rectangle with custom vertex colors, counter-clockwise color order.
 #'
 #' @param rec A rectangle.
 #' @param top_left A color.
@@ -5880,7 +5580,7 @@ draw_rectangle_gradient_h <- function(pos_x, pos_y, width, height, left, right) 
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
-#' void DrawRectangleGradientEx(Rectangle rec, Color topLeft, Color bottomLeft, Color bottomRight, Color topRight);
+#' void DrawRectangleGradientEx(Rectangle rec, Color col1, Color col2, Color col3, Color col4);
 #' ```
 #'
 #' @eval .family_seealso("draw_rectangle_gradient_ex")
@@ -5959,7 +5659,7 @@ draw_rectangle_lines <- function(pos_x, pos_y, width, height, color) {
 
 #' Draw Rectangle Lines Ex
 #'
-#' Draw rectangle outline with extended parameters.
+#' Draw rectangle outline with line thickness.
 #'
 #' @param rec A rectangle.
 #' @param line_thick A number.
@@ -5970,7 +5670,7 @@ draw_rectangle_lines <- function(pos_x, pos_y, width, height, color) {
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
-#' void DrawRectangleLinesEx(Rectangle rec, float lineThick, Color color);
+#' void DrawRectangleLinesEx(Rectangle rec, float thick, Color color);
 #' ```
 #'
 #' @eval .family_seealso("draw_rectangle_lines_ex")
@@ -6086,7 +5786,7 @@ draw_rectangle_rounded_lines <- function(rec, roundness, segments, color) {
 
 #' Draw Rectangle Rounded Lines Ex
 #'
-#' Draw rectangle with rounded edges outline.
+#' Draw rectangle lines with rounded edges outline and line thickness.
 #'
 #' @param rec A rectangle.
 #' @param roundness A number.
@@ -6099,7 +5799,7 @@ draw_rectangle_rounded_lines <- function(rec, roundness, segments, color) {
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
-#' void DrawRectangleRoundedLinesEx(Rectangle rec, float roundness, int segments, float lineThick, Color color);
+#' void DrawRectangleRoundedLinesEx(Rectangle rec, float roundness, int segments, float thick, Color color);
 #' ```
 #'
 #' @eval .family_seealso("draw_rectangle_rounded_lines_ex")
@@ -6133,89 +5833,9 @@ draw_rectangle_rounded_lines_ex <- function(rec, roundness, segments, line_thick
   draw_rectangle_rounded_lines_ex_(rec, roundness, segments, line_thick, color)
 }
 
-#' Draw Triangle
-#'
-#' Draw a color-filled triangle (vertex in counter-clockwise order!).
-#'
-#' @param v1 A numeric vector of length 2.
-#' @param v2 A numeric vector of length 2.
-#' @param v3 A numeric vector of length 2.
-#' @param color A color.
-#'
-#' @return No return value, called for the side effect of drawing.
-#'
-#' @note This function has been auto-generated from the following Raylib function definition:
-#'
-#' ```
-#' void DrawTriangle(Vector2 v1, Vector2 v2, Vector2 v3, Color color);
-#' ```
-#'
-#' @eval .family_seealso("draw_triangle")
-#'
-#' @examplesIf has_display()
-#' raylibr_screenshot(function() draw_triangle(c(200, 50), c(100, 250), c(300, 250), "red"))
-#'
-#' @export
-draw_triangle <- function(v1, v2, v3, color) {
-  lens <- c(.vec_len(v1), .vec_len(v2), .vec_len(v3), .color_len(color))
-  if (any(lens > 1)) {
-    n <- max(lens)
-    v1 <- .vec_recycle(v1, n, 2)
-    v2 <- .vec_recycle(v2, n, 2)
-    v3 <- .vec_recycle(v3, n, 2)
-    color <- .color_recycle(color, n)
-    return(draw_triangle_vectorized_(v1, v2, v3, color))
-  }
-  if (!is_vector_2(v1)) abort(paste0('`v1` must be a numeric vector of length 2, not ', friendly_typeof(v1), '.'), call = NULL)
-  if (!is_vector_2(v2)) abort(paste0('`v2` must be a numeric vector of length 2, not ', friendly_typeof(v2), '.'), call = NULL)
-  if (!is_vector_2(v3)) abort(paste0('`v3` must be a numeric vector of length 2, not ', friendly_typeof(v3), '.'), call = NULL)
-  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
-  draw_triangle_(v1, v2, v3, color)
-}
-
-#' Draw Triangle Lines
-#'
-#' Draw triangle outline (vertex in counter-clockwise order!).
-#'
-#' @param v1 A numeric vector of length 2.
-#' @param v2 A numeric vector of length 2.
-#' @param v3 A numeric vector of length 2.
-#' @param color A color.
-#'
-#' @return No return value, called for the side effect of drawing.
-#'
-#' @note This function has been auto-generated from the following Raylib function definition:
-#'
-#' ```
-#' void DrawTriangleLines(Vector2 v1, Vector2 v2, Vector2 v3, Color color);
-#' ```
-#'
-#' @eval .family_seealso("draw_triangle_lines")
-#'
-#' @examplesIf has_display()
-#' raylibr_screenshot(function() draw_triangle_lines(c(200, 50), c(100, 250), c(300, 250), "red"))
-#'
-#' @export
-draw_triangle_lines <- function(v1, v2, v3, color) {
-  lens <- c(.vec_len(v1), .vec_len(v2), .vec_len(v3), .color_len(color))
-  if (any(lens > 1)) {
-    n <- max(lens)
-    v1 <- .vec_recycle(v1, n, 2)
-    v2 <- .vec_recycle(v2, n, 2)
-    v3 <- .vec_recycle(v3, n, 2)
-    color <- .color_recycle(color, n)
-    return(draw_triangle_lines_vectorized_(v1, v2, v3, color))
-  }
-  if (!is_vector_2(v1)) abort(paste0('`v1` must be a numeric vector of length 2, not ', friendly_typeof(v1), '.'), call = NULL)
-  if (!is_vector_2(v2)) abort(paste0('`v2` must be a numeric vector of length 2, not ', friendly_typeof(v2), '.'), call = NULL)
-  if (!is_vector_2(v3)) abort(paste0('`v3` must be a numeric vector of length 2, not ', friendly_typeof(v3), '.'), call = NULL)
-  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
-  draw_triangle_lines_(v1, v2, v3, color)
-}
-
 #' Draw Poly
 #'
-#' Draw a regular polygon (Vector version).
+#' Draw a polygon of n sides.
 #'
 #' @param center A numeric vector of length 2.
 #' @param sides An integer.
@@ -6301,7 +5921,7 @@ draw_poly_lines <- function(center, sides, radius, rotation, color) {
 
 #' Draw Poly Lines Ex
 #'
-#' Draw a polygon outline of n sides with extended parameters.
+#' Draw a polygon outline of n sides with line thickness.
 #'
 #' @param center A numeric vector of length 2.
 #' @param sides An integer.
@@ -6315,7 +5935,7 @@ draw_poly_lines <- function(center, sides, radius, rotation, color) {
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
-#' void DrawPolyLinesEx(Vector2 center, int sides, float radius, float rotation, float lineThick, Color color);
+#' void DrawPolyLinesEx(Vector2 center, int sides, float radius, float rotation, float thick, Color color);
 #' ```
 #'
 #' @eval .family_seealso("draw_poly_lines_ex")
@@ -6343,6 +5963,762 @@ draw_poly_lines_ex <- function(center, sides, radius, rotation, line_thick, colo
   if (!is_float(line_thick)) abort(paste0('`line_thick` must be a number, not ', friendly_typeof(line_thick), '.'), call = NULL)
   if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
   draw_poly_lines_ex_(center, sides, radius, rotation, line_thick, color)
+}
+
+#' Draw Circle
+#'
+#' Draw a color-filled circle.
+#'
+#' @param center_x An integer.
+#' @param center_y An integer.
+#' @param radius A number.
+#' @param color A color.
+#'
+#' @return No return value, called for the side effect of drawing.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void DrawCircle(int centerX, int centerY, float radius, Color color);
+#' ```
+#'
+#' @eval .family_seealso("draw_circle")
+#'
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() {
+#'   draw_circle(200L, 150L, 80.0, "yellow")
+#'   draw_circle(210L, 160L, 80.0, color_alpha("white", 0.3))
+#' })
+#'
+#' @export
+draw_circle <- function(center_x, center_y, radius, color) {
+  lens <- c(length(center_x), length(center_y), length(radius), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    center_x <- rep(center_x, length.out = n)
+    center_y <- rep(center_y, length.out = n)
+    radius <- rep(radius, length.out = n)
+    color <- .color_recycle(color, n)
+    return(draw_circle_vectorized_(center_x, center_y, radius, color))
+  }
+  if (!is_int(center_x)) abort(paste0('`center_x` must be an integer, not ', friendly_typeof(center_x), '.'), call = NULL)
+  if (!is_int(center_y)) abort(paste0('`center_y` must be an integer, not ', friendly_typeof(center_y), '.'), call = NULL)
+  if (!is_float(radius)) abort(paste0('`radius` must be a number, not ', friendly_typeof(radius), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  draw_circle_(center_x, center_y, radius, color)
+}
+
+#' Draw Circle V
+#'
+#' Draw a color-filled circle (Vector version).
+#'
+#' @param center A numeric vector of length 2.
+#' @param radius A number.
+#' @param color A color.
+#'
+#' @return No return value, called for the side effect of drawing.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void DrawCircleV(Vector2 center, float radius, Color color);
+#' ```
+#'
+#' @eval .family_seealso("draw_circle_v")
+#'
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() draw_circle_v(c(200, 150), 80.0, "red"))
+#'
+#' @export
+draw_circle_v <- function(center, radius, color) {
+  lens <- c(.vec_len(center), length(radius), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    center <- .vec_recycle(center, n, 2)
+    radius <- rep(radius, length.out = n)
+    color <- .color_recycle(color, n)
+    return(draw_circle_v_vectorized_(center, radius, color))
+  }
+  if (!is_vector_2(center)) abort(paste0('`center` must be a numeric vector of length 2, not ', friendly_typeof(center), '.'), call = NULL)
+  if (!is_float(radius)) abort(paste0('`radius` must be a number, not ', friendly_typeof(radius), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  draw_circle_v_(center, radius, color)
+}
+
+#' Draw Circle Gradient
+#'
+#' Draw a gradient-filled circle.
+#'
+#' @param center A numeric vector of length 2.
+#' @param radius A number.
+#' @param inner A color.
+#' @param outer A color.
+#'
+#' @return No return value, called for the side effect of drawing.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void DrawCircleGradient(Vector2 center, float radius, Color inner, Color outer);
+#' ```
+#'
+#' @eval .family_seealso("draw_circle_gradient")
+#'
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() draw_circle_gradient(c(200, 150), 80.0, "red", "red"))
+#'
+#' @export
+draw_circle_gradient <- function(center, radius, inner, outer) {
+  lens <- c(.vec_len(center), length(radius), .color_len(inner), .color_len(outer))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    center <- .vec_recycle(center, n, 2)
+    radius <- rep(radius, length.out = n)
+    inner <- .color_recycle(inner, n)
+    outer <- .color_recycle(outer, n)
+    return(draw_circle_gradient_vectorized_(center, radius, inner, outer))
+  }
+  if (!is_vector_2(center)) abort(paste0('`center` must be a numeric vector of length 2, not ', friendly_typeof(center), '.'), call = NULL)
+  if (!is_float(radius)) abort(paste0('`radius` must be a number, not ', friendly_typeof(radius), '.'), call = NULL)
+  if (!is_color(inner)) abort(paste0('`inner` must be a color, not ', friendly_typeof(inner), '.'), call = NULL)
+  if (!is_color(outer)) abort(paste0('`outer` must be a color, not ', friendly_typeof(outer), '.'), call = NULL)
+  draw_circle_gradient_(center, radius, inner, outer)
+}
+
+#' Draw Circle Sector
+#'
+#' Draw a piece of a circle.
+#'
+#' @param center A numeric vector of length 2.
+#' @param radius A number.
+#' @param start_angle A number.
+#' @param end_angle A number.
+#' @param segments An integer.
+#' @param color A color.
+#'
+#' @return No return value, called for the side effect of drawing.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void DrawCircleSector(Vector2 center, float radius, float startAngle, float endAngle, int segments, Color color);
+#' ```
+#'
+#' @eval .family_seealso("draw_circle_sector")
+#'
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() draw_circle_sector(c(200, 150), 80.0, 0.0, 270.0, 36L, "red"))
+#'
+#' @export
+draw_circle_sector <- function(center, radius, start_angle, end_angle, segments, color) {
+  lens <- c(.vec_len(center), length(radius), length(start_angle), length(end_angle), length(segments), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    center <- .vec_recycle(center, n, 2)
+    radius <- rep(radius, length.out = n)
+    start_angle <- rep(start_angle, length.out = n)
+    end_angle <- rep(end_angle, length.out = n)
+    segments <- rep(segments, length.out = n)
+    color <- .color_recycle(color, n)
+    return(draw_circle_sector_vectorized_(center, radius, start_angle, end_angle, segments, color))
+  }
+  if (!is_vector_2(center)) abort(paste0('`center` must be a numeric vector of length 2, not ', friendly_typeof(center), '.'), call = NULL)
+  if (!is_float(radius)) abort(paste0('`radius` must be a number, not ', friendly_typeof(radius), '.'), call = NULL)
+  if (!is_float(start_angle)) abort(paste0('`start_angle` must be a number, not ', friendly_typeof(start_angle), '.'), call = NULL)
+  if (!is_float(end_angle)) abort(paste0('`end_angle` must be a number, not ', friendly_typeof(end_angle), '.'), call = NULL)
+  if (!is_int(segments)) abort(paste0('`segments` must be an integer, not ', friendly_typeof(segments), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  draw_circle_sector_(center, radius, start_angle, end_angle, segments, color)
+}
+
+#' Draw Circle Sector Lines
+#'
+#' Draw circle sector outline.
+#'
+#' @param center A numeric vector of length 2.
+#' @param radius A number.
+#' @param start_angle A number.
+#' @param end_angle A number.
+#' @param segments An integer.
+#' @param color A color.
+#'
+#' @return No return value, called for the side effect of drawing.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void DrawCircleSectorLines(Vector2 center, float radius, float startAngle, float endAngle, int segments, Color color);
+#' ```
+#'
+#' @eval .family_seealso("draw_circle_sector_lines")
+#'
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() draw_circle_sector_lines(
+#'                                   c(200, 150),
+#'                                   80.0,
+#'                                   0.0,
+#'                                   270.0,
+#'                                   36L,
+#'                                   "red"
+#'                                 ))
+#'
+#' @export
+draw_circle_sector_lines <- function(center, radius, start_angle, end_angle, segments, color) {
+  lens <- c(.vec_len(center), length(radius), length(start_angle), length(end_angle), length(segments), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    center <- .vec_recycle(center, n, 2)
+    radius <- rep(radius, length.out = n)
+    start_angle <- rep(start_angle, length.out = n)
+    end_angle <- rep(end_angle, length.out = n)
+    segments <- rep(segments, length.out = n)
+    color <- .color_recycle(color, n)
+    return(draw_circle_sector_lines_vectorized_(center, radius, start_angle, end_angle, segments, color))
+  }
+  if (!is_vector_2(center)) abort(paste0('`center` must be a numeric vector of length 2, not ', friendly_typeof(center), '.'), call = NULL)
+  if (!is_float(radius)) abort(paste0('`radius` must be a number, not ', friendly_typeof(radius), '.'), call = NULL)
+  if (!is_float(start_angle)) abort(paste0('`start_angle` must be a number, not ', friendly_typeof(start_angle), '.'), call = NULL)
+  if (!is_float(end_angle)) abort(paste0('`end_angle` must be a number, not ', friendly_typeof(end_angle), '.'), call = NULL)
+  if (!is_int(segments)) abort(paste0('`segments` must be an integer, not ', friendly_typeof(segments), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  draw_circle_sector_lines_(center, radius, start_angle, end_angle, segments, color)
+}
+
+#' Draw Circle Sector Lines Ex
+#'
+#' Draw circle sector outline with thickness.
+#'
+#' @param center A numeric vector of length 2.
+#' @param radius A number.
+#' @param start_angle A number.
+#' @param end_angle A number.
+#' @param segments An integer.
+#' @param thick A number.
+#' @param color A color.
+#'
+#' @return No return value, called for the side effect of drawing.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void DrawCircleSectorLinesEx(Vector2 center, float radius, float startAngle, float endAngle, int segments, float thick, Color color);
+#' ```
+#'
+#' @eval .family_seealso("draw_circle_sector_lines_ex")
+#'
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() draw_circle_sector_lines_ex(
+#'                                   c(200, 150),
+#'                                   80.0,
+#'                                   0.0,
+#'                                   270.0,
+#'                                   36L,
+#'                                   3.0,
+#'                                   "red"
+#'                                 ))
+#'
+#' @export
+draw_circle_sector_lines_ex <- function(center, radius, start_angle, end_angle, segments, thick, color) {
+  lens <- c(.vec_len(center), length(radius), length(start_angle), length(end_angle), length(segments), length(thick), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    center <- .vec_recycle(center, n, 2)
+    radius <- rep(radius, length.out = n)
+    start_angle <- rep(start_angle, length.out = n)
+    end_angle <- rep(end_angle, length.out = n)
+    segments <- rep(segments, length.out = n)
+    thick <- rep(thick, length.out = n)
+    color <- .color_recycle(color, n)
+    return(draw_circle_sector_lines_ex_vectorized_(center, radius, start_angle, end_angle, segments, thick, color))
+  }
+  if (!is_vector_2(center)) abort(paste0('`center` must be a numeric vector of length 2, not ', friendly_typeof(center), '.'), call = NULL)
+  if (!is_float(radius)) abort(paste0('`radius` must be a number, not ', friendly_typeof(radius), '.'), call = NULL)
+  if (!is_float(start_angle)) abort(paste0('`start_angle` must be a number, not ', friendly_typeof(start_angle), '.'), call = NULL)
+  if (!is_float(end_angle)) abort(paste0('`end_angle` must be a number, not ', friendly_typeof(end_angle), '.'), call = NULL)
+  if (!is_int(segments)) abort(paste0('`segments` must be an integer, not ', friendly_typeof(segments), '.'), call = NULL)
+  if (!is_float(thick)) abort(paste0('`thick` must be a number, not ', friendly_typeof(thick), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  draw_circle_sector_lines_ex_(center, radius, start_angle, end_angle, segments, thick, color)
+}
+
+#' Draw Circle Lines
+#'
+#' Draw circle outline.
+#'
+#' @param center_x An integer.
+#' @param center_y An integer.
+#' @param radius A number.
+#' @param color A color.
+#'
+#' @return No return value, called for the side effect of drawing.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void DrawCircleLines(int centerX, int centerY, float radius, Color color);
+#' ```
+#'
+#' @eval .family_seealso("draw_circle_lines")
+#'
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() draw_circle_lines(200L, 150L, 80.0, "red"))
+#'
+#' @export
+draw_circle_lines <- function(center_x, center_y, radius, color) {
+  lens <- c(length(center_x), length(center_y), length(radius), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    center_x <- rep(center_x, length.out = n)
+    center_y <- rep(center_y, length.out = n)
+    radius <- rep(radius, length.out = n)
+    color <- .color_recycle(color, n)
+    return(draw_circle_lines_vectorized_(center_x, center_y, radius, color))
+  }
+  if (!is_int(center_x)) abort(paste0('`center_x` must be an integer, not ', friendly_typeof(center_x), '.'), call = NULL)
+  if (!is_int(center_y)) abort(paste0('`center_y` must be an integer, not ', friendly_typeof(center_y), '.'), call = NULL)
+  if (!is_float(radius)) abort(paste0('`radius` must be a number, not ', friendly_typeof(radius), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  draw_circle_lines_(center_x, center_y, radius, color)
+}
+
+#' Draw Circle Lines V
+#'
+#' Draw circle outline (Vector version).
+#'
+#' @param center A numeric vector of length 2.
+#' @param radius A number.
+#' @param color A color.
+#'
+#' @return No return value, called for the side effect of drawing.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void DrawCircleLinesV(Vector2 center, float radius, Color color);
+#' ```
+#'
+#' @eval .family_seealso("draw_circle_lines_v")
+#'
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() draw_circle_lines_v(c(200, 150), 80.0, "red"))
+#'
+#' @export
+draw_circle_lines_v <- function(center, radius, color) {
+  lens <- c(.vec_len(center), length(radius), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    center <- .vec_recycle(center, n, 2)
+    radius <- rep(radius, length.out = n)
+    color <- .color_recycle(color, n)
+    return(draw_circle_lines_v_vectorized_(center, radius, color))
+  }
+  if (!is_vector_2(center)) abort(paste0('`center` must be a numeric vector of length 2, not ', friendly_typeof(center), '.'), call = NULL)
+  if (!is_float(radius)) abort(paste0('`radius` must be a number, not ', friendly_typeof(radius), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  draw_circle_lines_v_(center, radius, color)
+}
+
+#' Draw Circle Lines Ex
+#'
+#' Draw circle outline with line thickness.
+#'
+#' @param center A numeric vector of length 2.
+#' @param radius A number.
+#' @param thick A number.
+#' @param color A color.
+#'
+#' @return No return value, called for the side effect of drawing.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void DrawCircleLinesEx(Vector2 center, float radius, float thick, Color color);
+#' ```
+#'
+#' @eval .family_seealso("draw_circle_lines_ex")
+#'
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() draw_circle_lines_ex(c(200, 150), 80.0, 3.0, "red"))
+#'
+#' @export
+draw_circle_lines_ex <- function(center, radius, thick, color) {
+  lens <- c(.vec_len(center), length(radius), length(thick), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    center <- .vec_recycle(center, n, 2)
+    radius <- rep(radius, length.out = n)
+    thick <- rep(thick, length.out = n)
+    color <- .color_recycle(color, n)
+    return(draw_circle_lines_ex_vectorized_(center, radius, thick, color))
+  }
+  if (!is_vector_2(center)) abort(paste0('`center` must be a numeric vector of length 2, not ', friendly_typeof(center), '.'), call = NULL)
+  if (!is_float(radius)) abort(paste0('`radius` must be a number, not ', friendly_typeof(radius), '.'), call = NULL)
+  if (!is_float(thick)) abort(paste0('`thick` must be a number, not ', friendly_typeof(thick), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  draw_circle_lines_ex_(center, radius, thick, color)
+}
+
+#' Draw Ellipse
+#'
+#' Draw ellipse.
+#'
+#' @param center_x An integer.
+#' @param center_y An integer.
+#' @param radius_h A number.
+#' @param radius_v A number.
+#' @param color A color.
+#'
+#' @return No return value, called for the side effect of drawing.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void DrawEllipse(int centerX, int centerY, float radiusH, float radiusV, Color color);
+#' ```
+#'
+#' @eval .family_seealso("draw_ellipse")
+#'
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() draw_ellipse(200L, 150L, 80.0, 80.0, "red"))
+#'
+#' @export
+draw_ellipse <- function(center_x, center_y, radius_h, radius_v, color) {
+  lens <- c(length(center_x), length(center_y), length(radius_h), length(radius_v), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    center_x <- rep(center_x, length.out = n)
+    center_y <- rep(center_y, length.out = n)
+    radius_h <- rep(radius_h, length.out = n)
+    radius_v <- rep(radius_v, length.out = n)
+    color <- .color_recycle(color, n)
+    return(draw_ellipse_vectorized_(center_x, center_y, radius_h, radius_v, color))
+  }
+  if (!is_int(center_x)) abort(paste0('`center_x` must be an integer, not ', friendly_typeof(center_x), '.'), call = NULL)
+  if (!is_int(center_y)) abort(paste0('`center_y` must be an integer, not ', friendly_typeof(center_y), '.'), call = NULL)
+  if (!is_float(radius_h)) abort(paste0('`radius_h` must be a number, not ', friendly_typeof(radius_h), '.'), call = NULL)
+  if (!is_float(radius_v)) abort(paste0('`radius_v` must be a number, not ', friendly_typeof(radius_v), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  draw_ellipse_(center_x, center_y, radius_h, radius_v, color)
+}
+
+#' Draw Ellipse V
+#'
+#' Draw ellipse (Vector version).
+#'
+#' @param center A numeric vector of length 2.
+#' @param radius_h A number.
+#' @param radius_v A number.
+#' @param color A color.
+#'
+#' @return No return value, called for the side effect of drawing.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void DrawEllipseV(Vector2 center, float radiusH, float radiusV, Color color);
+#' ```
+#'
+#' @eval .family_seealso("draw_ellipse_v")
+#'
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() draw_ellipse_v(c(200, 150), 80.0, 80.0, "red"))
+#'
+#' @export
+draw_ellipse_v <- function(center, radius_h, radius_v, color) {
+  lens <- c(.vec_len(center), length(radius_h), length(radius_v), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    center <- .vec_recycle(center, n, 2)
+    radius_h <- rep(radius_h, length.out = n)
+    radius_v <- rep(radius_v, length.out = n)
+    color <- .color_recycle(color, n)
+    return(draw_ellipse_v_vectorized_(center, radius_h, radius_v, color))
+  }
+  if (!is_vector_2(center)) abort(paste0('`center` must be a numeric vector of length 2, not ', friendly_typeof(center), '.'), call = NULL)
+  if (!is_float(radius_h)) abort(paste0('`radius_h` must be a number, not ', friendly_typeof(radius_h), '.'), call = NULL)
+  if (!is_float(radius_v)) abort(paste0('`radius_v` must be a number, not ', friendly_typeof(radius_v), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  draw_ellipse_v_(center, radius_h, radius_v, color)
+}
+
+#' Draw Ellipse Lines
+#'
+#' Draw ellipse outline.
+#'
+#' @param center_x An integer.
+#' @param center_y An integer.
+#' @param radius_h A number.
+#' @param radius_v A number.
+#' @param color A color.
+#'
+#' @return No return value, called for the side effect of drawing.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void DrawEllipseLines(int centerX, int centerY, float radiusH, float radiusV, Color color);
+#' ```
+#'
+#' @eval .family_seealso("draw_ellipse_lines")
+#'
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() draw_ellipse_lines(200L, 150L, 80.0, 80.0, "red"))
+#'
+#' @export
+draw_ellipse_lines <- function(center_x, center_y, radius_h, radius_v, color) {
+  lens <- c(length(center_x), length(center_y), length(radius_h), length(radius_v), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    center_x <- rep(center_x, length.out = n)
+    center_y <- rep(center_y, length.out = n)
+    radius_h <- rep(radius_h, length.out = n)
+    radius_v <- rep(radius_v, length.out = n)
+    color <- .color_recycle(color, n)
+    return(draw_ellipse_lines_vectorized_(center_x, center_y, radius_h, radius_v, color))
+  }
+  if (!is_int(center_x)) abort(paste0('`center_x` must be an integer, not ', friendly_typeof(center_x), '.'), call = NULL)
+  if (!is_int(center_y)) abort(paste0('`center_y` must be an integer, not ', friendly_typeof(center_y), '.'), call = NULL)
+  if (!is_float(radius_h)) abort(paste0('`radius_h` must be a number, not ', friendly_typeof(radius_h), '.'), call = NULL)
+  if (!is_float(radius_v)) abort(paste0('`radius_v` must be a number, not ', friendly_typeof(radius_v), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  draw_ellipse_lines_(center_x, center_y, radius_h, radius_v, color)
+}
+
+#' Draw Ellipse Lines V
+#'
+#' Draw ellipse outline (Vector version).
+#'
+#' @param center A numeric vector of length 2.
+#' @param radius_h A number.
+#' @param radius_v A number.
+#' @param color A color.
+#'
+#' @return No return value, called for the side effect of drawing.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void DrawEllipseLinesV(Vector2 center, float radiusH, float radiusV, Color color);
+#' ```
+#'
+#' @eval .family_seealso("draw_ellipse_lines_v")
+#'
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() draw_ellipse_lines_v(c(200, 150), 80.0, 80.0, "red"))
+#'
+#' @export
+draw_ellipse_lines_v <- function(center, radius_h, radius_v, color) {
+  lens <- c(.vec_len(center), length(radius_h), length(radius_v), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    center <- .vec_recycle(center, n, 2)
+    radius_h <- rep(radius_h, length.out = n)
+    radius_v <- rep(radius_v, length.out = n)
+    color <- .color_recycle(color, n)
+    return(draw_ellipse_lines_v_vectorized_(center, radius_h, radius_v, color))
+  }
+  if (!is_vector_2(center)) abort(paste0('`center` must be a numeric vector of length 2, not ', friendly_typeof(center), '.'), call = NULL)
+  if (!is_float(radius_h)) abort(paste0('`radius_h` must be a number, not ', friendly_typeof(radius_h), '.'), call = NULL)
+  if (!is_float(radius_v)) abort(paste0('`radius_v` must be a number, not ', friendly_typeof(radius_v), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  draw_ellipse_lines_v_(center, radius_h, radius_v, color)
+}
+
+#' Draw Ellipse Lines Ex
+#'
+#' Draw ellipse outline with line thickness.
+#'
+#' @param center A numeric vector of length 2.
+#' @param radius_h A number.
+#' @param radius_v A number.
+#' @param thick A number.
+#' @param color A color.
+#'
+#' @return No return value, called for the side effect of drawing.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void DrawEllipseLinesEx(Vector2 center, float radiusH, float radiusV, float thick, Color color);
+#' ```
+#'
+#' @eval .family_seealso("draw_ellipse_lines_ex")
+#'
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() {
+#'   draw_ellipse_lines_ex(c(320, 240), 200, 100, 6, "tomato")
+#' })
+#'
+#' @export
+draw_ellipse_lines_ex <- function(center, radius_h, radius_v, thick, color) {
+  lens <- c(.vec_len(center), length(radius_h), length(radius_v), length(thick), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    center <- .vec_recycle(center, n, 2)
+    radius_h <- rep(radius_h, length.out = n)
+    radius_v <- rep(radius_v, length.out = n)
+    thick <- rep(thick, length.out = n)
+    color <- .color_recycle(color, n)
+    return(draw_ellipse_lines_ex_vectorized_(center, radius_h, radius_v, thick, color))
+  }
+  if (!is_vector_2(center)) abort(paste0('`center` must be a numeric vector of length 2, not ', friendly_typeof(center), '.'), call = NULL)
+  if (!is_float(radius_h)) abort(paste0('`radius_h` must be a number, not ', friendly_typeof(radius_h), '.'), call = NULL)
+  if (!is_float(radius_v)) abort(paste0('`radius_v` must be a number, not ', friendly_typeof(radius_v), '.'), call = NULL)
+  if (!is_float(thick)) abort(paste0('`thick` must be a number, not ', friendly_typeof(thick), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  draw_ellipse_lines_ex_(center, radius_h, radius_v, thick, color)
+}
+
+#' Draw Ring
+#'
+#' Draw ring.
+#'
+#' @param center A numeric vector of length 2.
+#' @param inner_radius A number.
+#' @param outer_radius A number.
+#' @param start_angle A number.
+#' @param end_angle A number.
+#' @param segments An integer.
+#' @param color A color.
+#'
+#' @return No return value, called for the side effect of drawing.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void DrawRing(Vector2 center, float innerRadius, float outerRadius, float startAngle, float endAngle, int segments, Color color);
+#' ```
+#'
+#' @eval .family_seealso("draw_ring")
+#'
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() draw_ring(c(200, 150), 80.0, 80.0, 0.0, 270.0, 36L, "red"))
+#'
+#' @export
+draw_ring <- function(center, inner_radius, outer_radius, start_angle, end_angle, segments, color) {
+  lens <- c(.vec_len(center), length(inner_radius), length(outer_radius), length(start_angle), length(end_angle), length(segments), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    center <- .vec_recycle(center, n, 2)
+    inner_radius <- rep(inner_radius, length.out = n)
+    outer_radius <- rep(outer_radius, length.out = n)
+    start_angle <- rep(start_angle, length.out = n)
+    end_angle <- rep(end_angle, length.out = n)
+    segments <- rep(segments, length.out = n)
+    color <- .color_recycle(color, n)
+    return(draw_ring_vectorized_(center, inner_radius, outer_radius, start_angle, end_angle, segments, color))
+  }
+  if (!is_vector_2(center)) abort(paste0('`center` must be a numeric vector of length 2, not ', friendly_typeof(center), '.'), call = NULL)
+  if (!is_float(inner_radius)) abort(paste0('`inner_radius` must be a number, not ', friendly_typeof(inner_radius), '.'), call = NULL)
+  if (!is_float(outer_radius)) abort(paste0('`outer_radius` must be a number, not ', friendly_typeof(outer_radius), '.'), call = NULL)
+  if (!is_float(start_angle)) abort(paste0('`start_angle` must be a number, not ', friendly_typeof(start_angle), '.'), call = NULL)
+  if (!is_float(end_angle)) abort(paste0('`end_angle` must be a number, not ', friendly_typeof(end_angle), '.'), call = NULL)
+  if (!is_int(segments)) abort(paste0('`segments` must be an integer, not ', friendly_typeof(segments), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  draw_ring_(center, inner_radius, outer_radius, start_angle, end_angle, segments, color)
+}
+
+#' Draw Ring Lines
+#'
+#' Draw ring outline.
+#'
+#' @param center A numeric vector of length 2.
+#' @param inner_radius A number.
+#' @param outer_radius A number.
+#' @param start_angle A number.
+#' @param end_angle A number.
+#' @param segments An integer.
+#' @param color A color.
+#'
+#' @return No return value, called for the side effect of drawing.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void DrawRingLines(Vector2 center, float innerRadius, float outerRadius, float startAngle, float endAngle, int segments, Color color);
+#' ```
+#'
+#' @eval .family_seealso("draw_ring_lines")
+#'
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() draw_ring_lines(c(200, 150), 80.0, 80.0, 0.0, 270.0, 36L, "red"))
+#'
+#' @export
+draw_ring_lines <- function(center, inner_radius, outer_radius, start_angle, end_angle, segments, color) {
+  lens <- c(.vec_len(center), length(inner_radius), length(outer_radius), length(start_angle), length(end_angle), length(segments), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    center <- .vec_recycle(center, n, 2)
+    inner_radius <- rep(inner_radius, length.out = n)
+    outer_radius <- rep(outer_radius, length.out = n)
+    start_angle <- rep(start_angle, length.out = n)
+    end_angle <- rep(end_angle, length.out = n)
+    segments <- rep(segments, length.out = n)
+    color <- .color_recycle(color, n)
+    return(draw_ring_lines_vectorized_(center, inner_radius, outer_radius, start_angle, end_angle, segments, color))
+  }
+  if (!is_vector_2(center)) abort(paste0('`center` must be a numeric vector of length 2, not ', friendly_typeof(center), '.'), call = NULL)
+  if (!is_float(inner_radius)) abort(paste0('`inner_radius` must be a number, not ', friendly_typeof(inner_radius), '.'), call = NULL)
+  if (!is_float(outer_radius)) abort(paste0('`outer_radius` must be a number, not ', friendly_typeof(outer_radius), '.'), call = NULL)
+  if (!is_float(start_angle)) abort(paste0('`start_angle` must be a number, not ', friendly_typeof(start_angle), '.'), call = NULL)
+  if (!is_float(end_angle)) abort(paste0('`end_angle` must be a number, not ', friendly_typeof(end_angle), '.'), call = NULL)
+  if (!is_int(segments)) abort(paste0('`segments` must be an integer, not ', friendly_typeof(segments), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  draw_ring_lines_(center, inner_radius, outer_radius, start_angle, end_angle, segments, color)
+}
+
+#' Draw Ring Lines Ex
+#'
+#' Draw ring outline with line thickness.
+#'
+#' @param center A numeric vector of length 2.
+#' @param inner_radius A number.
+#' @param outer_radius A number.
+#' @param start_angle A number.
+#' @param end_angle A number.
+#' @param segments An integer.
+#' @param thick A number.
+#' @param color A color.
+#'
+#' @return No return value, called for the side effect of drawing.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' void DrawRingLinesEx(Vector2 center, float innerRadius, float outerRadius, float startAngle, float endAngle, int segments, float thick, Color color);
+#' ```
+#'
+#' @eval .family_seealso("draw_ring_lines_ex")
+#'
+#' @examplesIf has_display()
+#' raylibr_screenshot(function() {
+#'   draw_ring_lines_ex(c(320, 240), 80, 160, 0, 270, 36L, 6, "steelblue")
+#' })
+#'
+#' @export
+draw_ring_lines_ex <- function(center, inner_radius, outer_radius, start_angle, end_angle, segments, thick, color) {
+  lens <- c(.vec_len(center), length(inner_radius), length(outer_radius), length(start_angle), length(end_angle), length(segments), length(thick), .color_len(color))
+  if (any(lens > 1)) {
+    n <- max(lens)
+    center <- .vec_recycle(center, n, 2)
+    inner_radius <- rep(inner_radius, length.out = n)
+    outer_radius <- rep(outer_radius, length.out = n)
+    start_angle <- rep(start_angle, length.out = n)
+    end_angle <- rep(end_angle, length.out = n)
+    segments <- rep(segments, length.out = n)
+    thick <- rep(thick, length.out = n)
+    color <- .color_recycle(color, n)
+    return(draw_ring_lines_ex_vectorized_(center, inner_radius, outer_radius, start_angle, end_angle, segments, thick, color))
+  }
+  if (!is_vector_2(center)) abort(paste0('`center` must be a numeric vector of length 2, not ', friendly_typeof(center), '.'), call = NULL)
+  if (!is_float(inner_radius)) abort(paste0('`inner_radius` must be a number, not ', friendly_typeof(inner_radius), '.'), call = NULL)
+  if (!is_float(outer_radius)) abort(paste0('`outer_radius` must be a number, not ', friendly_typeof(outer_radius), '.'), call = NULL)
+  if (!is_float(start_angle)) abort(paste0('`start_angle` must be a number, not ', friendly_typeof(start_angle), '.'), call = NULL)
+  if (!is_float(end_angle)) abort(paste0('`end_angle` must be a number, not ', friendly_typeof(end_angle), '.'), call = NULL)
+  if (!is_int(segments)) abort(paste0('`segments` must be an integer, not ', friendly_typeof(segments), '.'), call = NULL)
+  if (!is_float(thick)) abort(paste0('`thick` must be a number, not ', friendly_typeof(thick), '.'), call = NULL)
+  if (!is_color(color)) abort(paste0('`color` must be a color, not ', friendly_typeof(color), '.'), call = NULL)
+  draw_ring_lines_ex_(center, inner_radius, outer_radius, start_angle, end_angle, segments, thick, color)
 }
 
 #' Draw Spline Segment Linear
@@ -6688,7 +7064,7 @@ get_spline_point_catmull_rom <- function(p1, p2, p3, p4, t) {
   get_spline_point_catmull_rom_(p1, p2, p3, p4, t)
 }
 
-#' Get Spline Point Bezier Quad
+#' Get Spline Point Bezier Quadratic
 #'
 #' Get (evaluate) spline point: Quadratic Bezier.
 #'
@@ -6702,21 +7078,21 @@ get_spline_point_catmull_rom <- function(p1, p2, p3, p4, t) {
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
-#' Vector2 GetSplinePointBezierQuad(Vector2 p1, Vector2 c2, Vector2 p3, float t);
+#' Vector2 GetSplinePointBezierQuadratic(Vector2 p1, Vector2 c2, Vector2 p3, float t);
 #' ```
 #'
-#' @eval .family_seealso("get_spline_point_bezier_quad")
+#' @eval .family_seealso("get_spline_point_bezier_quadratic")
 #'
 #' @examples
-#' get_spline_point_bezier_quad(c(100, 100), c(100, 100), c(100, 100), 0.0)
+#' get_spline_point_bezier_quadratic(c(100, 100), c(100, 100), c(100, 100), 0.0)
 #'
 #' @export
-get_spline_point_bezier_quad <- function(p1, c2, p3, t) {
+get_spline_point_bezier_quadratic <- function(p1, c2, p3, t) {
   if (!is_vector_2(p1)) abort(paste0('`p1` must be a numeric vector of length 2, not ', friendly_typeof(p1), '.'), call = NULL)
   if (!is_vector_2(c2)) abort(paste0('`c2` must be a numeric vector of length 2, not ', friendly_typeof(c2), '.'), call = NULL)
   if (!is_vector_2(p3)) abort(paste0('`p3` must be a numeric vector of length 2, not ', friendly_typeof(p3), '.'), call = NULL)
   if (!is_float(t)) abort(paste0('`t` must be a number, not ', friendly_typeof(t), '.'), call = NULL)
-  get_spline_point_bezier_quad_(p1, c2, p3, t)
+  get_spline_point_bezier_quadratic_(p1, c2, p3, t)
 }
 
 #' Get Spline Point Bezier Cubic
@@ -6841,7 +7217,7 @@ check_collision_circle_rec <- function(center, radius, rec) {
 
 #' Check Collision Circle Line
 #'
-#' Check if circle collides with a line created betweeen two points \\[p1\\] and \\[p2\\].
+#' Check if circle collides with a line created between two points \\[p1\\] and \\[p2\\].
 #'
 #' @param center A numeric vector of length 2.
 #' @param radius A number.
@@ -7117,7 +7493,7 @@ load_image_from_texture <- function(texture) {
 
 #' Load Image From Screen
 #'
-#' Load image from screen buffer and (screenshot).
+#' Load image from screen buffer (screenshot).
 #'
 #'
 #' @return An object of class `image`: a snapshot of the current render framebuffer stored in CPU memory. Free it with [unload_image()] when no longer needed.
@@ -7895,9 +8271,43 @@ load_render_texture <- function(width, height) {
   load_render_texture_(width, height)
 }
 
+#' Load Render Texture Ex
+#'
+#' Load texture for rendering (framebuffer), with specific format.
+#'
+#' @param width An integer.
+#' @param height An integer.
+#' @param format An integer.
+#'
+#' @return An object of class `render_texture` with fields `id`, `texture`, and `depth`: an off-screen render target of `width` x `height` pixels in the given pixel `format`. Compressed formats are not supported and give a render texture with `id` 0. Free it with [unload_render_texture()] when no longer needed.
+#'
+#' @note This function has been auto-generated from the following Raylib function definition:
+#'
+#' ```
+#' RenderTexture2D LoadRenderTextureEx(int width, int height, int format);
+#' ```
+#'
+#' @eval .family_seealso("load_render_texture_ex")
+#'
+#' @examplesIf has_display()
+#' with_window({
+#'   rt <- load_render_texture_ex(320L, 240L, 7L)  # format 7 = PIXELFORMAT_UNCOMPRESSED_R8G8B8A8
+#'   format <- rt$texture$format
+#'   unload_render_texture(rt)
+#'   format
+#' })
+#'
+#' @export
+load_render_texture_ex <- function(width, height, format) {
+  if (!is_int(width)) abort(paste0('`width` must be an integer, not ', friendly_typeof(width), '.'), call = NULL)
+  if (!is_int(height)) abort(paste0('`height` must be an integer, not ', friendly_typeof(height), '.'), call = NULL)
+  if (!is_int(format)) abort(paste0('`format` must be an integer, not ', friendly_typeof(format), '.'), call = NULL)
+  load_render_texture_ex_(width, height, format)
+}
+
 #' Is Texture Valid
 #'
-#' Check if a texture is valid (loaded in GPU).
+#' Check if texture is valid (loaded in GPU).
 #'
 #' @param texture A texture.
 #'
@@ -7952,7 +8362,7 @@ unload_texture <- function(texture) {
 
 #' Is Render Texture Valid
 #'
-#' Check if a render texture is valid (loaded in GPU).
+#' Check if render texture is valid (loaded in GPU).
 #'
 #' @param target A render texture.
 #'
@@ -8171,7 +8581,7 @@ draw_texture_v <- function(texture, position, tint) {
 
 #' Draw Texture Ex
 #'
-#' Draw a Texture2D with extended parameters.
+#' Draw a Texture2D with rotation and scale.
 #'
 #' @param texture A texture.
 #' @param position A numeric vector of length 2.
@@ -8233,7 +8643,7 @@ draw_texture_ex <- function(texture, position, rotation, scale, tint) {
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
-#' void DrawTextureRec(Texture2D texture, Rectangle source, Vector2 position, Color tint);
+#' void DrawTextureRec(Texture2D texture, Rectangle rec, Vector2 position, Color tint);
 #' ```
 #'
 #' @eval .family_seealso("draw_texture_rec")
@@ -8269,7 +8679,7 @@ draw_texture_rec <- function(texture, source, position, tint) {
 
 #' Draw Texture Pro
 #'
-#' Draw a part of a texture defined by a rectangle with 'pro' parameters.
+#' Draw a part of a texture defined by a source rectangle to destination rectangle, with scaling and rotation.
 #'
 #' @param texture A texture.
 #' @param source A rectangle.
@@ -8283,7 +8693,7 @@ draw_texture_rec <- function(texture, source, position, tint) {
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
-#' void DrawTexturePro(Texture2D texture, Rectangle source, Rectangle dest, Vector2 origin, float rotation, Color tint);
+#' void DrawTexturePro(Texture2D texture, Rectangle srcrec, Rectangle dstrec, Vector2 origin, float rotation, Color tint);
 #' ```
 #'
 #' @eval .family_seealso("draw_texture_pro")
@@ -8326,7 +8736,7 @@ draw_texture_pro <- function(texture, source, dest, origin, rotation, tint) {
 
 #' Draw Texture N Patch
 #'
-#' Draws a texture (or part of it) that stretches or shrinks nicely.
+#' Draw a texture (or part of it) that stretches or shrinks nicely.
 #'
 #' @param texture A texture.
 #' @param n_patch_info An n_patch_info.
@@ -8340,7 +8750,7 @@ draw_texture_pro <- function(texture, source, dest, origin, rotation, tint) {
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
-#' void DrawTextureNPatch(Texture2D texture, NPatchInfo nPatchInfo, Rectangle dest, Vector2 origin, float rotation, Color tint);
+#' void DrawTextureNPatch(Texture2D texture, NPatchInfo nPatchInfo, Rectangle dstrec, Vector2 origin, float rotation, Color tint);
 #' ```
 #'
 #' @eval .family_seealso("draw_texture_n_patch")
@@ -8904,7 +9314,7 @@ load_font_from_image <- function(image, key, first_char) {
 
 #' Is Font Valid
 #'
-#' Check if a font is valid (font data loaded, WARNING: GPU texture not checked).
+#' Check if font is valid (font data loaded, WARNING: GPU texture not checked).
 #'
 #' @param font A font.
 #'
@@ -9450,7 +9860,7 @@ get_codepoint_count <- function(text) {
 
 #' Text Is Equal
 #'
-#' Check if two text string are equal.
+#' Check if two text strings are equal.
 #'
 #' @param text1 A string.
 #' @param text2 A string.
@@ -10087,7 +10497,7 @@ draw_circle_3d <- function(center, radius, rotation_axis, rotation_angle, color)
 
 #' Draw Triangle 3d
 #'
-#' Draw a color-filled triangle (vertex in counter-clockwise order!).
+#' Draw a color-filled triangle, counter-clockwise vertex order.
 #'
 #' @param v1 A numeric vector of length 3.
 #' @param v2 A numeric vector of length 3.
@@ -10324,7 +10734,7 @@ draw_sphere <- function(center_pos, radius, color) {
 
 #' Draw Sphere Ex
 #'
-#' Draw sphere with extended parameters.
+#' Draw sphere with defined rings and slices.
 #'
 #' @param center_pos A numeric vector of length 3.
 #' @param radius A number.
@@ -10424,7 +10834,7 @@ draw_sphere_wires <- function(center_pos, radius, rings, slices, color) {
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
-#' void DrawCylinder(Vector3 position, float radiusTop, float radiusBottom, float height, int slices, Color color);
+#' void DrawCylinder(Vector3 position, float radiusTop, float radiusBottom, float height, int sides, Color color);
 #' ```
 #'
 #' @eval .family_seealso("draw_cylinder")
@@ -10516,7 +10926,7 @@ draw_cylinder_ex <- function(start_pos, end_pos, start_radius, end_radius, sides
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
-#' void DrawCylinderWires(Vector3 position, float radiusTop, float radiusBottom, float height, int slices, Color color);
+#' void DrawCylinderWires(Vector3 position, float radiusTop, float radiusBottom, float height, int sides, Color color);
 #' ```
 #'
 #' @eval .family_seealso("draw_cylinder_wires")
@@ -10615,7 +11025,7 @@ draw_cylinder_wires_ex <- function(start_pos, end_pos, start_radius, end_radius,
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
-#' void DrawCapsule(Vector3 startPos, Vector3 endPos, float radius, int slices, int rings, Color color);
+#' void DrawCapsule(Vector3 startPos, Vector3 endPos, float radius, int rings, int slices, Color color);
 #' ```
 #'
 #' @eval .family_seealso("draw_capsule")
@@ -10661,7 +11071,7 @@ draw_capsule <- function(start_pos, end_pos, radius, slices, rings, color) {
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
-#' void DrawCapsuleWires(Vector3 startPos, Vector3 endPos, float radius, int slices, int rings, Color color);
+#' void DrawCapsuleWires(Vector3 startPos, Vector3 endPos, float radius, int rings, int slices, Color color);
 #' ```
 #'
 #' @eval .family_seealso("draw_capsule_wires")
@@ -10874,7 +11284,7 @@ load_model_from_mesh <- function(mesh) {
 
 #' Is Model Valid
 #'
-#' Check if a model is valid (loaded in GPU, VAO/VBOs).
+#' Check if model is valid (loaded in GPU, VAO/VBOs).
 #'
 #' @param model A model.
 #'
@@ -11015,7 +11425,7 @@ draw_model <- function(model, position, scale, tint) {
 
 #' Draw Model Ex
 #'
-#' Draw a model with extended parameters.
+#' Draw a model with custom transform.
 #'
 #' @param model A model.
 #' @param position A numeric vector of length 3.
@@ -11119,7 +11529,7 @@ draw_model_wires <- function(model, position, scale, tint) {
 
 #' Draw Model Wires Ex
 #'
-#' Draw a model wires (with texture if set) with extended parameters.
+#' Draw a model wires with custom transform.
 #'
 #' @param model A model.
 #' @param position A numeric vector of length 3.
@@ -11263,7 +11673,7 @@ draw_billboard <- function(camera, texture, position, scale, tint) {
 
 #' Draw Billboard Rec
 #'
-#' Draw a billboard texture defined by source.
+#' Draw a billboard texture defined by rectangle.
 #'
 #' @param camera A camera_3d.
 #' @param texture A texture.
@@ -11277,7 +11687,7 @@ draw_billboard <- function(camera, texture, position, scale, tint) {
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
-#' void DrawBillboardRec(Camera camera, Texture2D texture, Rectangle source, Vector3 position, Vector2 size, Color tint);
+#' void DrawBillboardRec(Camera camera, Texture2D texture, Rectangle rec, Vector3 position, Vector2 size, Color tint);
 #' ```
 #'
 #' @eval .family_seealso("draw_billboard_rec")
@@ -11318,7 +11728,7 @@ draw_billboard_rec <- function(camera, texture, source, position, size, tint) {
 
 #' Draw Billboard Pro
 #'
-#' Draw a billboard texture defined by source and rotation.
+#' Draw a billboard texture defined by source rectangle with scaling and rotation.
 #'
 #' @param camera A camera_3d.
 #' @param texture A texture.
@@ -11335,7 +11745,7 @@ draw_billboard_rec <- function(camera, texture, source, position, size, tint) {
 #' @note This function has been auto-generated from the following Raylib function definition:
 #'
 #' ```
-#' void DrawBillboardPro(Camera camera, Texture2D texture, Rectangle source, Vector3 position, Vector3 up, Vector2 size, Vector2 origin, float rotation, Color tint);
+#' void DrawBillboardPro(Camera camera, Texture2D texture, Rectangle rec, Vector3 position, Vector3 up, Vector2 size, Vector2 origin, float rotation, Color tint);
 #' ```
 #'
 #' @eval .family_seealso("draw_billboard_pro")
@@ -11954,7 +12364,7 @@ load_material_default <- function() {
 
 #' Is Material Valid
 #'
-#' Check if a material is valid (shader assigned, map textures loaded in GPU).
+#' Check if material is valid (shader assigned, map textures loaded in GPU).
 #'
 #' @param material A material.
 #'
@@ -12424,7 +12834,7 @@ load_wave <- function(file_name) {
 
 #' Is Wave Valid
 #'
-#' Checks if wave data is valid (data loaded and parameters).
+#' Check if wave data is valid (data loaded and parameters).
 #'
 #' @param wave A wave.
 #'
@@ -12516,7 +12926,7 @@ load_sound_from_wave <- function(wave) {
 
 #' Load Sound Alias
 #'
-#' Create a new sound that shares the same sample data as the source sound, does not own the sound data.
+#' Load sound alias, new sound that shares the same sample data as the source sound, does not own the sound data.
 #'
 #' @param source A sound.
 #'
@@ -12548,7 +12958,7 @@ load_sound_alias <- function(source) {
 
 #' Is Sound Valid
 #'
-#' Checks if a sound is valid (data loaded and buffers initialized).
+#' Check if sound is valid (data loaded and buffers initialized).
 #'
 #' @param sound A sound.
 #'
@@ -12638,7 +13048,7 @@ unload_sound <- function(sound) {
 
 #' Unload Sound Alias
 #'
-#' Unload a sound alias (does not deallocate sample data).
+#' Unload sound alias (does not deallocate sample data).
 #'
 #' @param alias A sound.
 #'
@@ -12870,7 +13280,7 @@ resume_sound <- function(sound) {
 
 #' Is Sound Playing
 #'
-#' Check if a sound is currently playing.
+#' Check if sound is currently playing.
 #'
 #' @param sound A sound.
 #'
@@ -13072,7 +13482,7 @@ load_music_stream <- function(file_name) {
 
 #' Is Music Valid
 #'
-#' Checks if a music stream is valid (context and buffers initialized).
+#' Check if music stream is valid (context and buffers initialized).
 #'
 #' @param music A music.
 #'
@@ -13198,7 +13608,7 @@ is_music_stream_playing <- function(music) {
 
 #' Update Music Stream
 #'
-#' Updates buffers for music streaming.
+#' Update buffers for music streaming.
 #'
 #' @param music A music.
 #'
@@ -13403,7 +13813,7 @@ set_music_volume <- function(music, volume) {
 
 #' Set Music Pitch
 #'
-#' Set pitch for a music (1.0 is base level).
+#' Set pitch for music (1.0 is base level).
 #'
 #' @param music A music.
 #' @param pitch A number.
@@ -13440,7 +13850,7 @@ set_music_pitch <- function(music, pitch) {
 
 #' Set Music Pan
 #'
-#' Set pan for a music (-1.0 left, 0.0 center, 1.0 right).
+#' Set pan for music (-1.0 left, 0.0 center, 1.0 right).
 #'
 #' @param music A music.
 #' @param pan A number.
@@ -13572,7 +13982,7 @@ load_audio_stream <- function(sample_rate, sample_size, channels) {
 
 #' Is Audio Stream Valid
 #'
-#' Checks if an audio stream is valid (buffers initialized).
+#' Check if an audio stream is valid (buffers initialized).
 #'
 #' @param stream An audio_stream.
 #'
@@ -13890,7 +14300,7 @@ set_audio_stream_pitch <- function(stream, pitch) {
 
 #' Set Audio Stream Pan
 #'
-#' Set pan for audio stream (-1.0 to 1.0 range, 0.0 is centered).
+#' Set pan for audio stream (-1.0 left, 0.0 center, 1.0 right).
 #'
 #' @param stream An audio_stream.
 #' @param pan A number.

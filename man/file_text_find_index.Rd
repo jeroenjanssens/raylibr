@@ -15,7 +15,7 @@ file_text_find_index(file_name, search)
 A single integer: the byte offset of the first occurrence of \code{search} in the file at \code{file_name}, or -1 if not found or the file does not exist.
 }
 \description{
-Find text in existing file.
+Find text in existing file, returns -1 if index not found or index otherwise.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:
@@ -54,7 +54,10 @@ unlink(f)
 \code{\link{get_working_directory}()},
 \code{\link{is_file_dropped}()},
 \code{\link{is_file_extension}()},
+\code{\link{is_file_hidden}()},
 \code{\link{is_file_name_valid}()},
+\code{\link{is_path_absolute}()},
+\code{\link{is_path_directory}()},
 \code{\link{is_path_file}()},
 \code{\link{load_file_text}()},
 \code{\link{make_directory}()},

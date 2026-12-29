@@ -15,7 +15,7 @@ set_music_pitch(music, pitch)
 No return value, called for side effects.
 }
 \description{
-Set pitch for a music (1.0 is base level).
+Set pitch for music (1.0 is base level).
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:

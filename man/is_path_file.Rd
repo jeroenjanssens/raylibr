@@ -13,7 +13,7 @@ is_path_file(path)
 \code{TRUE} if \code{path} refers to a file, \code{FALSE} if it refers to a directory or does not exist.
 }
 \description{
-Check if a given path is a file or a directory.
+Check if provided path points to a file.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:
@@ -53,7 +53,10 @@ unlink(f)
 \code{\link{get_working_directory}()},
 \code{\link{is_file_dropped}()},
 \code{\link{is_file_extension}()},
+\code{\link{is_file_hidden}()},
 \code{\link{is_file_name_valid}()},
+\code{\link{is_path_absolute}()},
+\code{\link{is_path_directory}()},
 \code{\link{load_file_text}()},
 \code{\link{make_directory}()},
 \code{\link{save_file_text}()}

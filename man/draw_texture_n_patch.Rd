@@ -23,12 +23,12 @@ draw_texture_n_patch(texture, n_patch_info, dest, origin, rotation, tint)
 No return value, called for the side effect of drawing.
 }
 \description{
-Draws a texture (or part of it) that stretches or shrinks nicely.
+Draw a texture (or part of it) that stretches or shrinks nicely.
 }
 \note{
 This function has been auto-generated from the following Raylib function definition:
 
-\if{html}{\out{<div class="sourceCode">}}\preformatted{void DrawTextureNPatch(Texture2D texture, NPatchInfo nPatchInfo, Rectangle dest, Vector2 origin, float rotation, Color tint);
+\if{html}{\out{<div class="sourceCode">}}\preformatted{void DrawTextureNPatch(Texture2D texture, NPatchInfo nPatchInfo, Rectangle dstrec, Vector2 origin, float rotation, Color tint);
 }\if{html}{\out{</div>}}
 }
 \examples{
@@ -83,6 +83,7 @@ with_window({
 \code{\link{load_image_from_texture}()},
 \code{\link{load_image_raw}()},
 \code{\link{load_render_texture}()},
+\code{\link{load_render_texture_ex}()},
 \code{\link{load_texture}()},
 \code{\link{load_texture_from_image}()},
 \code{\link{set_texture_filter}()},
