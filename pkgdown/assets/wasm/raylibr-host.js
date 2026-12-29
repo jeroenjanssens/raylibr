@@ -1,4 +1,35 @@
 /**
+ * webR needs SharedArrayBuffer, so the page must be cross-origin isolated.
+ * GitHub Pages can't send the headers for that; coi-serviceworker.js adds them,
+ * but only to pages loaded once the service worker controls them. Its own
+ * reload can come too early, after which it doesn't try again. So on a first
+ * visit, wait for the service worker and then reload.
+ */
+async function ensureIsolated(loadingEl) {
+  const key = 'raylibrIsolationReloads';
+  if (window.crossOriginIsolated) {
+    sessionStorage.removeItem(key);
+    return;
+  }
+  const reloads = Number(sessionStorage.getItem(key) || 0);
+  if (!navigator.serviceWorker || reloads >= 3) {
+    sessionStorage.removeItem(key);
+    throw new Error('this browser does not allow SharedArrayBuffer here, which webR needs. ' +
+                    'Try reloading the page, or another browser.');
+  }
+  if (loadingEl) loadingEl.textContent = 'Preparing the page...';
+  if (!navigator.serviceWorker.controller) {
+    await Promise.race([
+      new Promise((resolve) => navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true })),
+      new Promise((resolve) => setTimeout(resolve, 5000))
+    ]);
+  }
+  sessionStorage.setItem(key, reloads + 1);
+  window.location.reload();
+  await new Promise(() => {});  // Don't start webR while the page reloads
+}
+
+/**
  * Shared host helper for raylibr webR demos.
  *
  * Handles Worker monkey-patching, frame rendering, input forwarding,
@@ -21,9 +52,12 @@
  */
 export async function initRaylibr(opts) {
   const { canvas, loadingEl, input, audio, focusOnFirstFrame, focusOnMousedown } = opts;
+  await ensureIsolated(loadingEl);
   const ctx2d = canvas.getContext('2d');
 
   let inputSAB = null;
+  let frameSAB = null;
+  let image = null;  // Reused for every frame
   let webRWorker = null;
   let audioProxy = null;
   let _pendingFullscreen = false;
@@ -53,6 +87,8 @@ export async function initRaylibr(opts) {
         switch (e.data.type) {
           case '__raylibr_sab':
             if (needsSAB) inputSAB = new Int32Array(e.data.sab);
+            frameSAB = new Int32Array(e.data.sab);
+            Atomics.store(frameSAB, 9, 1);  // This page counts the frames it draws
             break;
           case '__raylibr_cursor':
             canvas.style.cursor = e.data.cursor;
@@ -69,11 +105,16 @@ export async function initRaylibr(opts) {
           case '__raylibr_frame': {
             const src = new Uint8ClampedArray(e.data.px);
             const w = e.data.w, h = e.data.h, stride = w * 4;
-            const dst = new Uint8ClampedArray(src.length);
+            if (!image || image.width !== w || image.height !== h) image = new ImageData(w, h);
+            const dst = image.data;
             for (let y = 0; y < h; y++) {
               dst.set(src.subarray((h - 1 - y) * stride, (h - y) * stride), y * stride);
             }
-            ctx2d.putImageData(new ImageData(dst, w, h), 0, 0);
+            ctx2d.putImageData(image, 0, 0);
+            if (e.data.ack) {
+              Atomics.sub(frameSAB, 8, 1);
+              Atomics.notify(frameSAB, 8);
+            }
             if (loadingEl && loadingEl.style.display !== 'none') {
               loadingEl.style.display = 'none';
               if (focusOnFirstFrame) canvas.focus();

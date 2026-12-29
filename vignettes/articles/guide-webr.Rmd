@@ -67,7 +67,7 @@ Browser main thread                 webR Web Worker
 └──────────────────────┘           └──────────────────────┘
 ```
 
-**Frame transfer**: Raylib's `SwapScreenBuffer()` calls `gl.readPixels()` on the OffscreenCanvas, then sends pixel data to the main thread via `self.postMessage()` with a transferable buffer. The main thread flips the rows (WebGL is bottom-up) and draws to the visible `<canvas>` with `putImageData()`.
+**Frame transfer**: Raylib's `SwapScreenBuffer()` calls `gl.readPixels()` on the OffscreenCanvas, copies the pixels to one of two `SharedArrayBuffer`s, and tells the main thread with `self.postMessage()`. The main thread flips the rows (WebGL is bottom-up) and draws to the visible `<canvas>` with `putImageData()`.
 
 **Input forwarding**: The main thread writes mouse coordinates and key codes to a `SharedArrayBuffer`. Raylib's `PollInputEvents()` reads from this buffer each frame using `Atomics.load()` and `Atomics.exchange()`.
 
@@ -90,7 +90,7 @@ bash inst/wasm/build-webr.sh
 This produces a webR-compatible package tarball. The script:
 
 1. Extracts Raylib 6.2 from the bundled tarball
-2. Patches Raylib's platform code for worker mode (`inst/wasm/patch_raylib.py`)
+2. Patches Raylib's platform code for worker mode (`inst/wasm/patch_raylib.R`)
 3. Compiles Raylib with `emcc` (`-DPLATFORM_WEB_EMSCRIPTEN -DGRAPHICS_API_OPENGL_ES2`)
 4. Compiles raylibr's C++ sources with `em++` as a side module
 5. Links everything into `raylibr.so` (a WASM side module)
@@ -181,7 +181,7 @@ canvas.addEventListener('keydown', (e) => {
 
 ## SharedArrayBuffer layout
 
-The input SAB is an `Int32Array` with 8 elements:
+The input SAB is an `Int32Array` with 10 elements:
 
 | Index | Contents | Access |
 |-------|----------|--------|
@@ -193,6 +193,10 @@ The input SAB is an `Int32Array` with 8 elements:
 | 5 | Right mouse button (0/1) | `Atomics.store` / `Atomics.load` |
 | 6 | Key-down bitmask | `Atomics.or` / `Atomics.and` / `Atomics.load` |
 | 7 | Char pressed (code point) | `Atomics.store` / `Atomics.exchange` (consumed) |
+| 8 | Frames sent but not drawn yet | `Atomics.add` / `Atomics.sub` |
+| 9 | The page counts frames (0/1) | `Atomics.store` / `Atomics.load` |
+
+A loop without `set_target_fps()` can send frames faster than the page draws them. To prevent that, set index 9 to 1 when you receive the buffer. For each frame with a true `e.data.ack`, call `Atomics.sub(sab, 8, 1)` and `Atomics.notify(sab, 8)` after drawing it. Raylib then waits when it is two frames ahead.
 
 The key-down bitmask (index 6) encodes held-key state as bit flags: W=1, A=2, S=4, D=8, Left=16, Right=32, Up=64, Down=128, Space=256, [=512, ]=1024, .=2048, ,=4096, LShift=8192, RShift=16384. Not all demos use all bits.
 
