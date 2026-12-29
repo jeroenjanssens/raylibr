@@ -6,9 +6,9 @@ This is an update that fixes the problems shown on the CRAN check page of
 * **valgrind (additional issue).** The invalid reads came from two text
   functions of the bundled raylib, which `text_insert()` and
   `text_insert_alloc()` call. raylibr now bundles raylib 6.2, in which these
-  and similar bugs in five other text functions are fixed. The reported leaks are fixed too: wrappers now
-  free the strings raylib allocates, and the examples unload the images they
-  create. We reproduced the three invalid reads of 6.0.7 with R 4.6.2
+  and similar bugs in five other text functions are fixed. The reported
+  leaks are fixed too: wrappers now free the strings raylib allocates, and
+  the examples unload the images they create. We reproduced the three invalid reads of 6.0.7 with R 4.6.2
   configured with `--with-valgrind-instrumentation=2`. With 6.2.0, the
   examples give 0 errors and no lost memory. The tests give no invalid
   reads or writes, and no memory allocated by raylibr is lost; what is
