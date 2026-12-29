@@ -78,7 +78,7 @@ draw_line_ex(c(ox, oy), c(ox + ab[1]*s, oy - ab[2]*s), 5.0, "green")
 draw_text("a+b", as.integer(ox + ab[1]*s + 8), as.integer(oy - ab[2]*s), 30L, "green")
 ```
 
-![Image rendered by raylibr](file729964d63de7.png)
+![Image rendered by raylibr](file6f4c5fd5e1b2.png)
 
 Other useful Vector2 functions:
 [`vector2_scale()`](https://raylibr.jeroenjanssens.com/reference/vector2_scale.md),
@@ -121,7 +121,7 @@ draw_cube(pos, 1, 1, 1, "blue")
 draw_line_3d(c(0, 0.5, 0), pos, "yellow")
 ```
 
-![Image rendered by raylibr](file7299bf8fed2.png)
+![Image rendered by raylibr](file6f4c19c6cbac.png)
 
 Other key functions:
 [`vector3_rotate_by_axis_angle()`](https://raylibr.jeroenjanssens.com/reference/vector3_rotate_by_axis_angle.md),

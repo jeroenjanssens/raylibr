@@ -27,7 +27,7 @@ for (i in seq_along(imgs)) {
 }
 ```
 
-![Image rendered by raylibr](file71a41815f1c6.png)
+![Image rendered by raylibr](file6e5776a64b35.png)
 
 Top-left: checkerboard (`gen_image_checked`). Top-right: linear gradient
 (`gen_image_gradient_linear`). Bottom-left: Perlin noise
@@ -79,7 +79,7 @@ draw_texture(tex, 40L, 100L, "white")
 draw_texture(blurred, 340L, 70L, "white")
 ```
 
-![Image rendered by raylibr](file71a46f7b5292.png)
+![Image rendered by raylibr](file6e5723619445.png)
 
 - **Size and position**:
   [`image_resize()`](https://raylibr.jeroenjanssens.com/reference/image_resize.md),
@@ -149,7 +149,7 @@ draw_texture_pro(
 )
 ```
 
-![Image rendered by raylibr](file71a44d07afde.png)
+![Image rendered by raylibr](file6e5748e83376.png)
 
 - [`draw_texture()`](https://raylibr.jeroenjanssens.com/reference/draw_texture.md)
   draws at a position with a tint color

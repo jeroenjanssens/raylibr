@@ -32,7 +32,7 @@ for (i in seq_along(colors)) {
 }
 ```
 
-![Image rendered by raylibr](file6fcf4325b534.png)
+![Image rendered by raylibr](file6c836235ce6c.png)
 
 This includes all of
 [`colors()`](https://rdrr.io/r/grDevices/colors.html) from base R —
@@ -77,7 +77,7 @@ draw_circle(280L, 290L, 125.0, color_alpha("mediumseagreen", 0.5))
 draw_circle(360L, 290L, 125.0, color_alpha("orchid", 0.5))
 ```
 
-![Image rendered by raylibr](file6fcf31b8429c.png)
+![Image rendered by raylibr](file6c837da837d2.png)
 
 [`fade()`](https://raylibr.jeroenjanssens.com/reference/fade.md) does
 the same thing as
@@ -119,7 +119,7 @@ for (i in 0:9) {
 }
 ```
 
-![Image rendered by raylibr](file6fcf18c4b948.png)
+![Image rendered by raylibr](file6c8311a6fbe5.png)
 
 - `color_brightness(color, factor)` — lighten (positive) or darken
   (negative)
@@ -156,7 +156,7 @@ for (i in 0:(n - 1L)) {
 }
 ```
 
-![Image rendered by raylibr](file6fcf6f3d21e4.png)
+![Image rendered by raylibr](file6c832032de77.png)
 
 Convert back with
 [`color_to_hsv()`](https://raylibr.jeroenjanssens.com/reference/color_to_hsv.md):
@@ -203,7 +203,7 @@ for (i in 0:(n - 1L)) {
 }
 ```
 
-![Image rendered by raylibr](file6fcf6492ff26.png)
+![Image rendered by raylibr](file6c834daefbe5.png)
 
 [`color_alpha_blend()`](https://raylibr.jeroenjanssens.com/reference/color_alpha_blend.md)
 blends a foreground color over a background, respecting the foreground’s
