@@ -35,7 +35,9 @@ This function has been auto-generated from the following Raylib function definit
 }
 \examples{
 img <- gen_image_color(200L, 200L, "white")
-image_draw_triangle_gradient(img, c(100, 10), c(10, 190), c(190, 190), "tomato", "gold", "steelblue")
+image_draw_triangle_gradient(
+  img, c(100, 10), c(10, 190), c(190, 190), "tomato", "gold", "steelblue"
+)
 img
 unload_image(img)
 
@@ -112,6 +114,7 @@ unload_image(img)
 \code{\link{image_from_image}()},
 \code{\link{image_kernel_convolution}()},
 \code{\link{image_mipmaps}()},
+\code{\link{image_properties}},
 \code{\link{image_resize}()},
 \code{\link{image_resize_canvas}()},
 \code{\link{image_resize_nn}()},

@@ -39,7 +39,9 @@ This function has been auto-generated from the following Raylib function definit
 \examples{
 img <- gen_image_color(200L, 200L, "white")
 src <- gen_image_checked(60L, 60L, 15L, 15L, "steelblue", "gold")
-image_draw_image_pro(img, src, rectangle(0, 0, 30, 30), rectangle(20, 20, 160, 160), c(0, 0), 0, "white")
+from <- rectangle(0, 0, 30, 30)
+to <- rectangle(20, 20, 160, 160)
+image_draw_image_pro(img, src, from, to, c(0, 0), 0, "white")
 unload_image(src)
 img
 unload_image(img)
@@ -117,6 +119,7 @@ unload_image(img)
 \code{\link{image_from_image}()},
 \code{\link{image_kernel_convolution}()},
 \code{\link{image_mipmaps}()},
+\code{\link{image_properties}},
 \code{\link{image_resize}()},
 \code{\link{image_resize_canvas}()},
 \code{\link{image_resize_nn}()},

@@ -104,6 +104,7 @@ with_window({
 \code{\link{image_from_image}()},
 \code{\link{image_kernel_convolution}()},
 \code{\link{image_mipmaps}()},
+\code{\link{image_properties}},
 \code{\link{image_resize}()},
 \code{\link{image_resize_canvas}()},
 \code{\link{image_resize_nn}()},

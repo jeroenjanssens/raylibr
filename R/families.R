@@ -517,6 +517,7 @@
     "image_from_image" = "\\code{\\link{image_from_image}()}",
     "image_kernel_convolution" = "\\code{\\link{image_kernel_convolution}()}",
     "image_mipmaps" = "\\code{\\link{image_mipmaps}()}",
+    "image_properties" = "\\code{\\link{image_properties}}",
     "image_resize" = "\\code{\\link{image_resize}()}",
     "image_resize_canvas" = "\\code{\\link{image_resize_canvas}()}",
     "image_resize_nn" = "\\code{\\link{image_resize_nn}()}",

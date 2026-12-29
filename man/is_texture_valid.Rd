@@ -98,6 +98,7 @@ is_texture_valid(texture(0L, 64L, 64L, 1L, 7L))
 \code{\link{image_from_image}()},
 \code{\link{image_kernel_convolution}()},
 \code{\link{image_mipmaps}()},
+\code{\link{image_properties}},
 \code{\link{image_resize}()},
 \code{\link{image_resize_canvas}()},
 \code{\link{image_resize_nn}()},

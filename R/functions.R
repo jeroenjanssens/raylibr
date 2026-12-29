@@ -9263,7 +9263,9 @@ image_draw_triangle <- function(dst, v1, v2, v3, color) {
 #'
 #' @examples
 #' img <- gen_image_color(200L, 200L, "white")
-#' image_draw_triangle_gradient(img, c(100, 10), c(10, 190), c(190, 190), "tomato", "gold", "steelblue")
+#' image_draw_triangle_gradient(
+#'   img, c(100, 10), c(10, 190), c(190, 190), "tomato", "gold", "steelblue"
+#' )
 #' img
 #' unload_image(img)
 #'
@@ -9646,7 +9648,8 @@ image_draw_rectangle_lines_ex <- function(dst, rec, thick, color) {
 #'
 #' @examples
 #' img <- gen_image_color(200L, 200L, "white")
-#' image_draw_rectangle_gradient_ex(img, rectangle(50, 50, 100, 80), "tomato", "gold", "steelblue", "white")
+#' rec <- rectangle(50, 50, 100, 80)
+#' image_draw_rectangle_gradient_ex(img, rec, "tomato", "gold", "steelblue", "white")
 #' img
 #' unload_image(img)
 #'
@@ -10088,7 +10091,9 @@ image_draw_image_rec <- function(dst, src, src_rec, position, tint) {
 #' @examples
 #' img <- gen_image_color(200L, 200L, "white")
 #' src <- gen_image_checked(60L, 60L, 15L, 15L, "steelblue", "gold")
-#' image_draw_image_pro(img, src, rectangle(0, 0, 30, 30), rectangle(20, 20, 160, 160), c(0, 0), 0, "white")
+#' from <- rectangle(0, 0, 30, 30)
+#' to <- rectangle(20, 20, 160, 160)
+#' image_draw_image_pro(img, src, from, to, c(0, 0), 0, "white")
 #' unload_image(src)
 #' img
 #' unload_image(img)
