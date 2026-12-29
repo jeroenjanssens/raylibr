@@ -13026,6 +13026,28 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// image_get_mipmaps_
+int image_get_mipmaps_(Image img);
+RcppExport SEXP _raylibr_image_get_mipmaps_(SEXP imgSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Image >::type img(imgSEXP);
+    rcpp_result_gen = Rcpp::wrap(image_get_mipmaps_(img));
+    return rcpp_result_gen;
+END_RCPP
+}
+// image_get_format_
+int image_get_format_(Image img);
+RcppExport SEXP _raylibr_image_get_format_(SEXP imgSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Image >::type img(imgSEXP);
+    rcpp_result_gen = Rcpp::wrap(image_get_format_(img));
+    return rcpp_result_gen;
+END_RCPP
+}
 // image_to_raster_
 CharacterMatrix image_to_raster_(Image img);
 RcppExport SEXP _raylibr_image_to_raster_(SEXP imgSEXP) {
@@ -14197,6 +14219,8 @@ static const R_CallMethodDef CallEntries[] = {
     {"_raylibr_color_from_", (DL_FUNC) &_raylibr_color_from_, 1},
     {"_raylibr_image_get_width_", (DL_FUNC) &_raylibr_image_get_width_, 1},
     {"_raylibr_image_get_height_", (DL_FUNC) &_raylibr_image_get_height_, 1},
+    {"_raylibr_image_get_mipmaps_", (DL_FUNC) &_raylibr_image_get_mipmaps_, 1},
+    {"_raylibr_image_get_format_", (DL_FUNC) &_raylibr_image_get_format_, 1},
     {"_raylibr_image_to_raster_", (DL_FUNC) &_raylibr_image_to_raster_, 1},
     {"_raylibr_set_main_loop_callback", (DL_FUNC) &_raylibr_set_main_loop_callback, 2},
     {"_raylibr_raylib_version_impl", (DL_FUNC) &_raylibr_raylib_version_impl, 0},

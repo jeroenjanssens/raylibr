@@ -150,6 +150,16 @@ int image_get_height_(Image img) {
   return img.height;
 }
 
+// [[Rcpp::export(name = "image_get_mipmaps_")]]
+int image_get_mipmaps_(Image img) {
+  return img.mipmaps;
+}
+
+// [[Rcpp::export(name = "image_get_format_")]]
+int image_get_format_(Image img) {
+  return img.format;
+}
+
 // [[Rcpp::export(name = "image_to_raster_")]]
 CharacterMatrix image_to_raster_(Image img) {
   Image copy = ImageCopy(img);

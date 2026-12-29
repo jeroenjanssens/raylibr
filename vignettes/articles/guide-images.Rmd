@@ -74,6 +74,8 @@ draw_texture(blurred, 340L, 70L, "white")
 - **Transparency**: `image_alpha_mask()`, `image_alpha_crop()`, `image_alpha_clear()`
 - **Drawing**: `image_draw_line()`, `image_draw_rectangle()`, `image_draw_circle()`, `image_draw_triangle()`, `image_draw_image()`, `image_draw_text()`, and more
 
+The size of an image is in `img$width` and `img$height`.
+
 To keep the original, or to use only a part of it, make a new image first:
 
 ```{r eval=FALSE}

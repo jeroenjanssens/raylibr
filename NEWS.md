@@ -19,6 +19,9 @@
 
 * `image_draw_line_ex()` and `image_draw_triangle()` are now vectorized.
 
+* The size and format of an image can be read with `$`: `img$width`,
+  `img$height`, `img$mipmaps` and `img$format`.
+
 * Printing an image now shows its transparency.
 
 * `image_text_ex()` no longer crashes R when the text becomes less than a pixel

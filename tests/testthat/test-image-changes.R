@@ -5,7 +5,7 @@ rgba <- function(img, x, y) {
   as.integer(c(color$r, color$g, color$b, color$a))
 }
 image_size <- function(img) {
-  c(raylibr:::image_get_width_(img), raylibr:::image_get_height_(img))
+  c(img$width, img$height)
 }
 red <- c(255L, 0L, 0L, 255L)
 blue <- c(0L, 0L, 255L, 255L)
@@ -30,6 +30,22 @@ test_that("functions change the image itself and return it invisibly", {
   expect_equal(rgba(copy, 1L, 2L), red)
   unload_image(img)
   unload_image(copy)
+})
+
+test_that("the properties of an image can be read, not set", {
+  img <- gen_image_color(16L, 8L, "red")
+  expect_equal(c(img$width, img[["height"]], img$mipmaps, img$format), c(16, 8, 1, 7))
+  image_mipmaps(img)
+  image_format(img, 4L)
+  expect_equal(c(img$mipmaps, img$format), c(5, 4))
+  expect_error(img$size, "no property size")
+  expect_error(img$width <- 5L, "can't be set")
+  unload_image(img)
+  # Objects of class image from other packages
+  other <- structure(list(width = 3), class = "image")
+  expect_equal(other$width, 3)
+  other$width <- 4
+  expect_equal(other[["width"]], 4)
 })
 
 test_that("functions can be chained", {

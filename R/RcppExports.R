@@ -4381,6 +4381,14 @@ image_get_height_ <- function(img) {
     .Call(`_raylibr_image_get_height_`, img)
 }
 
+image_get_mipmaps_ <- function(img) {
+    .Call(`_raylibr_image_get_mipmaps_`, img)
+}
+
+image_get_format_ <- function(img) {
+    .Call(`_raylibr_image_get_format_`, img)
+}
+
 image_to_raster_ <- function(img) {
     .Call(`_raylibr_image_to_raster_`, img)
 }

@@ -485,6 +485,58 @@ raylibr_screenshot_3d <- function(draw, width = 640L, height = 480L) {
   img
 }
 
+#' Image properties
+#'
+#' Get the width and height of an image in pixels, its number of mipmaps, or its
+#' pixel format. They can't be set: use functions such as [image_resize()],
+#' [image_mipmaps()] and [image_format()] instead.
+#'
+#' @param x An image.
+#' @param name,i The name of the property: `"width"`, `"height"`, `"mipmaps"` or
+#'   `"format"`.
+#'
+#' @return An integer. See [image_format()] for the meaning of the formats.
+#'
+#' @examples
+#' img <- gen_image_color(200L, 100L, "steelblue")
+#' img$width
+#' image_rotate_cw(img)
+#' img$width
+#' unload_image(img)
+#'
+#' @name image_properties
+NULL
+
+#' @rdname image_properties
+#' @export
+`$.image` <- function(x, name) {
+  if (typeof(x) != "externalptr") return(NextMethod())
+  image_property(x, name)
+}
+
+#' @rdname image_properties
+#' @export
+`[[.image` <- function(x, i) {
+  if (typeof(x) != "externalptr") return(NextMethod())
+  image_property(x, i)
+}
+
+#' @export
+`$<-.image` <- function(x, name, value) {
+  if (typeof(x) != "externalptr") return(NextMethod())
+  abort("The properties of an image can't be set. Use a function such as `image_resize()`.", call = NULL)
+}
+
+image_property <- function(x, name) {
+  switch(as.character(name)[1],
+    width = image_get_width_(x),
+    height = image_get_height_(x),
+    mipmaps = image_get_mipmaps_(x),
+    format = image_get_format_(x),
+    abort(paste0("`image` has no property ", name, "."), call = NULL)
+  )
+}
+
 #' @importFrom grDevices as.raster
 #' @export
 print.image <- function(x, ...) {
