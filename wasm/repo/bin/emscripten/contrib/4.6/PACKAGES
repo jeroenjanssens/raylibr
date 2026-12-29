@@ -4,5 +4,5 @@ Imports: grDevices, grid, Rcpp, utils
 LinkingTo: Rcpp
 Suggests: knitr, rlang, testthat (>= 3.0.0)
 License: MIT + file LICENSE
-MD5sum: a9c380f15306199f3d286c2f5d7ab52f
+MD5sum: d6816c00fae598d6f302a58a159c92c0
 File: raylibr_6.0.8.9000.tgz
